@@ -60,7 +60,7 @@ theorem lemma_2_18 :
     (∀ r : ℕ, walkLaw (EEvent 0 r) ≠ 0 ∧ boltzC 0 r = 4 * walkLaw (EEvent 0 r) ∧
       (walkLaw[| EEvent 0 r]).map (fun ω => prefixList ω ((tauOf ω).toNat - 1)) = boltzmannLaw 0 r) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.lemma_2_18
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

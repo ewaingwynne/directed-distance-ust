@@ -14951,7 +14951,7 @@
         "module": "DirectedUST.Internal.Anchors.Lemma_2_18",
         "export": "DirectedUST.Internal.lemma_2_18"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "a80f245f58068f335d4ad8294bed30489c3b3dfc28eff0369c9e12efdfd38928",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
@@ -15070,7 +15070,7 @@
         "module": "DirectedUST.Internal.Anchors.Lemma_2_18_Restricted",
         "export": "DirectedUST.Internal.lemma_2_18_restricted"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "0cdcbaacf8689bdae96a8abb32a657803353798873128ec548d7c039607a539f",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {

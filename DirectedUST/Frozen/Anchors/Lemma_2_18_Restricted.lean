@@ -59,7 +59,7 @@ theorem lemma_2_18_restricted (ℓ r : ℕ) :
     (walkLaw[| EEvent ℓ r]).map (fun ω => prefixList ω ((tauOf ω).toNat - 1)) = boltzmannLawFirst ℓ r ∧
     4 * walkLaw (EEvent ℓ r) = ∑' w : List Step, firstPassageWeight ℓ r w :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.lemma_2_18_restricted ℓ r
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
