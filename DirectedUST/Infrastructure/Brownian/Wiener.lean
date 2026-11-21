@@ -1,6 +1,7 @@
 module
 
 public import DirectedUST.Infrastructure.Brownian.LevyCiesielski
+public import DirectedUST.Frozen.Brownian.IsBrownianRealOn
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 /-!
@@ -314,12 +315,8 @@ theorem exists_wiener :
 
 /-! ### `IsBrownianRealOn` -/
 
-/-- `IsBrownianReal` restricted to `[0,T]`. -/
-structure IsBrownianRealOn {Ω : Type*} [MeasurableSpace Ω] (T : ℝ≥0) (B : ℝ≥0 → Ω → ℝ)
-    (P : Measure Ω) : Prop where
-  hasLaw : ∀ I : Finset ℝ≥0, (∀ t ∈ I, t ≤ T) →
-    HasLaw (fun ω => I.restrict (B · ω)) (BrownianReal.projectiveFamily I) P
-  cont : ∀ᵐ ω ∂P, ContinuousOn (B · ω) {t | t ≤ T}
+/-! `IsBrownianRealOn` is the frozen anchor `DirectedUST.IsBrownianRealOn`
+(`DirectedUST/Frozen/Brownian/IsBrownianRealOn.lean`, ruling R4). -/
 
 theorem _root_.ProbabilityTheory.IsBrownianReal.isBrownianRealOn {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} (h : IsBrownianReal B P) (T : ℝ≥0) :

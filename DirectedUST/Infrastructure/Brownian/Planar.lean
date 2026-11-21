@@ -1,6 +1,7 @@
 module
 
 public import DirectedUST.Infrastructure.Brownian.Wiener
+public import DirectedUST.Frozen.Brownian.IsTwoSidedPlanarBM
 
 /-!
 # Two-sided planar Brownian motion
@@ -23,16 +24,8 @@ namespace DirectedUST.Infrastructure.Brownian
 
 @[expose] public section
 
-/-- **Two-sided planar Brownian motion** (Def 1.11 of the source): the four one-sided paths
-`t ↦ L(t)`, `t ↦ L(-t)`, `t ↦ R(t)`, `t ↦ R(-t)` on `ℝ≥0` are Brownian motions, and they are
-independent as elements of `ℝ≥0 → ℝ`.  The index `(c, s) : Bool × Bool` selects `L` (`c = true`)
-or `R`, and forward time (`s = true`) or backward time. -/
-structure IsTwoSidedPlanarBM {Ω : Type*} [MeasurableSpace Ω] (L R : ℝ → Ω → ℝ)
-    (P : Measure Ω) : Prop where
-  brownian : ∀ (c s : Bool), IsBrownianReal
-    (fun (t : ℝ≥0) ω => (if c then L else R) (if s then (t : ℝ) else -(t : ℝ)) ω) P
-  indep : iIndepFun (fun (i : Bool × Bool) ω (t : ℝ≥0) =>
-    (if i.1 then L else R) (if i.2 then (t : ℝ) else -(t : ℝ)) ω) P
+/-! `IsTwoSidedPlanarBM` is the frozen anchor `DirectedUST.IsTwoSidedPlanarBM`
+(`DirectedUST/Frozen/Brownian/IsTwoSidedPlanarBM.lean`, ruling R4). -/
 
 /-- The sample space: one glued Lévy–Ciesielski sample per index `(c, s) : Bool × Bool`. -/
 abbrev PlanarSpace : Type := Bool × Bool → WSpace

@@ -1,11 +1,13 @@
 # Status ledger
 
-Phase: M1 (source audit + carrier design). M0 closed 2026-11-20.
+Phase: M3 (dependency graph). M0 closed 2026-11-20; M1+M2 closed 2026-11-21 (statement surface frozen, R4).
 
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemma_2_18, lemma_2_18_restricted,
+  lemma_2_19, prop_3_5, thm_1_5, thm_1_6, thm_1_7_1..4, thm_1_8, thm_1_10, thm_1_12, thm_6_1, thm_6_2, thm_6_4, prop_7_1,
+  prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 0
+SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -105,3 +107,15 @@ SEALED_THIS_TURN: 0
   elaborating; cut maps 0 failures on 9,109 walks; window rule corrected. AUTO-7 (Def 4.1 on refinement; 2.12(b)).
 - Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
   D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.
+
+## M2 (closed 2026-11-21)
+- Author approved the surface (R4, defaults on Q1–Q4). Frozen from the approved bytes (sha256 6d330d8d…4a329) with
+  `tools/freeze_from_probe.py`: 192 files in `DirectedUST/Frozen/` (171 definitions, 21 theorems `by sorry`) + 21
+  quarantined empty providers in `DirectedUST/Internal/Anchors/`. Manifest `frozen-anchor-manifest.json` (192 anchors:
+  171 SEALED definitions, 21 DRAFT_SORRY) via `tools/manifest_add.py` with spec from `tools/packet/make_manifest_spec.py`.
+- Fixes during the freeze: the dependency probe now includes theorem/instance values (Prop-valued instances were missing
+  imports); checker amended to admit `inductive` definition anchors (R4).
+- Brownian infrastructure refactored onto the frozen `IsTwoSidedPlanarBM`, `IsBrownianRealOn`, `Cond3` (local copies
+  removed; `exists_twoSidedPlanarBM` now proves the frozen predicate).
+- Full gate `tools/check.sh` passes: build, joint import, module headers, FROZEN-ANCHOR GUARD OK, ABI OK (192), externals
+  closure, forbidden constructs.

@@ -509,10 +509,12 @@ class Guard:
         # A definition anchor is a literal `def`, or (complex-sle amendment, 2026-10-30) a
         # Prop-valued `structure` whose fields are the literal defining clauses, or (meander
         # amendment, 2026-11-13, author-approved surface M1-M2) a data `structure` (a carrier
-        # type), an `abbrev`, or an `instance`. All of these are frozen by the whole-file hash;
-        # `opaque`, `axiom`, `constant` and `class` remain forbidden.
+        # type), an `abbrev`, or an `instance`; or (directed-distance-ust amendment, 2026-11-21,
+        # author-approved surface M1-M2, ruling R4) an `inductive` data type (the walk steps, edge
+        # colours and the point/proper Mullin map carrier). All of these are frozen by the
+        # whole-file hash; `opaque`, `axiom`, `constant` and `class` remain forbidden.
         if expected_kind and actual_kind != expected_kind:
-            if not (actual_kind in {"structure", "abbrev", "instance"}):
+            if not (actual_kind in {"structure", "abbrev", "instance", "inductive"}):
                 self.fail(f"{label}: definition anchor must use literal `def` "
                           "or a Prop-valued `structure`")
         if kind == "theorem" and actual_kind not in {"theorem", "lemma"}:

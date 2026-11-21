@@ -1,6 +1,7 @@
 module
 
 public import DirectedUST.Infrastructure.Brownian.BadCell
+public import DirectedUST.Frozen.Brownian.Cond3
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -33,15 +34,7 @@ namespace DirectedUST.Infrastructure.Brownian
 
 @[expose] public section
 
-/-- Condition (3) of `E^n` for one coordinate. -/
-def Cond3 (n : ℕ) (c : ℝ) (b : ℝ≥0 → ℝ) : Prop :=
-  ∀ i₁ i₂ : ℕ, i₁ < i₂ → i₂ ≤ n →
-    (∀ t : ℝ≥0, (i₁ : ℝ) ≤ t → (t : ℝ) ≤ i₂ → -(6 * c * Real.log n) ≤ b t - b i₁) →
-    |b i₂ - b i₁| ≤ 6 * c * Real.log n →
-    (((Finset.Icc i₁ i₂).filter (fun j : ℕ => 1 ≤ j ∧
-        sInf ((fun t : ℝ≥0 => b t - b i₁) '' {t | (j : ℝ) - 1 ≤ t ∧ (t : ℝ) ≤ j}) ≤
-          7 * c * Real.log n)).card : ℝ)
-      ≤ c ^ 3 * (Real.log n) ^ 3
+/-! `Cond3` is the frozen anchor `DirectedUST.Cond3` (`DirectedUST/Frozen/Brownian/Cond3.lean`, ruling R4). -/
 
 section Det
 
