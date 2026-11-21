@@ -148,6 +148,14 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   lemma by a parity potential on the dual tree (no Euler/genus argument); (v) Fable fallback allowed for the Lemma 2.13 apex packet after a
   failed Sonnet attempt. Non-frozen documentation errors noted: carriers.md's "new darts at u_a only when the red arc is empty" is
   false as printed; INF-design's `VL` is only half of V(m).
+- **AUTO-20 (2026-11-21, D5 §7 design `review/plans/SEC7-design.md`).** No defect in the frozen §7 definitions (dualEdge pairs = literal
+  (7.6) for all walks n ≤ 7; the frozen discrete mated map is literally an open meandric system; arc criterion = stack matching n ≤ 10).
+  Routes (statements unchanged): (i) Prop 7.1's degree bound by AUTO-9 **sharpened**: `triDeg v ≤ 2·#{t ≤ n : u_t = v}` for red v, so
+  `maxTriDeg ≤ 2·max visits` with geometric tail (n+1)(3/4)^k (replaces S5-P4's `2V+2`; the GHS20 route is rejected — it needs [Che17]
+  and the inaccurate footnote 7); (ii) Prop 7.2 steps (1)–(3) are one integer level-set lemma on the open meandric system, step (4) its
+  Brownian twin; (iii) Prop 7.1 is proved on `uniformWalk n` and pushed forward (`walkLaw.map (prefix n) = uniformWalk n` proved as a
+  lemma); (iv) the time-pair module `Orientation/TimePairs` (TOPO TP4) is shared with Prop 7.1 (a), (b); Prop 7.1 (b) needs `lemma_2_13`
+  (TOPO TP6a). The Brownian law transfer for Thm 1.12 gets its own design later.
 
 ## Source errata
 

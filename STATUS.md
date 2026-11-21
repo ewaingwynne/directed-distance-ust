@@ -239,4 +239,6 @@ SEALED_THIS_TURN: 7 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
   statements). Full gate passes: EXTERNALS OK (7 sealed theorems). Audit `review/audits/AU-P6-lemma-2-18.md`: **both PROVED**.
 - D4 Tier B design — DONE (`review/plans/TOPO-design.md`, AUTO-19): ~11.8k lines. W1 track TH1 → TP4 → TH2 → TH3 → TH4 seals
   Thm 1.7 (3), (4) without topology (~4.8k); W2 track TP1 (Jordan) → TP2 (2.11) → TP3 (2.12) → TP5 (S) → TP6a/b (2.13).
-- D5 §7 design (Props 7.1, 7.2) running.
+- D5 §7 design — DONE (`review/plans/SEC7-design.md`, AUTO-20): Prop 7.2 ≈ 4.5k (topology-free), Prop 7.1 ≈ 4.7k ((b) needs Lemma 2.13),
+  exports ≈ 1.5k; packets MT1–MT4, P72a/b, P71a–d.
+- T17A (Thm 1.7 (4) provider, geometric tail) running.
