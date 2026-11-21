@@ -65,6 +65,8 @@ SEALED_THIS_TURN: 0
 - K8 DONE (`Brownian/{BadCell,Cond3}.lean`, 786 lines, verified): `bm_bad_cell`, `Cond3`, `cond3_prob` (design
   statements verbatim; union over n events). **Brownian layer K1–K8 complete (~3.9k lines); full gate incl. joint
   import passes (16 modules).** Next front C: KMT layer K9–K15.
+- Chatterjee arXiv:0711.0501v3 pinned at `source/secondary/chatterjee-arxiv-0711.0501v3/` (SHA256SUMS updated).
+- K10 Chatterjee Lemma 2.3 (Stein kernel) — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
