@@ -1,7 +1,7 @@
 # Launch plan: Lean formalization of *Directed distances in spanning-tree-decorated planar maps*
 
-Status: **DRAFT 2026-11-20**, waiting for the author's answers to Q1–Q3 (§11). Everything else
-below is an orchestrator default.
+Status: **ACCEPTED 2026-11-20**. The author chose the recommended option on Q1–Q3 (§11); recorded
+as rulings R0–R3 in `ERRATA.md`. Everything else below is an orchestrator default.
 Repository: private `https://github.com/ewaingwynne/directed-distance-ust`, local
 `~/directed-distance-ust`, default branch `master`.
 

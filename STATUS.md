@@ -1,6 +1,6 @@
 # Status ledger
 
-Phase: pre-M0 (plan drafted, author questions Q1–Q3 pending).
+Phase: M1 (source audit + carrier design). M0 closed 2026-11-20.
 
 DRAFT_ANCHORS: 0
 UNREGISTERED_SORRIES: 0
@@ -10,3 +10,9 @@ SEALED_THIS_TURN: 0
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
   PLAN.md, CLAUDE.md drafted; DLQG1 API survey `review/M0-dlqg1-api.md` (Sonnet, read-only).
+- 2026-11-20: author accepted Q1–Q3 defaults (ERRATA R0–R3). R3 executed: deleted `.lake/build` of
+  the five finished projects (disk 4 → 15 GB free).
+- 2026-11-20 **M0 closed**: Lake module project (v4.36.0-rc2, Mathlib 9d581dff hard-linked from
+  ~/meander-sublinear-crossings), DLQG1 Lake git dep @5c4602b; UNION-B closure (20 top modules,
+  6955 jobs incl. Mathlib) built in 24 s, 189 MB; smoke import OK; tools copied (meander module
+  versions + seal.py) and renamed; `tools/check.sh --quick` passes. Build log `.lake/logs/`.
