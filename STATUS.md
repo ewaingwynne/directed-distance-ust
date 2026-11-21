@@ -258,4 +258,6 @@ SEALED_THIS_TURN: 10 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `Thm17.GeomTail` for non-exposed defs.)
 - AU-P7 batch audit (`review/audits/AU-P7-batch.md`): thm_1_7_3, thm_1_7_4, prop_7_2 **all PROVED** (EXCESS 0; hypotheses inhabited by
   the thm_1_5 measurable Busemann function).
-- M7D (Prop 7.1 Result A, degree ≤ 2·visits, tails) running.
+- M7D (P71b + P71d) — LANDED: `Internal/Prop71/{Tail,Vertex,Level,TriVerts,ResultA,Degree}.lean` (1326 lines): `u_eq_level`,
+  `triVerts_red_iff`, `triDeg_le_two_visits`, Result A (`result_A`, `result_A_path`), `visits_tail`, `maxTriDeg_tail`, `tail_constants`.
+- TP12 (Jordan lemma TP1 + Lemma 2.11 TP2) running.
