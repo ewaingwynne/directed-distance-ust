@@ -70,7 +70,8 @@ SEALED_THIS_TURN: 0
   (IBP identity, uniqueness a.e., converse `hasLaw_steinLaw`), non-vacuity via the Gaussian density.
 - K11 DONE (`KMT/Stationary{Taylor,Moments,Step,Measure}.lean`, 1496 lines, verified): Chatterjee Lemma 2.1 rank-one,
   full C² test class (`exists_stationary_lemma21(_plane)`).
-- K12 Chatterjee Lemma 2.2 + Thm 1.2 (`stein_coupling`) — running. Then K9 (Thms 3.1/3.2), K13–K15.
+- K12 DONE (`KMT/{Deviation,SteinCouplingDensity,SteinSmoothing,SteinCoupling}.lean`, 1518 lines, verified): Lemma 2.2
+  (rank one) and **`stein_coupling` = Chatterjee Thm 1.2 verbatim from the design**. Next: K9 (Thms 3.1/3.2), K13–K15.
 - F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
   D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
 - F0b DONE: `.lake/probes/surface2/Surface.lean` (report `review/plans/surface-statements.md`). Orchestrator edit: the
