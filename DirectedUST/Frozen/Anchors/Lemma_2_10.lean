@@ -71,7 +71,7 @@ theorem lemma_2_10 (n : ℕ) :
             {w | (mullinMap (List.ofFn w)).vIdx = i ∧ (mullinMap (List.ofFn w)).eIdx = j} =
           ((((mullinMap (List.ofFn w₀)).arcLen + 1) * ((mullinMap (List.ofFn w₀)).halfCount + 1) : ℕ) : ℝ≥0∞)⁻¹) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.lemma_2_10 n
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

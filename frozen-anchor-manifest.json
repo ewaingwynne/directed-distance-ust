@@ -14844,7 +14844,7 @@
         "module": "DirectedUST.Internal.Anchors.Lemma_2_10",
         "export": "DirectedUST.Internal.lemma_2_10"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "bef3b2621a5a8e6b3423f8688db3481f3674e6bc9e960f7593e9f2bbca3e3e0e",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
