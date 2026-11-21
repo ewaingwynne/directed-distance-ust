@@ -3,23 +3,23 @@
 
 Usage: python3 -I tools/make_inventory.py   -> graph/inventory.json, graph/INVENTORY.md
 
-Source: the pinned pdftotext extraction source/paper.txt (PLAN.md §1).
-Items: section headings, theorem-like statements (Theorem/Lemma/Proposition/Definition/Remark N.M),
-proof starts ("Proof." / "Proof of ..."), labeled displays "(N.M)" / "(A.1)" at line end, and
-bibliography citations "[k]". Extractors add `inv:Lnnn:slug` items for unlabeled substantive claims.
+Source: the pinned pdftotext extraction source/paper.txt (PLAN.md §1). Items: section headings,
+theorem-like statements (Theorem/Lemma/Proposition/Corollary/Definition/Remark/Conjecture N.M),
+proof starts ("Proof." / "Proof of ..."), labeled displays "(N.M)" at line start, figure captions, and
+citations "[Key]" / "[Key, ...]". Extractors add `inv:Lnnn:slug` items for unlabeled substantive claims.
 """
 import json
 import re
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source/paper.txt"
-FIRST, LAST = 20, 1772  # main text through Appendix A; references start at L1773
-SLICES = [("A", 20, 282), ("B", 283, 419), ("C", 420, 620), ("D", 621, 941), ("E", 942, 1183),
-          ("F", 1184, 1287), ("G", 1288, 1444), ("H", 1445, 1654), ("I", 1655, 1772)]
-EXCLUDED_RANGES = [(33, 62, "R6: expository strategy paragraphs of §1"),
-                   (1177, 1183, "R6: Remark 6.6 excluded")]
+FIRST, LAST = 88, 4822  # §1 through §7.3; the references start at L4823
+SLICES = [("A", 88, 1215), ("B", 1216, 1961), ("C", 1962, 2273), ("D", 2274, 3093), ("E", 3094, 3587),
+          ("F", 3588, 4173), ("G", 4174, 4822)]
+EXCLUDED_RANGES = [(663, 716, "§1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)"),
+                   (2076, 2085, "Remark 3.6 (continuum heuristics; PLAN §2)"),
+                   (3882, 3891, "Remark 6.3 (LQG comment; PLAN §2)")]
 
 
 def slice_of(n):
@@ -29,56 +29,59 @@ def slice_of(n):
     return "-"
 
 
-lines = SRC.read_text(encoding="utf-8").split("\n")  # not splitlines(): form feeds mark pages
+def excluded(n):
+    for a, b, why in EXCLUDED_RANGES:
+        if a <= n <= b:
+            return why
+    return None
+
+
+lines = SRC.read_text(encoding="utf-8").split("\n")
 items = []
-HEAD = re.compile(r"^(\d+(?:\.\d+)?|A)\s{2,}([A-Z][^.]*)$")
-ENV = re.compile(r"^\s*(Theorem|Lemma|Proposition|Definition|Remark)\s+(\d+\.\d+|A\.\d+)\b")
+HEAD = re.compile(r"^(\d(?:\.\d+)?)\s{2,}([A-Z].*)$")
+ENV = re.compile(r"^\s*(Theorem|Lemma|Proposition|Corollary|Definition|Remark|Conjecture)\s+(\d+\.\d+)\b")
 PROOF = re.compile(r"^\s*Proof(\.| of )")
-DISP = re.compile(r"\(((?:\d+|A)\.\d+)\)\s*$")
-CITE = re.compile(r"\[(\d+(?:,\s*\d+)*)\]")
+DISP = re.compile(r"^\s*\((\d+\.\d+)\)\s")
+FIG = re.compile(r"^\s*Figure (\d+):")
+CITE = re.compile(r"\[([A-Z][A-Za-z+]*\d{2}[a-z]?)(?:,\s*([^\]]*))?\]")
+seen = set()
 for i, raw in enumerate(lines, 1):
     if i < FIRST or i > LAST:
         continue
-    l = raw.rstrip()
+    l = raw.replace("\x08", "").rstrip()
+    def add(iid, kind, note):
+        if iid in seen:
+            return
+        seen.add(iid)
+        items.append(dict(id=iid, kind=kind, start=i, end=i, note=note, slice=slice_of(i), excluded=excluded(i)))
     m = HEAD.match(l.strip())
-    if m and len(l.strip()) < 80:
-        items.append(dict(id=f"inv:heading:L{i}", kind="heading", start=i, end=i,
-                          note=f"{m.group(1)} {m.group(2)}", slice=slice_of(i)))
+    if m and len(l.strip()) < 100 and not ENV.match(l):
+        add(f"inv:heading:L{i}", "heading", f"{m.group(1)} {m.group(2)[:70]}")
     m = ENV.match(l)
-    if m:
-        kind = m.group(1).lower()
-        items.append(dict(id=f"inv:{kind}:{m.group(2)}", kind=kind, start=i, end=i,
-                          note=l.strip()[:90], slice=slice_of(i)))
+    if m and ("." in l[m.end():m.end() + 2] or l[m.end():].strip().startswith("(") or l[m.end():].strip() == ""):
+        add(f"inv:{m.group(1).lower()}:{m.group(2)}", m.group(1).lower(), l.strip()[:90])
     if PROOF.match(l):
-        items.append(dict(id=f"inv:proof:L{i}", kind="proof-region", start=i, end=i,
-                          note=l.strip()[:90], slice=slice_of(i)))
-    m = DISP.search(l)
+        add(f"inv:proof:L{i}", "proof-region", l.strip()[:90])
+    m = DISP.match(l)
     if m:
-        items.append(dict(id=f"inv:eq:{m.group(1)}", kind="display", start=i, end=i,
-                          note=m.group(1), slice=slice_of(i)))
+        add(f"inv:eq:{m.group(1)}", "display", m.group(1))
+    m = FIG.match(l)
+    if m:
+        add(f"inv:figure:{m.group(1)}", "figure", l.strip()[:90])
     for m in CITE.finditer(l):
-        for key in m.group(1).split(","):
-            items.append(dict(id=f"inv:cite:L{i}:{key.strip()}", kind="citation", start=i, end=i,
-                              note=f"ref [{key.strip()}]", slice=slice_of(i)))
-seen = set()
-out = []
-for it in items:
-    if it["id"] in seen:
-        it["id"] += f"@L{it['start']}"
-    seen.add(it["id"])
-    for a, b, why in EXCLUDED_RANGES:
-        if a <= it["start"] <= b:
-            it["excluded"] = why
-    out.append(it)
-(ROOT / "graph").mkdir(exist_ok=True)
-(ROOT / "graph/inventory.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+        loc = (m.group(2) or "").strip()
+        add(f"inv:cite:L{i}:{m.group(1)}", "citation", f"[{m.group(1)}{', ' + loc if loc else ''}]")
+(ROOT / "graph/inventory.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 md = ["# Source inventory (mechanical; graph/inventory.json)", "",
-      "Generated by `tools/make_inventory.py` from `source/paper.txt`. Every item",
-      "needs exactly one coverage disposition. Extractors add `inv:Lnnn:slug` items for unlabeled",
-      "substantive claims.", "",
+      "Generated by `tools/make_inventory.py` from `source/paper.txt`. Every item needs exactly one coverage",
+      "disposition. Extractors add `inv:Lnnn:slug` items for unlabeled substantive claims. Items in an excluded range",
+      "are pre-marked; figures are EXCLUDED unless a proof depends on content only shown there.", "",
       "| ID | kind | lines | slice | note |", "|---|---|---|---|---|"]
-for it in out:
-    note = it["note"].replace("|", "/") + (f" — EXCLUDED ({it['excluded']})" if "excluded" in it else "")
+for it in items:
+    note = it["note"].replace("|", "\\|")
+    if it["excluded"]:
+        note += f" — EXCLUDED ({it['excluded']})"
     md.append(f"| `{it['id']}` | {it['kind']} | L{it['start']}-L{it['end']} | {it['slice']} | {note} |")
-(ROOT / "graph/INVENTORY.md").write_text("\n".join(md) + "\n")
-print(len(out), dict(Counter(it["slice"] for it in out)), dict(Counter(it["kind"] for it in out)))
+(ROOT / "graph/INVENTORY.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+from collections import Counter
+print(len(items), "items;", dict(Counter(i["kind"] for i in items)), dict(Counter(i["slice"] for i in items)))

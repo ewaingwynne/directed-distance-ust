@@ -119,3 +119,9 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   removed; `exists_twoSidedPlanarBM` now proves the frozen predicate).
 - Full gate `tools/check.sh` passes: build, joint import, module headers, FROZEN-ANCHOR GUARD OK, ABI OK (192), externals
   closure, forbidden constructs.
+
+## M3 dependency graph (started 2026-11-21)
+- Setup: `graph/EXTRACTION_SPEC.md` (frozen), `graph/INVENTORY.md` (445 items, `tools/make_inventory.py`), `graph/anchor-table.md`
+  (54 graph anchors: 21 roots + 33 source-facing definitions, `tools/make_anchor_table.py`), `graph/EXTRACTOR_BRIEF.md`,
+  `graph/DEPGRAPH.header.md`. 7 slices A–G (A §1+§2.1–2.3, B §2.4–2.7, C §3, D §4, E §5, F §6, G §7+GHS20).
+- Extraction A, B — running; then C, D, E, F, G; slice reviews; global review + verifier; linter gate.

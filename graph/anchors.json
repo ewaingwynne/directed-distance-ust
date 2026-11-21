@@ -1,0 +1,812 @@
+[
+ {
+  "node": "prop:2.7",
+  "id": "thm.prop_2_7.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Prop_2_7.lean",
+  "export": "DirectedUST.prop_2_7",
+  "abi_sha256": "2f50efb1fcb79fb6960ffb72fa633f741d4dc5ad6ab65191ed09087ec4460c7f",
+  "contract": {
+   "id": "paper.prop_2_7",
+   "version": "1"
+  },
+  "range": "paper.txt:L1112-1134",
+  "slice": "A",
+  "item": "Prop 2.7"
+ },
+ {
+  "node": "lem:2.10",
+  "id": "thm.lemma_2_10.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Lemma_2_10.lean",
+  "export": "DirectedUST.lemma_2_10",
+  "abi_sha256": "bd09ef07ff714d310fcdc6f55b94ad4c819a13e3bc2164e89a4782cd95e7a18f",
+  "contract": {
+   "id": "paper.lemma_2_10",
+   "version": "1"
+  },
+  "range": "paper.txt:L1204-1220",
+  "slice": "A",
+  "item": "Lemma 2.10"
+ },
+ {
+  "node": "lem:2.18",
+  "id": "thm.lemma_2_18.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Lemma_2_18.lean",
+  "export": "DirectedUST.lemma_2_18",
+  "abi_sha256": "89de9f71ab5409f97194964255d2ef1735bc85655011ed4854b33edb0449ffc0",
+  "contract": {
+   "id": "paper.lemma_2_18",
+   "version": "1"
+  },
+  "range": "paper.txt:L1603-1640",
+  "slice": "B",
+  "item": "Lemma 2.18 (corrected, E1)"
+ },
+ {
+  "node": "lem:2.18.restricted",
+  "id": "thm.lemma_2_18_restricted.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Lemma_2_18_Restricted.lean",
+  "export": "DirectedUST.lemma_2_18_restricted",
+  "abi_sha256": "7496d3000f6bbb94afc080b85113bf4b916a1f1dbc6d702342ee8936562c5d58",
+  "contract": {
+   "id": "paper.lemma_2_18_restricted",
+   "version": "1"
+  },
+  "range": "paper.txt:L1603-1640",
+  "slice": "B",
+  "item": "Lemma 2.18 (restricted, E1)"
+ },
+ {
+  "node": "lem:2.19",
+  "id": "thm.lemma_2_19.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Lemma_2_19.lean",
+  "export": "DirectedUST.lemma_2_19",
+  "abi_sha256": "0be44b19095b5ed9734c9b3c8594f79ed10fc653f3c2424a3f75bffe7fec1483",
+  "contract": {
+   "id": "paper.lemma_2_19",
+   "version": "1"
+  },
+  "range": "paper.txt:L1643-1680",
+  "slice": "B",
+  "item": "Lemma 2.19"
+ },
+ {
+  "node": "prop:3.5",
+  "id": "thm.prop_3_5.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Prop_3_5.lean",
+  "export": "DirectedUST.prop_3_5",
+  "abi_sha256": "cb78ddbfa7178ea064f6546bc00a85f444fa4bdacb94d2c86c773970b6408935",
+  "contract": {
+   "id": "paper.prop_3_5",
+   "version": "1"
+  },
+  "range": "paper.txt:L2053",
+  "slice": "C",
+  "item": "Prop 3.5"
+ },
+ {
+  "node": "thm:1.5",
+  "id": "thm.thm_1_5.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_5.lean",
+  "export": "DirectedUST.thm_1_5",
+  "abi_sha256": "6fd2da89ff5cccf4cb22989cae34103c7eb665fc52a8d57bb96f97a632013565",
+  "contract": {
+   "id": "paper.thm_1_5",
+   "version": "1"
+  },
+  "range": "paper.txt:L436-445",
+  "slice": "A",
+  "item": "Thm 1.5"
+ },
+ {
+  "node": "thm:1.6",
+  "id": "thm.thm_1_6.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_6.lean",
+  "export": "DirectedUST.thm_1_6",
+  "abi_sha256": "261d2f260602200671c4a7cdcb5d5b2c1bece22182a6d5948de9d4e3411a6ef2",
+  "contract": {
+   "id": "paper.thm_1_6",
+   "version": "1"
+  },
+  "range": "paper.txt:L454-462",
+  "slice": "A",
+  "item": "Thm 1.6"
+ },
+ {
+  "node": "thm:1.7.1",
+  "id": "thm.thm_1_7_1.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_7_1.lean",
+  "export": "DirectedUST.thm_1_7_1",
+  "abi_sha256": "cf3f1535b0366c8e3ecd839295610c478042f59c00aefd0ce061ebe8c690dd2c",
+  "contract": {
+   "id": "paper.thm_1_7_1",
+   "version": "1"
+  },
+  "range": "paper.txt:L464-491",
+  "slice": "A",
+  "item": "Thm 1.7(1)"
+ },
+ {
+  "node": "thm:1.7.2",
+  "id": "thm.thm_1_7_2.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_7_2.lean",
+  "export": "DirectedUST.thm_1_7_2",
+  "abi_sha256": "b5bef58eb5d2e524221647eb5ceb84bb98e2eb5866ad2dec70e6e45cf2e1d0ae",
+  "contract": {
+   "id": "paper.thm_1_7_2",
+   "version": "1"
+  },
+  "range": "paper.txt:L464-491",
+  "slice": "A",
+  "item": "Thm 1.7(2)"
+ },
+ {
+  "node": "thm:1.7.3",
+  "id": "thm.thm_1_7_3.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_7_3.lean",
+  "export": "DirectedUST.thm_1_7_3",
+  "abi_sha256": "db54084e9e7145f86aa3aa45b83aa7e1045491849cf357d0d1dd0d4545dec505",
+  "contract": {
+   "id": "paper.thm_1_7_3",
+   "version": "1"
+  },
+  "range": "paper.txt:L464-491",
+  "slice": "A",
+  "item": "Thm 1.7(3)"
+ },
+ {
+  "node": "thm:1.7.4",
+  "id": "thm.thm_1_7_4.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_7_4.lean",
+  "export": "DirectedUST.thm_1_7_4",
+  "abi_sha256": "7a3667aef3e48e41e6e534a012465ac751faee5b77c284b71bc22b6c47005607",
+  "contract": {
+   "id": "paper.thm_1_7_4",
+   "version": "1"
+  },
+  "range": "paper.txt:L464-491",
+  "slice": "A",
+  "item": "Thm 1.7(4)"
+ },
+ {
+  "node": "thm:1.8",
+  "id": "thm.thm_1_8.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_8.lean",
+  "export": "DirectedUST.thm_1_8",
+  "abi_sha256": "7de842db14a73678d01d0ac4b86132861424a5a363aed0c74879eb765c58f134",
+  "contract": {
+   "id": "paper.thm_1_8",
+   "version": "1"
+  },
+  "range": "paper.txt:L495-505",
+  "slice": "A",
+  "item": "Thm 1.8"
+ },
+ {
+  "node": "thm:1.10",
+  "id": "thm.thm_1_10.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_10.lean",
+  "export": "DirectedUST.thm_1_10",
+  "abi_sha256": "2dd166e746abb1e1c0586b8a807c7cf2a63e3f8d9316098fcdfb45edfea179d4",
+  "contract": {
+   "id": "paper.thm_1_10",
+   "version": "1"
+  },
+  "range": "paper.txt:L571-580",
+  "slice": "A",
+  "item": "Thm 1.10"
+ },
+ {
+  "node": "thm:1.12",
+  "id": "thm.thm_1_12.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_1_12.lean",
+  "export": "DirectedUST.thm_1_12",
+  "abi_sha256": "93e0ff08c9d6248fd67d3167445d62a5d1088b36f066b710d43bfd73c6ad734a",
+  "contract": {
+   "id": "paper.thm_1_12",
+   "version": "1"
+  },
+  "range": "paper.txt:L637-650",
+  "slice": "A",
+  "item": "Thm 1.12"
+ },
+ {
+  "node": "thm:6.1",
+  "id": "thm.thm_6_1.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_6_1.lean",
+  "export": "DirectedUST.thm_6_1",
+  "abi_sha256": "8c8375ea2114748279d13a1b8d0a93e8e285eaba354a5bd92922ab451901972b",
+  "contract": {
+   "id": "paper.thm_6_1",
+   "version": "1"
+  },
+  "range": "paper.txt:L3626-3640",
+  "slice": "F",
+  "item": "Thm 6.1"
+ },
+ {
+  "node": "thm:6.2",
+  "id": "thm.thm_6_2.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_6_2.lean",
+  "export": "DirectedUST.thm_6_2",
+  "abi_sha256": "fc0cd37f87c6055ced39c0a6c32245f06bc96ff30f271841f325456e57b8af44",
+  "contract": {
+   "id": "paper.thm_6_2",
+   "version": "1"
+  },
+  "range": "paper.txt:L3809-3820",
+  "slice": "F",
+  "item": "Thm 6.2"
+ },
+ {
+  "node": "thm:6.4",
+  "id": "thm.thm_6_4.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Thm_6_4.lean",
+  "export": "DirectedUST.thm_6_4",
+  "abi_sha256": "259dafc80da672973b1930e32d387a80e7bb1fc81c0ff710fc3f8ef8b98f19f9",
+  "contract": {
+   "id": "paper.thm_6_4",
+   "version": "1"
+  },
+  "range": "paper.txt:L3898-3910",
+  "slice": "F",
+  "item": "Thm 6.4"
+ },
+ {
+  "node": "prop:7.1",
+  "id": "thm.prop_7_1.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Prop_7_1.lean",
+  "export": "DirectedUST.prop_7_1",
+  "abi_sha256": "f3e7ef429345e155abe2ef491b9c3de1a44bc26f5167d42d4433b6699cca02a9",
+  "contract": {
+   "id": "paper.prop_7_1",
+   "version": "1"
+  },
+  "range": "paper.txt:L4242-4260",
+  "slice": "G",
+  "item": "Prop 7.1"
+ },
+ {
+  "node": "prop:7.2",
+  "id": "thm.prop_7_2.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Prop_7_2.lean",
+  "export": "DirectedUST.prop_7_2",
+  "abi_sha256": "732b3b33f18057b3a739e62e9073356db808ed95a8079c2e65e90c963812b0af",
+  "contract": {
+   "id": "paper.prop_7_2",
+   "version": "1"
+  },
+  "range": "paper.txt:L4506-4530",
+  "slice": "G",
+  "item": "Prop 7.2"
+ },
+ {
+  "node": "lem:7.3",
+  "id": "thm.lemma_7_3.v1",
+  "kind": "theorem",
+  "path": "DirectedUST/Frozen/Anchors/Lemma_7_3.lean",
+  "export": "DirectedUST.lemma_7_3",
+  "abi_sha256": "61209fe845dfa7ba940d44ba07a7e3f3a0aa7285852e36cd6357f41ceef27b8c",
+  "contract": {
+   "id": "paper.lemma_7_3",
+   "version": "1"
+  },
+  "range": "paper.txt:L4579-4660",
+  "slice": "G",
+  "item": "Lemma 7.3"
+ },
+ {
+  "node": "def:Step",
+  "id": "def.Step.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Walk/Step.lean",
+  "export": "DirectedUST.Step",
+  "abi_sha256": "039b70ade4c5a75b052187ad8aecf3117704ca29531138404cb640fb5cabc1c4",
+  "contract": {
+   "id": "paper.Step",
+   "version": "1"
+  },
+  "range": "paper.txt:L792-830",
+  "slice": "A",
+  "item": "walk increments (2.2)"
+ },
+ {
+  "node": "def:walkLaw",
+  "id": "def.walkLaw.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/WalkLaw.lean",
+  "export": "DirectedUST.walkLaw",
+  "abi_sha256": "c5f7bb664233dd98c59b4c23fe98ee5fc3fd457fcb30a14929e7306fc1ce0a10",
+  "contract": {
+   "id": "paper.walkLaw",
+   "version": "1"
+  },
+  "range": "paper.txt:L1817-1840",
+  "slice": "A",
+  "item": "simple random walk law (2.19)"
+ },
+ {
+  "node": "def:MullinTriangulation.ofWalk",
+  "id": "def.MullinTriangulation.ofWalk.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Triangulation/MullinTriangulation_ofWalk.lean",
+  "export": "DirectedUST.MullinTriangulation.ofWalk",
+  "abi_sha256": "40e4ae34663ba23d293f0289aba50d32debaa458439611bc7dad7ca2b4ccbdf8",
+  "contract": {
+   "id": "paper.MullinTriangulation.ofWalk",
+   "version": "1"
+  },
+  "range": "paper.txt:L792-860",
+  "slice": "A",
+  "item": "Def 2.1 (Mullin procedure)"
+ },
+ {
+  "node": "def:mullinMap",
+  "id": "def.mullinMap.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MullinMap.lean",
+  "export": "DirectedUST.mullinMap",
+  "abi_sha256": "13cc58c70ca0465e50e7b7b661fa6f019f0c62bf7509f03b8adae1ea8ae54c12",
+  "contract": {
+   "id": "paper.mullinMap",
+   "version": "1"
+  },
+  "range": "paper.txt:L985-1013",
+  "slice": "A",
+  "item": "Def 2.4"
+ },
+ {
+  "node": "def:MMap.IsMullin",
+  "id": "def.MMap.IsMullin.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MMap_IsMullin.lean",
+  "export": "DirectedUST.MMap.IsMullin",
+  "abi_sha256": "2f58273dae388121b468ae7294ea1071e68f94cecd230b2fbb96a0dcb8f3c3bf",
+  "contract": {
+   "id": "paper.MMap.IsMullin",
+   "version": "1"
+  },
+  "range": "paper.txt:L1014-1020",
+  "slice": "A",
+  "item": "Def 2.5 (intrinsic Mullin map, AUTO-3)"
+ },
+ {
+  "node": "def:MMap.size",
+  "id": "def.MMap.size.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MMap_size.lean",
+  "export": "DirectedUST.MMap.size",
+  "abi_sha256": "eb9d5895557324090172cc051ee61ea2cb4e38737fbfdb5596be5372e96ebc9e",
+  "contract": {
+   "id": "paper.MMap.size",
+   "version": "1"
+  },
+  "range": "paper.txt:L1014-1020",
+  "slice": "A",
+  "item": "Def 2.5 (size)"
+ },
+ {
+  "node": "def:MMap.Iso",
+  "id": "def.MMap.Iso.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MMap_Iso.lean",
+  "export": "DirectedUST.MMap.Iso",
+  "abi_sha256": "2c0546a6705de7e9e4a7116cc9f15689186fce59fa951bbf68669f0747f02808",
+  "contract": {
+   "id": "paper.MMap.Iso",
+   "version": "1"
+  },
+  "range": "paper.txt:L1112-1134",
+  "slice": "A",
+  "item": "isomorphism of Mullin maps (Prop 2.7)"
+ },
+ {
+  "node": "def:MMap.encodingWalk",
+  "id": "def.MMap.encodingWalk.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MMap_encodingWalk.lean",
+  "export": "DirectedUST.MMap.encodingWalk",
+  "abi_sha256": "476ebecdfd9feadd15bbecd6f528df83f61f19e0c217b4adf3f541780b826b06",
+  "contract": {
+   "id": "paper.MMap.encodingWalk",
+   "version": "1"
+  },
+  "range": "paper.txt:L1083-1100",
+  "slice": "A",
+  "item": "Def 2.6"
+ },
+ {
+  "node": "def:orientation",
+  "id": "def.orientation.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/Orientation.lean",
+  "export": "DirectedUST.orientation",
+  "abi_sha256": "44d666bb0af8a25040778df134d4b297bef8524e5412789fe946a4b3cc66f4ac",
+  "contract": {
+   "id": "paper.orientation",
+   "version": "1"
+  },
+  "range": "paper.txt:L1157-1204",
+  "slice": "A",
+  "item": "Def 2.9"
+ },
+ {
+  "node": "def:MullinVertex",
+  "id": "def.MullinVertex.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MullinMap/MullinVertex.lean",
+  "export": "DirectedUST.MullinVertex",
+  "abi_sha256": "bdb502dac59a382a0a9861def3fa894e8362f31344529a6b9e4a356bc808f352",
+  "contract": {
+   "id": "paper.MullinVertex",
+   "version": "1"
+  },
+  "range": "paper.txt:L239-260",
+  "slice": "A",
+  "item": "vertices of the directed Mullin map"
+ },
+ {
+  "node": "def:sdpE",
+  "id": "def.sdpE.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/SdpE.lean",
+  "export": "DirectedUST.sdpE",
+  "abi_sha256": "e2903e7f632cb38fc6c1956cb17ab5c717275b3d83b06e3846d2e76d7d23a6e2",
+  "contract": {
+   "id": "paper.sdpE",
+   "version": "1"
+  },
+  "range": "paper.txt:L239-260",
+  "slice": "A",
+  "item": "Def 1.3 (SDP)"
+ },
+ {
+  "node": "def:uniformWalk",
+  "id": "def.uniformWalk.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/UniformWalk.lean",
+  "export": "DirectedUST.uniformWalk",
+  "abi_sha256": "cce9b16f0c75cf315752816e6f3107b8f15c338a70f0af0901049862cec40959",
+  "contract": {
+   "id": "paper.uniformWalk",
+   "version": "1"
+  },
+  "range": "paper.txt:L1204-1220",
+  "slice": "A",
+  "item": "uniform Mullin map law (via Prop 2.7)"
+ },
+ {
+  "node": "def:ustWalkLaw",
+  "id": "def.ustWalkLaw.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/UstWalkLaw.lean",
+  "export": "DirectedUST.ustWalkLaw",
+  "abi_sha256": "8258a46ec76df476b25800da1c9010884ce8eaf0459b55e93f0f5f7212f658bd",
+  "contract": {
+   "id": "paper.ustWalkLaw",
+   "version": "1"
+  },
+  "range": "paper.txt:L858-908",
+  "slice": "A",
+  "item": "Defs 1.1-1.2 UST map law (R1)"
+ },
+ {
+  "node": "def:FutureVertex",
+  "id": "def.FutureVertex.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Future/FutureVertex.lean",
+  "export": "DirectedUST.FutureVertex",
+  "abi_sha256": "260a56d317fe2c79700a40ea7982c3a2087f84bc918294da76689210c6f53751",
+  "contract": {
+   "id": "paper.FutureVertex",
+   "version": "1"
+  },
+  "range": "paper.txt:L1879-1905",
+  "slice": "A",
+  "item": "Def 1.4 FUIST map (R1)"
+ },
+ {
+  "node": "def:xVertex",
+  "id": "def.xVertex.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Future/XVertex.lean",
+  "export": "DirectedUST.xVertex",
+  "abi_sha256": "e7085654622f8caeae19a6967d6b5bfd6aa076a5f77e23f1efb0c7647d4e8379",
+  "contract": {
+   "id": "paper.xVertex",
+   "version": "1"
+  },
+  "range": "paper.txt:L378-416",
+  "slice": "A",
+  "item": "vertices x_k (L414-419)"
+ },
+ {
+  "node": "def:IsBusemann",
+  "id": "def.IsBusemann.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Future/IsBusemann.lean",
+  "export": "DirectedUST.IsBusemann",
+  "abi_sha256": "108c0f7da47c9284b1c021f9b9120e3c45d3b4de8ee80b5118eded50e0b93b8a",
+  "contract": {
+   "id": "paper.IsBusemann",
+   "version": "1"
+  },
+  "range": "paper.txt:L436-445",
+  "slice": "A",
+  "item": "Busemann property (Thm 1.5, AUTO-8)"
+ },
+ {
+  "node": "def:IsStrictStableUpwardLevyLaw",
+  "id": "def.IsStrictStableUpwardLevyLaw.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/IsStrictStableUpwardLevyLaw.lean",
+  "export": "DirectedUST.IsStrictStableUpwardLevyLaw",
+  "abi_sha256": "f98e9c0338eb9c01ed5045ecb87ec033b7d4abceb72cc6e7a1569d2d52e031e4",
+  "contract": {
+   "id": "paper.IsStrictStableUpwardLevyLaw",
+   "version": "1"
+  },
+  "range": "paper.txt:L454-462",
+  "slice": "A",
+  "item": "Thm 1.6 limit law (R4 Q1)"
+ },
+ {
+  "node": "def:scalingPath",
+  "id": "def.scalingPath.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/ScalingPath.lean",
+  "export": "DirectedUST.scalingPath",
+  "abi_sha256": "c675d32856e71abc931504a9edc97155c7d4b1cdacc87e56bdc1d90b99652f61",
+  "contract": {
+   "id": "paper.scalingPath",
+   "version": "1"
+  },
+  "range": "paper.txt:L454-462",
+  "slice": "A",
+  "item": "Thm 1.6 rescaling"
+ },
+ {
+  "node": "def:MeandricSystem",
+  "id": "def.MeandricSystem.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MatedMeandric/MeandricSystem.lean",
+  "export": "DirectedUST.MeandricSystem",
+  "abi_sha256": "5e56c3e002aaff8a11dac0a36d0a618addcea8afc568c9e01de61893b4b3409c",
+  "contract": {
+   "id": "paper.MeandricSystem",
+   "version": "1"
+  },
+  "range": "paper.txt:L556-575",
+  "slice": "A",
+  "item": "Def 1.9"
+ },
+ {
+  "node": "def:uniformMeandricSystem",
+  "id": "def.uniformMeandricSystem.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/UniformMeandricSystem.lean",
+  "export": "DirectedUST.uniformMeandricSystem",
+  "abi_sha256": "90aea69f1852e5ccad78814d23a0180d779d6897a6bb0a461c94dc41ac3f25fe",
+  "contract": {
+   "id": "paper.uniformMeandricSystem",
+   "version": "1"
+  },
+  "range": "paper.txt:L556-575",
+  "slice": "A",
+  "item": "Def 1.9 uniform law"
+ },
+ {
+  "node": "def:matedCond",
+  "id": "def.matedCond.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MatedMeandric/MatedCond.lean",
+  "export": "DirectedUST.matedCond",
+  "abi_sha256": "79b0cdddfeb033db4356d48ee5c48e15e181f1e009e5aff7bcb3e7a233ef5e34",
+  "contract": {
+   "id": "paper.matedCond",
+   "version": "1"
+  },
+  "range": "paper.txt:L598-615",
+  "slice": "A",
+  "item": "(1.11)"
+ },
+ {
+  "node": "def:MatedCRTVertex",
+  "id": "def.MatedCRTVertex.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MatedMeandric/MatedCRTVertex.lean",
+  "export": "DirectedUST.MatedCRTVertex",
+  "abi_sha256": "fbadfb4fe7be26157aa8287e2de83c082d906cfe8d458fe36e3dd51d92bedb41",
+  "contract": {
+   "id": "paper.MatedCRTVertex",
+   "version": "1"
+  },
+  "range": "paper.txt:L598-640",
+  "slice": "A",
+  "item": "Def 1.11 induced maps"
+ },
+ {
+  "node": "def:IsTwoSidedPlanarBM",
+  "id": "def.IsTwoSidedPlanarBM.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Brownian/IsTwoSidedPlanarBM.lean",
+  "export": "DirectedUST.IsTwoSidedPlanarBM",
+  "abi_sha256": "59319fc60edc61bdfb9d00944f738144c23f10dd80932da2f93b52ef72d6a07e",
+  "contract": {
+   "id": "paper.IsTwoSidedPlanarBM",
+   "version": "1"
+  },
+  "range": "paper.txt:L598-604",
+  "slice": "A",
+  "item": "Def 1.11 Brownian premise"
+ },
+ {
+  "node": "def:leftmostGeodesic",
+  "id": "def.leftmostGeodesic.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Geodesic/LeftmostGeodesic.lean",
+  "export": "DirectedUST.leftmostGeodesic",
+  "abi_sha256": "d8477858937c29e5cef17fb4ac67ea1c9a36b636e9c4341521e9304860fa1277",
+  "contract": {
+   "id": "paper.leftmostGeodesic",
+   "version": "1"
+  },
+  "range": "paper.txt:L1450-1470",
+  "slice": "B",
+  "item": "Def 2.14 (literal, AUTO-12)"
+ },
+ {
+  "node": "def:geodesicCutMaps",
+  "id": "def.geodesicCutMaps.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Geodesic/GeodesicCutMaps.lean",
+  "export": "DirectedUST.geodesicCutMaps",
+  "abi_sha256": "6c3e77241212f1c4f86ffda98b837fdd555d51f92dba2cc6da3593f98e8ed517",
+  "contract": {
+   "id": "paper.geodesicCutMaps",
+   "version": "1"
+  },
+  "range": "paper.txt:L1470-1530",
+  "slice": "B",
+  "item": "Def 2.15 (leftmost cut)"
+ },
+ {
+  "node": "def:boltzmannLaw",
+  "id": "def.boltzmannLaw.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Boltzmann/BoltzmannLaw.lean",
+  "export": "DirectedUST.boltzmannLaw",
+  "abi_sha256": "dc525533f192968bd60c5f43095d5d285e795a848f6d5a97c11196f780a7b994",
+  "contract": {
+   "id": "paper.boltzmannLaw",
+   "version": "1"
+  },
+  "range": "paper.txt:L1579-1600",
+  "slice": "B",
+  "item": "Def 2.17"
+ },
+ {
+  "node": "def:boltzC",
+  "id": "def.boltzC.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Boltzmann/BoltzC.lean",
+  "export": "DirectedUST.boltzC",
+  "abi_sha256": "7de55f2564d6a3b8bb91ec9dbb4e73aa70af171444b377965e1cfe9e3b601b6d",
+  "contract": {
+   "id": "paper.boltzC",
+   "version": "1"
+  },
+  "range": "paper.txt:L1579-1600",
+  "slice": "B",
+  "item": "Def 2.17 constant"
+ },
+ {
+  "node": "def:simultaneousRunningMinTimes",
+  "id": "def.simultaneousRunningMinTimes.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Walk/SimultaneousRunningMinTimes.lean",
+  "export": "DirectedUST.simultaneousRunningMinTimes",
+  "abi_sha256": "a6a29c02054c20fb4574257dd5ab0e4a04b5b46299c0218111d22d545cf190a1",
+  "contract": {
+   "id": "paper.simultaneousRunningMinTimes",
+   "version": "1"
+  },
+  "range": "paper.txt:L2036-2050",
+  "slice": "C",
+  "item": "Def 3.3"
+ },
+ {
+  "node": "def:MatedVertex",
+  "id": "def.MatedVertex.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/MatedMeandric/MatedVertex.lean",
+  "export": "DirectedUST.MatedVertex",
+  "abi_sha256": "f4aa2edf18b3719bd491f820e27fff673fc5d849487e638e03821c219d927307",
+  "contract": {
+   "id": "paper.MatedVertex",
+   "version": "1"
+  },
+  "range": "paper.txt:L4187-4240",
+  "slice": "G",
+  "item": "§7.1 discrete mated map"
+ },
+ {
+  "node": "def:IsCouplingSeq",
+  "id": "def.IsCouplingSeq.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/IsCouplingSeq.lean",
+  "export": "DirectedUST.IsCouplingSeq",
+  "abi_sha256": "86392e02960bc99334c687a187e224b863e49cb5b8fb0b90381c17e0ae1a13aa",
+  "contract": {
+   "id": "paper.IsCouplingSeq",
+   "version": "1"
+  },
+  "range": "paper.txt:L4506-4530",
+  "slice": "G",
+  "item": "Prop 7.2 couplings"
+ },
+ {
+  "node": "def:KMTMoment",
+  "id": "def.KMTMoment.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/KMTMoment.lean",
+  "export": "DirectedUST.KMTMoment",
+  "abi_sha256": "756e573ea1f1fa020c8afbf416bd0b044fc3279b09100345c316282123da3a56",
+  "contract": {
+   "id": "paper.KMTMoment",
+   "version": "1"
+  },
+  "range": "paper.txt:L4579-4600",
+  "slice": "G",
+  "item": "(7.9)"
+ },
+ {
+  "node": "def:Cond3",
+  "id": "def.Cond3.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Brownian/Cond3.lean",
+  "export": "DirectedUST.Cond3",
+  "abi_sha256": "dbe68e3194990f645f979bb488a1e337d66ca691f0c83a0ef0bc576f2720eca1",
+  "contract": {
+   "id": "paper.Cond3",
+   "version": "1"
+  },
+  "range": "paper.txt:L4560-4575",
+  "slice": "G",
+  "item": "(7.12)-(7.13)"
+ },
+ {
+  "node": "def:GoodEvent",
+  "id": "def.GoodEvent.v1",
+  "kind": "definition",
+  "path": "DirectedUST/Frozen/Probability/GoodEvent.lean",
+  "export": "DirectedUST.GoodEvent",
+  "abi_sha256": "59cfb087068afddc04d4acd60c818872d92631e255f899fa9a97eb4a7bb33b70",
+  "contract": {
+   "id": "paper.GoodEvent",
+   "version": "1"
+  },
+  "range": "paper.txt:L4579-4660",
+  "slice": "G",
+  "item": "event E^n (7.10)-(7.13)"
+ }
+]
