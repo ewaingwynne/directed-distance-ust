@@ -155,4 +155,7 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
 - HT3 (FCLT packet F3) — LANDED: `HeavyTail/{WindowTight,WindowLimit}.lean` (872 lines; `halfWindow_tight`, `halfWindow_fdd`,
   `halfWindow_tendsto_pair(_of_tails)` with stochastic continuity at every t < T and the partition char. function at all times;
   `WindowFdd` package, non-vacuity `halfWindow_limit`; standard axioms).
+- HT4 (FCLT packets F4 + F6b) — LANDED: `HeavyTail/{LocalEval,WindowRestrict,Cutoff,LevyFields}.lean` (802 lines; own re-proofs of
+  the DLQG1 cutoff/restriction calculus per AUTO-14 (Billingsley Thm 16.2 `continuousAt_restrictWindow`, `cutoffFactor`,
+  `measurable_of_measurable_finiteCutoffWindows`); `levy_of_stablePartitionChar` = 4 of the 7 fields of the frozen predicate).
 - M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7. P1 (lemma_7_3 provider) running.
