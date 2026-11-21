@@ -136,3 +136,4 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
 - K15 DONE (`KMT/{PlanarStep,PlanarGlue,Planar}.lean`, 698 lines, verified, full gate passes): **`exists_kmt_coupling`** for the
   frozen `IsCouplingSeq ∧ KMTMoment` (non-vacuity of prop_7_2 / lemma_7_3). **Front C infrastructure complete** (Brownian K1–K8,
   KMT K-S1, K9–K15; ~14k lines, all Sonnet). Remaining front C: the provider of `lemma_7_3` (after graph publication).
+- H0 design spike for the heavy-tailed FCLT of Thm 1.6 (off-frontier: source-independent limit theory) — running.
