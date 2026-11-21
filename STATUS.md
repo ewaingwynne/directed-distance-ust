@@ -38,7 +38,12 @@ SEALED_THIS_TURN: 0
   (7.9); [GHS20, Lemma 3.4] replaced by an in-project geometric degree bound in t_{0,n} (P[D_n > 2k+2] ≤ (n+1)(3/4)^k);
   [GM21a, Lemma 5.4] stated and proof route given; Thm 6.4(1) case split incomplete (repair: Case A := e ∈ O_{n,∞});
   Lemma 7.3 off-by-one in the cell count; §7.3 union bound needs uniformity in block length. `tools/ref/mated.py` passes.
-- S4 source audit §5 (Tauberian hypotheses vs DLQG1 `tauberian_above_one`, shared c₂) — running
+- S4 source audit §5 DONE (`review/source-audit/S4.md`): T3 P4 Q4 F0. DLQG1 `tauberian_above_one` hypotheses met
+  exactly for X = B(−1)+1 and Y = B(1)·1{B(1) ≥ 0} (ν = 1/2); shared c₂ is what the proof gives (w_G = conj w_F).
+  P1 Lemma 5.3 strict-new-minimum cut times need the i.i.d. excursion argument; P2 root choice after (F−1)² = −RF;
+  P3 Lemma 5.1 via common cut times + time pairs; P4 Durrett 3.3.18 in-project (~150 lines). `tools/ref/exponent.py`.
+  **All five source slices audited: F total 2 (S2-F1 Lemma 2.18, S2-F2 window rule), both handled.**
+- K0 design spike: planar BM + 1-D KMT (front C, off-frontier: source-independent infrastructure, largest risk) — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
