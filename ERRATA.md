@@ -58,6 +58,17 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   Thm 1.5 asserts a.s. existence and uniqueness and the existence of such a measurable version. By
   uniqueness this is equivalent to the paper's statements; it avoids defining the Busemann function by
   choice before Thm 1.5 is proved (lean-orchestrator, "Admit definitions by their mathematics").
+- **AUTO-9 (2026-11-20, S5).** The degree bound used in Prop 7.1 ((7.2), [GHS20, Lemma 3.4], footnote 7)
+  is proved in-project for degrees in t_{0,n} only, which is all the proof consumes: the number of
+  triangles at a red vertex is ≤ 2V + 2 with V dominated by a geometric(1/4) variable, so
+  P[max degree > 2k + 2] ≤ (n + 1)(3/4)^k. Footnote 7's claim that t_{0,n} is a submap of t_{−n,n} is
+  not used. Statement of Prop 7.1 unchanged.
+- **AUTO-10 (2026-11-20, S5 / D2 §3.10).** Lemma 7.3, condition (7.13): the count over
+  j ∈ [i₁, i₂] is read with j ≥ i₁ + 1 (cells [j−1, j] inside [i₁, i₂]); the literal j = i₁ term would
+  need the Brownian path before time i₁ (for i₁ = 0, on [−1, 0]) and is not covered by [GHS20, Lemma 2.2].
+  The consumer (proof of Prop 7.2) only needs cells inside [i₁, i₂]. Proof repairs in §§6–7 that do not
+  change statements (Thm 6.4(1) case split, §7.3 union bound uniform in block length, (7.25) shift) are
+  recorded in `review/source-audit/S5.md` and handled in the graph as SOURCE_GAP steps.
 
 ## Source errata
 
