@@ -61,7 +61,8 @@ SEALED_THIS_TURN: 0
 - K47 DONE (`Brownian/{Rotation,Oscillation}.lean`, 432 lines, verified): `isBrownianReal_rotate`, `bm_oscillation_tail`
   (4 exp(−x²/8), via grid Doob `maximal_ineq` + weak Markov).
 - K56 DONE (`Brownian/{Stopping,StrongMarkov}.lean`, 648 lines, verified): `hitLE`, `hitLEFrom`, stopping-time lemmas,
-  dyadic approximation, `strongMarkov_increment` (+ `_ae`, `_inter_ne_top`). Brownian layer remaining: K8 (bad cell, Cond3).
+  dyadic approximation, `strongMarkov_increment` (+ `_ae`, `_inter_ne_top`). 
+- K8 bad-cell lemma + `cond3_prob` (Brownian half of Lemma 7.3) — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
