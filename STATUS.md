@@ -18,7 +18,10 @@ SEALED_THIS_TURN: 0
   versions + seal.py) and renamed; `tools/check.sh --quick` passes. Build log `.lake/logs/`.
 
 ## M1 (running)
-- S1 source audit §§1–2.3 + reference model `tools/ref/mullin.py` (Sonnet, brief `briefs/M1-source-audit.md`) — running
+- S1 source audit §§1–2.3 DONE (`review/source-audit/S1.md`): T3 P2 Q6 F0. P1 Thm 2.2(3) root dart not unique
+  (repair: dart at corner C¹=C² containing λ₀); P2 Def 2.5(3) needs 'arc is simple'. Reference model
+  `tools/ref/mullin.py` self-test PASSES (Prop 2.7 f3∘f2∘f1=id on all walks ≤ 8; literal Def 2.9 = time pairs).
+- S2 source audit §§2.4–2.7 + `tools/ref/geodesic.py` (exhaustive Lemma 2.19 check) — running
 - D1 carrier design spike → `review/plans/carriers.md` (Sonnet, brief `briefs/D1-carrier-design.md`) — running
 - Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
   D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.
