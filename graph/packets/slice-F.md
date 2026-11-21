@@ -20,9 +20,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -46,9 +46,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -72,9 +72,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -98,9 +98,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -127,9 +127,9 @@ ROUTE_FOR: -
 EDGE: def:mullin-map-boundaries | source/paper.txt#eq:6.2@L3636-L3647 | N_L, N_R are defined through the boundary pieces and their counts #D
 EDGE: def:mullinMap | source/paper.txt#eq:6.2@L3640-L3647 | the marked vertex v and marked half edge e ranges in Definition 2.5 give the factor N_L N_R
 EDGE: def:orientation | source/paper.txt#eq:6.2@L3636-L3647 | arc edges are exactly the singly oriented boundary edges; counts of arc edges/half edges are intrinsic
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -156,9 +156,9 @@ ROUTE_FOR: -
 EDGE: def:shifted-maps | source/paper.txt#eq:6.3@L3649-L3656 | the finite directed Mullin map (m_{0,k},E_{0,k}) in which E_k lives
 EDGE: def:sdpE | source/paper.txt#eq:6.3@L3649-L3656 | SDP in the definition of E_k
 EDGE: def:MullinVertex | source/paper.txt#eq:6.3@L3649-L3656 | u_0,u_k are red vertices / apexes of the marked corners
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -184,9 +184,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.2 | source/paper.txt#thm:6.1#fibre-map@L3657-L3665 | fibre cardinality N_L N_R
 EDGE: lem:2.10 | source/paper.txt#thm:6.1#fibre-map@L3666-L3676 | all preimages have the same orientation set E (orientation depends only on (M,T,C^1,C^2))
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -213,9 +213,9 @@ ROUTE_FOR: -
 EDGE: thm:6.1#fibre-map | source/paper.txt#eq:6.4@L3674-L3682 | counting preimages of phi with equal orientation hence equal E_k-indicator
 EDGE: prop:2.7 | source/paper.txt#eq:6.4@L3674-L3682 | m_{0,k} is uniform on M_k (Mullin bijection)
 EDGE: eq:6.3 | source/paper.txt#eq:6.4@L3674-L3682 | the event E_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -242,9 +242,9 @@ ROUTE_FOR: -
 EDGE: lem:2.8 | source/paper.txt#eq:6.5@L3689-L3700 | boundary lengths #pll=-min L, #pul=L(k)-min L etc. in terms of the encoding walk
 EDGE: eq:6.2 | source/paper.txt#eq:6.5@L3689-L3700 | N_L, N_R definitions
 EDGE: prop:2.7 | source/paper.txt#eq:6.5@L3689-L3700 | existence of the encoding walk of an arbitrary Mullin map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -270,9 +270,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.8 | source/paper.txt#thm:6.1#cut-iff-S@L3707-L3713 | upper boundary lengths L(k)-min L and R(k)-min R
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#thm:6.1#cut-iff-S@L3707-L3713 | S = set of simultaneous running minimum times (Def 3.3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -298,9 +298,9 @@ ROUTES: thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot
 ROUTE_FOR: -
 EDGE: thm:6.1#cut-probability-route-dw15 | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | source route: (3.4) with the [DW15] cone bound
 EDGE: thm:6.1#cut-probability-route-ballot | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | AUTO-5 route: ballot bound instead of [DW15]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -326,9 +326,9 @@ ROUTES: -
 ROUTE_FOR: thm:6.1#cut-probability
 EDGE: prop:3.5#reversal | source/paper.txt#thm:6.1#cut-probability-route-dw15@L3712-L3716 | (3.4): P[k in S]=P[min L=min R=0] by time reversal
 EDGE: prop:3.5#dw15-bound | source/paper.txt#thm:6.1#cut-probability-route-dw15@L3712-L3716 | the c/k lower bound from [DW15]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -343,20 +343,19 @@ CONTRACT_ID: F.thm.6.1.cut-probability-route-ballot
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
 SOURCE_QUANTIFIERS: for k in Z+
-SOURCE_CONCLUSION: P[k in S] >= 1/(k+2) >= c/k
+SOURCE_CONCLUSION: P[k in S] >= 1/(k+2) >= c/k (c=1/3)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:3.5#reversal, prop:3.5#ballot-bound
+DEPS: prop:3.5#amgm-bound
 ROUTES: -
 ROUTE_FOR: thm:6.1#cut-probability
-EDGE: prop:3.5#reversal | source/paper.txt#thm:6.1#cut-probability-route-ballot@L3712-L3716 | (3.4): P[k in S]=P[min L=min R=0] by time reversal
-EDGE: prop:3.5#ballot-bound | source/paper.txt#thm:6.1#cut-probability-route-ballot@L3712-L3716 | independence of L,R and p(k)^2 >= 1/(2(k+1)) giving 1/(k+2)-type bound (S3/S5)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#amgm-bound | source/paper.txt#thm:6.1#cut-probability-route-ballot@L3712-L3716 | AUTO-5: P[k in S] = E[p(K)p(k-K)] >= 1/(k+2) (this node proves the bound; the conditional independence of L and R is inside it)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -384,9 +383,9 @@ EDGE: eq:6.4 | source/paper.txt#eq:6.7@L3701-L3706 | ratio formula
 EDGE: eq:6.5 | source/paper.txt#eq:6.7@L3701-L3706 | N_L,N_R>=1 and N_L,N_R<=4k on the cut class give (6.6)
 EDGE: thm:6.1#cut-iff-S | source/paper.txt#eq:6.7@L3712-L3716 | identify the conditioning event with {k in S}
 EDGE: thm:6.1#cut-probability | source/paper.txt#eq:6.7@L3712-L3718 | lower bound for P[k in S]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -407,7 +406,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.8, lem:2.20, eq:3.1, def:3.1, def:xk-yk-ek
+DEPS: lem:2.8, lem:2.20, eq:3.1, def:3.1, def:xk-yk-ek, def:simultaneousRunningMinTimes
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.8 | source/paper.txt#eq:6.8@L3720-L3724 | (6.8): #pll = -min L(j) = -L(k) on {k in S}
@@ -415,9 +414,10 @@ EDGE: lem:2.20 | source/paper.txt#eq:6.8@L3720-L3727 | x_{-k}=u_n exactly when L
 EDGE: eq:3.1 | source/paper.txt#eq:6.8@L3725-L3727 | lambda_k critical iff k in S
 EDGE: def:3.1 | source/paper.txt#eq:6.8@L3725-L3727 | critical edge gives boundary cut vertex
 EDGE: def:xk-yk-ek | source/paper.txt#eq:6.8@L3720-L3727 | notation x_{L(k)}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#eq:6.8@L3720-L3724 | k in S means L(k)=min L (and R(k)=min R), which gives #pul=0 and #pll=-L(k) through lem:2.8
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -430,7 +430,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.9@L3728-L3736
 PROOF_SOURCE: source/paper.txt#eq:6.9@L3728-L3736
 CONTRACT_ID: F.eq.6.9
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; k in S; X the Busemann function with X(0)=0
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; k in S; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8), normalized X(0)=0
 SOURCE_QUANTIFIERS: k in Z+
 SOURCE_CONCLUSION: on {k in S}: SDP_{m_{0,k}}(u_0,u_k) = X(0)-X(L(k)) = -X(L(k)); hence P[E_k,k in S]=P[-X(L(k))>=Ctilde k^{1/3},k in S]
 CONSTANT_SCOPE: none
@@ -438,16 +438,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:6.8, cor:3.9, cor:3.10, thm:1.5
+DEPS: eq:6.8, cor:3.9, cor:3.10, thm:1.5, def:3.3#T-k
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.8 | source/paper.txt#eq:6.9@L3728-L3732 | u_0=x_0 and u_k=x_{L(k)} is a boundary cut vertex
 EDGE: cor:3.9 | source/paper.txt#eq:6.9@L3728-L3732 | P_{L(k)} passes u_k once and its initial part is the leftmost geodesic of m_{0,k}, so SDP in m_{0,k} equals the length of that part
 EDGE: cor:3.10 | source/paper.txt#eq:6.9@L3728-L3732 | Busemann increment as length difference of P_0 and P_{L(k)} up to the coalescence point u_k
 EDGE: thm:1.5 | source/paper.txt#eq:6.9@L3728-L3732 | normalisation X(0)=0 and the Busemann function
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:3.3#T-k | source/paper.txt#eq:6.9@L3728-L3732 | k in S is T_m for some m, which is the form in which cor:3.9 and cor:3.10 are stated
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -460,7 +461,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.10@L3735-L3741
 PROOF_SOURCE: source/paper.txt#eq:6.10@L3735-L3741
 CONTRACT_ID: F.eq.6.10
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: k in Z+, Ctilde>0
 SOURCE_CONCLUSION: P[E_k,k in S] <= P[L(k) <= -Ctilde^{3/8} sqrt k] + P[0>=L(k)>=-Ctilde^{3/8} sqrt k, -X(L(k)) >= Ctilde k^{1/3}]
 CONSTANT_SCOPE: none
@@ -472,9 +473,9 @@ DEPS: eq:6.9
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.9 | source/paper.txt#eq:6.10@L3735-L3741 | rewrite E_k on {k in S} as {-X(L(k))>=Ctilde k^{1/3}}; L(k)<=0 on {k in S}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -500,9 +501,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:hoeffding | source/paper.txt#eq:6.11@L3742-L3747 | Hoeffding with range 2 and t=Ctilde^{3/8} sqrt k
 EDGE: def:walkLaw | source/paper.txt#eq:6.11@L3742-L3745 | increments of L are i.i.d. with values in [-1,1] (Z one-sided simple random walk)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -515,7 +516,7 @@ STATEMENT_SOURCE: source/paper.txt#thm:6.1#increment-input@L3748-L3753
 PROOF_SOURCE: source/paper.txt#thm:6.1#increment-input@L3748-L3753
 CONTRACT_ID: F.thm.6.1.increment-input
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
+SOURCE_HYPOTHESES: X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: for i<=0
 SOURCE_CONCLUSION: (D_i)_{i<=0} are i.i.d.; E D=0; D<=1; there is K with P[D<=-x]<=K x^{-3/2} for all x>=1
 CONSTANT_SCOPE: none
@@ -523,16 +524,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.7.1, thm:1.7.2, thm:1.7.4, thm:1.8
+DEPS: thm:1.7.1, thm:1.7.2, thm:1.7.4, thm:1.8, thm:1.5
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1 | source/paper.txt#thm:6.1#increment-input@L3748-L3750 | independence of the increments (AUTO-6: mutual independence)
 EDGE: thm:1.7.2 | source/paper.txt#thm:6.1#increment-input@L3748-L3750 | identical distribution of increments for i<=0
 EDGE: thm:1.7.4 | source/paper.txt#thm:6.1#increment-input@L3748-L3750 | D_i <= 1 for i<=0
 EDGE: thm:1.8 | source/paper.txt#thm:6.1#increment-input@L3748-L3753 | mean 0 and the x^{-3/2} tail of X(0)-X(-1)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5 | source/paper.txt#thm:6.1#increment-input@L3748-L3750 | supplies a measurable a.s.-Busemann X, so the AUTO-8 form of thm:1.7.x and thm:1.8 is applied to a non-vacuous X
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -556,9 +558,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -583,9 +585,9 @@ DEPS: thm:6.1#mgf-bound
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.1#mgf-bound | review/source-audit/S5.md#S5-P1@L116-L116 | Doob applied to e^{theta S_j}, bound exp(-theta x + K' m theta^{3/2}), optimise theta
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -611,9 +613,9 @@ ROUTES: thm:6.1#route-gm21a, thm:6.1#route-mgf
 ROUTE_FOR: -
 EDGE: thm:6.1#route-gm21a | source/paper.txt#thm:6.1#concentration-lemma@L3754-L3756 | source route: cite [GM21a, Lemma 5.4]
 EDGE: thm:6.1#route-mgf | source/paper.txt#thm:6.1#concentration-lemma@L3754-L3756 | S5-P1 in-project route: mgf bound + Doob + optimisation
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -638,9 +640,9 @@ DEPS: ext:gm21a-concentration
 ROUTES: -
 ROUTE_FOR: thm:6.1#concentration-lemma
 EDGE: ext:gm21a-concentration | source/paper.txt#thm:6.1#route-gm21a@L3754-L3756 | the cited lemma gives the exponential concentration at scale m^{2/3}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -666,9 +668,9 @@ ROUTES: -
 ROUTE_FOR: thm:6.1#concentration-lemma
 EDGE: thm:6.1#mgf-bound | review/source-audit/S5.md#S5-P1@L116-L116 | exponential moment of one increment
 EDGE: thm:6.1#doob-optimise | review/source-audit/S5.md#S5-P1@L116-L116 | maximal inequality and choice of theta
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -681,7 +683,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.12@L3754-L3766
 PROOF_SOURCE: source/paper.txt#eq:6.12@L3754-L3766
 CONTRACT_ID: F.eq.6.12
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; D_i=X(i)-X(i-1), i<=0 as in thm:6.1#increment-input
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; D_i=X(i)-X(i-1), i<=0 as in thm:6.1#increment-input; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: k in Z+, Ctilde>0
 SOURCE_CONCLUSION: P[0>=L(k)>=-Ctilde^{3/8}sqrt k, -X(L(k))>=Ctilde k^{1/3}] <= P[max_{0<=j<=Ctilde^{3/8}sqrt k} -X(-j) >= Ctilde^{3/4}(Ctilde^{3/8}sqrt k)^{2/3}] <= c exp(-c' Ctilde^{3/4})
 CONSTANT_SCOPE: none
@@ -694,9 +696,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.1#concentration-lemma | source/paper.txt#eq:6.12@L3754-L3766 | m=Ctilde^{3/8}sqrt k, lambda=Ctilde^{3/4}; note Ctilde k^{1/3}=lambda m^{2/3}
 EDGE: thm:6.1#increment-input | source/paper.txt#eq:6.12@L3748-L3766 | hypotheses of the lemma for D_i, i<=0 (S_j=X(0)-X(-j))
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -723,9 +725,9 @@ ROUTE_FOR: -
 EDGE: eq:6.10 | source/paper.txt#eq:6.13@L3770-L3773 | two-term split
 EDGE: eq:6.11 | source/paper.txt#eq:6.13@L3770-L3773 | first term
 EDGE: eq:6.12 | source/paper.txt#eq:6.13@L3770-L3773 | second term
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -751,9 +753,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.7 | source/paper.txt#eq:6.14@L3774-L3777 | P[E_k] <= (k^3/c') P[E_k,k in S]
 EDGE: eq:6.13 | source/paper.txt#eq:6.14@L3774-L3777 | bound for P[E_k,k in S]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -780,13 +782,13 @@ ROUTE_FOR: -
 EDGE: def:shifted-maps | source/paper.txt#eq:6.15@L3780-L3786 | m_{i,j} encoded by Z/[i,j], a walk of j-i steps
 EDGE: def:walkLaw | source/paper.txt#eq:6.15@L3780-L3786 | stationarity of the one-sided walk Z (increments i.i.d.), so Z(i+.)-Z(i) has the law of Z
 EDGE: eq:6.14 | source/paper.txt#eq:6.15@L3780-L3786 | apply (6.14) with k=j-i
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Only the dependence of (m_{i,j},E_{i,j}) on the increments of Z on [i,j] is used; u_i, u_j correspond to u_0, u_{j-i} of the shifted map.
+NOTE: Source prints "positive integers i < j"; (6.16) uses i=0, so read as integers 0<=i<j (typo, same proof: the map m_{i,j} is encoded by a walk of j-i steps). Edge to (6.14) at k=j-i.
 
 NODE: thm:6.1#submap-monotone
 KIND: step
@@ -808,9 +810,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:time-pair#window-rule | source/paper.txt#thm:6.1#submap-monotone@L3787-L3792 | E_{i,j} embeds in E_{0,n} through time pairs (AUTO-4 window rule)
 EDGE: def:shifted-maps | source/paper.txt#thm:6.1#submap-monotone@L3787-L3792 | the maps m_{i,j}, m_{0,n} and their orientations
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -836,9 +838,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.1#submap-monotone | source/paper.txt#eq:6.16@L3793-L3797 | first inequality
 EDGE: eq:6.15 | source/paper.txt#eq:6.16@L3793-L3797 | second inequality, with (j-i)<=n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -863,9 +865,9 @@ DEPS: eq:6.16
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.16 | source/paper.txt#eq:6.17@L3798-L3806 | single-pair bound at Ctilde=C(log n)^2 and a union bound over at most n^2 pairs
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -890,9 +892,9 @@ DEPS: eq:6.17
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.17 | source/paper.txt#thm:6.1#constants-all-n@L3806-L3808 | the bound whose minimum with 1 is estimated
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -920,9 +922,9 @@ EDGE: eq:6.17 | source/paper.txt#thm:6.1@L3798-L3805 | the union-bound estimate
 EDGE: thm:6.1#constants-all-n | source/paper.txt#thm:6.1@L3806-L3808 | conversion of (6.17) into the stated form with constants c_3,c_4
 EDGE: def:shifted-maps | source/paper.txt#thm:6.1@L3626-L3640 | the directed Mullin map (m_{0,n},E_{0,n}) and the vertices u_i
 EDGE: def:uniformWalk | source/paper.txt#thm:6.1@L3626-L3640 | the uniform Mullin map of size n is the image of the walk law (note 5 / Prop 2.7)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -949,9 +951,9 @@ ROUTE_FOR: -
 EDGE: thm:2.2 | source/paper.txt#thm:6.2#En-probability@L3818-L3822 | Mullin bijection: ST maps with n edges <-> quadrant excursions of length 2n
 EDGE: prop:2.7 | source/paper.txt#thm:6.2#En-probability@L3818-L3822 | m_{0,2n} is the uniform Mullin map of size 2n, i.e. the walk is uniform on 4^{2n} walks
 EDGE: claim:st-map-mullin-map | source/paper.txt#thm:6.2#En-probability@L3816-L3822 | an ST map with n edges is a Mullin map of size 2n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -976,9 +978,9 @@ DEPS: ext:mullin-count
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:mullin-count | source/paper.txt#eq:6.19@L3823-L3830 | quoted from [Mul67, Eq. (4.7)] ("well-known")
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1003,9 +1005,9 @@ DEPS: ext:stirling
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:stirling | source/paper.txt#eq:6.20@L3831-L3835 | quoted
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1032,9 +1034,9 @@ ROUTE_FOR: -
 EDGE: thm:6.2#En-probability | source/paper.txt#eq:6.21@L3836-L3839 | P[E_n] = count/4^{2n}
 EDGE: eq:6.19 | source/paper.txt#eq:6.21@L3836-L3839 | explicit count
 EDGE: eq:6.20 | source/paper.txt#eq:6.21@L3836-L3839 | asymptotics for large n; finitely many small n have positive probability
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1059,9 +1061,9 @@ DEPS: eq:6.17
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.17 | source/paper.txt#eq:6.22@L3840-L3845 | (6.17) at size 2n; the printed text says "proved in (6.17)"
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1089,9 +1091,9 @@ EDGE: claim:st-map-mullin-map | source/paper.txt#thm:6.2#ust-conditioning@L3846-
 EDGE: thm:2.2 | source/paper.txt#thm:6.2#ust-conditioning@L3846-L3857 | bijection with excursions, so the conditioned walk is uniform on excursions
 EDGE: def:ustWalkLaw | source/paper.txt#thm:6.2#ust-conditioning@L3846-L3857 | law of the UST map walk (R1: the UST map is built from the uniform excursion)
 EDGE: thm:6.2#En-probability | source/paper.txt#thm:6.2#ust-conditioning@L3846-L3857 | the conditioning event
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1118,9 +1120,9 @@ ROUTE_FOR: -
 EDGE: thm:6.2#ust-conditioning | source/paper.txt#eq:6.23@L3858-L3863 | rewrite the UST probability as a conditional probability given E_n
 EDGE: eq:6.22 | source/paper.txt#eq:6.23@L3858-L3863 | numerator bound
 EDGE: eq:6.21 | source/paper.txt#eq:6.23@L3858-L3863 | denominator lower bound
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1147,9 +1149,9 @@ ROUTE_FOR: -
 EDGE: thm:6.2#ust-conditioning | source/paper.txt#thm:6.2#concatenation@L3864-L3868 | u_0=u_{2n} on E_n
 EDGE: def:MullinVertex | source/paper.txt#thm:6.2#concatenation@L3864-L3868 | vertices of the Mullin map are exactly the red vertices u_i
 EDGE: def:sdpE | source/paper.txt#thm:6.2#concatenation@L3868-L3875 | SDP of concatenated directed paths
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1175,9 +1177,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.23 | source/paper.txt#eq:6.24@L3876-L3880 | bound for i<=j at threshold C/2
 EDGE: thm:6.2#concatenation | source/paper.txt#eq:6.24@L3876-L3880 | reduction of arbitrary pairs (i,j), including i>j, to pairs (i,2n) and (0,j)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1202,9 +1204,9 @@ DEPS: eq:6.24
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.24 | source/paper.txt#thm:6.2#constants-all-n@L3877-L3881 | estimated bound
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1225,15 +1227,14 @@ FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_6_2.lean
 FROZEN_DECL: DirectedUST.thm_6_2
 FROZEN_ANCHOR_ID: thm.thm_6_2.v1
 FROZEN_ABI_SHA256: fc0cd37f87c6055ced39c0a6c32245f06bc96ff30f271841f325456e57b8af44
-DEPS: thm:6.2#constants-all-n, eq:6.22, def:ustWalkLaw
+DEPS: thm:6.2#constants-all-n, def:ustWalkLaw
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.2#constants-all-n | source/paper.txt#thm:6.2@L3877-L3881 | final form of the bound
-EDGE: eq:6.22 | source/paper.txt#thm:6.2@L3816-L3881 | the finite-map estimate (6.22) is the input to (6.23) and hence the root
 EDGE: def:ustWalkLaw | source/paper.txt#thm:6.2@L3809-L3820 | the directed UST map with n edges is the Mullin construction of the uniform excursion (R1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1257,9 +1258,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1283,9 +1284,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1311,9 +1312,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#eq:6.28@L3938-L3947 | boundaries of the finite Mullin triangulation t_{0,n} and their edge/half-edge counts
 EDGE: def:shifted-maps | source/paper.txt#eq:6.28@L3938-L3947 | t_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1339,9 +1340,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#eq:6.29@L3948-L3953 | boundary lengths -min L, -min R, L(n)-min L, R(n)-min R, each <= 2 max abs(Z)
 EDGE: eq:6.28 | source/paper.txt#eq:6.29@L3948-L3953 | the lengths
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1368,13 +1369,13 @@ ROUTE_FOR: -
 EDGE: eq:6.29 | source/paper.txt#eq:6.30@L3954-L3961 | reduce to max abs(Z)
 EDGE: ext:hoeffding | source/paper.txt#eq:6.30@L3954-L3961 | Hoeffding for the i.i.d. bounded increments, with a union bound over the n times
 EDGE: eq:6.27 | source/paper.txt#eq:6.30@L3954-L3961 | meaning of O_P
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Not flagged by S5. The source writes "applying Hoeffding's inequality"; the bound for the running maximum max_{j<=n} abs(Z(j)) = O_P(sqrt n) needs the maximal form (Doob on the exponential martingale, or a reflection argument); treated as part of the source's Hoeffding citation.
+NOTE: SOURCE_GAP: not flagged by S5. The source writes 'applying Hoeffding's inequality yields max = O_P(sqrt n)'. Hoeffding (ext:hoeffding) bounds a sum at one fixed time; the bound for max_{0<=j<=n} abs(Z(j)) needs a maximal form (Doob on the exponential martingale, or a reflection/Levy argument), or a union bound that loses a log factor. The maximal step is not given; no argument supplied here.
 
 NODE: thm:6.4#shifted-busemann
 KIND: step
@@ -1383,7 +1384,7 @@ STATEMENT_SOURCE: source/paper.txt#thm:6.4#shifted-busemann@L3924-L3937
 PROOF_SOURCE: source/paper.txt#thm:6.4#shifted-busemann@L3970-L3981
 CONTRACT_ID: F.thm.6.4.shifted-busemann
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: n in Z+
 SOURCE_CONCLUSION: (m_{n,inf},E_{n,inf}) has the same law as (m_{0,inf},E_{0,inf}); hence X^n (Busemann function of m_{n,inf}) exists and has the law of X; x^n_k, y^n_k (vertices of t_{n,inf}) and P^n_k (leftmost infinite directed geodesic of m_{n,inf} from x^n_k) are defined and have the laws of x_k, y_k, P_k, jointly with X^n
 CONSTANT_SCOPE: none
@@ -1391,7 +1392,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:shifted-maps, def:walkLaw, thm:1.5, def:xk-yk-ek, def:3.7, cor:3.8
+DEPS: def:shifted-maps, def:walkLaw, thm:1.5, def:xk-yk-ek, def:3.7, cor:3.8, lem:5.1#shifted-busemann, thm:1.5#measurable-version
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:shifted-maps | source/paper.txt#thm:6.4#shifted-busemann@L3924-L3937 | m_{n,inf} for n>=0
@@ -1400,9 +1401,11 @@ EDGE: thm:1.5 | source/paper.txt#thm:6.4#shifted-busemann@L3924-L3937 | existenc
 EDGE: def:xk-yk-ek | source/paper.txt#thm:6.4#shifted-busemann@L3970-L3981 | counterpart vertices x^n_k, y^n_k
 EDGE: def:3.7 | source/paper.txt#thm:6.4#shifted-busemann@L3970-L3981 | leftmost infinite directed geodesics P_k and P^n_k
 EDGE: cor:3.8 | source/paper.txt#thm:6.4#shifted-busemann@L3970-L3981 | existence of P_k
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:5.1#shifted-busemann | source/paper.txt#thm:6.4#shifted-busemann@L3924-L3937 | canonical slice-E node for the AUTO-8 form of the shifted Busemann function X^k (rule X applied to the walk shifted by k steps) and its law; used here with k=n
+EDGE: thm:1.5#measurable-version | source/paper.txt#thm:6.4#shifted-busemann@L3924-L3937 | X^n is the measurable rule X applied to the shifted walk
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1415,7 +1418,7 @@ STATEMENT_SOURCE: source/paper.txt#thm:6.4#tightness-of-X@L3962-L3969
 PROOF_SOURCE: review/source-audit/S5.md#S5-Q1@L123-L123
 CONTRACT_ID: F.thm.6.4.tightness-of-X
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: Thm 1.6 convergence of k^{-2/3} X(floor(kt)); a>0 fixed
+SOURCE_HYPOTHESES: Thm 1.6 convergence of k^{-2/3} X(floor(kt)); a>0 fixed; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: for a>0; then n
 SOURCE_CONCLUSION: for each a>0 the family n^{-1/3} sup_{abs(j)<=a sqrt n} abs(X(j)), n>=1, is tight (sup over both signs); same for X^n
 CONSTANT_SCOPE: none
@@ -1423,14 +1426,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.6, thm:6.4#shifted-busemann
+DEPS: thm:1.6, thm:6.4#shifted-busemann, thm:1.5
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.6 | source/paper.txt#thm:6.4#tightness-of-X@L3962-L3969 | convergence of the rescaled Busemann function (continuous mapping on D[-a,a], local J1)
 EDGE: thm:6.4#shifted-busemann | source/paper.txt#thm:6.4#tightness-of-X@L3962-L3969 | X^n has the law of X
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5 | source/paper.txt#thm:6.4#tightness-of-X@L3962-L3969 | supplies the measurable a.s.-Busemann X to which thm:1.6 is applied (AUTO-8 premise of thm:1.6)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1443,7 +1447,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.31@L3962-L3969
 PROOF_SOURCE: source/paper.txt#eq:6.31@L3962-L3969
 CONTRACT_ID: F.eq.6.31
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: n in Z+
 SOURCE_CONCLUSION: max(max_{-sigma_lo^L_n-1<=j<=sigma_lo^R_n+1} abs(X(j)), max_{-sigma_up^L_n-1<=j<=sigma_up^R_n+1} abs(X^n(j))) = O_P((sqrt n)^{2/3}) = O_P(n^{1/3})
 CONSTANT_SCOPE: none
@@ -1459,9 +1463,9 @@ EDGE: thm:6.4#tightness-of-X | source/paper.txt#eq:6.31@L3962-L3969 | tightness 
 EDGE: thm:6.4#shifted-busemann | source/paper.txt#eq:6.31@L3962-L3969 | treat X^n identically
 EDGE: eq:6.28 | source/paper.txt#eq:6.31@L3962-L3969 | the random range
 EDGE: eq:6.27 | source/paper.txt#eq:6.31@L3962-L3969 | meaning of O_P
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1482,15 +1486,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:6.28, lem:2.3, def:xk-yk-ek
+DEPS: eq:6.28, lem:2.3, def:xk-yk-ek, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.28 | source/paper.txt#eq:6.32@L3980-L3985 | sigma_lo^L_n=#pll t_{0,n}, sigma_up^L_n=#pul t_{0,n}
 EDGE: lem:2.3 | source/paper.txt#eq:6.32@L3980-L3985 | the left boundary of t_{n,inf} from u_n consists of sigma_up^L_n red edges of t_{0,n}, then the future boundary of t_{0,inf}
 EDGE: def:xk-yk-ek | source/paper.txt#eq:6.32@L3980-L3985 | x_k, y_k on the left and right branches
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair#window-rule | source/paper.txt#eq:6.32@L3980-L3985 | S3-P3: the vertices x^n_k of t_{n,inf} are compared with vertices of t_{0,inf} through the time-pair identification of darts (window rule), not as the same vertex ids
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1516,9 +1521,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.32 | source/paper.txt#eq:6.33@L3986-L3992 | the y-identification gives the identification of the edges e_k crossing the right branch, hence of the x_k, k>=1
 EDGE: def:xk-yk-ek | source/paper.txt#eq:6.33@L3986-L3992 | x_k is the endpoint inside M_{0,inf} of the edge crossing e_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1546,9 +1551,9 @@ EDGE: def:3.3#T-k | source/paper.txt#thm:6.4#coalescence-time@L3993-L3998 | the 
 EDGE: prop:3.5 | source/paper.txt#thm:6.4#coalescence-time@L3993-L3998 | all T_m are almost surely finite and T_m -> infinity
 EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#thm:6.4#coalescence-time@L3993-L3998 | finitely many vertices lie in m_{0,T} for T large (V(m_{0,n}) exhaust x_k)
 EDGE: eq:6.33 | source/paper.txt#thm:6.4#coalescence-time@L3993-L3998 | the vertices x_j and x^n_j to be absorbed coincide as vertices of M_{0,inf}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1577,9 +1582,9 @@ EDGE: prop:3.5#cut-vertices | source/paper.txt#thm:6.4#shifted-cut-vertex@L3999-
 EDGE: def:3.1 | source/paper.txt#thm:6.4#shifted-cut-vertex@L3999-L4007 | critical edge / boundary cut vertex definition, applied to both t_{0,inf} and t_{n,inf}
 EDGE: eq:3.1 | source/paper.txt#thm:6.4#shifted-cut-vertex@L3999-L4007 | critical iff both coordinates are running minima
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#thm:6.4#shifted-cut-vertex@L3999-L4007 | T is a simultaneous running minimum time of Z restricted to [n,infinity)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1592,7 +1597,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.34@L4004-L4010
 PROOF_SOURCE: source/paper.txt#eq:6.34@L4004-L4010
 CONTRACT_ID: F.eq.6.34
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; m=m(n)
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; m=m(n); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: -sigma_lo^L_n-1<=j<=sigma_lo^R_n (X) resp. -sigma_up^L_n-1<=j<=sigma_up^R_n (X^n)
 SOURCE_CONCLUSION: P_j (-sigma_lo^L_n-1<=j<=sigma_lo^R_n) and P^n_j (-sigma_up^L_n-1<=j<=sigma_up^R_n) coalesce at u_{T_{m(n)}}; X(j)=SDP_{m_{0,inf}}(x_j,u_T)-SDP_{m_{0,inf}}(x_0,u_T) and X^n(j)=SDP_{m_{n,inf}}(x^n_j,u_T)-SDP_{m_{n,inf}}(x^n_0,u_T)
 CONSTANT_SCOPE: none
@@ -1607,13 +1612,13 @@ EDGE: thm:6.4#shifted-cut-vertex | source/paper.txt#eq:6.34@L4004-L4010 | common
 EDGE: cor:3.9 | source/paper.txt#eq:6.34@L4004-L4010 | P_j visits u_T once, its initial part to u_T is a geodesic of the sub-map
 EDGE: cor:3.10 | source/paper.txt#eq:6.34@L4004-L4010 | coalescence and Busemann increments as length differences (for m_{0,inf} and, by stationarity, m_{n,inf})
 EDGE: thm:6.4#shifted-busemann | source/paper.txt#eq:6.34@L4004-L4010 | Cor 3.10 applied to the shifted map and X^n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: SOURCE_GAP: S5-new (reviewer-F). Cor 3.9 and Cor 3.10 are applied to the shifted map (m_{n,inf},E_{n,inf}) at the cone time T_{m(n)}-n of the shifted walk, which needs x^n_j to be a vertex of m_{n,T_{m(n)}}. The source (L3993-L3998) only secures that x^n_j lies in m_{0,T_{m(n)}}, and m_{n,T} is a sub-map of m_{0,T}. The step 'x^n_j in m_{0,T} implies x^n_j in m_{n,T}' (and the passage from T to a cone time of the shifted walk) is not given. No argument supplied here.
 
 NODE: eq:6.35
 KIND: step
@@ -1630,7 +1635,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.3, lem:2.3, lem:2.20, lem:4.2, def:time-pair#window-rule, cor:3.8, eq:6.33, eq:6.34
+DEPS: eq:4.3, lem:2.3, lem:2.20, lem:4.2, def:time-pair#window-rule, cor:3.8, eq:6.33, eq:6.34, cor:3.9
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.3 | source/paper.txt#eq:6.35@L4011-L4030 | tau_k=min{n:L(n)=-k}, here tau_{sigma_lo^L_n+1}>n
@@ -1641,9 +1646,10 @@ EDGE: def:time-pair#window-rule | source/paper.txt#eq:6.35@L4011-L4030 | orienta
 EDGE: cor:3.8 | source/paper.txt#eq:6.35@L4011-L4030 | uniqueness of the leftmost infinite directed geodesic
 EDGE: eq:6.33 | source/paper.txt#eq:6.35@L4011-L4030 | x_{-sigma_lo^L_n-1}=x^n_{-sigma_up^L_n-1}
 EDGE: eq:6.34 | source/paper.txt#eq:6.35@L4011-L4030 | express SDP as the sum along the common geodesic
-TOPOLOGY_STATUS: PROPOSED
+EDGE: cor:3.9 | source/paper.txt#eq:6.35@L4011-L4030 | SDP from x to u_T equals the length of the initial part of the leftmost geodesic P (it visits u_T once and its initial part is a geodesic of the sub-map), in m_{0,inf} and, for the shifted walk, in m_{n,inf}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1656,7 +1662,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.36@L4031-L4039
 PROOF_SOURCE: source/paper.txt#eq:6.36@L4031-L4039
 CONTRACT_ID: F.eq.6.36
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; m=m(n)
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; m=m(n); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: n in Z+
 SOURCE_CONCLUSION: abs(SDP_{m_{n,inf}}(x^n_0,u_T)-SDP_{m_{0,inf}}(x_0,u_T)) <= abs(X^n(-sigma_up^L_n-1))+abs(X(-sigma_lo^L_n-1)) = O_P(n^{1/3})
 CONSTANT_SCOPE: none
@@ -1670,9 +1676,9 @@ ROUTE_FOR: -
 EDGE: eq:6.35 | source/paper.txt#eq:6.36@L4031-L4039 | common term cancels: x_{-sigma-1}
 EDGE: eq:6.34 | source/paper.txt#eq:6.36@L4031-L4039 | rewrite both SDPs as Busemann values at -sigma_lo^L_n-1
 EDGE: eq:6.31 | source/paper.txt#eq:6.36@L4031-L4039 | O_P(n^{1/3}) for X and X^n at the index -sigma_lo^L_n-1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1693,7 +1699,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:fui-mullin-map#V-exhaustion, def:boundary-sets, def:3.7, lem:3.11, def:time-pair#infinite
+DEPS: def:fui-mullin-map#V-exhaustion, def:boundary-sets, def:3.7, lem:3.11, def:time-pair#infinite, eq:6.28
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#thm:6.4#first-exit-dart@L4040-L4046 | V(m_{0,n}) increases to {x_k}
@@ -1701,9 +1707,10 @@ EDGE: def:boundary-sets | source/paper.txt#thm:6.4#first-exit-dart@L4040-L4046 |
 EDGE: def:3.7 | source/paper.txt#thm:6.4#first-exit-dart@L4044-L4048 | P_k infinite directed geodesic from x_k
 EDGE: lem:3.11 | source/paper.txt#thm:6.4#first-exit-dart@L4048-L4052 | the part of P_k after the first dart outside E_{0,n} is an infinite path in (m_{n,inf},E_{n,inf})
 EDGE: def:time-pair#infinite | source/paper.txt#thm:6.4#first-exit-dart@L4044-L4048 | darts of E_{0,inf} have time pairs (a,b)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:6.28 | source/paper.txt#thm:6.4#first-exit-dart@L4040-L4046 | the range -sigma_lo^L_n<=k<=sigma_lo^R_n of the indices of the vertices of V(m_{0,n}) uses #pll and #plr of t_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1734,9 +1741,9 @@ EDGE: def:boundary-sets | source/paper.txt#thm:6.4#case-split@L4068-L4075 | V-ov
 EDGE: eq:6.33 | source/paper.txt#thm:6.4#case-split@L4053-L4075 | identification of the boundary vertices with x^n_k
 EDGE: cor:3.8 | source/paper.txt#thm:6.4#case-split@L4053-L4075 | uniqueness of the leftmost infinite directed geodesic gives the tail of P_k = P^n_{k^n}
 EDGE: thm:6.4#first-exit-dart | source/paper.txt#thm:6.4#case-split@L4053-L4075 | the dart e
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1749,7 +1756,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.37@L4076-L4087
 PROOF_SOURCE: source/paper.txt#eq:6.37@L4076-L4087
 CONTRACT_ID: F.thm.6.4.case-A
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; Case A of thm:6.4#case-split
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; Case A of thm:6.4#case-split; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: x_k in V(m_{0,n})
 SOURCE_CONCLUSION: SDP_{m_{0,n}}(x_k,u_{a_T}) <= X(k)+[SDP_{m_{0,inf}}(x_0,u_T)-SDP_{m_{n,inf}}(x^n_0,u_T)]-X^n(-k^n) (equality in the source)
 CONSTANT_SCOPE: none
@@ -1763,9 +1770,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-split | source/paper.txt#thm:6.4#case-A@L4076-L4080 | Case A identification of u_{a_T} and of the tail of P_k
 EDGE: cor:3.9 | source/paper.txt#thm:6.4#case-A@L4076-L4080 | initial part of P_k is a directed path in m_{0,n} so SDP_{m_{0,n}} is bounded by the length of P_k up to u_a, i.e. SDP_{m_{0,inf}}(x_k,u_T)-SDP(u_a,u_T)
 EDGE: eq:6.34 | source/paper.txt#thm:6.4#case-A@L4081-L4087 | Busemann values as length differences, for X and X^n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1778,7 +1785,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.38@L4088-L4103
 PROOF_SOURCE: source/paper.txt#eq:6.38@L4088-L4103
 CONTRACT_ID: F.thm.6.4.case-B
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; Case B of thm:6.4#case-split
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; Case B of thm:6.4#case-split; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: x_k in V(m_{0,n})
 SOURCE_CONCLUSION: SDP_{m_{0,n}}(x_k,u_{a_T}) <= -1+X(k)+[SDP_{m_{0,inf}}(x_0,u_T)-SDP_{m_{n,inf}}(x^n_0,u_T)]-X^n(k^n)
 CONSTANT_SCOPE: none
@@ -1792,67 +1799,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-split | source/paper.txt#thm:6.4#case-B@L4088-L4092 | Case B identification of u_{b_T}=x^n_{k^n} and of the tail
 EDGE: cor:3.9 | source/paper.txt#thm:6.4#case-B@L4088-L4092 | P_k passes through u_{a_T} then the dart e then u_{b_T}: SDP(x_k,u_T)=SDP_{m_{0,n}}(x_k,u_a)+1+SDP(u_b,u_T)
 EDGE: eq:6.34 | source/paper.txt#thm:6.4#case-B@L4093-L4103 | Busemann values as length differences
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: -
-
-NODE: eq:6.37
-KIND: step
-TITLE: (6.37) The right-hand side of the Case A formula is stochastically bounded by n^{1/3}
-STATEMENT_SOURCE: source/paper.txt#eq:6.37@L4104-L4108
-PROOF_SOURCE: source/paper.txt#eq:6.37@L4104-L4108
-CONTRACT_ID: F.eq.6.37
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
-SOURCE_QUANTIFIERS: n in Z+
-SOURCE_CONCLUSION: the right side of the Case A inequality is O_P(n^{1/3}), with the bound uniform in x_k
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: thm:6.4#case-A, eq:6.31, eq:6.36
-ROUTES: -
-ROUTE_FOR: -
-EDGE: thm:6.4#case-A | source/paper.txt#eq:6.37@L4104-L4108 | right-hand side
-EDGE: eq:6.31 | source/paper.txt#eq:6.37@L4104-L4108 | X(k) and X^n(-k^n) are O_P(n^{1/3}) (indices within the boundary range)
-EDGE: eq:6.36 | source/paper.txt#eq:6.37@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
-EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Inventory items eq:6.37/6.38 (display equations of the Case A / Case B formulas) are covered by thm:6.4#case-A and thm:6.4#case-B; this node is the stochastic-boundedness application of (6.31) and (6.36). Uniformity in x_k: the bound does not depend on the position of x_k (L4105-4110).
-
-NODE: eq:6.38
-KIND: step
-TITLE: (6.38) The right-hand side of the Case B formula is stochastically bounded by n^{1/3}
-STATEMENT_SOURCE: source/paper.txt#eq:6.38@L4104-L4108
-PROOF_SOURCE: source/paper.txt#eq:6.38@L4104-L4108
-CONTRACT_ID: F.eq.6.38
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
-SOURCE_QUANTIFIERS: n in Z+
-SOURCE_CONCLUSION: the right side of the Case B inequality is O_P(n^{1/3}), uniformly in x_k
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: thm:6.4#case-B, eq:6.31, eq:6.36
-ROUTES: -
-ROUTE_FOR: -
-EDGE: thm:6.4#case-B | source/paper.txt#eq:6.38@L4104-L4108 | right-hand side
-EDGE: eq:6.31 | source/paper.txt#eq:6.38@L4104-L4108 | X(k) and X^n(k^n) are O_P(n^{1/3})
-EDGE: eq:6.36 | source/paper.txt#eq:6.38@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
-EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1867,21 +1816,22 @@ CONTRACT_ID: F.thm.6.4.part1-conclusion
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
 SOURCE_QUANTIFIERS: n in Z+
-SOURCE_CONCLUSION: sup over u_i in V(m_{0,n}) of SDP_{m_{0,n}}(u_i,u_{a_T}) = O_P(n^{1/3}) with u_{a_T} in V-overline(m_{0,n}) (Case B) or via the Case A endpoint
+SOURCE_CONCLUSION: for every vertex x_k of V(m_{0,n}) (-sigma_lo^L_n<=k<=sigma_lo^R_n) the first exit dart e of P_k has its tail u_{a_T} in V-overline(m_{0,n}) in both cases (Case A: u_{a_T}=x^n_{-k^n} on pul t_{0,n}; Case B: u_{a_T} in V-overline by the source), and SDP_{m_{0,n}}(x_k,u_{a_T}) is bounded by the Case A resp. Case B right-hand side; hence sup over x_k in V(m_{0,n}) of min over u_j in V-overline(m_{0,n}) of SDP_{m_{0,n}}(x_k,u_j) = O_P(n^{1/3})
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:6.37, eq:6.38, thm:6.4#case-split
+DEPS: thm:6.4#case-A-bounded, thm:6.4#case-B-bounded, thm:6.4#case-split, def:boundary-sets
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:6.37 | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | Case A
-EDGE: eq:6.38 | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | Case B
-EDGE: thm:6.4#case-split | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | exhaustiveness of the two cases
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:6.4#case-split | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | exhaustiveness of the two cases (repaired Case A/B)
+EDGE: thm:6.4#case-A-bounded | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | Case A
+EDGE: thm:6.4#case-B-bounded | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | Case B
+EDGE: def:boundary-sets | source/paper.txt#thm:6.4#part1-conclusion@L4104-L4111 | the target u_{a_T} lies in V-overline(m_{0,n}): in Case A because x^n_{-k^n}, 0<=k^n<=sigma_up^L_n, is a vertex of pul t_{0,n}; the source states this only for Case B (extractor uncertainty 6, accepted with this edge)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1907,9 +1857,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.4#part1-conclusion | source/paper.txt#thm:6.4#part1@L4104-L4111 | O_P(n^{1/3}) bound uniform in the starting vertex
 EDGE: eq:6.27 | source/paper.txt#thm:6.4#part1@L4104-L4111 | unfolding O_P into the probability statement
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1922,7 +1872,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.40@L4124-L4130
 PROOF_SOURCE: review/source-audit/S5.md#S5-Q1@L123-L123
 CONTRACT_ID: F.thm.6.4.regularity-zero
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X a strictly stable mean-zero 3/2-stable Levy process started at 0 with only upward jumps (the limit of Thm 1.6)
+SOURCE_HYPOTHESES: X a strictly stable mean-zero 3/2-stable Levy process started at 0 with only upward jumps (the limit of Thm 1.6); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: P[inf_{0<t<epsilon} X_t < 0]=1 for every epsilon>0 (almost surely hits a negative number instantaneously); equivalently min over [0,1] of X is negative a.s., so P[min_{[0,1]} X < -c] -> 1 as c -> 0
 CONSTANT_SCOPE: none
@@ -1930,14 +1880,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:IsStrictStableUpwardLevyLaw, thm:1.6
+DEPS: def:IsStrictStableUpwardLevyLaw, thm:1.6, thm:1.5
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:IsStrictStableUpwardLevyLaw | source/paper.txt#thm:6.4#regularity-zero@L4124-L4130 | the strictly stable mean-zero 3/2-stable upward-jumping law
 EDGE: thm:1.6 | source/paper.txt#thm:6.4#regularity-zero@L4124-L4130 | the limit process of the rescaled Busemann function
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5 | source/paper.txt#thm:6.4#regularity-zero@L4124-L4130 | ruling (b): the limit process is that of thm:1.6 for a measurable a.s.-Busemann X, which thm:1.5 supplies; the regularity statement itself only uses the law
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1950,7 +1901,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.40@L4124-L4135
 PROOF_SOURCE: source/paper.txt#eq:6.40@L4124-L4135
 CONTRACT_ID: F.eq.6.40
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; n in Z+; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: n in Z+
 SOURCE_CONCLUSION: -min_{0<=j<=n} X(-j) = Omega_P(n^{2/3})
 CONSTANT_SCOPE: none
@@ -1958,15 +1909,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.6, thm:6.4#regularity-zero, eq:6.39
+DEPS: thm:1.6, thm:6.4#regularity-zero, eq:6.39, thm:1.5
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.6 | source/paper.txt#eq:6.40@L4124-L4135 | rescaled X(-floor(kt)), t>=0, converges in law to the stable Levy process
 EDGE: thm:6.4#regularity-zero | source/paper.txt#eq:6.40@L4124-L4135 | limit negative a.s., giving lim inf P[-min>=c n^{2/3}]->1 as c->0
 EDGE: eq:6.39 | source/paper.txt#eq:6.40@L4124-L4135 | meaning of Omega_P
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5 | source/paper.txt#eq:6.40@L4124-L4135 | supplies the measurable a.s.-Busemann X to which thm:1.6 is applied
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1991,9 +1943,9 @@ DEPS: lem:2.8
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.8 | source/paper.txt#eq:6.41@L4136-L4142 | boundary lengths of m_{0,n} via the encoding walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2020,9 +1972,9 @@ ROUTE_FOR: -
 EDGE: eq:6.41 | source/paper.txt#eq:6.42@L4143-L4148 | identify with -min L
 EDGE: eq:6.39 | source/paper.txt#eq:6.42@L4143-L4148 | meaning of Omega_P
 EDGE: def:walkLaw | source/paper.txt#eq:6.42@L4143-L4148 | L is a lazy one-dimensional simple random walk (steps -1,0,0,+1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2035,7 +1987,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.43@L4149-L4153
 PROOF_SOURCE: source/paper.txt#eq:6.43@L4149-L4153
 CONTRACT_ID: F.eq.6.43
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: n in Z+
 SOURCE_CONCLUSION: -min_{0<=j<=#pll m_{0,n}} X(-j) = Omega_P((sqrt n)^{2/3}) = Omega_P(n^{1/3})
 CONSTANT_SCOPE: none
@@ -2048,9 +2000,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.40 | source/paper.txt#eq:6.43@L4149-L4153 | Omega_P(m^{2/3}) for the window [0,m]
 EDGE: eq:6.42 | source/paper.txt#eq:6.43@L4149-L4153 | the window length #pll m_{0,n} is at least c sqrt n with high probability; min over [0,m] of -X is monotone in m
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2063,7 +2015,7 @@ STATEMENT_SOURCE: source/paper.txt#eq:6.44@L4154-L4167
 PROOF_SOURCE: source/paper.txt#eq:6.44@L4154-L4167
 CONTRACT_ID: F.eq.6.44
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: 1<=j<=#pll m_{0,n}
 SOURCE_CONCLUSION: SDP_{m_{0,n}}(x_0,x_{-j}) >= X(0)-X(-j) = -X(-j)
 CONSTANT_SCOPE: none
@@ -2071,7 +2023,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:orientation, def:mullin-map-boundaries, def:time-pair#window-rule, cor:3.8, thm:1.5, cor:3.10
+DEPS: def:orientation, def:mullin-map-boundaries, def:time-pair#window-rule, cor:3.8, thm:1.5, thm:1.5#admissible-sequence
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:orientation | source/paper.txt#eq:6.44@L4154-L4162 | the red path along pll from x_0 to x_{-j} consists of arc edges oriented along the arc, hence a directed path in (m_{0,n},E_{0,n})
@@ -2079,10 +2031,10 @@ EDGE: def:mullin-map-boundaries | source/paper.txt#eq:6.44@L4154-L4162 | the low
 EDGE: def:time-pair#window-rule | source/paper.txt#eq:6.44@L4154-L4162 | directed path in m_{0,n} is a directed path in m_{0,inf} (E_{0,n} contained in E_{0,inf})
 EDGE: cor:3.8 | source/paper.txt#eq:6.44@L4154-L4162 | P_{-j} the leftmost infinite directed geodesic from x_{-j}
 EDGE: thm:1.5 | source/paper.txt#eq:6.44@L4154-L4167 | Busemann property: X(0)-X(-j) <= length of any directed path from x_0 to x_{-j} (compare cor:3.10)
-EDGE: cor:3.10 | source/paper.txt#eq:6.44@L4154-L4167 | Busemann increments as length differences along coalescing geodesics
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5#admissible-sequence | source/paper.txt#eq:6.44@L4154-L4167 | (1.5) is applied with the sequence w_j of distinct vertices of P_{-j} reachable from both x_0 and x_{-j}; footnote 3 non-vacuity
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2109,9 +2061,9 @@ ROUTE_FOR: -
 EDGE: eq:6.44 | source/paper.txt#eq:6.45@L4168-L4173 | lower bound by -X(-j)
 EDGE: eq:6.43 | source/paper.txt#eq:6.45@L4168-L4173 | Omega_P(n^{1/3}) for the max of -X
 EDGE: def:boundary-sets | source/paper.txt#eq:6.45@L4168-L4173 | x_{-j}, 0<=j<=#pll, belong to V(m_{0,n})
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2132,14 +2084,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:6.45, eq:6.39
+DEPS: eq:6.45, eq:6.39, lem:2.20
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:6.45 | source/paper.txt#thm:6.4#part2@L4168-L4173 | Omega_P(n^{1/3}) bound
 EDGE: eq:6.39 | source/paper.txt#thm:6.4#part2@L4168-L4173 | unfolding Omega_P into the probability statement
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.20 | source/paper.txt#thm:6.4#part2@L4168-L4173 | u_0=x_0 and the vertices x_{-j} are red vertices u_i: the statement is about u_0 and u_i while (6.45) is about x_0 and x_{-j}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2165,9 +2118,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.4#part1 | source/paper.txt#thm:6.4#joint@L3898-L3910 | event (1) with probability >= 1-delta/2
 EDGE: thm:6.4#part2 | source/paper.txt#thm:6.4#joint@L3898-L3910 | event (2) with probability >= 1-delta/2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2194,13 +2147,71 @@ ROUTE_FOR: -
 EDGE: thm:6.4#joint | source/paper.txt#thm:6.4@L3898-L3910 | the joint statement with the same A and N
 EDGE: def:boundary-sets | source/paper.txt#thm:6.4@L3898-L3910 | V(m_{0,n}) and V-overline(m_{0,n})
 EDGE: def:uniformWalk | source/paper.txt#thm:6.4@L3898-L3910 | uniform Mullin map of size n (note 6)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Root; the frozen statement is the joint statement over walkLaw with V(m)=lowerVertices and V-overline(m)=upperVertices.
+
+NODE: thm:6.4#case-A-bounded
+KIND: step
+TITLE: The right-hand side of the Case A formula (6.37) is stochastically bounded by n^{1/3}, uniformly in x_k
+STATEMENT_SOURCE: source/paper.txt#eq:6.37@L4104-L4108
+PROOF_SOURCE: source/paper.txt#eq:6.37@L4104-L4108
+CONTRACT_ID: F.thm.6.4.case-A-bounded
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
+SOURCE_QUANTIFIERS: n in Z+
+SOURCE_CONCLUSION: the right side of the Case A inequality is O_P(n^{1/3}), with the bound uniform in x_k
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: thm:6.4#case-A, eq:6.31, eq:6.36
+ROUTES: -
+ROUTE_FOR: -
+EDGE: thm:6.4#case-A | source/paper.txt#eq:6.37@L4104-L4108 | right-hand side
+EDGE: eq:6.31 | source/paper.txt#eq:6.37@L4104-L4108 | X(k) and X^n(-k^n) are O_P(n^{1/3}) (indices within the boundary range)
+EDGE: eq:6.36 | source/paper.txt#eq:6.37@L4104-L4108 | normalising difference
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-F/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Renamed from eq:6.37 (reviewer-F): in the paper (6.37) is the Case A display itself (node thm:6.4#case-A); this node is the stochastic-boundedness sentence L4104-L4108 and must not carry the display label. Uniformity in x_k: the bound does not depend on the position of x_k.
+
+NODE: thm:6.4#case-B-bounded
+KIND: step
+TITLE: The right-hand side of the Case B formula (6.38) is stochastically bounded by n^{1/3}, uniformly in x_k
+STATEMENT_SOURCE: source/paper.txt#eq:6.38@L4104-L4108
+PROOF_SOURCE: source/paper.txt#eq:6.38@L4104-L4108
+CONTRACT_ID: F.thm.6.4.case-B-bounded
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 6 setting, L3606-3608); t_{a,b}, t_{a,inf}, m_{a,b}, m_{a,inf}, E_{a,b}, E_{a,inf} as in Section 2.7; u_i the red endpoint of the i-th active edge lambda_i of t_{0,inf}; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
+SOURCE_QUANTIFIERS: n in Z+
+SOURCE_CONCLUSION: the right side of the Case B inequality is O_P(n^{1/3}), uniformly in x_k
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: thm:6.4#case-B, eq:6.31, eq:6.36
+ROUTES: -
+ROUTE_FOR: -
+EDGE: thm:6.4#case-B | source/paper.txt#eq:6.38@L4104-L4108 | right-hand side
+EDGE: eq:6.31 | source/paper.txt#eq:6.38@L4104-L4108 | X(k) and X^n(k^n) are O_P(n^{1/3})
+EDGE: eq:6.36 | source/paper.txt#eq:6.38@L4104-L4108 | normalising difference
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-F/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Renamed from eq:6.38 (reviewer-F): in the paper (6.38) is the Case B display itself (node thm:6.4#case-B).
 
 ## Coverage
 
@@ -2209,747 +2220,747 @@ KIND: heading
 SOURCE: source/paper.txt#heading:L3588@L3588-L3588
 DISPOSITION: EXCLUDED
 REASON: section heading and overview paragraph (announces results; EXTRACTION_SPEC section 7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3611:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L3611:BG25@L3611-L3611
 DISPOSITION: EXCLUDED
 REASON: attribution of the analogy with [BG25, Thm 1.13]; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:heading:L3619
 KIND: heading
 SOURCE: source/paper.txt#heading:L3619@L3619-L3619
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.1
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.1@L3626-L3626
 DISPOSITION: NODE thm:6.1
 REASON: root; statement (6.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.1
 KIND: display
 SOURCE: source/paper.txt#eq:6.1@L3630-L3630
 DISPOSITION: NODE thm:6.1
 REASON: display (6.1) is the conclusion of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3634
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3634@L3634-L3634
 DISPOSITION: NODE eq:6.2, eq:6.3, thm:6.1#fibre-map, eq:6.4, eq:6.5, thm:6.1#cut-iff-S, thm:6.1#cut-probability, thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot, eq:6.7, eq:6.8, eq:6.9, eq:6.10, eq:6.11, thm:6.1#increment-input, thm:6.1#concentration-lemma, thm:6.1#route-gm21a, thm:6.1#route-mgf, thm:6.1#mgf-bound, thm:6.1#doob-optimise, eq:6.12, eq:6.13, eq:6.14, eq:6.15, thm:6.1#submap-monotone, eq:6.16, eq:6.17, thm:6.1#constants-all-n, thm:6.1
 REASON: proof of Theorem 6.1: class bookkeeping, cut-class conditioning, Busemann identity, Hoeffding and concentration, stationarity, submaps, union bound and constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.2
 KIND: display
 SOURCE: source/paper.txt#eq:6.2@L3638-L3638
 DISPOSITION: NODE eq:6.2
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.3
 KIND: display
 SOURCE: source/paper.txt#eq:6.3@L3649-L3649
 DISPOSITION: NODE eq:6.3
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.4
 KIND: display
 SOURCE: source/paper.txt#eq:6.4@L3677-L3677
 DISPOSITION: NODE eq:6.4
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.5
 KIND: display
 SOURCE: source/paper.txt#eq:6.5@L3693-L3693
 DISPOSITION: NODE eq:6.5
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.6
 KIND: display
 SOURCE: source/paper.txt#eq:6.6@L3704-L3704
 DISPOSITION: NODE eq:6.7
 REASON: display used in the proof of Theorem 6.1 (eq:6.6 and eq:6.7 share one step node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.7
 KIND: display
 SOURCE: source/paper.txt#eq:6.7@L3717-L3717
 DISPOSITION: NODE eq:6.7
 REASON: display used in the proof of Theorem 6.1 (eq:6.6 and eq:6.7 share one step node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.8
 KIND: display
 SOURCE: source/paper.txt#eq:6.8@L3723-L3723
 DISPOSITION: NODE eq:6.8
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.9
 KIND: display
 SOURCE: source/paper.txt#eq:6.9@L3730-L3730
 DISPOSITION: NODE eq:6.9
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.10
 KIND: display
 SOURCE: source/paper.txt#eq:6.10@L3737-L3737
 DISPOSITION: NODE eq:6.10
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.11
 KIND: display
 SOURCE: source/paper.txt#eq:6.11@L3746-L3746
 DISPOSITION: NODE eq:6.11
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3755:GM21a
 KIND: citation
 SOURCE: source/paper.txt#cite:L3755:GM21a@L3755-L3755
 DISPOSITION: NODE ext:gm21a-concentration, thm:6.1#route-gm21a, thm:6.1#concentration-lemma
 REASON: citation of [GM21a, Lemma 5.4]; external leaf, source route and the needed statement (SOURCE_GAP S5-P1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.12
 KIND: display
 SOURCE: source/paper.txt#eq:6.12@L3763-L3763
 DISPOSITION: NODE eq:6.12
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.13
 KIND: display
 SOURCE: source/paper.txt#eq:6.13@L3772-L3772
 DISPOSITION: NODE eq:6.13
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.14
 KIND: display
 SOURCE: source/paper.txt#eq:6.14@L3777-L3777
 DISPOSITION: NODE eq:6.14
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.15
 KIND: display
 SOURCE: source/paper.txt#eq:6.15@L3785-L3785
 DISPOSITION: NODE eq:6.15
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.16
 KIND: display
 SOURCE: source/paper.txt#eq:6.16@L3793-L3793
 DISPOSITION: NODE eq:6.16
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.17
 KIND: display
 SOURCE: source/paper.txt#eq:6.17@L3803-L3803
 DISPOSITION: NODE eq:6.17
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.2
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.2@L3809-L3809
 DISPOSITION: NODE thm:6.2
 REASON: root; statement (6.18)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.18
 KIND: display
 SOURCE: source/paper.txt#eq:6.18@L3813-L3813
 DISPOSITION: NODE thm:6.2
 REASON: display (6.18) is the conclusion of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3816
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3816@L3816-L3816
 DISPOSITION: NODE thm:6.2#En-probability, eq:6.19, eq:6.20, eq:6.21, eq:6.22, thm:6.2#ust-conditioning, eq:6.23, thm:6.2#concatenation, eq:6.24, thm:6.2#constants-all-n, thm:6.2
 REASON: proof of Theorem 6.2: ST maps as Mullin maps, count and Stirling, Theorem 6.1 at size 2n, conditioning, concatenation, constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3823:Mul67
 KIND: citation
 SOURCE: source/paper.txt#cite:L3823:Mul67@L3823-L3823
 DISPOSITION: NODE ext:mullin-count
 REASON: citation of the enumeration [Mul67, Eq. (4.7)]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.19
 KIND: display
 SOURCE: source/paper.txt#eq:6.19@L3826-L3826
 DISPOSITION: NODE eq:6.19
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.20
 KIND: display
 SOURCE: source/paper.txt#eq:6.20@L3834-L3834
 DISPOSITION: NODE eq:6.20
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.21
 KIND: display
 SOURCE: source/paper.txt#eq:6.21@L3838-L3838
 DISPOSITION: NODE eq:6.21
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.22
 KIND: display
 SOURCE: source/paper.txt#eq:6.22@L3843-L3843
 DISPOSITION: NODE eq:6.22
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.23
 KIND: display
 SOURCE: source/paper.txt#eq:6.23@L3858-L3858
 DISPOSITION: NODE eq:6.23
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.24
 KIND: display
 SOURCE: source/paper.txt#eq:6.24@L3876-L3876
 DISPOSITION: NODE eq:6.24
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:remark:6.3
 KIND: claim
 SOURCE: source/paper.txt#remark:6.3@L3882-L3882
 DISPOSITION: EXCLUDED
 REASON: Remark 6.3 (LQG comment; EXTRACTION_SPEC section 7); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:figure:25
 KIND: display
 SOURCE: source/paper.txt#figure:25@L3889-L3889
 DISPOSITION: EXCLUDED
 REASON: illustration of Cases A and B; the case split is restated in text (L4053-4075) and mapped to thm:6.4#case-split
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:heading:L3892
 KIND: heading
 SOURCE: source/paper.txt#heading:L3892@L3892-L3892
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.4
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.4@L3898-L3898
 DISPOSITION: NODE thm:6.4, thm:6.4#joint
 REASON: root; frozen anchor is the joint statement of (1) and (2) (6.25)-(6.26)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.25
 KIND: display
 SOURCE: source/paper.txt#eq:6.25@L3905-L3905
 DISPOSITION: NODE thm:6.4#part1, thm:6.4
 REASON: display (6.25) is the conclusion of Theorem 6.4(1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.26
 KIND: display
 SOURCE: source/paper.txt#eq:6.26@L3909-L3909
 DISPOSITION: NODE thm:6.4#part2, thm:6.4
 REASON: display (6.26) is the conclusion of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3915:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L3915:BG25@L3915-L3915
 DISPOSITION: EXCLUDED
 REASON: attribution: "similar to [BG25, Lemma 7.8]"; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3917
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3917@L3917-L3917
-DISPOSITION: NODE eq:6.27, eq:6.28, eq:6.29, eq:6.30, thm:6.4#shifted-busemann, thm:6.4#tightness-of-X, eq:6.31, eq:6.32, eq:6.33, thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34, eq:6.35, eq:6.36, thm:6.4#first-exit-dart, thm:6.4#case-split, thm:6.4#case-A, thm:6.4#case-B, eq:6.37, eq:6.38, thm:6.4#part1-conclusion, thm:6.4#part1
+DISPOSITION: NODE eq:6.27, eq:6.28, eq:6.29, eq:6.30, thm:6.4#shifted-busemann, thm:6.4#tightness-of-X, eq:6.31, eq:6.32, eq:6.33, thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34, eq:6.35, eq:6.36, thm:6.4#first-exit-dart, thm:6.4#case-split, thm:6.4#case-A, thm:6.4#case-B, thm:6.4#case-A-bounded, thm:6.4#case-B-bounded, thm:6.4#part1-conclusion, thm:6.4#part1
 REASON: proof of Theorem 6.4(1): bounds for X and X^n, relation to SDP, coalescence point, normalising terms, Cases A/B with the S5 repair
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.27
 KIND: display
 SOURCE: source/paper.txt#eq:6.27@L3922-L3922
 DISPOSITION: NODE eq:6.27
 REASON: convention O_P
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.31
 KIND: display
 SOURCE: source/paper.txt#eq:6.31@L3963-L3963
 DISPOSITION: NODE eq:6.31, thm:6.4#tightness-of-X
 REASON: O_P(n^{1/3}) bound via Thm 1.6 (SOURCE_GAP S5-Q1(a))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.32
 KIND: display
 SOURCE: source/paper.txt#eq:6.32@L3982-L3982
 DISPOSITION: NODE eq:6.32
 REASON: boundary-branch identification
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.33
 KIND: display
 SOURCE: source/paper.txt#eq:6.33@L3989-L3989
 DISPOSITION: NODE eq:6.33
 REASON: identification of x_k, k>=1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.35
 KIND: display
 SOURCE: source/paper.txt#eq:6.35@L4027-L4027
 DISPOSITION: NODE eq:6.35
 REASON: equality of SDPs at x_{-sigma-1}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L4112:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L4112:BG25@L4112-L4112
 DISPOSITION: EXCLUDED
 REASON: attribution: "similar to [BG25, Lemma 7.6]"; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L4114
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L4114@L4114-L4114
 DISPOSITION: NODE eq:6.39, thm:6.4#regularity-zero, eq:6.40, eq:6.41, eq:6.42, eq:6.43, eq:6.44, eq:6.45, thm:6.4#part2
 REASON: proof of Theorem 6.4(2): Omega_P convention, regularity, boundary length, triangle inequality, conclusion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.39
 KIND: display
 SOURCE: source/paper.txt#eq:6.39@L4120-L4120
 DISPOSITION: NODE eq:6.39
 REASON: convention Omega_P
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.40
 KIND: display
 SOURCE: source/paper.txt#eq:6.40@L4131-L4131
 DISPOSITION: NODE eq:6.40, thm:6.4#regularity-zero
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.41
 KIND: display
 SOURCE: source/paper.txt#eq:6.41@L4140-L4140
 DISPOSITION: NODE eq:6.41
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.42
 KIND: display
 SOURCE: source/paper.txt#eq:6.42@L4145-L4145
 DISPOSITION: NODE eq:6.42
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.43
 KIND: display
 SOURCE: source/paper.txt#eq:6.43@L4151-L4151
 DISPOSITION: NODE eq:6.43
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.44
 KIND: display
 SOURCE: source/paper.txt#eq:6.44@L4164-L4164
 DISPOSITION: NODE eq:6.44
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.45
 KIND: display
 SOURCE: source/paper.txt#eq:6.45@L4168-L4168
 DISPOSITION: NODE eq:6.45
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3640:setting
 KIND: proof-region
 SOURCE: source/paper.txt#L3640:setting@L3640-L3647
 DISPOSITION: NODE eq:6.2
 REASON: definition of N_L, N_R and the fibre count of an unmarked Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3657:phi-fibres
 KIND: proof-region
 SOURCE: source/paper.txt#L3657:phi-fibres@L3657-L3676
 DISPOSITION: NODE thm:6.1#fibre-map, eq:6.4
 REASON: the map phi: M_k -> M_k^cut with N_L N_R preimages of common orientation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3707:cut-class
 KIND: proof-region
 SOURCE: source/paper.txt#L3707:cut-class@L3707-L3718
 DISPOSITION: NODE thm:6.1#cut-iff-S, thm:6.1#cut-probability, thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot, eq:6.7
 REASON: M_k^cut = {k in S}; P[k in S]>=c/k via (3.4) (two routes)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3720:Ek-and-S
 KIND: proof-region
 SOURCE: source/paper.txt#L3720:Ek-and-S@L3720-L3741
 DISPOSITION: NODE eq:6.8, eq:6.9, eq:6.10
 REASON: u_k=x_{L(k)} on {k in S}, SDP identity, two-term split
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3748:increments
 KIND: proof-region
 SOURCE: source/paper.txt#L3748:increments@L3748-L3753
 DISPOSITION: NODE thm:6.1#increment-input
 REASON: Busemann increments i.i.d., mean 0, bounded above, tail x^{-3/2} from Thms 1.7 and 1.8 (AUTO-6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3774:conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#L3774:conclusion@L3774-L3779
 DISPOSITION: NODE eq:6.14
 REASON: Conclusion paragraph combining (6.7) and (6.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3788:submaps
 KIND: proof-region
 SOURCE: source/paper.txt#L3788:submaps@L3788-L3797
 DISPOSITION: NODE thm:6.1#submap-monotone, eq:6.16
 REASON: m_{i,j} are submaps of m_{0,n} with E_{i,j} subset of E_{0,n} (SOURCE_GAP S3-P3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3798:union-bound
 KIND: proof-region
 SOURCE: source/paper.txt#L3798:union-bound@L3798-L3808
 DISPOSITION: NODE eq:6.17, thm:6.1#constants-all-n
 REASON: union bound with Ctilde=C(log n)^2 and absorption of the minimum with 1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3846:ust-conditioning
 KIND: proof-region
 SOURCE: source/paper.txt#L3846:ust-conditioning@L3846-L3863
 DISPOSITION: NODE thm:6.2#ust-conditioning, eq:6.23
 REASON: conditioning on E_n identifies m_{0,2n} with a uniform ST map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3864:concatenation
 KIND: proof-region
 SOURCE: source/paper.txt#L3864:concatenation@L3864-L3881
 DISPOSITION: NODE thm:6.2#concatenation, eq:6.24, thm:6.2#constants-all-n
 REASON: pairs i>j via concatenation; final constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3911:time-reversal
 KIND: proof-region
 SOURCE: source/paper.txt#L3911:time-reversal@L3911-L3914
 DISPOSITION: EXCLUDED
 REASON: remark that (1') and (2') hold by time reversal; used by no later result (feeds no root)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3924:shifted-busemann
 KIND: proof-region
 SOURCE: source/paper.txt#L3924:shifted-busemann@L3924-L3937
 DISPOSITION: NODE thm:6.4#shifted-busemann
 REASON: stationarity: X^n has the law of X
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3938:eq6.28
 KIND: display
 SOURCE: source/paper.txt#L3938:eq6.28@L3938-L3947
 DISPOSITION: NODE eq:6.28
 REASON: definition of sigma_lo/sigma_up (display (6.28), not in the inventory)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3948:eq6.29
 KIND: display
 SOURCE: source/paper.txt#L3948:eq6.29@L3948-L3953
 DISPOSITION: NODE eq:6.29
 REASON: display (6.29) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3954:eq6.30
 KIND: display
 SOURCE: source/paper.txt#L3954:eq6.30@L3954-L3961
 DISPOSITION: NODE eq:6.30
 REASON: display (6.30) not in the inventory; Hoeffding
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3970:relating
 KIND: proof-region
 SOURCE: source/paper.txt#L3970:relating@L3970-L3981
 DISPOSITION: NODE thm:6.4#shifted-busemann
 REASON: counterpart objects x^n_k, y^n_k, P^n_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3993:coalescence
 KIND: proof-region
 SOURCE: source/paper.txt#L3993:coalescence@L3993-L4010
 DISPOSITION: NODE thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34
 REASON: choice of m(n) and coalescence at u_{T_{m(n)}} (SOURCE_GAP S5-P3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4004:eq6.34
 KIND: display
 SOURCE: source/paper.txt#L4004:eq6.34@L4004-L4010
 DISPOSITION: NODE eq:6.34
 REASON: display (6.34) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4011:normalising
 KIND: proof-region
 SOURCE: source/paper.txt#L4011:normalising@L4011-L4039
 DISPOSITION: NODE eq:6.35, eq:6.36
 REASON: difference of normalising terms
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4031:eq6.36
 KIND: display
 SOURCE: source/paper.txt#L4031:eq6.36@L4031-L4039
 DISPOSITION: NODE eq:6.36
 REASON: display (6.36) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4040:conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#L4040:conclusion@L4040-L4052
 DISPOSITION: NODE thm:6.4#first-exit-dart
 REASON: first dart of P_k outside E_{0,n}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4053:case-A
 KIND: proof-region
 SOURCE: source/paper.txt#L4053:case-A@L4053-L4067
 DISPOSITION: NODE thm:6.4#case-split, thm:6.4#case-A
 REASON: Case A (repaired, SOURCE_GAP S5-P2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4068:case-B
 KIND: proof-region
 SOURCE: source/paper.txt#L4068:case-B@L4068-L4075
 DISPOSITION: NODE thm:6.4#case-split, thm:6.4#case-B
 REASON: Case B (repaired, SOURCE_GAP S5-P2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4076:eq6.37
 KIND: display
 SOURCE: source/paper.txt#L4076:eq6.37@L4076-L4087
-DISPOSITION: NODE thm:6.4#case-A, eq:6.37
-REASON: display (6.37) not in the inventory
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE thm:6.4#case-A
+REASON: Case A display (6.37) is the node thm:6.4#case-A; its stochastic bound is thm:6.4#case-A-bounded (covered by inv:L4104:part1-end)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4088:eq6.38
 KIND: display
 SOURCE: source/paper.txt#L4088:eq6.38@L4088-L4103
-DISPOSITION: NODE thm:6.4#case-B, eq:6.38
-REASON: display (6.38) not in the inventory
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE thm:6.4#case-B
+REASON: Case B display (6.38) is the node thm:6.4#case-B; its stochastic bound is thm:6.4#case-B-bounded (covered by inv:L4104:part1-end)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4104:part1-end
 KIND: proof-region
 SOURCE: source/paper.txt#L4104:part1-end@L4104-L4111
-DISPOSITION: NODE thm:6.4#part1-conclusion, thm:6.4#part1
+DISPOSITION: NODE thm:6.4#case-A-bounded, thm:6.4#case-B-bounded, thm:6.4#part1-conclusion, thm:6.4#part1
 REASON: conclusion of Theorem 6.4(1): union over cases, uniform in x_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4124:regularity
 KIND: proof-region
 SOURCE: source/paper.txt#L4124:regularity@L4124-L4130
 DISPOSITION: NODE thm:6.4#regularity-zero, eq:6.40
 REASON: Levy process regular for (-inf,0) (SOURCE_GAP S5-Q1(b))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4154:triangle
 KIND: proof-region
 SOURCE: source/paper.txt#L4154:triangle@L4154-L4167
 DISPOSITION: NODE eq:6.44
 REASON: directed path from x_0 to x_{-j} followed by P_{-j}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ## Report
 

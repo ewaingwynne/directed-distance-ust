@@ -3953,747 +3953,747 @@ KIND: heading
 SOURCE: source/paper.txt#heading:L3588@L3588-L3588
 DISPOSITION: EXCLUDED
 REASON: section heading and overview paragraph (announces results; EXTRACTION_SPEC section 7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3611:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L3611:BG25@L3611-L3611
 DISPOSITION: EXCLUDED
 REASON: attribution of the analogy with [BG25, Thm 1.13]; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:heading:L3619
 KIND: heading
 SOURCE: source/paper.txt#heading:L3619@L3619-L3619
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.1
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.1@L3626-L3626
 DISPOSITION: NODE thm:6.1
 REASON: root; statement (6.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.1
 KIND: display
 SOURCE: source/paper.txt#eq:6.1@L3630-L3630
 DISPOSITION: NODE thm:6.1
 REASON: display (6.1) is the conclusion of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3634
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3634@L3634-L3634
 DISPOSITION: NODE eq:6.2, eq:6.3, thm:6.1#fibre-map, eq:6.4, eq:6.5, thm:6.1#cut-iff-S, thm:6.1#cut-probability, thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot, eq:6.7, eq:6.8, eq:6.9, eq:6.10, eq:6.11, thm:6.1#increment-input, thm:6.1#concentration-lemma, thm:6.1#route-gm21a, thm:6.1#route-mgf, thm:6.1#mgf-bound, thm:6.1#doob-optimise, eq:6.12, eq:6.13, eq:6.14, eq:6.15, thm:6.1#submap-monotone, eq:6.16, eq:6.17, thm:6.1#constants-all-n, thm:6.1
 REASON: proof of Theorem 6.1: class bookkeeping, cut-class conditioning, Busemann identity, Hoeffding and concentration, stationarity, submaps, union bound and constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.2
 KIND: display
 SOURCE: source/paper.txt#eq:6.2@L3638-L3638
 DISPOSITION: NODE eq:6.2
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.3
 KIND: display
 SOURCE: source/paper.txt#eq:6.3@L3649-L3649
 DISPOSITION: NODE eq:6.3
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.4
 KIND: display
 SOURCE: source/paper.txt#eq:6.4@L3677-L3677
 DISPOSITION: NODE eq:6.4
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.5
 KIND: display
 SOURCE: source/paper.txt#eq:6.5@L3693-L3693
 DISPOSITION: NODE eq:6.5
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.6
 KIND: display
 SOURCE: source/paper.txt#eq:6.6@L3704-L3704
 DISPOSITION: NODE eq:6.7
 REASON: display used in the proof of Theorem 6.1 (eq:6.6 and eq:6.7 share one step node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.7
 KIND: display
 SOURCE: source/paper.txt#eq:6.7@L3717-L3717
 DISPOSITION: NODE eq:6.7
 REASON: display used in the proof of Theorem 6.1 (eq:6.6 and eq:6.7 share one step node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.8
 KIND: display
 SOURCE: source/paper.txt#eq:6.8@L3723-L3723
 DISPOSITION: NODE eq:6.8
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.9
 KIND: display
 SOURCE: source/paper.txt#eq:6.9@L3730-L3730
 DISPOSITION: NODE eq:6.9
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.10
 KIND: display
 SOURCE: source/paper.txt#eq:6.10@L3737-L3737
 DISPOSITION: NODE eq:6.10
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.11
 KIND: display
 SOURCE: source/paper.txt#eq:6.11@L3746-L3746
 DISPOSITION: NODE eq:6.11
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3755:GM21a
 KIND: citation
 SOURCE: source/paper.txt#cite:L3755:GM21a@L3755-L3755
 DISPOSITION: NODE ext:gm21a-concentration, thm:6.1#route-gm21a, thm:6.1#concentration-lemma
 REASON: citation of [GM21a, Lemma 5.4]; external leaf, source route and the needed statement (SOURCE_GAP S5-P1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.12
 KIND: display
 SOURCE: source/paper.txt#eq:6.12@L3763-L3763
 DISPOSITION: NODE eq:6.12
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.13
 KIND: display
 SOURCE: source/paper.txt#eq:6.13@L3772-L3772
 DISPOSITION: NODE eq:6.13
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.14
 KIND: display
 SOURCE: source/paper.txt#eq:6.14@L3777-L3777
 DISPOSITION: NODE eq:6.14
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.15
 KIND: display
 SOURCE: source/paper.txt#eq:6.15@L3785-L3785
 DISPOSITION: NODE eq:6.15
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.16
 KIND: display
 SOURCE: source/paper.txt#eq:6.16@L3793-L3793
 DISPOSITION: NODE eq:6.16
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.17
 KIND: display
 SOURCE: source/paper.txt#eq:6.17@L3803-L3803
 DISPOSITION: NODE eq:6.17
 REASON: display used in the proof of Theorem 6.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.2
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.2@L3809-L3809
 DISPOSITION: NODE thm:6.2
 REASON: root; statement (6.18)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.18
 KIND: display
 SOURCE: source/paper.txt#eq:6.18@L3813-L3813
 DISPOSITION: NODE thm:6.2
 REASON: display (6.18) is the conclusion of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3816
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3816@L3816-L3816
 DISPOSITION: NODE thm:6.2#En-probability, eq:6.19, eq:6.20, eq:6.21, eq:6.22, thm:6.2#ust-conditioning, eq:6.23, thm:6.2#concatenation, eq:6.24, thm:6.2#constants-all-n, thm:6.2
 REASON: proof of Theorem 6.2: ST maps as Mullin maps, count and Stirling, Theorem 6.1 at size 2n, conditioning, concatenation, constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3823:Mul67
 KIND: citation
 SOURCE: source/paper.txt#cite:L3823:Mul67@L3823-L3823
 DISPOSITION: NODE ext:mullin-count
 REASON: citation of the enumeration [Mul67, Eq. (4.7)]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.19
 KIND: display
 SOURCE: source/paper.txt#eq:6.19@L3826-L3826
 DISPOSITION: NODE eq:6.19
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.20
 KIND: display
 SOURCE: source/paper.txt#eq:6.20@L3834-L3834
 DISPOSITION: NODE eq:6.20
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.21
 KIND: display
 SOURCE: source/paper.txt#eq:6.21@L3838-L3838
 DISPOSITION: NODE eq:6.21
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.22
 KIND: display
 SOURCE: source/paper.txt#eq:6.22@L3843-L3843
 DISPOSITION: NODE eq:6.22
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.23
 KIND: display
 SOURCE: source/paper.txt#eq:6.23@L3858-L3858
 DISPOSITION: NODE eq:6.23
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.24
 KIND: display
 SOURCE: source/paper.txt#eq:6.24@L3876-L3876
 DISPOSITION: NODE eq:6.24
 REASON: display used in the proof of Theorem 6.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:remark:6.3
 KIND: claim
 SOURCE: source/paper.txt#remark:6.3@L3882-L3882
 DISPOSITION: EXCLUDED
 REASON: Remark 6.3 (LQG comment; EXTRACTION_SPEC section 7); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:figure:25
 KIND: display
 SOURCE: source/paper.txt#figure:25@L3889-L3889
 DISPOSITION: EXCLUDED
 REASON: illustration of Cases A and B; the case split is restated in text (L4053-4075) and mapped to thm:6.4#case-split
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:heading:L3892
 KIND: heading
 SOURCE: source/paper.txt#heading:L3892@L3892-L3892
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:theorem:6.4
 KIND: theorem
 SOURCE: source/paper.txt#theorem:6.4@L3898-L3898
 DISPOSITION: NODE thm:6.4, thm:6.4#joint
 REASON: root; frozen anchor is the joint statement of (1) and (2) (6.25)-(6.26)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.25
 KIND: display
 SOURCE: source/paper.txt#eq:6.25@L3905-L3905
 DISPOSITION: NODE thm:6.4#part1, thm:6.4
 REASON: display (6.25) is the conclusion of Theorem 6.4(1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.26
 KIND: display
 SOURCE: source/paper.txt#eq:6.26@L3909-L3909
 DISPOSITION: NODE thm:6.4#part2, thm:6.4
 REASON: display (6.26) is the conclusion of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L3915:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L3915:BG25@L3915-L3915
 DISPOSITION: EXCLUDED
 REASON: attribution: "similar to [BG25, Lemma 7.8]"; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L3917
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L3917@L3917-L3917
-DISPOSITION: NODE eq:6.27, eq:6.28, eq:6.29, eq:6.30, thm:6.4#shifted-busemann, thm:6.4#tightness-of-X, eq:6.31, eq:6.32, eq:6.33, thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34, eq:6.35, eq:6.36, thm:6.4#first-exit-dart, thm:6.4#case-split, thm:6.4#case-A, thm:6.4#case-B, eq:6.37, eq:6.38, thm:6.4#part1-conclusion, thm:6.4#part1
+DISPOSITION: NODE eq:6.27, eq:6.28, eq:6.29, eq:6.30, thm:6.4#shifted-busemann, thm:6.4#tightness-of-X, eq:6.31, eq:6.32, eq:6.33, thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34, eq:6.35, eq:6.36, thm:6.4#first-exit-dart, thm:6.4#case-split, thm:6.4#case-A, thm:6.4#case-B, thm:6.4#case-A-bounded, thm:6.4#case-B-bounded, thm:6.4#part1-conclusion, thm:6.4#part1
 REASON: proof of Theorem 6.4(1): bounds for X and X^n, relation to SDP, coalescence point, normalising terms, Cases A/B with the S5 repair
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.27
 KIND: display
 SOURCE: source/paper.txt#eq:6.27@L3922-L3922
 DISPOSITION: NODE eq:6.27
 REASON: convention O_P
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.31
 KIND: display
 SOURCE: source/paper.txt#eq:6.31@L3963-L3963
 DISPOSITION: NODE eq:6.31, thm:6.4#tightness-of-X
 REASON: O_P(n^{1/3}) bound via Thm 1.6 (SOURCE_GAP S5-Q1(a))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.32
 KIND: display
 SOURCE: source/paper.txt#eq:6.32@L3982-L3982
 DISPOSITION: NODE eq:6.32
 REASON: boundary-branch identification
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.33
 KIND: display
 SOURCE: source/paper.txt#eq:6.33@L3989-L3989
 DISPOSITION: NODE eq:6.33
 REASON: identification of x_k, k>=1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.35
 KIND: display
 SOURCE: source/paper.txt#eq:6.35@L4027-L4027
 DISPOSITION: NODE eq:6.35
 REASON: equality of SDPs at x_{-sigma-1}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:cite:L4112:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite:L4112:BG25@L4112-L4112
 DISPOSITION: EXCLUDED
 REASON: attribution: "similar to [BG25, Lemma 7.6]"; no result is consumed
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:proof:L4114
 KIND: proof-region
 SOURCE: source/paper.txt#proof:L4114@L4114-L4114
 DISPOSITION: NODE eq:6.39, thm:6.4#regularity-zero, eq:6.40, eq:6.41, eq:6.42, eq:6.43, eq:6.44, eq:6.45, thm:6.4#part2
 REASON: proof of Theorem 6.4(2): Omega_P convention, regularity, boundary length, triangle inequality, conclusion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.39
 KIND: display
 SOURCE: source/paper.txt#eq:6.39@L4120-L4120
 DISPOSITION: NODE eq:6.39
 REASON: convention Omega_P
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.40
 KIND: display
 SOURCE: source/paper.txt#eq:6.40@L4131-L4131
 DISPOSITION: NODE eq:6.40, thm:6.4#regularity-zero
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.41
 KIND: display
 SOURCE: source/paper.txt#eq:6.41@L4140-L4140
 DISPOSITION: NODE eq:6.41
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.42
 KIND: display
 SOURCE: source/paper.txt#eq:6.42@L4145-L4145
 DISPOSITION: NODE eq:6.42
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.43
 KIND: display
 SOURCE: source/paper.txt#eq:6.43@L4151-L4151
 DISPOSITION: NODE eq:6.43
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.44
 KIND: display
 SOURCE: source/paper.txt#eq:6.44@L4164-L4164
 DISPOSITION: NODE eq:6.44
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:eq:6.45
 KIND: display
 SOURCE: source/paper.txt#eq:6.45@L4168-L4168
 DISPOSITION: NODE eq:6.45
 REASON: display used in the proof of Theorem 6.4(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3640:setting
 KIND: proof-region
 SOURCE: source/paper.txt#L3640:setting@L3640-L3647
 DISPOSITION: NODE eq:6.2
 REASON: definition of N_L, N_R and the fibre count of an unmarked Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3657:phi-fibres
 KIND: proof-region
 SOURCE: source/paper.txt#L3657:phi-fibres@L3657-L3676
 DISPOSITION: NODE thm:6.1#fibre-map, eq:6.4
 REASON: the map phi: M_k -> M_k^cut with N_L N_R preimages of common orientation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3707:cut-class
 KIND: proof-region
 SOURCE: source/paper.txt#L3707:cut-class@L3707-L3718
 DISPOSITION: NODE thm:6.1#cut-iff-S, thm:6.1#cut-probability, thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot, eq:6.7
 REASON: M_k^cut = {k in S}; P[k in S]>=c/k via (3.4) (two routes)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3720:Ek-and-S
 KIND: proof-region
 SOURCE: source/paper.txt#L3720:Ek-and-S@L3720-L3741
 DISPOSITION: NODE eq:6.8, eq:6.9, eq:6.10
 REASON: u_k=x_{L(k)} on {k in S}, SDP identity, two-term split
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3748:increments
 KIND: proof-region
 SOURCE: source/paper.txt#L3748:increments@L3748-L3753
 DISPOSITION: NODE thm:6.1#increment-input
 REASON: Busemann increments i.i.d., mean 0, bounded above, tail x^{-3/2} from Thms 1.7 and 1.8 (AUTO-6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3774:conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#L3774:conclusion@L3774-L3779
 DISPOSITION: NODE eq:6.14
 REASON: Conclusion paragraph combining (6.7) and (6.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3788:submaps
 KIND: proof-region
 SOURCE: source/paper.txt#L3788:submaps@L3788-L3797
 DISPOSITION: NODE thm:6.1#submap-monotone, eq:6.16
 REASON: m_{i,j} are submaps of m_{0,n} with E_{i,j} subset of E_{0,n} (SOURCE_GAP S3-P3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3798:union-bound
 KIND: proof-region
 SOURCE: source/paper.txt#L3798:union-bound@L3798-L3808
 DISPOSITION: NODE eq:6.17, thm:6.1#constants-all-n
 REASON: union bound with Ctilde=C(log n)^2 and absorption of the minimum with 1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3846:ust-conditioning
 KIND: proof-region
 SOURCE: source/paper.txt#L3846:ust-conditioning@L3846-L3863
 DISPOSITION: NODE thm:6.2#ust-conditioning, eq:6.23
 REASON: conditioning on E_n identifies m_{0,2n} with a uniform ST map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3864:concatenation
 KIND: proof-region
 SOURCE: source/paper.txt#L3864:concatenation@L3864-L3881
 DISPOSITION: NODE thm:6.2#concatenation, eq:6.24, thm:6.2#constants-all-n
 REASON: pairs i>j via concatenation; final constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3911:time-reversal
 KIND: proof-region
 SOURCE: source/paper.txt#L3911:time-reversal@L3911-L3914
 DISPOSITION: EXCLUDED
 REASON: remark that (1') and (2') hold by time reversal; used by no later result (feeds no root)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3924:shifted-busemann
 KIND: proof-region
 SOURCE: source/paper.txt#L3924:shifted-busemann@L3924-L3937
 DISPOSITION: NODE thm:6.4#shifted-busemann
 REASON: stationarity: X^n has the law of X
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3938:eq6.28
 KIND: display
 SOURCE: source/paper.txt#L3938:eq6.28@L3938-L3947
 DISPOSITION: NODE eq:6.28
 REASON: definition of sigma_lo/sigma_up (display (6.28), not in the inventory)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3948:eq6.29
 KIND: display
 SOURCE: source/paper.txt#L3948:eq6.29@L3948-L3953
 DISPOSITION: NODE eq:6.29
 REASON: display (6.29) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3954:eq6.30
 KIND: display
 SOURCE: source/paper.txt#L3954:eq6.30@L3954-L3961
 DISPOSITION: NODE eq:6.30
 REASON: display (6.30) not in the inventory; Hoeffding
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3970:relating
 KIND: proof-region
 SOURCE: source/paper.txt#L3970:relating@L3970-L3981
 DISPOSITION: NODE thm:6.4#shifted-busemann
 REASON: counterpart objects x^n_k, y^n_k, P^n_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L3993:coalescence
 KIND: proof-region
 SOURCE: source/paper.txt#L3993:coalescence@L3993-L4010
 DISPOSITION: NODE thm:6.4#coalescence-time, thm:6.4#shifted-cut-vertex, eq:6.34
 REASON: choice of m(n) and coalescence at u_{T_{m(n)}} (SOURCE_GAP S5-P3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4004:eq6.34
 KIND: display
 SOURCE: source/paper.txt#L4004:eq6.34@L4004-L4010
 DISPOSITION: NODE eq:6.34
 REASON: display (6.34) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4011:normalising
 KIND: proof-region
 SOURCE: source/paper.txt#L4011:normalising@L4011-L4039
 DISPOSITION: NODE eq:6.35, eq:6.36
 REASON: difference of normalising terms
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4031:eq6.36
 KIND: display
 SOURCE: source/paper.txt#L4031:eq6.36@L4031-L4039
 DISPOSITION: NODE eq:6.36
 REASON: display (6.36) not in the inventory
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4040:conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#L4040:conclusion@L4040-L4052
 DISPOSITION: NODE thm:6.4#first-exit-dart
 REASON: first dart of P_k outside E_{0,n}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4053:case-A
 KIND: proof-region
 SOURCE: source/paper.txt#L4053:case-A@L4053-L4067
 DISPOSITION: NODE thm:6.4#case-split, thm:6.4#case-A
 REASON: Case A (repaired, SOURCE_GAP S5-P2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4068:case-B
 KIND: proof-region
 SOURCE: source/paper.txt#L4068:case-B@L4068-L4075
 DISPOSITION: NODE thm:6.4#case-split, thm:6.4#case-B
 REASON: Case B (repaired, SOURCE_GAP S5-P2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4076:eq6.37
 KIND: display
 SOURCE: source/paper.txt#L4076:eq6.37@L4076-L4087
-DISPOSITION: NODE thm:6.4#case-A, eq:6.37
-REASON: display (6.37) not in the inventory
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE thm:6.4#case-A
+REASON: Case A display (6.37) is the node thm:6.4#case-A; its stochastic bound is thm:6.4#case-A-bounded (covered by inv:L4104:part1-end)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4088:eq6.38
 KIND: display
 SOURCE: source/paper.txt#L4088:eq6.38@L4088-L4103
-DISPOSITION: NODE thm:6.4#case-B, eq:6.38
-REASON: display (6.38) not in the inventory
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE thm:6.4#case-B
+REASON: Case B display (6.38) is the node thm:6.4#case-B; its stochastic bound is thm:6.4#case-B-bounded (covered by inv:L4104:part1-end)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4104:part1-end
 KIND: proof-region
 SOURCE: source/paper.txt#L4104:part1-end@L4104-L4111
-DISPOSITION: NODE thm:6.4#part1-conclusion, thm:6.4#part1
+DISPOSITION: NODE thm:6.4#case-A-bounded, thm:6.4#case-B-bounded, thm:6.4#part1-conclusion, thm:6.4#part1
 REASON: conclusion of Theorem 6.4(1): union over cases, uniform in x_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4124:regularity
 KIND: proof-region
 SOURCE: source/paper.txt#L4124:regularity@L4124-L4130
 DISPOSITION: NODE thm:6.4#regularity-zero, eq:6.40
 REASON: Levy process regular for (-inf,0) (SOURCE_GAP S5-Q1(b))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:L4154:triangle
 KIND: proof-region
 SOURCE: source/paper.txt#L4154:triangle@L4154-L4167
 DISPOSITION: NODE eq:6.44
 REASON: directed path from x_0 to x_{-j} followed by P_{-j}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-F/sonnet
 
 ITEM: inv:heading:L4174
 KIND: heading
