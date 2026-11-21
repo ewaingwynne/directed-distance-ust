@@ -4700,783 +4700,783 @@ KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4174@L4174-L4174
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4177:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4177:GHS20@L4177-L4177
 DISPOSITION: EXCLUDED
 REASON: attribution only: 'comparison argument similar to [GHS20]'; the used results of GHS20 are separately cited (ext:ghs20-degree, lem:7.3 chain)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4177:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4177:KMT76@L4177-L4177
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4187
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4187@L4187-L4187
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proposition:7.1
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:7.1@L4190-L4190
 DISPOSITION: NODE prop:7.1
 REASON: frozen root; proof steps in prop:7.1#* nodes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:26
 KIND: display
 SOURCE: source/paper.txt#inv:figure:26@L4196-L4196
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4254:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4254:GHS20@L4254-L4254
 DISPOSITION: EXCLUDED
 REASON: attribution only: proof 'similar to [GHS20, Section 3.1.3]'; the proof steps are extracted from the paper's own text
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4260
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4260@L4260-L4260
 DISPOSITION: NODE prop:7.1#case-red, prop:7.1#case-blue, prop:7.1#case-green, prop:7.1#edge-projection, prop:7.1#first-inequality, prop:7.1#geodesic-time-pairs, prop:7.1#neighbouring-triangles, prop:7.1#result-A, prop:7.1#result-B, prop:7.1#constant-choice, prop:7.1#second-inequality
 REASON: proof of Prop 7.1 split into the first inequality (three cases + projection) and the second inequality (geodesic time pairs, Results A and B, constant choice)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.2@L4288-L4288
 DISPOSITION: NODE prop:7.1#degree-bound, prop:7.1#route-ghs20, prop:7.1#route-auto9, prop:7.1#auto9-creation-decomposition, prop:7.1#auto9-geometric, prop:7.1#auto9-union
 REASON: event E^n of (7.2); two routes for its probability
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4290:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4290:GHS20@L4290-L4290
 DISPOSITION: NODE ext:ghs20-degree, prop:7.1#route-ghs20
 REASON: the cited degree bound [GHS20, Lemma 3.4]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4296:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4296:GHS20@L4296-L4296
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4299:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4299:GHS20@L4299-L4299
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4300:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4300:GHS20@L4300-L4300
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4301:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4301:GHS20@L4301-L4301
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4302:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4302:GHS20@L4302-L4302
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4305:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4305:GHS20@L4305-L4305
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:27
 KIND: display
 SOURCE: source/paper.txt#inv:figure:27@L4309-L4309
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.3@L4328-L4328
 DISPOSITION: NODE prop:7.1#geodesic-time-pairs
 REASON: ordering (7.3) of the time pairs of a geodesic, from Lemma 2.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4390
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4390@L4390-L4390
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4393:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4393:KMT76@L4393-L4393
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.4@L4407-L4407
 DISPOSITION: NODE eq:7.4
 REASON: red-edge criterion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.5@L4415-L4415
 DISPOSITION: NODE eq:7.5
 REASON: blue-edge criterion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.6@L4422-L4422
 DISPOSITION: NODE eq:7.6, eq:7.6#green-edge
 REASON: adjacency criterion of the discrete mated map; green case split off
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4440:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4440:KMT76@L4440-L4440
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.7@L4467-L4467
 DISPOSITION: NODE eq:7.7
 REASON: arc criterion of the uniform infinite meandric system
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:28
 KIND: display
 SOURCE: source/paper.txt#inv:figure:28@L4475-L4475
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proposition:7.2
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:7.2@L4506-L4506
 DISPOSITION: NODE prop:7.2, def:IsCouplingSeq
 REASON: frozen root and the frozen coupling-structure definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4524:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4524:GHS20@L4524-L4524
 DISPOSITION: EXCLUDED
 REASON: attribution only: proof 'very similar to [GHS20, Theorem 2.1]'; the steps are extracted from the paper's own proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4526:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4526:GHS20@L4526-L4526
 DISPOSITION: EXCLUDED
 REASON: attribution only: 'term and notation different from [GHS20]'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4528
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4528@L4528-L4528
-DISPOSITION: NODE prop:7.2#kmt-application, prop:7.2#coupling-glue, prop:7.2#coupling-existence, prop:7.2#path-substitution, prop:7.2#deterministic-comparison, prop:7.2
-REASON: proof of Prop 7.2: coupling and setup, parameter choice C0, c_8=C0^3 and the four steps
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE prop:7.2#kmt-application, prop:7.2#coupling-glue, prop:7.2#coupling-existence, prop:7.2#apply-lemma-7.3, prop:7.2#path-substitution, prop:7.2#deterministic-comparison, prop:7.2
+REASON: proof of Prop 7.2: coupling and setup, application of Lemma 7.3 with the parameter choice C0=C0(p), c_8=C0^3, and the four steps
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4531:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4531:KMT76@L4531-L4531
 DISPOSITION: NODE ext:kmt, prop:7.2#kmt-application
 REASON: [Zai98, Theorem 1.3] applied to sqrt2 Z and Z~
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.9
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.9@L4540-L4540
 DISPOSITION: NODE def:KMTMoment
 REASON: exponential-moment property of the coupling
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.10@L4552-L4552
 DISPOSITION: NODE def:GoodEvent
 REASON: condition (1) of E^n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.11@L4557-L4557
 DISPOSITION: NODE def:GoodEvent, lem:7.3#cond2-oscillation, ext:gaussian-tail
 REASON: condition (2) of E^n and its probability bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.12
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.12@L4563-L4563
 DISPOSITION: NODE def:Cond3
 REASON: hypothesis of condition (3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.13@L4570-L4570
 DISPOSITION: NODE def:Cond3
 REASON: conclusion of condition (3), AUTO-10 cell reading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4575:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4575:GHS20@L4575-L4575
 DISPOSITION: NODE lem:7.3#ghs20-reading
 REASON: E^n is that of [GHS20] with changes of constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4576:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4576:GHS20@L4576-L4576
 DISPOSITION: NODE lem:7.3#ghs20-reading
 REASON: interval [-n,n] changed to [0,n]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4577:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4577:GHS20@L4577-L4577
 DISPOSITION: NODE lem:7.3#ghs20-reading, lem:7.3#union-assembly
 REASON: 'follows from the same proof' of [GHS20, Lemma 2.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:lemma:7.3
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:7.3@L4579-L4579
 DISPOSITION: NODE lem:7.3, lem:7.3#union-assembly, lem:7.3#cond1-kmt, lem:7.3#cond2-oscillation, lem:7.3#cond3-reduction, lem:7.3#cond3-count, lem:7.3#bm-bad-cell, lem:7.3#bad-cell-counting, lem:7.3#bad-cell-trial, lem:7.3#bad-cell-tail
 REASON: frozen root with the GHS20 proof extracted from planar-map-dist-final.tex (lem-sg-map-event, lem-bm-bad-cell)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4579:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4579:GHS20@L4579-L4579
 DISPOSITION: NODE lem:7.3
 REASON: statement of Lemma 7.3 is [GHS20, Lemma 2.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:29
 KIND: display
 SOURCE: source/paper.txt#inv:figure:29@L4596-L4596
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.14
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.14@L4605-L4605
 DISPOSITION: NODE prop:7.2#1-band
 REASON: arc condition for L~
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.15
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.15@L4611-L4611
 DISPOSITION: NODE prop:7.2#1-VL-cardinality
 REASON: the set VL
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.16
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.16@L4617-L4617
 DISPOSITION: NODE prop:7.2#1-band
 REASON: band estimate on E^n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.17
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.17@L4623-L4623
 DISPOSITION: NODE prop:7.2#1-band
 REASON: inclusion of VL in the level set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.18
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.18@L4630-L4630
 DISPOSITION: NODE prop:7.2#1-consecutive
 REASON: consecutive points of VL; equality via the lattice remark (SOURCE_GAP S5-T3(iii))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.19
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.19@L4660-L4660
 DISPOSITION: NODE prop:7.2#step3-g-to-dm
 REASON: edge of G_{0,n} implies (7.19)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.20
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.20@L4677-L4677
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: edge of t*_{0,n} implies (7.20)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.21
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.21@L4683-L4683
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: the set VL of step (4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4693
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4693@L4693-L4693
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4697
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4697@L4697-L4697
 DISPOSITION: NODE thm:1.12#proof, thm:1.10#proof, thm:1.12#upper-bound, thm:1.12#lower-bound, thm:1.12#window-law, thm:1.12#marginal-transfer, thm:1.10#ims-window-law, thm:1.10#dyck-conditioning, thm:1.10#dyck-probability, thm:1.10#conditional-transfer, eq:7.27#shift-u0-u1, eq:7.25#uniform-in-block-length
 REASON: proof of Theorems 1.10 and 1.12: three parts (1),(2),(3) with assembly nodes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.22
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.22@L4708-L4708
 DISPOSITION: NODE eq:7.22
 REASON: Theorem 6.1 with C=(log n)^{5/3}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.24
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.24@L4721-L4721
 DISPOSITION: NODE eq:7.24, eq:7.23
 REASON: combination of (7.22) and (7.23) (the unnumbered display (7.23) is eq:7.23)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.25
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.25@L4728-L4728
 DISPOSITION: NODE eq:7.25, eq:7.25#uniform-in-block-length
 REASON: stationarity and union bound (SOURCE_GAP S5-P5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.26
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.26@L4738-L4738
 DISPOSITION: NODE eq:7.26
 REASON: SDP equality for the induced map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.27
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.27@L4746-L4746
 DISPOSITION: NODE eq:7.27, eq:7.27#shift-u0-u1
 REASON: Thm 6.4(2) with the -1 shift (S5-T4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.28
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.28@L4754-L4754
 DISPOSITION: NODE eq:7.28
 REASON: Props 7.1 and 7.2 lower bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.29
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.29@L4758-L4758
 DISPOSITION: NODE eq:7.29
 REASON: limit statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.30
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.30@L4768-L4768
 DISPOSITION: NODE eq:7.30
 REASON: K_n subsequence
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.31
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.31@L4778-L4778
 DISPOSITION: NODE eq:7.31
 REASON: independent blocks
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.32
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.32@L4793-L4793
 DISPOSITION: NODE eq:7.32
 REASON: IMS upper bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.33
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.33@L4801-L4801
 DISPOSITION: NODE eq:7.33
 REASON: IMS lower bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4181:setting
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4181:setting@L4181-L4185
 DISPOSITION: EXCLUDED
 REASON: section-wide setting (all maps coupled through the same one-sided walk Z): recorded as the hypothesis package SOURCE_HYPOTHESES at each consuming node (EXTRACTION_SPEC section 4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4205:fui-discrete-mated-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L4205:fui-discrete-mated-map@L4205-L4234
 DISPOSITION: NODE def:fui-discrete-mated-map, def:MatedVertex
 REASON: unlabeled definition of the FUI discrete mated map, its orientation and the induced discrete mated maps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4247:eq-7.1
 KIND: display
 SOURCE: source/paper.txt#inv:L4247:eq-7.1@L4244-L4248
 DISPOSITION: NODE prop:7.1
 REASON: display (7.1) is the conclusion of Prop 7.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4295:footnote-7
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4295:footnote-7@L4295-L4305
 DISPOSITION: NODE prop:7.1#ghs20-transfer, prop:7.1#route-ghs20
 REASON: footnote 7: explanation of [GHS20, Lemma 3.4]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4332:result-A
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4332:result-A@L4332-L4371
 DISPOSITION: NODE prop:7.1#result-A, prop:7.1#neighbouring-triangles
 REASON: Result A and its proof (consecutive triangles are neighbouring)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4338:result-B
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4338:result-B@L4338-L4380
 DISPOSITION: NODE prop:7.1#result-B
 REASON: Result B and its proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4381:conclusion-7.1
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4381:conclusion-7.1@L4381-L4388
 DISPOSITION: NODE prop:7.1#second-inequality, prop:7.1#constant-choice
 REASON: conclusion of the second inequality, c_7=2C
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4428:window-determined
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4428:window-determined@L4428-L4431
 DISPOSITION: NODE eq:7.6#window-determined
 REASON: induced discrete mated maps are determined by Z on [i,j]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4433:dyck-standard-fact
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4433:dyck-standard-fact@L4433-L4439
 DISPOSITION: NODE claim:7.2#arc-dyck-bijection, ext:dyck-arc-bijection
 REASON: arc diagrams <-> Dyck paths (standard fact), form (7.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4445:infinite-meandric-system
 KIND: definition
 SOURCE: source/paper.txt#inv:L4445:infinite-meandric-system@L4445-L4490
 DISPOSITION: NODE def:infinite-meandric-system, eq:7.7
 REASON: unlabeled definition of the (uniform) infinite meandric system and the induced open meandric systems
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4492:three-maps
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4492:three-maps@L4492-L4504
 DISPOSITION: EXCLUDED
 REASON: summary of the three directed mated maps and announcement of Prop 7.2; no new claim (definitions are def:fui-discrete-mated-map, def:infinite-meandric-system, def:1.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4516:eq-7.8
 KIND: display
 SOURCE: source/paper.txt#inv:L4516:eq-7.8@L4511-L4519
 DISPOSITION: NODE prop:7.2
 REASON: display (7.8) is the conclusion of Prop 7.2 (CompEvent of the frozen anchor)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4545:event-E-n
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4545:event-E-n@L4545-L4549
 DISPOSITION: NODE def:GoodEvent, prop:7.2#deterministic-comparison
 REASON: construction of the event E^n(C0) and the plan (1) probability, (2) comparison on E^n with c_8=C0^3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4584:step-1
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4584:step-1@L4584-L4638
 DISPOSITION: NODE prop:7.2#step1-ms-to-dm, prop:7.2#1-band, prop:7.2#1-VL-cardinality, prop:7.2#1-consecutive
 REASON: step (1): MS~ -> t*
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4642:step-2
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4642:step-2@L4642-L4649
 DISPOSITION: NODE prop:7.2#step2-dm-to-ms
 REASON: step (2): t* -> MS~, verbatim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4651:step-3
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4651:step-3@L4651-L4664
 DISPOSITION: NODE prop:7.2#step3-g-to-dm
 REASON: step (3): G -> t*
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4666:step-4
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4666:step-4@L4666-L4691
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: step (4): t* -> G
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4717:eq-7.23
 KIND: display
 SOURCE: source/paper.txt#inv:L4717:eq-7.23@L4715-L4717
 DISPOSITION: NODE eq:7.23
 REASON: display (7.23) (unnumbered in the transcript's inventory): combination of Props 7.1 and 7.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4723:g-window-law
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4723:g-window-law@L4723-L4726
 DISPOSITION: NODE thm:1.12#window-law
 REASON: G_{i,j} determined by B(t)-B(i), i<=t<=j
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4805:dyck-conditioning
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4805:dyck-conditioning@L4805-L4820
 DISPOSITION: NODE thm:1.10#dyck-conditioning, thm:1.10#dyck-probability, thm:1.10#conditional-transfer
 REASON: Dyck conditioning and the Catalan/Stirling estimate
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-sg-map-event
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L876-L880
 DISPOSITION: NODE lem:7.3#ghs20-reading, lem:7.3#union-assembly
 REASON: secondary source: [GHS20, Lemma 2.2] statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:proof-lem-sg-map-event
 KIND: proof-region
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event-proof@L909-L932
 DISPOSITION: NODE lem:7.3#cond1-kmt, lem:7.3#cond2-oscillation, lem:7.3#cond3-reduction, lem:7.3#cond3-count, lem:7.3#union-assembly
 REASON: secondary source: proof of [GHS20, Lemma 2.2]; item (iv) (multiplicity) is not used by this paper and is not a node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-bm-bad-cell
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L887-L907
 DISPOSITION: NODE lem:7.3#bm-bad-cell, lem:7.3#bad-cell-counting, lem:7.3#bad-cell-trial, lem:7.3#bad-cell-tail, ext:brownian-strong-markov
 REASON: secondary source: [GHS20, Lemma 2.3] with its proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-8-deg
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-8-deg@L1159-L1171
 DISPOSITION: NODE ext:ghs20-degree, prop:7.1#ghs20-transfer
 REASON: secondary source: [GHS20, Lemma 3.4] taken as external leaf; in-project alternative prop:7.1#route-auto9 (AUTO-9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L1906:walk-law
 KIND: definition

@@ -7,9 +7,9 @@ STATEMENT_SOURCE: external:Zai98#thm1.3
 PROOF_SOURCE: external:Zai98#thm1.3
 CONTRACT_ID: G.ext-kmt
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: none
+SOURCE_HYPOTHESES: X_1,X_2,... i.i.d. R^d-valued with mean zero, identity covariance matrix and a finite exponential moment (E exp(a abs(X_1)) < infinity for some a>0)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: for i.i.d. mean-zero increments with identity covariance matrix (law with finite exponential moment as needed) there are positive constants b0,b1 depending only on the law of the increments and, for every n, a coupling of the walk on [0,n] with a standard Brownian motion such that E[exp(b0 max_{j in [0,n]} abs(S(j)-B(j)))] = O(n^{b1}) (multidimensional strong coupling, [Zai98, Theorem 1.3], the higher-dimensional analogue of [KMT76])
+SOURCE_CONCLUSION: there are positive constants b0,b1 depending only on the law of X_1 and, for every n, a coupling of the walk (X_1+...+X_j)_{j<=n} with a standard d-dimensional Brownian motion B such that E[exp(b0 max_{j in [0,n]} abs(S(j)-B(j)))] = O(n^{b1}) (multidimensional strong coupling, [Zai98, Theorem 1.3], the higher-dimensional analogue of [KMT76])
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -18,9 +18,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -44,9 +44,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -70,9 +70,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -96,9 +96,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -122,9 +122,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -149,9 +149,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#sec7.1@L4206-L4207 | the triangle Delta_j is built in the j-th step of the Mullin procedure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -177,9 +177,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#sec7.1-fui-dm@L4205-L4207 | t_{0,infty} and the triangles Delta_j (one per step of the Mullin procedure)
 EDGE: def:MatedVertex | source/paper.txt#sec7.1-fui-dm@L4213-L4223 | vertex set {k*: i+1<=k<=j} of the induced map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -206,13 +206,13 @@ ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#eq7.4@L4399-L4404 | one-sided Mullin procedure: adding/removing the red edge at steps i and j
 EDGE: lem:2.3 | source/paper.txt#eq7.4@L4404-L4406 | applied to the number of edges in the left boundary of t_{0,k}, i<=k<=j
 EDGE: def:mullin-terminology | source/paper.txt#eq7.4@L4398-L4400 | boundary arcs of a finite Mullin triangulation
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Paper: only 'it follows' (L4404-4406): a mild unproved bridge. A characterization (iff) is asserted, direction 'edge => inequality' is derived; the converse 'inequality => shared red edge' is used in eq:7.6 and is implicit. S5 B.5 item 2 verified (7.6) = dual of t_{0,n} for all 87,381 walks n<=8 numerically.
+NOTE: SOURCE_GAP: Paper: only 'it follows' (L4404-4406). The direction 'shared red edge => L(i-1)=L(j)<min' is derived from Lemma 2.3 (counts of the left boundary); the converse 'inequality => Delta_i and Delta_j share a red edge', which eq:7.6 (an iff) and the frozen walk-defined DM_{0,n} need, is asserted but not argued. S5 B.5 item 2 verified (7.6) = dual of t_{0,n} for all 87,381 walks n<=8 numerically.
 
 NODE: eq:7.5
 KIND: display
@@ -229,13 +229,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:7.4
+DEPS: eq:7.4, lem:2.3, def:fui-mullin-triangulation, def:mullin-terminology
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.4 | source/paper.txt#eq7.5@L4412-L4413 | 'Similarly': same argument with the colours swapped
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.3 | source/paper.txt#eq7.5@L4412-L4416 | right-boundary count R(k)-min R of the upper-right arc, used as in (7.4)
+EDGE: def:fui-mullin-triangulation | source/paper.txt#eq7.5@L4412-L4415 | blue edge added at step i (Z(i)-Z(i-1)=(0,1)) and removed at step j ((0,-1))
+EDGE: def:mullin-terminology | source/paper.txt#eq7.5@L4412-L4413 | boundary arcs of t_{0,k}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -260,9 +263,9 @@ DEPS: def:fui-mullin-triangulation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#eq7.6@L4418-L4419 | each step glues the new triangle to the previous one along a green edge (Mullin procedure of Def 2.1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -290,9 +293,9 @@ EDGE: eq:7.4 | source/paper.txt#eq7.6@L4420-L4422 | red case
 EDGE: eq:7.5 | source/paper.txt#eq7.6@L4420-L4422 | blue case
 EDGE: eq:7.6#green-edge | source/paper.txt#eq7.6@L4418-L4422 | green case
 EDGE: def:fui-discrete-mated-map | source/paper.txt#eq7.6@L4419-L4426 | edges of the dual map are dual to edges of t_{0,infty} shared by two finite faces
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -317,9 +320,9 @@ DEPS: eq:7.6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.6 | source/paper.txt#eq7.6-window@L4428-L4430 | edge criterion (7.6) reads Z only on [a-1,b]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -343,9 +346,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -371,9 +374,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.7 | source/paper.txt#sec7.2-ims@L4462-L4468 | arc criterion defining the uniform infinite meandric system
 EDGE: def:1.9 | source/paper.txt#sec7.2-ims@L4449-L4455 | finite analogue: planar map and orientation of a meandric system
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -399,9 +402,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:dyck-arc-bijection | source/paper.txt#sec7.2-dyck@L4434-L4437 | the standard bijection
 EDGE: eq:7.7 | source/paper.txt#sec7.2-dyck@L4437-L4438 | 'this bijection has the same form as (7.6)' (it is (7.7))
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -422,15 +425,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:time-pair, def:fui-discrete-mated-map, def:fui-mullin-triangulation
+DEPS: def:time-pair, def:time-pair#window-rule, def:fui-discrete-mated-map, def:fui-mullin-triangulation
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4267-L4270 | red dart has time pair (b-1,b); dart of the time pair with b<=n lies in E_{0,n}
+EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4267-L4270 | red dart has time pair (b-1,b)
 EDGE: def:fui-discrete-mated-map | source/paper.txt#prop7.1-proof@L4261-L4264 | e* crosses a red edge shared by Delta_a and Delta_b
 EDGE: def:fui-mullin-triangulation | source/paper.txt#prop7.1-proof@L4267-L4268 | identification of the red vertices u_j of t_{0,infty}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair#window-rule | source/paper.txt#prop7.1-proof@L4268-L4270 | AUTO-4: the dart with time pair (b-1,b), 0<=b-1<b<=n, belongs to E_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -451,14 +455,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:time-pair, def:fui-discrete-mated-map
+DEPS: def:time-pair, def:time-pair#window-rule, def:fui-discrete-mated-map
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4272-L4275 | black dart with time pair (a,b), 1<=a<b<=n, crossing the blue edge
+EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4272-L4275 | black dart with time pair (a,b) crossing the blue edge shared by Delta_a and Delta_b, pointing from u_a to u_b
 EDGE: def:fui-discrete-mated-map | source/paper.txt#prop7.1-proof@L4261-L4264 | e* crosses the blue edge shared by Delta_a and Delta_b
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair#window-rule | source/paper.txt#prop7.1-proof@L4273-L4275 | AUTO-4: black dart with 1<=a<b<=n (black: c<a) belongs to E_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -479,14 +484,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:7.6#green-edge, def:time-pair
+DEPS: eq:7.6#green-edge, def:time-pair, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.6#green-edge | source/paper.txt#prop7.1-proof@L4277-L4277 | green edge shared by Delta_a and Delta_b means b=a+1
 EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4277-L4280 | red dart with time pair (b-1,b)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair#window-rule | source/paper.txt#prop7.1-proof@L4278-L4280 | AUTO-4: the red dart with time pair (b-1,b), b<=n, belongs to E_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -513,9 +519,9 @@ ROUTE_FOR: -
 EDGE: prop:7.1#case-red | source/paper.txt#prop7.1-proof@L4267-L4270 | case e red
 EDGE: prop:7.1#case-blue | source/paper.txt#prop7.1-proof@L4272-L4275 | case e blue
 EDGE: prop:7.1#case-green | source/paper.txt#prop7.1-proof@L4277-L4280 | case e green
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -541,9 +547,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.1#edge-projection | source/paper.txt#prop7.1-proof@L4282-L4285 | project a directed path of t*_{0,n} edge by edge to a (lazy) directed path of m_{0,n}: lengths do not increase
 EDGE: def:sdpE | source/paper.txt#prop7.1-proof@L4284-L4285 | sdp as infimum of lengths of directed paths
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -568,9 +574,9 @@ DEPS: ext:ghs20-degree
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:ghs20-degree | source/paper.txt#prop7.1-fn7@L4296-L4305 | the cited degree bound (bi-infinite version)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -596,9 +602,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | review/source-audit/S5.md#S5-P4@L119-L119 | red vertex creation/removal in the one-sided Mullin procedure (red vertex popped or left through the yellow arc at time tau)
 EDGE: lem:2.20 | review/source-audit/S5.md#S5-P4@L119-L119 | u_t is the red endpoint of lambda_t, times when x_{-k} is the red endpoint are the running-minimum times of L
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -625,9 +631,9 @@ ROUTE_FOR: -
 EDGE: ext:strong-markov-walk | review/source-audit/S5.md#S5-P4@L119-L119 | Markov property of the simple random walk (here only at deterministic times)
 EDGE: def:walkLaw | review/source-audit/S5.md#S5-P4@L119-L119 | law of the walk steps (i.i.d. uniform on the four steps)
 EDGE: prop:7.1#auto9-creation-decomposition | review/source-audit/S5.md#S5-P4@L119-L119 | V as the number of visits to the creation level before the exit time tau
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -653,13 +659,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.1#auto9-geometric | review/source-audit/S5.md#S5-P4@L119-L119 | tail bound for each creation time
 EDGE: prop:7.1#auto9-creation-decomposition | review/source-audit/S5.md#S5-P4@L119-L119 | triangle count of a vertex in terms of V
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: AUTO-9 route; witness choice C=C(p) (constant before n). Gives the version of E^n with degrees counted in t_{0,n} (only Delta_j, j<=n are used by Results A and B), which is all that prop:7.1#second-inequality needs.
+NOTE: AUTO-9 route; witness choice C=C(p) (constant before n): k=(C log n-2)/2 and C large so that (n+1)(3/4)^k=O(n^{-p}). The count 2V+2 of prop:7.1#auto9-creation-decomposition is for triangles of t_{0,infty}, so this is the source event (7.2), not a weaker t_{0,n}-degree event.
 
 NODE: prop:7.1#route-ghs20
 KIND: route
@@ -681,9 +687,9 @@ ROUTES: -
 ROUTE_FOR: prop:7.1#degree-bound
 EDGE: ext:ghs20-degree | source/paper.txt#prop7.1-proof@L4290-L4291 | the cited result
 EDGE: prop:7.1#ghs20-transfer | source/paper.txt#prop7.1-fn7@L4295-L4305 | footnote 7: dictionary between GHS20 and the one-sided setting
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -698,7 +704,7 @@ CONTRACT_ID: G.prop-7.1-route-auto9
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 7 setting, supplied by def:fui-mullin-triangulation and def:fui-mullin-map)
 SOURCE_QUANTIFIERS: p>=0
-SOURCE_CONCLUSION: for every p>=0 there is C=C(p) with P[every red vertex in t_{0,n} lies on at most C log n triangles of t_{0,infty} (counted among Delta_j, j<=n)]=1-O_n(n^{-p})
+SOURCE_CONCLUSION: for every p>=0 there is C=C(p) with P[every red vertex in t_{0,n} lies on at most C log n triangles of t_{0,infty}] = 1-O_n(n^{-p}), i.e. the event E^n of (7.2) (the decomposition counts Delta_s and Delta_j, s<j<=tau, with tau the exit time not truncated at n, so the full t_{0,infty} degree is bounded)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -710,13 +716,13 @@ ROUTE_FOR: prop:7.1#degree-bound
 EDGE: prop:7.1#auto9-union | review/source-audit/S5.md#S5-P4@L119-L119 | final probability bound
 EDGE: prop:7.1#auto9-geometric | review/source-audit/S5.md#S5-P4@L119-L119 | tail of the per-vertex degree
 EDGE: prop:7.1#auto9-creation-decomposition | review/source-audit/S5.md#S5-P4@L119-L119 | degree = 2V+2 count
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Adopted re-route AUTO-9: avoids [GHS20, Lemma 3.4], [Che17, Lemma 6] and the bi-infinite Mullin procedure.
+NOTE: Adopted re-route AUTO-9: avoids [GHS20, Lemma 3.4], [Che17, Lemma 6] and the bi-infinite Mullin procedure; same conclusion as prop:7.1#route-ghs20 and as prop:7.1#degree-bound.
 
 NODE: prop:7.1#degree-bound
 KIND: step
@@ -738,9 +744,9 @@ ROUTES: prop:7.1#route-ghs20, prop:7.1#route-auto9
 ROUTE_FOR: -
 EDGE: prop:7.1#route-ghs20 | source/paper.txt#prop7.1-proof@L4290-L4291 | source route via [GHS20, Lemma 3.4]
 EDGE: prop:7.1#route-auto9 | review/source-audit/S5.md#S5-P4@L119-L119 | in-project route (AUTO-9)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -768,9 +774,9 @@ EDGE: lem:2.13 | source/paper.txt#prop7.1-proof@L4324-L4328 | applied to the dir
 EDGE: def:time-pair | source/paper.txt#prop7.1-proof@L4293-L4323 | time pair (a_j,b_j) of the j-th edge of P
 EDGE: def:boundary-sets | source/paper.txt#prop7.1-proof@L4293-L4294 | vertex sets V(m), V-bar(m)
 EDGE: lem:2.12 | source/paper.txt#prop7.1-proof@L4319-L4322 | the boundary arc from u_0 to u_n is a directed path, so geodesics exist
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -796,9 +802,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#prop7.1-resultA@L4347-L4358 | case analysis on the Mullin steps: Z(N_l)-Z(N_l-1)=(1,0) or (-1,0)
 EDGE: def:fui-discrete-mated-map | source/paper.txt#prop7.1-resultA@L4359-L4361 | neighbouring triangles correspond to a dual edge, oriented forward
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -819,15 +825,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:7.1#neighbouring-triangles, prop:7.1#degree-bound, prop:7.1#geodesic-time-pairs
+DEPS: prop:7.1#neighbouring-triangles, prop:7.1#degree-bound, prop:7.1#geodesic-time-pairs, def:time-pair
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.1#neighbouring-triangles | source/paper.txt#prop7.1-resultA@L4359-L4361 | consecutive triangles at u_{b_j} are linked by directed dual edges
 EDGE: prop:7.1#degree-bound | source/paper.txt#prop7.1-resultA@L4345-L4345 | m(j)<=C log n by the definition of E^n
-EDGE: prop:7.1#geodesic-time-pairs | source/paper.txt#prop7.1-resultA@L4361-L4364 | b_j<=a_{j+1} from (7.3) and u_{b_j}=u_{a_{j+1}}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.1#geodesic-time-pairs | source/paper.txt#prop7.1-resultA@L4361-L4364 | b_j<=a_{j+1} from (7.3)
+EDGE: def:time-pair | source/paper.txt#prop7.1-resultA@L4343-L4345 | the j-th edge points from u_{a_j} to u_{b_j} and the (j+1)-st from u_{a_{j+1}}: head of one = tail of the next, so u_{b_j}=u_{a_{j+1}}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -854,9 +861,9 @@ ROUTE_FOR: -
 EDGE: def:time-pair | source/paper.txt#prop7.1-resultB@L4372-L4376 | red dart has time pair (b-1,b); black dart (a,b) crosses the unique blue edge shared by Delta_a, Delta_b
 EDGE: prop:7.1#geodesic-time-pairs | source/paper.txt#prop7.1-resultB@L4380-L4380 | 0<a_j<=b_j<=n from (7.3)
 EDGE: def:fui-discrete-mated-map | source/paper.txt#prop7.1-resultB@L4377-L4380 | neighbouring triangles give a directed dual edge in E*_{0,infty}, lying in E*_{0,n} since a_j,b_j in [1,n]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -877,12 +884,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: -
+DEPS: prop:7.1#degree-bound
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.1#degree-bound | source/paper.txt#prop7.1-concl@L4386-L4388 | C=C(p) from the degree bound; c_7=2C
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -910,9 +918,9 @@ EDGE: prop:7.1#result-A | source/paper.txt#prop7.1-concl@L4381-L4386 | links b_j
 EDGE: prop:7.1#result-B | source/paper.txt#prop7.1-concl@L4381-L4386 | links a_j* to b_j* (alternating with Result A)
 EDGE: prop:7.1#geodesic-time-pairs | source/paper.txt#prop7.1-concl@L4385-L4387 | order (7.3) of the visited vertices; k=SDP
 EDGE: prop:7.1#constant-choice | source/paper.txt#prop7.1-concl@L4387-L4388 | c_7=2C, n>=10
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -933,7 +941,7 @@ FROZEN_FILE: DirectedUST/Frozen/Anchors/Prop_7_1.lean
 FROZEN_DECL: DirectedUST.prop_7_1
 FROZEN_ANCHOR_ID: thm.prop_7_1.v1
 FROZEN_ABI_SHA256: f3e7ef429345e155abe2ef491b9c3de1a44bc26f5167d42d4433b6699cca02a9
-DEPS: prop:7.1#first-inequality, prop:7.1#second-inequality, prop:7.1#degree-bound, def:fui-discrete-mated-map, def:MullinVertex, def:sdpE
+DEPS: prop:7.1#first-inequality, prop:7.1#second-inequality, prop:7.1#degree-bound, def:fui-discrete-mated-map, eq:7.6, def:MullinVertex, def:sdpE, def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.1#first-inequality | source/paper.txt#prop7.1-proof@L4260-L4285 | first inequality, almost surely
@@ -942,9 +950,11 @@ EDGE: prop:7.1#degree-bound | source/paper.txt#prop7.1-proof@L4286-L4292 | P[E^n
 EDGE: def:fui-discrete-mated-map | source/paper.txt#prop7.1@L4219-L4234 | the directed induced discrete mated map t*_{0,n}
 EDGE: def:MullinVertex | source/paper.txt#prop7.1@L4235-L4237 | u_i: red vertices of t_{0,n} and m_{0,n}
 EDGE: def:sdpE | source/paper.txt#prop7.1@L4242-L4248 | SDP in the directed maps
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:7.6 | source/paper.txt#prop7.1@L4242-L4248 | identification of the dual-map edges used in the proof with the walk-defined adjacency (7.6) of the frozen DM_{0,n} on MatedVertex (S5-Q5)
+EDGE: def:walkLaw | source/paper.txt#prop7.1@L4242-L4244 | the probability is the law of the one-sided walk Z
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -970,9 +980,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:uniformWalk | source/paper.txt#prop7.2@L4506-L4508 | law of Z on [0,n]
 EDGE: def:Step | source/paper.txt#prop7.2@L4506-L4508 | the steps of Z
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -996,9 +1006,9 @@ FROZEN_ABI_SHA256: 756e573ea1f1fa020c8afbf416bd0b044fc3279b09100345c316282123da3
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1022,9 +1032,9 @@ FROZEN_ABI_SHA256: dbe68e3194990f645f979bb488a1e337d66ca691f0c83a0ef0bc576f2720e
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1049,9 +1059,9 @@ DEPS: def:Cond3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Cond3 | source/paper.txt#eq7.12@L4561-L4573 | condition (3) for each coordinate
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1064,7 +1074,7 @@ STATEMENT_SOURCE: source/paper.txt#prop7.2-proof@L4528-L4543
 PROOF_SOURCE: source/paper.txt#prop7.2-proof@L4528-L4543
 CONTRACT_ID: G.prop-7.2-kmt-application
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: sqrt2 Z and Z~ have i.i.d. increments of mean zero and identity covariance matrix
+SOURCE_HYPOTHESES: sqrt2 Z and Z~ have i.i.d. increments of mean zero, identity covariance matrix and finite exponential moment (the increments are bounded: sqrt2 Z has steps (+-sqrt2,0),(0,+-sqrt2), Z~ has steps (+-1,+-1))
 SOURCE_QUANTIFIERS: exists b0,b1>0 (depending only on the laws) and for every n a coupling with B
 SOURCE_CONCLUSION: there are positive constants b_0,b_1 depending only on the laws of sqrt2 Z and Z~ such that, for every n, there is a coupling of sqrt2 Z|[0,n] with a planar Brownian motion B|[0,n] and a coupling of Z~|[0,n] with a planar Brownian motion B|[0,n] satisfying (7.9)
 CONSTANT_SCOPE: none
@@ -1077,13 +1087,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:kmt | source/paper.txt#prop7.2-proof@L4529-L4531 | multi-dimensional strong coupling theorem [Zai98, Thm 1.3] (higher-dimensional [KMT76])
 EDGE: def:uniformWalk | source/paper.txt#prop7.2-proof@L4528-L4529 | Z simple random walk: i.i.d. steps uniform on the four steps
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Premises discharged in the source in one clause: 'Clearly sqrt2 Z and Z~ both have i.i.d. increments of mean zero and identity covariance'. R2: S5-Q4: suffices to apply the 1-D KMT to (A,D)=(L+R,L-R), a rotation of sqrt2 Z (A,D independent simple +-1 walks), and to the two coordinates of Z~; B=Rot^{-1}(beta1,beta2).
+NOTE: Premises of ext:kmt discharged in one clause in the source ('Clearly sqrt2 Z and Z~ both have i.i.d. increments of mean zero and identity covariance matrix'); the exponential-moment premise is unstated in the source and holds because the steps are bounded (read, not a SOURCE_GAP). R2 (Lean status only, AUTO-11): S5-Q4 shows one 1-D KMT for +-1 walks suffices: (A,D)=(L+R,L-R) is a rotation of sqrt2 Z with A,D independent simple +-1 walks, Z~ is two independent 1-D walks, B=Rot^{-1}(beta1,beta2); the topology keeps the paper's multidimensional leaf ext:kmt.
 
 NODE: prop:7.2#coupling-glue
 KIND: step
@@ -1105,9 +1115,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.2#kmt-application | source/paper.txt#prop7.2-proof@L4536-L4538 | the two pairwise couplings with B
 EDGE: def:IsCouplingSeq | source/paper.txt#prop7.2-proof@L4537-L4538 | the structure satisfied by the glued coupling
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1133,9 +1143,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.2#coupling-glue | source/paper.txt#prop7.2-proof@L4536-L4544 | the glued coupling
 EDGE: def:KMTMoment | source/paper.txt#prop7.2-proof@L4538-L4543 | the moment bound (7.9)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1160,9 +1170,9 @@ DEPS: def:sdpE
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:sdpE | source/paper.txt#prop7.2-proof@L4590-L4593 | SDP as infimum of directed path lengths
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1188,9 +1198,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.7 | source/paper.txt#prop7.2-proof1@L4601-L4607 | edge of MS~ means (7.14) for L or R
 EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof1@L4613-L4623 | conditions (1) and (2) of E^n (triangle inequality)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1216,9 +1226,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.2#1-band | source/paper.txt#prop7.2-proof1@L4625-L4626 | (7.16) and (7.17)
 EDGE: def:Cond3 | source/paper.txt#prop7.2-proof1@L4625-L4626 | condition (3), (7.13)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1239,14 +1249,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:7.6, prop:7.2#1-VL-cardinality
+DEPS: eq:7.6, prop:7.2#1-band
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.6 | source/paper.txt#prop7.2-proof1@L4635-L4635 | edge criterion of the discrete mated map (7.6)
-EDGE: prop:7.2#1-VL-cardinality | source/paper.txt#prop7.2-proof1@L4626-L4632 | definition and ordering of VL (7.15)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.2#1-band | source/paper.txt#prop7.2-proof1@L4626-L4632 | definition (7.15) and ordering of VL, i1,i2 in VL, VL subset [i1,i2]
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1275,9 +1285,9 @@ EDGE: prop:7.2#1-VL-cardinality | source/paper.txt#prop7.2-proof1@L4625-L4626 | 
 EDGE: prop:7.2#1-consecutive | source/paper.txt#prop7.2-proof1@L4626-L4638 | adjacency of consecutive points of VL
 EDGE: prop:7.2#path-substitution | source/paper.txt#prop7.2-proof1@L4590-L4593 | edgewise to SDP inequality
 EDGE: def:infinite-meandric-system | source/paper.txt#prop7.2-proof1@L4584-L4588 | the maps MS~_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1298,19 +1308,24 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:7.2#step1-ms-to-dm, eq:7.7, eq:7.6
+DEPS: prop:7.2#step1-ms-to-dm, prop:7.2#1-band, prop:7.2#1-consecutive, prop:7.2#path-substitution, def:GoodEvent, def:infinite-meandric-system, eq:7.7, eq:7.6
 ROUTES: -
 ROUTE_FOR: -
-EDGE: prop:7.2#step1-ms-to-dm | source/paper.txt#prop7.2-proof2@L4642-L4645 | verbatim argument of step (1) after swapping sqrt2 Z <-> Z~ and (t*,E*) <-> (MS~,E~MS)
+EDGE: prop:7.2#step1-ms-to-dm | source/paper.txt#prop7.2-proof2@L4642-L4645 | 'verbatim argument in (1)' after swapping sqrt2 Z <-> Z~ and (t*,E*) <-> (MS~,E~MS)
 EDGE: eq:7.7 | source/paper.txt#prop7.2-proof2@L4644-L4647 | edge criterion of MS~ used in place of (7.6)
-EDGE: eq:7.6 | source/paper.txt#prop7.2-proof2@L4644-L4645 | hypothesis edge i1*->i2* now expressed by (7.6) on sqrt2 Z
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:7.6 | source/paper.txt#prop7.2-proof2@L4644-L4645 | hypothesis edge i1*->i2* expressed by (7.6)
+EDGE: prop:7.2#1-band | source/paper.txt#prop7.2-proof2@L4642-L4645 | the band estimates (7.16)-(7.17) and i1,i2 in VL, now with VL defined from L~ and the edge hypothesis given by (7.6) for sqrt2 L
+EDGE: prop:7.2#1-consecutive | source/paper.txt#prop7.2-proof2@L4642-L4645 | lattice remark (L~ has +-1 steps) giving the equality needed for (7.7) between consecutive points of VL
+EDGE: prop:7.2#path-substitution | source/paper.txt#prop7.2-proof2@L4642-L4649 | edgewise paths to the SDP inequality; both maps contain the edge i->i+1
+EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof2@L4642-L4645 | conditions (1)-(3) of E^n, in particular the cardinality bound by condition (3)
+EDGE: def:infinite-meandric-system | source/paper.txt#prop7.2-proof2@L4642-L4645 | the maps MS~_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: 'Verbatim' symmetric argument; S5 B.6 'Steps (2)-(4) symmetric'. Both directions use the mixed lattice remark of prop:7.2#1-consecutive (lattice sqrt2 Z for the walk scaled by sqrt2; lattice Z for Z~): the equality needed to apply (7.7) is the same remark.
+NOTE: SOURCE_GAP: 'verbatim' transfer of step (1) with the roles of the two coupled walks exchanged (Z~ now supplies VL and the lattice, sqrt2 Z supplies the hypothesis edge): the source gives no argument; S5 B.6 'Steps (2)-(4) symmetric' checks it. Both directions use the lattice remark of prop:7.2#1-consecutive (lattice Z for Z~, sqrt2 Z for the walk scaled by sqrt2).
 
 NODE: prop:7.2#step3-g-to-dm
 KIND: step
@@ -1327,19 +1342,25 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:matedCond, def:MatedCRTVertex, prop:7.2#step1-ms-to-dm
+DEPS: def:matedCond, def:MatedCRTVertex, prop:7.2#step1-ms-to-dm, prop:7.2#1-band, prop:7.2#1-VL-cardinality, prop:7.2#1-consecutive, prop:7.2#path-substitution, def:GoodEvent, eq:7.6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:matedCond | source/paper.txt#prop7.2-proof3@L4656-L4659 | edge condition (1.11) of the mated-CRT map yields (7.19)
 EDGE: def:MatedCRTVertex | source/paper.txt#prop7.2-proof3@L4651-L4653 | vertex set of G_{0,n}
-EDGE: prop:7.2#step1-ms-to-dm | source/paper.txt#prop7.2-proof3@L4663-L4664 | remaining proof of (1) after (7.14)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.2#step1-ms-to-dm | source/paper.txt#prop7.2-proof3@L4663-L4664 | 'the remaining proof of (1) after (7.14)'
+EDGE: prop:7.2#1-band | source/paper.txt#prop7.2-proof3@L4663-L4664 | (7.15)-(7.17) with (7.19) replacing (7.14)
+EDGE: prop:7.2#1-VL-cardinality | source/paper.txt#prop7.2-proof3@L4663-L4664 | cardinality of VL by condition (3)
+EDGE: prop:7.2#1-consecutive | source/paper.txt#prop7.2-proof3@L4663-L4664 | consecutive points of VL are joined in t* (lattice remark)
+EDGE: prop:7.2#path-substitution | source/paper.txt#prop7.2-proof3@L4651-L4653 | edgewise to SDP; the case i1=i2-1 is trivial because (7.19) always holds
+EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof3@L4663-L4664 | conditions (1)-(3) of E^n
+EDGE: eq:7.6 | source/paper.txt#prop7.2-proof3@L4663-L4664 | the edge k1*->k2* of t*_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: The 'verbatim' claim: (7.19) replaces (7.14); (7.16) must be re-derived from (7.19) and E^n(1),(2) (for the VL of (7.15)); consecutive-adjacency in t* by (7.6) uses the same lattice remark. Not spelled out in the source (mild gap, S5 B.6 checks consistent).
+NOTE: SOURCE_GAP: (7.16) (inf_{[i1,i2]}(B-B(i1))>=-3C0 log n and B(i2)-B(i1)<=3C0 log n) and 'i1,i2 in VL' must be re-derived from (7.19) instead of (7.14); the source only says the proof 'works verbatim'. (S5 B.6 checks consistency.)
 
 NODE: prop:7.2#step4-dm-to-g
 KIND: step
@@ -1356,16 +1377,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:7.6, def:matedCond, def:GoodEvent, prop:7.2#1-band
+DEPS: eq:7.6, def:matedCond, def:GoodEvent, prop:7.2#1-band, prop:7.2#path-substitution
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.6 | source/paper.txt#prop7.2-proof4@L4675-L4678 | edge hypothesis translates to (7.20)
 EDGE: def:matedCond | source/paper.txt#prop7.2-proof4@L4689-L4691 | consecutive points of VL are adjacent in G_{0,n} by (1.11)
 EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof4@L4686-L4688 | conditions (1),(2),(3) of E^n
 EDGE: prop:7.2#1-band | source/paper.txt#prop7.2-proof4@L4686-L4687 | (7.16) obtained as in step (1)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.2#path-substitution | source/paper.txt#prop7.2-proof4@L4666-L4671 | edgewise to SDP; the case i1=i2-1 is trivial because E^G_{0,n} contains i->i+1
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1378,7 +1400,7 @@ STATEMENT_SOURCE: source/paper.txt#prop7.2-proof@L4545-L4549
 PROOF_SOURCE: source/paper.txt#prop7.2-proof@L4581-L4582
 CONTRACT_ID: G.prop-7.2-deterministic-comparison
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 7 setting, supplied by def:fui-mullin-triangulation and def:fui-mullin-map); E^n(C0) holds; C0=C0(p) from Lemma 7.3
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 via the Mullin bijection (Section 7 setting, supplied by def:fui-mullin-triangulation and def:fui-mullin-map); E^n(C0) holds for a constant C0>=1 (and n>=2)
 SOURCE_QUANTIFIERS: 1<=i<j<=n
 SOURCE_CONCLUSION: on E^n(C0), for all 1<=i<j<=n: C0^{-3}(log n)^{-3} SDP_{t*_{0,n}}(i*,j*)<=SDP_{MS~_{0,n}}(i,j)<=C0^3(log n)^3 SDP_{t*_{0,n}}(i*,j*) and C0^{-3}(log n)^{-3}SDP_{t*_{0,n}}(i*,j*)<=SDP_{G_{0,n}}(i,j)<=C0^3(log n)^3 SDP_{t*_{0,n}}(i*,j*)
 CONSTANT_SCOPE: c_8=C0^3 depends only on p (and the laws); precedes n
@@ -1393,13 +1415,13 @@ EDGE: prop:7.2#step1-ms-to-dm | source/paper.txt#prop7.2-proof@L4584-L4638 | (1)
 EDGE: prop:7.2#step2-dm-to-ms | source/paper.txt#prop7.2-proof@L4642-L4649 | (2)
 EDGE: prop:7.2#step3-g-to-dm | source/paper.txt#prop7.2-proof@L4651-L4664 | (3)
 EDGE: prop:7.2#step4-dm-to-g | source/paper.txt#prop7.2-proof@L4666-L4691 | (4)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Witness choice c_8:=C0^3 (parameter before n, C0=C0(p) from Lemma 7.3). Needs n>=2 so that log n>0.
+NOTE: Witness choice c_8:=C0^3 (parameter before n). The comparison is deterministic on E^n(C0) for every C0>=1 (S5 B.6); the choice C0=C0(p) is made at prop:7.2#apply-lemma-7.3.
 
 NODE: prop:7.2
 KIND: theorem
@@ -1416,19 +1438,21 @@ FROZEN_FILE: DirectedUST/Frozen/Anchors/Prop_7_2.lean
 FROZEN_DECL: DirectedUST.prop_7_2
 FROZEN_ANCHOR_ID: thm.prop_7_2.v1
 FROZEN_ABI_SHA256: 732b3b33f18057b3a739e62e9073356db808ed95a8079c2e65e90c963812b0af
-DEPS: prop:7.2#coupling-existence, lem:7.3, prop:7.2#deterministic-comparison, eq:7.6, def:infinite-meandric-system, def:IsCouplingSeq, eq:7.6#window-determined
+DEPS: prop:7.2#coupling-existence, prop:7.2#apply-lemma-7.3, prop:7.2#deterministic-comparison, eq:7.6, def:infinite-meandric-system, def:matedCond, def:MatedCRTVertex, def:IsCouplingSeq, eq:7.6#window-determined
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:7.2#coupling-existence | source/paper.txt#prop7.2-proof@L4528-L4544 | the coupling sequence
-EDGE: lem:7.3 | source/paper.txt#prop7.2-proof@L4579-L4582 | P_n[E^n]=1-O_n(n^{-p}) for C0=C0(p) large; applies to the KMT coupling
 EDGE: prop:7.2#deterministic-comparison | source/paper.txt#prop7.2-proof@L4581-L4582 | (7.8) on E^n with c_8=C0^3
 EDGE: eq:7.6 | source/paper.txt#prop7.2@L4506-L4519 | the directed induced discrete mated map t*_{0,n}
 EDGE: def:infinite-meandric-system | source/paper.txt#prop7.2@L4506-L4519 | the directed induced open meandric system MS~_{0,n}
 EDGE: def:IsCouplingSeq | source/paper.txt#prop7.2@L4506-L4508 | coupling structure
 EDGE: eq:7.6#window-determined | source/paper.txt#prop7.2@L4506-L4509 | t*_{0,n} is a function of Z on [0,n], so it can be coupled with Z~ on [0,n] and B on [0,n]
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:7.2#apply-lemma-7.3 | source/paper.txt#prop7.2-proof@L4579-L4582 | P_n[E^n(C0)]=1-O_n(n^{-p}) for C0=C0(p)
+EDGE: def:matedCond | source/paper.txt#prop7.2@L4506-L4519 | the directed induced mated-CRT map G_{0,n} (edge condition (1.11))
+EDGE: def:MatedCRTVertex | source/paper.txt#prop7.2@L4506-L4519 | vertex set of G_{0,n}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1452,9 +1476,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1479,9 +1503,9 @@ DEPS: def:KMTMoment
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:KMTMoment | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L850-L854 | exponential moment hypothesis (7.9), Markov/Chebyshev applied to exp(b_0 max)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1502,13 +1526,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: ext:gaussian-tail
+DEPS: ext:gaussian-tail, def:IsCouplingSeq
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:gaussian-tail | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L909-L910 | Gaussian tail bound and reflection principle for the oscillation over a unit interval
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:IsCouplingSeq | source/paper.txt#eq7.11@L4557-L4558 | B/[0,n] is a planar Brownian motion with independent Brownian coordinates (hL, hR, hLR), so each coordinate is a standard linear Brownian motion on [0,n]
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1532,9 +1557,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1559,9 +1584,9 @@ DEPS: ext:brownian-strong-markov
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:brownian-strong-markov | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L899-L901 | strong Markov at the stopping time tau_{k-1} (B(tau_{k-1})<=cr) and scaling by r
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1587,9 +1612,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:7.3#bad-cell-trial | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L902-L903 | conditional success probability >=p at each k, iterated
 EDGE: lem:7.3#bad-cell-counting | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L897-L901 | bad cells <= 3K r^2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1615,9 +1640,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:7.3#bad-cell-tail | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L905-L906 | conclusion of the proof
 EDGE: lem:7.3#bad-cell-counting | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L893-L901 | decomposition into trials
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1632,7 +1657,7 @@ CONTRACT_ID: G.lem-7.3-cond3-reduction
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: B coordinate (L or R) a standard linear Brownian motion on [0,n]; 0<=i1<i2<=n
 SOURCE_QUANTIFIERS: pairs (i1,i2); r=6C0 log n>=1 (n>=2, C0>=1)
-SOURCE_CONCLUSION: the process B'(t)=B(i1+t)-B(i1) is a standard Brownian motion; the event {inf_{t in [i1,i2]}(B(t)-B(i1))>=-6C0 log n} is contained (up to a null set) in {T_r>=i2-i1} with r=6C0 log n; the cells j in [i1,i2] with j>=1 (j-1>=i1 or j=i1) with inf_{[j-1,j]}(B-B(i1))<=7C0 log n are counted by lem:7.3#bm-bad-cell with c=7/6 (the cell j=i1 has to be added separately); hence condition (3) fails for (i1,i2) only if #cells>s r^2 for a suitable s
+SOURCE_CONCLUSION: for the pair (i1,i2) put B'(t)=B(i1+t)-B(i1), a standard Brownian motion independent of the past (extended beyond time n-i1 by an independent Brownian motion; only B' on [0,i2-i1] matters); the event {inf_{t in [i1,i2]}(B(t)-B(i1))>=-6C0 log n} is contained (up to a null set) in {T_r>=i2-i1} with r=6C0 log n; the cells j with i1<j<=i2 and inf_{[j-1,j]}(B-B(i1))<=7C0 log n are the cells j'=j-i1 in (0,T_r] counted by lem:7.3#bm-bad-cell with c=7/6, and the cell j=i1 (counted by def:Cond3 when i1>=1, absent when i1=0 by AUTO-10) is added separately; hence condition (3) fails for (i1,i2) only if the number of cells j' in (0,T_r] exceeds s r^2 with s=(C0^3(log n)^3-1)/r^2=C0 log n/36-1/r^2, which makes the total count including the cell j=i1 at most C0^3(log n)^3, the literal bound of def:Cond3
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1643,13 +1668,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:brownian-strong-markov | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L909-L917 | B(i1+.)-B(i1) is a Brownian motion independent of the past (deterministic time i1, a special case)
 EDGE: def:Cond3 | source/paper.txt#eq7.12@L4561-L4573 | the event to be controlled, with AUTO-10 cell reading
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S5-T3(i): off-by-one: the set in (7.13) contains the cell j=i1 (always satisfied) which GHS20 Lemma 2.3 does not count (it counts j in (0,T_r]); with s=C0 log n/36 the lemma bounds the other cells by s r^2=C0^3(log n)^3, so the exact bound C0^3(log n)^3 of (7.13) needs s slightly smaller (s=C0 log n/36-1/r^2) or the bound C0^3(log n)^3+1; the statement is unaffected (any polylog count suffices, enlarge C0). Also {inf_{[i1,i2]}(B-B(i1))>=-r} versus {T_r>=i2-i1} differ on a null set (a path touching -r immediately goes below), S5 B.7. AUTO-10: cells j<1 are not counted (cells [j-1,j] inside [0,n]); r=6C0 log n>=1 needs n>=2, C0>=1.
+NOTE: SOURCE_GAP: S5-T3(i): off-by-one SETTLED (reviewer ruling 8): the repair is the parameter s above (no change of statement, no new constant; s>0 for C0>=2, n>=2). GHS20's own count (iii) has the same defect (j=i1 counted, Lemma 2.3 covers j>i1). Also {inf_{[i1,i2]}(B-B(i1))>=-r} versus {T_r>=i2-i1} differ on a null set (S5 B.7); r=6C0 log n>=1 needs n>=2, C0>=1. AUTO-10: cells j<1 are not counted.
 
 NODE: lem:7.3#cond3-count
 KIND: step
@@ -1659,8 +1684,8 @@ PROOF_SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#
 CONTRACT_ID: G.lem-7.3-cond3-count
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: p>0; n>=2
-SOURCE_QUANTIFIERS: C0 large; r=6C0 log n, c=7/6, s=C0 log n/36
-SOURCE_CONCLUSION: applying lem:7.3#bm-bad-cell with r=6C0 log n, c=7/6, s=C0 log n/36 (for each pair (i1,i2), each coordinate), P[Cond3 fails for (i1,i2)]<=a_0 n^{-a_1 C0/36}; a union bound over at most n^2 pairs and two coordinates gives P[Cond3(L) or Cond3(R) fails]=O_n(n^{-p}) once C0 is large
+SOURCE_QUANTIFIERS: C0>=2 large; r=6C0 log n, c=7/6, s=C0 log n/36-1/r^2
+SOURCE_CONCLUSION: applying lem:7.3#bm-bad-cell with r=6C0 log n, c=7/6, s=C0 log n/36-1/r^2 (for each pair (i1,i2), each coordinate) and adding the cell j=i1 by lem:7.3#cond3-reduction, P[Cond3 fails for (i1,i2)]<=a_0 e^{a_1} n^{-a_1 C0/36}; a union bound over at most n^2 pairs and two coordinates gives P[Cond3(L) or Cond3(R) fails]=O_n(n^{-p}) once C0 is large
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1671,13 +1696,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:7.3#bm-bad-cell | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L914-L916 | per-pair failure probability
 EDGE: lem:7.3#cond3-reduction | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L909-L916 | reduction of the hypothesis to T_r and of the cell count
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: GHS20 item (iii); witness/parameter choice: r, c, s and 'C1 sufficiently large'. Constants a_0,a_1 depend only on c=7/6 (universal), so C0 depends only on p. S5-P5-style uniformity is not an issue here (the pair bound is uniform in (i1,i2)). For every c>=c0 (frozen statement): failure probability is monotone-decreasing in the constant.
+NOTE: GHS20 item (iii); witness/parameter choice: r, c, s and 'C1 sufficiently large'. The correction -1/r^2 in s (reviewer ruling 8) is what makes the count at most C0^3(log n)^3 for the frozen Cond3 (j=i1 counted when i1>=1). Constants a_0,a_1 depend only on c=7/6 (universal), so C0 depends only on p. The pair bound is uniform in (i1,i2). For every c>=c0 (frozen statement) the same bound holds with c in place of C0.
 
 NODE: lem:7.3#union-assembly
 KIND: step
@@ -1701,9 +1726,9 @@ EDGE: lem:7.3#cond1-kmt | source/secondary/ghs20-arxiv-1711.00723/planar-map-dis
 EDGE: lem:7.3#cond2-oscillation | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L909-L911 | failure of (2)
 EDGE: lem:7.3#cond3-count | source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L911-L916 | failure of (3)
 EDGE: lem:7.3#ghs20-reading | source/paper.txt#lem7.3-reading@L4574-L4578 | identification of the event with GHS20's E^n up to the stated changes
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1717,9 +1742,9 @@ PROOF_SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#
 CONTRACT_ID: paper.lemma_7_3
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: coupling sequence with (7.9) (KMTMoment b_0,b_1) and IsCouplingSeq
-SOURCE_QUANTIFIERS: for each p>0, if the constant C0 is chosen sufficiently large depending only on p, b_0, b_1; all n
+SOURCE_QUANTIFIERS: b_0>0, b_1 and p>0; there exists C0=c_0(p,b_0,b_1)>0 chosen before the coupling and n; then for every coupling sequence with IsCouplingSeq and KMTMoment (b_0,b_1) and every C0'>=C0; as n->infty
 SOURCE_CONCLUSION: P_n[E^n(C0)]=1-O_n(n^{-p})
-CONSTANT_SCOPE: C0 depends only on p, b_0, b_1
+CONSTANT_SCOPE: C0 depends only on p, b_0, b_1 (not on n and not on the coupling beyond (b_0,b_1))
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Lemma_7_3.lean
 FROZEN_DECL: DirectedUST.lemma_7_3
 FROZEN_ANCHOR_ID: thm.lemma_7_3.v1
@@ -1731,9 +1756,9 @@ EDGE: lem:7.3#union-assembly | source/secondary/ghs20-arxiv-1711.00723/planar-ma
 EDGE: def:GoodEvent | source/paper.txt#lem7.3@L4545-L4573 | the event E^n(C0)
 EDGE: def:KMTMoment | source/paper.txt#prop7.2-proof@L4537-L4543 | hypothesis (7.9) of the coupling
 EDGE: def:IsCouplingSeq | source/paper.txt#prop7.2-proof@L4545-L4546 | coupling structure of Z on [0,n], Z~ on [0,n], B on [0,n]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1760,9 +1785,9 @@ ROUTE_FOR: -
 EDGE: def:matedCond | source/paper.txt#sec7.3-1@L4723-L4725 | edge condition (1.11) compares infima of L (resp. R) over cells and intervals inside [i,j]
 EDGE: def:MatedCRTVertex | source/paper.txt#sec7.3-1@L4723-L4724 | vertex set {i+1..j}
 EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#sec7.3-1@L4725-L4726 | stationarity and independence of increments
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1770,28 +1795,29 @@ NOTE: Carrier change: infinite map G_{0,infty} -> window map determined by incre
 
 NODE: thm:1.12#marginal-transfer
 KIND: step
-TITLE: Probabilities of events about Z or B alone are the same under the coupling of Prop 7.2
+TITLE: Probabilities of events about Z, Z~ or B alone are the same under the coupling of Prop 7.2
 STATEMENT_SOURCE: source/paper.txt#sec7.3-1@L4710-L4714
 PROOF_SOURCE: source/paper.txt#sec7.3-1@L4710-L4714
 CONTRACT_ID: G.thm-1.12-marginal-transfer
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: n-th coupling from Prop 7.2 (def:IsCouplingSeq): Z|[0,n] has the law of the walk, B|[0,n] the law of planar Brownian motion
+SOURCE_HYPOTHESES: n-th coupling from Prop 7.2 (def:IsCouplingSeq): Z|[0,n] has the law of the walk, Z~|[0,n] the law of a pair of independent simple random walks, B|[0,n] the law of planar Brownian motion (independent Brownian coordinates)
 SOURCE_QUANTIFIERS: n in Z+
-SOURCE_CONCLUSION: events of Prop 7.1 (functions of Z|[0,n]) have the same probability under the n-th coupling as under the law of the walk; events about G_{0,n} (functions of B|[0,n]) have the probability computed under the Brownian law; hence statements about the pair (Z,B) obtained from Props 7.1 and 7.2 under the coupling are statements about the marginal laws
+SOURCE_CONCLUSION: events of Prop 7.1 and of t*_{0,n} (functions of Z|[0,n]) and events about MS~_{0,n} (functions of Z~|[0,n]) have the same probability under the n-th coupling as under the law of the walk, resp. of the pair of independent walks; events about G_{0,n} (functions of B|[0,n]) have the probability computed under the law of the restriction to [0,n] of the two-sided planar Brownian motion of def:IsTwoSidedPlanarBM; hence statements about the pairs (Z,B) and (Z,Z~) obtained from Props 7.1 and 7.2 under the coupling are statements about the marginal laws
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:IsCouplingSeq, def:uniformWalk, def:walkLaw
+DEPS: def:IsCouplingSeq, def:uniformWalk, def:walkLaw, def:IsTwoSidedPlanarBM
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:IsCouplingSeq | source/paper.txt#sec7.3-1@L4710-L4714 | HasLaw of Z and Brownian marginals
+EDGE: def:IsCouplingSeq | source/paper.txt#sec7.3-1@L4710-L4714 | HasLaw of Z, Z~ and Brownian marginals
 EDGE: def:uniformWalk | source/paper.txt#sec7.3-1@L4710-L4713 | law of Z on [0,n]
 EDGE: def:walkLaw | source/paper.txt#sec7.3-1@L4710-L4713 | law of the one-sided walk whose prefix is Z on [0,n]
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#sec7.3-1@L4710-L4714 | the Brownian marginal B/[0,n] is the restriction of the two-sided planar Brownian motion of Thm 1.12
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1816,9 +1842,9 @@ DEPS: thm:6.1
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.1 | source/paper.txt#eq7.22@L4705-L4706 | applied with C=(log n)^{5/3}: bound c_3 exp(-c_4 (log n)^{5/4})=O_n(n^{-p}) for every p
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1845,9 +1871,9 @@ ROUTE_FOR: -
 EDGE: prop:7.1 | source/paper.txt#eq7.23@L4710-L4711 | second inequality of (7.1): SDP_{t*_{0,n}}(1*,n*)<=c_7 log n (SDP_{m_{0,n}}(u_0,u_n)+1)
 EDGE: prop:7.2 | source/paper.txt#eq7.23@L4710-L4711 | SDP_{G_{0,n}}(1,n)<=c_8(log n)^3 SDP_{t*_{0,n}}(1*,n*)
 EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.23@L4711-L4714 | events of Prop 7.1 and Prop 7.2 live on the same coupling space
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1874,9 +1900,9 @@ ROUTE_FOR: -
 EDGE: eq:7.22 | source/paper.txt#eq7.24@L4719-L4719 | SDP_{m_{0,n}}(u_0,u_n)<n^{1/3}(log n)^{11/3} off an O_n(n^{-p}) event
 EDGE: eq:7.23 | source/paper.txt#eq7.24@L4719-L4719 | SDP_G(1,n)<=C(log n)^4(SDP_m+1)
 EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.24@L4719-L4721 | the event concerns G_{0,n} only, a function of B on [0,n]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1901,9 +1927,9 @@ DEPS: eq:7.24
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.24 | source/paper.txt#eq7.25@L4723-L4729 | per-block bound (constant K_p uniform in m, from the n-uniform form of (7.24))
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1930,9 +1956,9 @@ ROUTE_FOR: -
 EDGE: eq:7.24 | source/paper.txt#eq7.25@L4726-L4727 | per-block bound
 EDGE: thm:1.12#window-law | source/paper.txt#eq7.25@L4723-L4726 | G_{i,j} has the law of G_{0,j-i}: stationarity
 EDGE: eq:7.25#uniform-in-block-length | source/paper.txt#eq7.25@L4726-L4728 | union bound with uniformity in the block length
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1958,9 +1984,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:matedCond | source/paper.txt#eq7.26@L4731-L4736 | orientation i->j with i<j; edges between points of [i+1,j] are the same in G_{i,j} and G_{0,n}
 EDGE: def:MatedCRTVertex | source/paper.txt#eq7.26@L4731-L4736 | vertex sets {i+1..j} subset {1..n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1986,9 +2012,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.25 | source/paper.txt#sec7.3-1@L4740-L4740 | upper bound for the blocks
 EDGE: eq:7.26 | source/paper.txt#sec7.3-1@L4738-L4740 | identifies SDP_{G_{i,j}}(i+1,j) with SDP_{G_{0,n}}(i+1,j)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2009,13 +2035,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:time-pair
+DEPS: def:time-pair, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:time-pair | source/paper.txt#eq7.27@L4746-L4747 | time pair (0,1)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair | source/paper.txt#eq7.27@L4746-L4747 | time pair (0,1): u_0->u_1 is the red dart (steps E, W) or u_0=u_1 (steps N, S)
+EDGE: def:time-pair#window-rule | source/paper.txt#eq7.27@L4746-L4747 | AUTO-4: the dart with time pair (0,1) lies in E_{0,n} (0<=0<1<=n)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2041,9 +2068,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:6.4 | source/paper.txt#eq7.27@L4742-L4744 | conclusion (2) of Theorem 6.4: exists u_i with SDP(u_0,u_i)>=A^{-1}n^{1/3}
 EDGE: eq:7.27#shift-u0-u1 | source/paper.txt#eq7.27@L4746-L4747 | -1 shift from u_0 to u_1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2070,9 +2097,9 @@ ROUTE_FOR: -
 EDGE: prop:7.1 | source/paper.txt#eq7.28@L4749-L4750 | first inequality of (7.1) (holds a.s.)
 EDGE: prop:7.2 | source/paper.txt#eq7.28@L4749-L4750 | c_8^{-1}(log n)^{-3}SDP_{t*_{0,n}}(i*,j*)<=SDP_{G_{0,n}}(i,j)
 EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.28@L4750-L4752 | same coupling space for both events
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2099,9 +2126,9 @@ ROUTE_FOR: -
 EDGE: eq:7.27 | source/paper.txt#eq7.29@L4756-L4756 | lower bound for the Mullin map with probability 1-delta
 EDGE: eq:7.28 | source/paper.txt#eq7.29@L4756-L4756 | transfer to G_{0,n} with factor C^{-1}(log n)^{-4}
 EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.29@L4756-L4758 | transfer from the coupling space to the law of G_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2126,9 +2153,9 @@ DEPS: eq:7.29
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.29 | source/paper.txt#eq7.30@L4765-L4767 | applied along the subsequence K_n->infty
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2155,9 +2182,9 @@ ROUTE_FOR: -
 EDGE: eq:7.30 | source/paper.txt#eq7.31@L4774-L4776 | each block fails with probability <=1/2 for n large
 EDGE: thm:1.12#window-law | source/paper.txt#eq7.31@L4771-L4774 | G_{(a-1)K_n,aK_n} determined by the increments of B in its block: same law as G_{0,K_n}, independent over disjoint blocks
 EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#eq7.31@L4773-L4775 | independence and stationarity of increments of B
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2183,13 +2210,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.31 | source/paper.txt#sec7.3-2@L4782-L4782 | each block has a large distance except with probability O_n(n^{-p})
 EDGE: eq:7.26 | source/paper.txt#sec7.3-2@L4782-L4782 | SDP_{G_{block}}(i,j)=SDP_{G_{0,n}}(i,j) for i,j in the block (monotone paths)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Uses the general-endpoints form of (7.26) (see eq:7.26 NOTE); the printed (7.26) is for endpoints i+1,j. The max over (a-1)K_n+1<=i<=j<=aK_n of SDP_{G_{0,n}}(i,j) is a lower bound for the global max.
+NOTE: SOURCE_GAP: the paragraph (7.31)+(7.26) uses SDP_{G_{block}}(i,j)=SDP_{G_{0,n}}(i,j) for all i<=j in the block (general endpoints), while the printed (7.26) is for the endpoints i+1,j only; same argument (monotone paths, edges inside [i+1,j] coincide), not written in the source. The max over (a-1)K_n+1<=i<=j<=aK_n of SDP_{G_{0,n}}(i,j) is a lower bound for the global max.
 
 NODE: thm:1.12#proof
 KIND: step
@@ -2206,15 +2233,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.12#upper-bound, thm:1.12#lower-bound, def:fui-mullin-triangulation
+DEPS: thm:1.12#upper-bound, thm:1.12#lower-bound
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.12#upper-bound | source/paper.txt#sec7.3@L4740-L4740 | upper bound in (1.12)
 EDGE: thm:1.12#lower-bound | source/paper.txt#sec7.3@L4782-L4782 | lower bound in (1.12)
-EDGE: def:fui-mullin-triangulation | source/paper.txt#sec7.3@L4697-L4699 | n-th active edge lambda_n, red vertices u_0..u_n of t_{0,n} and m_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2240,9 +2266,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:7.7 | source/paper.txt#sec7.3-3@L4784-L4789 | edge criterion reads Z~ only on [a-1,b]
 EDGE: def:infinite-meandric-system | source/paper.txt#sec7.3-3@L4784-L4789 | induced open meandric system and its orientation
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2263,18 +2289,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.12#upper-bound, thm:6.1, prop:7.1, prop:7.2, thm:1.10#ims-window-law, eq:7.25#uniform-in-block-length
+DEPS: thm:1.12#upper-bound, thm:6.1, prop:7.1, prop:7.2, thm:1.10#ims-window-law, eq:7.25#uniform-in-block-length, thm:1.12#marginal-transfer
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:1.12#upper-bound | source/paper.txt#eq7.32@L4784-L4791 | 'the verbatim proof in (1)' with n->2n, B->Z~, G->MS~
+EDGE: thm:1.12#upper-bound | source/paper.txt#eq7.32@L4784-L4791 | 'the verbatim proof in (1)' with n->2n, B->Z~, G->MS~ (template: (7.22)-(7.26) are redone for MS~ and are not logical prerequisites)
 EDGE: thm:6.1 | source/paper.txt#eq7.32@L4784-L4791 | (7.22) at size 2n (threshold (2n)^{1/3}(log 2n)^{11/3}, absorbed by the slack in (log n)^8)
 EDGE: prop:7.1 | source/paper.txt#eq7.32@L4784-L4791 | (7.23) at size 2n
 EDGE: prop:7.2 | source/paper.txt#eq7.32@L4784-L4791 | MS~-inequality of (7.8): SDP_{MS~_{0,2n}}(1,2n)<=c_8(log n)^3 SDP_{t*_{0,2n}}(1*,(2n)*)
 EDGE: thm:1.10#ims-window-law | source/paper.txt#eq7.32@L4784-L4791 | stationarity of Z~ and monotone paths, as eq:7.25 and eq:7.26
 EDGE: eq:7.25#uniform-in-block-length | source/paper.txt#eq7.32@L4784-L4791 | the same uniformity step in the union over blocks
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.32@L4784-L4791 | events about Z/[0,2n] (Prop 7.1, Thm 6.1) and Z~/[0,2n] (MS~) live on the same coupling space
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2295,17 +2322,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.12#lower-bound, thm:6.4, prop:7.1, prop:7.2, thm:1.10#ims-window-law
+DEPS: thm:1.12#lower-bound, thm:6.4, eq:7.27#shift-u0-u1, prop:7.1, prop:7.2, thm:1.10#ims-window-law, thm:1.12#marginal-transfer
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:1.12#lower-bound | source/paper.txt#eq7.33@L4798-L4799 | 'the verbatim proof in (2)' with n->2n, B->Z~, G->MS~
+EDGE: thm:1.12#lower-bound | source/paper.txt#eq7.33@L4798-L4799 | 'the verbatim proof in (2)' with n->2n, B->Z~, G->MS~ (template for (7.28)-(7.31))
 EDGE: thm:6.4 | source/paper.txt#eq7.33@L4798-L4799 | (7.27) at size 2n
 EDGE: prop:7.1 | source/paper.txt#eq7.33@L4798-L4799 | first inequality of (7.1) at size 2n
 EDGE: prop:7.2 | source/paper.txt#eq7.33@L4798-L4799 | MS~ lower inequality of (7.8)
 EDGE: thm:1.10#ims-window-law | source/paper.txt#eq7.33@L4798-L4799 | independence/stationarity over blocks; monotone paths
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:7.27#shift-u0-u1 | source/paper.txt#eq7.33@L4798-L4799 | the -1 shift from u_0 to u_1 in (7.27) at size 2n
+EDGE: thm:1.12#marginal-transfer | source/paper.txt#eq7.33@L4798-L4799 | events about Z/[0,2n] and Z~/[0,2n] live on the same coupling space
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2333,9 +2362,9 @@ EDGE: claim:7.2#arc-dyck-bijection | source/paper.txt#sec7.3-3@L4805-L4813 | Dyc
 EDGE: def:infinite-meandric-system | source/paper.txt#sec7.3-3@L4807-L4809 | MS~_{0,2n} and its orientation
 EDGE: def:uniformMeandricSystem | source/paper.txt#sec7.3-3@L4811-L4813 | uniform meandric system of size n: uniform pair of arc diagrams
 EDGE: def:1.9 | source/paper.txt#sec7.3-3@L4811-L4813 | planar map and orientation of MS_n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2361,9 +2390,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:dyck-arc-bijection | source/paper.txt#sec7.3-3@L4815-L4817 | the number of Dyck paths of length 2n is binom(2n,n)/(n+1)
 EDGE: ext:stirling | source/paper.txt#sec7.3-3@L4817-L4819 | Stirling's formula (6.20): binom(2n,n)/4^n ~ 1/sqrt(pi n)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2391,9 +2420,9 @@ EDGE: eq:7.32 | source/paper.txt#sec7.3-3@L4819-L4820 | upper bound (7.32)
 EDGE: eq:7.33 | source/paper.txt#sec7.3-3@L4819-L4820 | lower bound (7.33)
 EDGE: thm:1.10#dyck-conditioning | source/paper.txt#sec7.3-3@L4805-L4813 | law of MS~_{0,2n} given D_n is MS_n
 EDGE: thm:1.10#dyck-probability | source/paper.txt#sec7.3-3@L4819-L4820 | P[D_n]>=c n^{-3}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2418,13 +2447,43 @@ DEPS: thm:1.10#conditional-transfer
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.10#conditional-transfer | source/paper.txt#sec7.3-3@L4819-L4820 | combining (7.32), (7.33) with the Dyck conditioning gives the upper and lower bound in (1.10)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Assembly node for the proof of Thm 1.10 (statement owned by slice A, thm:1.10). Frozen thm_1_10 uses uniformMeandricSystem n and MeandricPoint.
+
+NODE: prop:7.2#apply-lemma-7.3
+KIND: application
+TITLE: Application of Lemma 7.3 to the KMT coupling sequence: choice of C0=C0(p) with P_n[E^n(C0)]=1-O_n(n^{-p})
+STATEMENT_SOURCE: source/paper.txt#prop7.2-proof@L4579-L4582
+PROOF_SOURCE: source/paper.txt#prop7.2-proof@L4579-L4582
+CONTRACT_ID: G.prop-7.2-apply-lemma-7.3
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: the coupling sequence of prop:7.2#coupling-existence (IsCouplingSeq and KMTMoment with the constants b_0,b_1 of (7.9)); p>0
+SOURCE_QUANTIFIERS: for each p>0; C0=C0(p) chosen large as in Lemma 7.3 and C0>=1
+SOURCE_CONCLUSION: for each p>0, with C0=max(c_0(p,b_0,b_1),1) the event E^n(C0) of def:GoodEvent satisfies P_n[E^n(C0)]=1-O_n(n^{-p}) for the coupling sequence constructed in the proof
+CONSTANT_SCOPE: C0 depends only on p (and on b_0,b_1 fixed by the coupling); precedes n
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:7.3, prop:7.2#coupling-existence, def:GoodEvent
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:7.3 | source/paper.txt#prop7.2-proof@L4579-L4582 | Lemma 7.3 with C0 chosen large depending on p
+EDGE: prop:7.2#coupling-existence | source/paper.txt#prop7.2-proof@L4579-L4582 | discharges both conditional premises of Lemma 7.3: IsCouplingSeq and KMTMoment (b_0,b_1)
+EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof@L4545-L4549 | the event E^n(C0)
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-G/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Source: 'Choose C0=C0(p) large enough as in the statement of Lemma 7.3.' Parameter/witness choice and application of a conditional theorem: the premises of the frozen lemma_7_3 (IsCouplingSeq, KMTMoment b_0 b_1) are discharged by the coupling of prop:7.2#coupling-existence; C0=max(c_0,1) ensures C0>=1 as required by prop:7.2#deterministic-comparison. Reviewer-added node (replaces the direct lem:7.3 dependency of prop:7.2).
+
 
 ## Coverage
 
@@ -2433,783 +2492,783 @@ KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4174@L4174-L4174
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4177:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4177:GHS20@L4177-L4177
 DISPOSITION: EXCLUDED
 REASON: attribution only: 'comparison argument similar to [GHS20]'; the used results of GHS20 are separately cited (ext:ghs20-degree, lem:7.3 chain)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4177:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4177:KMT76@L4177-L4177
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4187
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4187@L4187-L4187
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proposition:7.1
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:7.1@L4190-L4190
 DISPOSITION: NODE prop:7.1
 REASON: frozen root; proof steps in prop:7.1#* nodes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:26
 KIND: display
 SOURCE: source/paper.txt#inv:figure:26@L4196-L4196
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4254:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4254:GHS20@L4254-L4254
 DISPOSITION: EXCLUDED
 REASON: attribution only: proof 'similar to [GHS20, Section 3.1.3]'; the proof steps are extracted from the paper's own text
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4260
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4260@L4260-L4260
 DISPOSITION: NODE prop:7.1#case-red, prop:7.1#case-blue, prop:7.1#case-green, prop:7.1#edge-projection, prop:7.1#first-inequality, prop:7.1#geodesic-time-pairs, prop:7.1#neighbouring-triangles, prop:7.1#result-A, prop:7.1#result-B, prop:7.1#constant-choice, prop:7.1#second-inequality
 REASON: proof of Prop 7.1 split into the first inequality (three cases + projection) and the second inequality (geodesic time pairs, Results A and B, constant choice)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.2@L4288-L4288
 DISPOSITION: NODE prop:7.1#degree-bound, prop:7.1#route-ghs20, prop:7.1#route-auto9, prop:7.1#auto9-creation-decomposition, prop:7.1#auto9-geometric, prop:7.1#auto9-union
 REASON: event E^n of (7.2); two routes for its probability
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4290:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4290:GHS20@L4290-L4290
 DISPOSITION: NODE ext:ghs20-degree, prop:7.1#route-ghs20
 REASON: the cited degree bound [GHS20, Lemma 3.4]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4296:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4296:GHS20@L4296-L4296
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4299:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4299:GHS20@L4299-L4299
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4300:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4300:GHS20@L4300-L4300
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4301:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4301:GHS20@L4301-L4301
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4302:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4302:GHS20@L4302-L4302
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4305:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4305:GHS20@L4305-L4305
 DISPOSITION: NODE prop:7.1#ghs20-transfer, ext:ghs20-degree
 REASON: footnote 7: dictionary between [GHS20, Lemma 3.4] and the one-sided setting (SOURCE_GAP S5-P4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:27
 KIND: display
 SOURCE: source/paper.txt#inv:figure:27@L4309-L4309
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.3@L4328-L4328
 DISPOSITION: NODE prop:7.1#geodesic-time-pairs
 REASON: ordering (7.3) of the time pairs of a geodesic, from Lemma 2.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4390
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4390@L4390-L4390
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4393:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4393:KMT76@L4393-L4393
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.4@L4407-L4407
 DISPOSITION: NODE eq:7.4
 REASON: red-edge criterion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.5@L4415-L4415
 DISPOSITION: NODE eq:7.5
 REASON: blue-edge criterion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.6@L4422-L4422
 DISPOSITION: NODE eq:7.6, eq:7.6#green-edge
 REASON: adjacency criterion of the discrete mated map; green case split off
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4440:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4440:KMT76@L4440-L4440
 DISPOSITION: NODE ext:kmt
 REASON: KMT strong coupling external leaf
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.7@L4467-L4467
 DISPOSITION: NODE eq:7.7
 REASON: arc criterion of the uniform infinite meandric system
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:28
 KIND: display
 SOURCE: source/paper.txt#inv:figure:28@L4475-L4475
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proposition:7.2
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:7.2@L4506-L4506
 DISPOSITION: NODE prop:7.2, def:IsCouplingSeq
 REASON: frozen root and the frozen coupling-structure definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4524:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4524:GHS20@L4524-L4524
 DISPOSITION: EXCLUDED
 REASON: attribution only: proof 'very similar to [GHS20, Theorem 2.1]'; the steps are extracted from the paper's own proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4526:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4526:GHS20@L4526-L4526
 DISPOSITION: EXCLUDED
 REASON: attribution only: 'term and notation different from [GHS20]'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4528
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4528@L4528-L4528
-DISPOSITION: NODE prop:7.2#kmt-application, prop:7.2#coupling-glue, prop:7.2#coupling-existence, prop:7.2#path-substitution, prop:7.2#deterministic-comparison, prop:7.2
-REASON: proof of Prop 7.2: coupling and setup, parameter choice C0, c_8=C0^3 and the four steps
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE prop:7.2#kmt-application, prop:7.2#coupling-glue, prop:7.2#coupling-existence, prop:7.2#apply-lemma-7.3, prop:7.2#path-substitution, prop:7.2#deterministic-comparison, prop:7.2
+REASON: proof of Prop 7.2: coupling and setup, application of Lemma 7.3 with the parameter choice C0=C0(p), c_8=C0^3, and the four steps
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4531:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4531:KMT76@L4531-L4531
 DISPOSITION: NODE ext:kmt, prop:7.2#kmt-application
 REASON: [Zai98, Theorem 1.3] applied to sqrt2 Z and Z~
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.9
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.9@L4540-L4540
 DISPOSITION: NODE def:KMTMoment
 REASON: exponential-moment property of the coupling
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.10@L4552-L4552
 DISPOSITION: NODE def:GoodEvent
 REASON: condition (1) of E^n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.11@L4557-L4557
 DISPOSITION: NODE def:GoodEvent, lem:7.3#cond2-oscillation, ext:gaussian-tail
 REASON: condition (2) of E^n and its probability bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.12
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.12@L4563-L4563
 DISPOSITION: NODE def:Cond3
 REASON: hypothesis of condition (3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.13@L4570-L4570
 DISPOSITION: NODE def:Cond3
 REASON: conclusion of condition (3), AUTO-10 cell reading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4575:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4575:GHS20@L4575-L4575
 DISPOSITION: NODE lem:7.3#ghs20-reading
 REASON: E^n is that of [GHS20] with changes of constants
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4576:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4576:GHS20@L4576-L4576
 DISPOSITION: NODE lem:7.3#ghs20-reading
 REASON: interval [-n,n] changed to [0,n]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4577:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4577:GHS20@L4577-L4577
 DISPOSITION: NODE lem:7.3#ghs20-reading, lem:7.3#union-assembly
 REASON: 'follows from the same proof' of [GHS20, Lemma 2.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:lemma:7.3
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:7.3@L4579-L4579
 DISPOSITION: NODE lem:7.3, lem:7.3#union-assembly, lem:7.3#cond1-kmt, lem:7.3#cond2-oscillation, lem:7.3#cond3-reduction, lem:7.3#cond3-count, lem:7.3#bm-bad-cell, lem:7.3#bad-cell-counting, lem:7.3#bad-cell-trial, lem:7.3#bad-cell-tail
 REASON: frozen root with the GHS20 proof extracted from planar-map-dist-final.tex (lem-sg-map-event, lem-bm-bad-cell)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:cite:L4579:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L4579:GHS20@L4579-L4579
 DISPOSITION: NODE lem:7.3
 REASON: statement of Lemma 7.3 is [GHS20, Lemma 2.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:figure:29
 KIND: display
 SOURCE: source/paper.txt#inv:figure:29@L4596-L4596
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.14
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.14@L4605-L4605
 DISPOSITION: NODE prop:7.2#1-band
 REASON: arc condition for L~
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.15
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.15@L4611-L4611
 DISPOSITION: NODE prop:7.2#1-VL-cardinality
 REASON: the set VL
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.16
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.16@L4617-L4617
 DISPOSITION: NODE prop:7.2#1-band
 REASON: band estimate on E^n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.17
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.17@L4623-L4623
 DISPOSITION: NODE prop:7.2#1-band
 REASON: inclusion of VL in the level set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.18
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.18@L4630-L4630
 DISPOSITION: NODE prop:7.2#1-consecutive
 REASON: consecutive points of VL; equality via the lattice remark (SOURCE_GAP S5-T3(iii))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.19
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.19@L4660-L4660
 DISPOSITION: NODE prop:7.2#step3-g-to-dm
 REASON: edge of G_{0,n} implies (7.19)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.20
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.20@L4677-L4677
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: edge of t*_{0,n} implies (7.20)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.21
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.21@L4683-L4683
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: the set VL of step (4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:heading:L4693
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L4693@L4693-L4693
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:proof:L4697
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L4697@L4697-L4697
 DISPOSITION: NODE thm:1.12#proof, thm:1.10#proof, thm:1.12#upper-bound, thm:1.12#lower-bound, thm:1.12#window-law, thm:1.12#marginal-transfer, thm:1.10#ims-window-law, thm:1.10#dyck-conditioning, thm:1.10#dyck-probability, thm:1.10#conditional-transfer, eq:7.27#shift-u0-u1, eq:7.25#uniform-in-block-length
 REASON: proof of Theorems 1.10 and 1.12: three parts (1),(2),(3) with assembly nodes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.22
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.22@L4708-L4708
 DISPOSITION: NODE eq:7.22
 REASON: Theorem 6.1 with C=(log n)^{5/3}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.24
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.24@L4721-L4721
 DISPOSITION: NODE eq:7.24, eq:7.23
 REASON: combination of (7.22) and (7.23) (the unnumbered display (7.23) is eq:7.23)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.25
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.25@L4728-L4728
 DISPOSITION: NODE eq:7.25, eq:7.25#uniform-in-block-length
 REASON: stationarity and union bound (SOURCE_GAP S5-P5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.26
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.26@L4738-L4738
 DISPOSITION: NODE eq:7.26
 REASON: SDP equality for the induced map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.27
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.27@L4746-L4746
 DISPOSITION: NODE eq:7.27, eq:7.27#shift-u0-u1
 REASON: Thm 6.4(2) with the -1 shift (S5-T4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.28
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.28@L4754-L4754
 DISPOSITION: NODE eq:7.28
 REASON: Props 7.1 and 7.2 lower bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.29
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.29@L4758-L4758
 DISPOSITION: NODE eq:7.29
 REASON: limit statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.30
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.30@L4768-L4768
 DISPOSITION: NODE eq:7.30
 REASON: K_n subsequence
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.31
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.31@L4778-L4778
 DISPOSITION: NODE eq:7.31
 REASON: independent blocks
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.32
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.32@L4793-L4793
 DISPOSITION: NODE eq:7.32
 REASON: IMS upper bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:eq:7.33
 KIND: display
 SOURCE: source/paper.txt#inv:eq:7.33@L4801-L4801
 DISPOSITION: NODE eq:7.33
 REASON: IMS lower bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4181:setting
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4181:setting@L4181-L4185
 DISPOSITION: EXCLUDED
 REASON: section-wide setting (all maps coupled through the same one-sided walk Z): recorded as the hypothesis package SOURCE_HYPOTHESES at each consuming node (EXTRACTION_SPEC section 4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4205:fui-discrete-mated-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L4205:fui-discrete-mated-map@L4205-L4234
 DISPOSITION: NODE def:fui-discrete-mated-map, def:MatedVertex
 REASON: unlabeled definition of the FUI discrete mated map, its orientation and the induced discrete mated maps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4247:eq-7.1
 KIND: display
 SOURCE: source/paper.txt#inv:L4247:eq-7.1@L4244-L4248
 DISPOSITION: NODE prop:7.1
 REASON: display (7.1) is the conclusion of Prop 7.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4295:footnote-7
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4295:footnote-7@L4295-L4305
 DISPOSITION: NODE prop:7.1#ghs20-transfer, prop:7.1#route-ghs20
 REASON: footnote 7: explanation of [GHS20, Lemma 3.4]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4332:result-A
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4332:result-A@L4332-L4371
 DISPOSITION: NODE prop:7.1#result-A, prop:7.1#neighbouring-triangles
 REASON: Result A and its proof (consecutive triangles are neighbouring)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4338:result-B
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4338:result-B@L4338-L4380
 DISPOSITION: NODE prop:7.1#result-B
 REASON: Result B and its proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4381:conclusion-7.1
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4381:conclusion-7.1@L4381-L4388
 DISPOSITION: NODE prop:7.1#second-inequality, prop:7.1#constant-choice
 REASON: conclusion of the second inequality, c_7=2C
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4428:window-determined
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4428:window-determined@L4428-L4431
 DISPOSITION: NODE eq:7.6#window-determined
 REASON: induced discrete mated maps are determined by Z on [i,j]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4433:dyck-standard-fact
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4433:dyck-standard-fact@L4433-L4439
 DISPOSITION: NODE claim:7.2#arc-dyck-bijection, ext:dyck-arc-bijection
 REASON: arc diagrams <-> Dyck paths (standard fact), form (7.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4445:infinite-meandric-system
 KIND: definition
 SOURCE: source/paper.txt#inv:L4445:infinite-meandric-system@L4445-L4490
 DISPOSITION: NODE def:infinite-meandric-system, eq:7.7
 REASON: unlabeled definition of the (uniform) infinite meandric system and the induced open meandric systems
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4492:three-maps
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4492:three-maps@L4492-L4504
 DISPOSITION: EXCLUDED
 REASON: summary of the three directed mated maps and announcement of Prop 7.2; no new claim (definitions are def:fui-discrete-mated-map, def:infinite-meandric-system, def:1.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4516:eq-7.8
 KIND: display
 SOURCE: source/paper.txt#inv:L4516:eq-7.8@L4511-L4519
 DISPOSITION: NODE prop:7.2
 REASON: display (7.8) is the conclusion of Prop 7.2 (CompEvent of the frozen anchor)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4545:event-E-n
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4545:event-E-n@L4545-L4549
 DISPOSITION: NODE def:GoodEvent, prop:7.2#deterministic-comparison
 REASON: construction of the event E^n(C0) and the plan (1) probability, (2) comparison on E^n with c_8=C0^3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4584:step-1
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4584:step-1@L4584-L4638
 DISPOSITION: NODE prop:7.2#step1-ms-to-dm, prop:7.2#1-band, prop:7.2#1-VL-cardinality, prop:7.2#1-consecutive
 REASON: step (1): MS~ -> t*
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4642:step-2
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4642:step-2@L4642-L4649
 DISPOSITION: NODE prop:7.2#step2-dm-to-ms
 REASON: step (2): t* -> MS~, verbatim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4651:step-3
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4651:step-3@L4651-L4664
 DISPOSITION: NODE prop:7.2#step3-g-to-dm
 REASON: step (3): G -> t*
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4666:step-4
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4666:step-4@L4666-L4691
 DISPOSITION: NODE prop:7.2#step4-dm-to-g
 REASON: step (4): t* -> G
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4717:eq-7.23
 KIND: display
 SOURCE: source/paper.txt#inv:L4717:eq-7.23@L4715-L4717
 DISPOSITION: NODE eq:7.23
 REASON: display (7.23) (unnumbered in the transcript's inventory): combination of Props 7.1 and 7.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4723:g-window-law
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4723:g-window-law@L4723-L4726
 DISPOSITION: NODE thm:1.12#window-law
 REASON: G_{i,j} determined by B(t)-B(i), i<=t<=j
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:L4805:dyck-conditioning
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L4805:dyck-conditioning@L4805-L4820
 DISPOSITION: NODE thm:1.10#dyck-conditioning, thm:1.10#dyck-probability, thm:1.10#conditional-transfer
 REASON: Dyck conditioning and the Catalan/Stirling estimate
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-sg-map-event
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event@L876-L880
 DISPOSITION: NODE lem:7.3#ghs20-reading, lem:7.3#union-assembly
 REASON: secondary source: [GHS20, Lemma 2.2] statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:proof-lem-sg-map-event
 KIND: proof-region
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-sg-map-event-proof@L909-L932
 DISPOSITION: NODE lem:7.3#cond1-kmt, lem:7.3#cond2-oscillation, lem:7.3#cond3-reduction, lem:7.3#cond3-count, lem:7.3#union-assembly
 REASON: secondary source: proof of [GHS20, Lemma 2.2]; item (iv) (multiplicity) is not used by this paper and is not a node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-bm-bad-cell
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-bm-bad-cell@L887-L907
 DISPOSITION: NODE lem:7.3#bm-bad-cell, lem:7.3#bad-cell-counting, lem:7.3#bad-cell-trial, lem:7.3#bad-cell-tail, ext:brownian-strong-markov
 REASON: secondary source: [GHS20, Lemma 2.3] with its proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 
 ITEM: inv:ghs20:lem-8-deg
 KIND: lemma
 SOURCE: source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex#lem-8-deg@L1159-L1171
 DISPOSITION: NODE ext:ghs20-degree, prop:7.1#ghs20-transfer
 REASON: secondary source: [GHS20, Lemma 3.4] taken as external leaf; in-project alternative prop:7.1#route-auto9 (AUTO-9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-G/sonnet
 ## Report
 
 **Extractor:** extractor-G/sonnet. Output file: `/home/ewain/directed-distance-ust/graph/packets/slice-G.md` (sections `## Nodes`, `## Coverage`, `## Report`).

@@ -138,3 +138,5 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   KMT K-S1, K9–K15; ~14k lines, all Sonnet). Remaining front C: the provider of `lemma_7_3` (after graph publication).
 - H0 design spike for the heavy-tailed FCLT of Thm 1.6 — DONE (`review/plans/FCLT-design.md`, AUTO-14): G1 in 14 packets
   F1–F8 (~9.9k lines); F1–F7 off-frontier (source-independent limit theory, no draft anchor needed), F8 = Thm 1.6 provider.
+- HT1 (FCLT packets F1 + F7a) — LANDED: `Infrastructure/LimitTheory/HeavyTail/{Basic,Decomposition,Slutsky}.lean` (602 lines;
+  `dist_scalingPathR_glue_le`, `measurable_scalingPathR`, `tendstoInDistribution_of_dist_le`; standard axioms).

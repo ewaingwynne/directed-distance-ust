@@ -112,6 +112,14 @@ def main() -> None:
                     continue
                 key, rid = first.split(":", 1)[0], first.split(":", 1)[1].strip()
                 name, m = find(texts, key, rid)
+                if not m:
+                    # a brand-new record is authored by the reviewer: never let it enter as REVIEWED or
+                    # under the extractor's name (that would bypass the fresh-review rule)
+                    who = f"reviewer-{reviewer_slice.group(1)}/sonnet" if reviewer_slice else "reviewer-global/sonnet"
+                    for fld, val in (("EXTRACTOR", who), ("TOPOLOGY_STATUS", "PROPOSED"),
+                                     ("COVERAGE_STATUS", "PROPOSED"), ("REVIEWER", "-")):
+                        if re.search(rf"(?m)^{fld}:", code):
+                            code = re.sub(rf"(?m)^{fld}:.*$", f"{fld}: {val}", code)
                 rec = code + "\n\n"
                 if m:
                     texts[name] = texts[name][:m.start()] + rec + texts[name][m.end():]

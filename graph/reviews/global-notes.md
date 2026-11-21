@@ -21,3 +21,9 @@
 - From review F: new SOURCE_GAP notes at `eq:6.34` (Cors 3.9/3.10 applied to m_{n,∞} need x^n_j ∈ m_{n,T}; the source
   gives x^n_j ∈ m_{0,T}) and `eq:6.30` (a maximal Hoeffding/Doob form is needed for max_{j≤n}|Z(j)| = O_P(√n)); check
   `thm:1.5` edges at every consumer of `thm:1.6`/`thm:1.7.*` that discharges the AUTO-8 premise.
+- Review G added `prop:7.2#apply-lemma-7.3` (the reviewer labelled it `EXTRACTOR: extractor-G/sonnet`, so mark_reviewed
+  marked it REVIEWED; the orchestrator reset it to PROPOSED / `reviewer-G/sonnet`; `tools/apply_review.py` now forces
+  reviewer authorship and PROPOSED on every new record). Review G settled the Lemma 7.3 off-by-one against the frozen
+  `Cond3` inside the proof (s = C₀ log n/36 − 1/r², constants unchanged): check `lem:7.3#cond3-count`/`#cond3-reduction`.
+- Coverage items authored by the orchestrator (PROPOSED, never reviewed): `inv:L1906:walk-law`, `inv:L2562:strong-markov`,
+  `inv:L2728:hewitt-savage`, `inv:L3079:backward-martingale`, `inv:L3408:slln`, `inv:L3743:hoeffding`, `inv:L3832:stirling`.
