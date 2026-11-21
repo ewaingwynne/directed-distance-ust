@@ -129,4 +129,6 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   fixes: `tools/graph_fix.py` (locator/field normalization), cycle def:fui-mullin-map ↔ def:FutureVertex resolved (R1 direction),
   two reachability edges, `graph/packets/slice-X.md` (11 coverage items). Linter passes every gate except --require-reviewed.
   Next: slice reviews A–G, global review + verifier.
-- K13 Chatterjee Thm 4.1 (bridge coupling, gluing) — running (Fable fallback if Sonnet fails).
+- K13 DONE (`KMT/{Glue,BridgeGaussian,PinnedWalk,BridgeAux,BridgeCoupling}.lean`, 2224 lines, verified; Sonnet, no Fable):
+  gluing lemma, `IsBridgeLaw`, `bridge_coupling` = Chatterjee Thm 4.1 (C = 6, K = 8c, λ₀ = min(θ₀/2, 1/(24c))).
+- Next KMT: K14 (Lemma 5.1 skeleton, `kmt_1d`, `kmt_1d_kernel`), K15 (planar, `exists_kmt_coupling`).
