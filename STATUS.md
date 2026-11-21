@@ -158,6 +158,9 @@ SEALED_THIS_TURN: 1 theorem (lemma_7_3, 2026-11-21; AU-P1 PROVED) (171 definitio
 - HT4 (FCLT packets F4 + F6b) — LANDED: `HeavyTail/{LocalEval,WindowRestrict,Cutoff,LevyFields}.lean` (802 lines; own re-proofs of
   the DLQG1 cutoff/restriction calculus per AUTO-14 (Billingsley Thm 16.2 `continuousAt_restrictWindow`, `cutoffFactor`,
   `measurable_of_measurable_finiteCutoffWindows`); `levy_of_stablePartitionChar` = 4 of the 7 fields of the frozen predicate).
+- HT5 (FCLT packets F5 + F6e + pair form) — LANDED: 9 files `HeavyTail/{DampedRestrict,HalfPathWindow,LocalZero,CutoffGlue,
+  HalfLineRealization,HalfPathFdd,HalfPathPartition,LocalContinuity,HalfLinePair}.lean` (1461 lines; `halfLine_local_fclt`,
+  `halfLine_local_pair_of_tails` (one ν on CadlagLocal for both halves, partition char. fn at all times), F6e transfer).
 - M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7.
 - P1 **lemma_7_3 SEALED** (provider `Internal/Anchors/Lemma_7_3.lean` + `Internal/Lemma73/{Extension,Cond1,Cond2,Cond3}.lean`,
   665 lines; c₀ = max(c₃, 1, 10(b₁+p)/b₀); bridge `extB`: IsBrownianRealOn n extended by an independent Wiener path). Full gate
