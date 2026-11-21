@@ -1550,566 +1550,593 @@ KIND: heading
 SOURCE: source/paper.txt#heading@L1216-L1216
 DISPOSITION: EXCLUDED
 REASON: section heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:heading:L1439
 KIND: heading
 SOURCE: source/paper.txt#heading@L1439-L1439
 DISPOSITION: EXCLUDED
 REASON: section heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:heading:L1568
 KIND: heading
 SOURCE: source/paper.txt#heading@L1568-L1568
 DISPOSITION: EXCLUDED
 REASON: section heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:heading:L1817
 KIND: heading
 SOURCE: source/paper.txt#heading@L1817-L1817
 DISPOSITION: EXCLUDED
 REASON: section heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.11
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.11@L1223-L1226
 DISPOSITION: NODE lem:2.11
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1231
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.11#proof@L1231-L1247
 DISPOSITION: NODE lem:2.11#first-crossing
 REASON: proof is one topological step (first crossing)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:remark:L1227:simple-cycles
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.11@L1227-L1230
 DISPOSITION: EXCLUDED
 REASON: remark on restricting to simple cycles; recorded in the NOTE of lem:2.11
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.12
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.12@L1249-L1256
 DISPOSITION: NODE lem:2.12
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1257
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.12#proof@L1257-L1283
 DISPOSITION: NODE lem:2.12#uniqueness, lem:2.12#ccw-arc-directed
 REASON: two claims, two steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1293:boundary-sets
 KIND: definition
 SOURCE: source/paper.txt#def:boundary-sets@L1293-L1303
 DISPOSITION: NODE def:boundary-sets
 REASON: unlabeled definition of V(m), Vbar(m)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1304:time-pair
 KIND: definition
 SOURCE: source/paper.txt#def:time-pair@L1304-L1337
 DISPOSITION: NODE def:time-pair, def:time-pair#well-defined
 REASON: unlabeled definition of time pairs (transcript mis-numbers it Definition 2.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:figure:12
 KIND: display
 SOURCE: source/paper.txt#figure12@L1339-L1339
 DISPOSITION: EXCLUDED
 REASON: illustration of the proof of Lemma 2.13; the proof text carries all content (the proof refers to it only for orientation)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.13
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.13@L1350-L1356
 DISPOSITION: NODE lem:2.13
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.14
 KIND: display
 SOURCE: source/paper.txt#eq:2.14@L1355-L1355
 DISPOSITION: NODE lem:2.13
 REASON: conclusion display of Lemma 2.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1358
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.13#proof@L1358-L1437
 DISPOSITION: NODE lem:2.13#induction, lem:2.13#point-set-I, lem:2.13#new-vertex-case, lem:2.13#exclude-inside, lem:2.13#exclude-crossing
 REASON: induction with three cases and the point-set construction
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.15
 KIND: display
 SOURCE: source/paper.txt#eq:2.15@L1374-L1374
 DISPOSITION: NODE lem:2.13#induction
 REASON: induction hypothesis
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.16
 KIND: display
 SOURCE: source/paper.txt#eq:2.16@L1385-L1385
 DISPOSITION: NODE lem:2.13#point-set-I
 REASON: point set I, case 1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.17
 KIND: display
 SOURCE: source/paper.txt#eq:2.17@L1389-L1389
 DISPOSITION: NODE lem:2.13#point-set-I
 REASON: point set I, case 2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:definition:2.14
 KIND: definition
 SOURCE: source/paper.txt#def:2.14@L1450-L1470
 DISPOSITION: NODE def:2.14, def:leftmostGeodesic, def:2.14#boundary-arc-directed
 REASON: geodesic, leftmost geodesic (anchor), and the unproved directedness of the boundary arc
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:remark:L1467:geodesic-simple
 KIND: proof-region
 SOURCE: source/paper.txt#def:2.14@L1467-L1469
 DISPOSITION: EXCLUDED
 REASON: remark: a geodesic does not revisit a point (minimality); below step threshold
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:definition:2.15
 KIND: definition
 SOURCE: source/paper.txt#def:geodesicCutMaps@L1470-L1530
-DISPOSITION: NODE def:geodesicCutMaps, def:2.15#left-right-sets
-REASON: definition anchor and the left/right set construction
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE def:2.15, def:geodesicCutMaps, def:2.15#left-right-sets
+REASON: arbitrary-geodesic definition (new generic node), leftmost anchor instance, and the left/right set construction
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:figure:13
 KIND: display
 SOURCE: source/paper.txt#figure13@L1483-L1483
 DISPOSITION: EXCLUDED
 REASON: illustration of Def 2.15; the definition text is complete
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:remark:L1523:T-information
 KIND: proof-region
 SOURCE: source/paper.txt#def:geodesicCutMaps@L1523-L1535
 DISPOSITION: EXCLUDED
 REASON: motivating remark (T visible in M^L, not in M^R); realized by the definition of T^R; folded into def:geodesicCutMaps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.16
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.16@L1537-L1547
 DISPOSITION: NODE lem:2.16
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1549
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.16#proof@L1549-L1568
 DISPOSITION: NODE lem:2.16#reduction, lem:2.16#TL-connected
 REASON: reduction to T^L plus connectivity argument
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:definition:2.17
 KIND: definition
 SOURCE: source/paper.txt#def:boltzmannLaw@L1579-L1600
 DISPOSITION: NODE def:boltzC, def:boltzmannLaw
 REASON: two definition anchors (constant, law)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.18
 KIND: display
 SOURCE: source/paper.txt#eq:2.18@L1584-L1584
 DISPOSITION: NODE def:boltzmannLaw
 REASON: defining display of the law
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:remark:L1593:well-defined
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.18@L1593-L1599
-DISPOSITION: NODE lem:2.18#c-finite
-REASON: claim that Def 2.17 is well defined follows from Lemma 2.18 (finiteness of C); SOURCE_GAP step
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:2.18#c-finite, def:boltzmannLaw
+REASON: well-definedness of Def 2.17 (finiteness of C: SOURCE_GAP step) and the conventions of the same paragraph (size-0 map allowed, "v = x2 and e empty", weight 4^{-n}) recorded in def:boltzmannLaw
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:remark:L1600:critical
 KIND: proof-region
 SOURCE: source/paper.txt#def:boltzmannLaw@L1599-L1601
 DISPOSITION: EXCLUDED
 REASON: "Although not needed here": criticality of 1/4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.18
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.18@L1603-L1622
 DISPOSITION: NODE lem:2.18, lem:2.18.restricted, def:2.18.tau-E
 REASON: E1: printed claim is not a node; mapped to the corrected root lem:2.18 and lem:2.18.restricted
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.19
 KIND: display
 SOURCE: source/paper.txt#eq:2.19@L1605-L1605
 DISPOSITION: NODE def:2.18.tau-E
 REASON: definition of the walk, tau or the event E_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.20
 KIND: display
 SOURCE: source/paper.txt#eq:2.20@L1609-L1609
 DISPOSITION: NODE def:2.18.tau-E
 REASON: definition of the walk, tau or the event E_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.21
 KIND: display
 SOURCE: source/paper.txt#eq:2.21@L1616-L1616
 DISPOSITION: NODE def:2.18.tau-E
 REASON: definition of the walk, tau or the event E_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.22
 KIND: display
 SOURCE: source/paper.txt#eq:2.22@L1621-L1621
 DISPOSITION: NODE lem:2.18
 REASON: C=4P[E]; true for l=0 (E1), the restricted form for l>=1 is lem:2.18.restricted
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1623
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.18#proof@L1623-L1640
-DISPOSITION: NODE lem:2.18#E-positive, lem:2.18#conditioning-identity, lem:2.18#c-finite
-REASON: positivity, conditioning identity (E1)
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:2.18#E-positive, lem:2.18#conditioning-identity, lem:2.18#l0-identification, lem:2.18#c-finite
+REASON: positivity, restricted conditioning computation (E1), l=0 identification, finiteness of C
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.23
 KIND: display
 SOURCE: source/paper.txt#eq:2.23@L1626-L1626
 DISPOSITION: NODE lem:2.18#conditioning-identity
 REASON: running minima on E_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.24
 KIND: display
 SOURCE: source/paper.txt#eq:2.24@L1631-L1631
 DISPOSITION: NODE lem:2.18#conditioning-identity
 REASON: boundary arc counts via Lemma 2.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:cite:L1639:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-BG25@L1639-L1639
 DISPOSITION: EXCLUDED
 REASON: attribution: analogy of Lemma 2.19 to [BG25, Lemma 3.15]; the proof is carried out in full here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.19
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.19@L1643-L1672
 DISPOSITION: NODE lem:2.19, def:2.19.sets
 REASON: root and its set definitions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:figure:14
 KIND: display
 SOURCE: source/paper.txt#figure14@L1649-L1649
 DISPOSITION: EXCLUDED
 REASON: illustration of the bijection Phi; text carries all content
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1674
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.19#proof@L1674-L1815
 DISPOSITION: NODE lem:2.19#trivial-case, lem:2.19#nontrivial-setup, lem:2.19#Phi-well-defined, lem:2.19#Phi-orientation-left, lem:2.19#Phi-orientation-right, lem:2.19#Phi-image-in-product, lem:2.19#gluing, lem:2.19#inverse-orientation, lem:2.19#inverse-membership, lem:2.19#bijection, lem:2.19#size-identity, lem:2.19#product-formula
 REASON: Phi, its inverse, orientations, size identity, product formula
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.25
 KIND: display
 SOURCE: source/paper.txt#eq:2.25@L1809-L1809
 DISPOSITION: NODE lem:2.19#product-formula
 REASON: displayed product formula
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.26
 KIND: display
 SOURCE: source/paper.txt#eq:2.26@L1825-L1825
 DISPOSITION: NODE def:fui-mullin-triangulation
 REASON: walk increments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.27
 KIND: display
 SOURCE: source/paper.txt#eq:2.27@L1834-L1834
 DISPOSITION: NODE eq:2.27, eq:2.27#almost-sure
 REASON: oscillation of the walk; asserted without proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1828:fui-triangulation
 KIND: definition
 SOURCE: source/paper.txt#def:fui-mullin-triangulation@L1827-L1835
 DISPOSITION: NODE def:fui-mullin-triangulation
 REASON: unlabeled definition of t_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1840:properties
 KIND: proof-region
 SOURCE: source/paper.txt#def:fui-mullin-triangulation@L1836-L1855
 DISPOSITION: NODE def:fui-mullin-triangulation#properties
 REASON: unlabeled properties (1)-(3) of t_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1856:active-edges
 KIND: definition
 SOURCE: source/paper.txt#def:fui-mullin-triangulation@L1856-L1861
 DISPOSITION: NODE def:fui-mullin-triangulation
 REASON: active edges lambda_n, u_n, v_n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.20
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.20@L1862-L1871
 DISPOSITION: NODE lem:2.20
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.28
 KIND: display
 SOURCE: source/paper.txt#eq:2.28@L1865-L1865
 DISPOSITION: NODE lem:2.20
 REASON: left condition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:eq:2.29
 KIND: display
 SOURCE: source/paper.txt#eq:2.29@L1870-L1870
 DISPOSITION: NODE lem:2.20
 REASON: right condition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:proof:L1873
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.20#proof@L1873-L1877
 DISPOSITION: NODE lem:2.20#boundary-count
 REASON: proof step
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1879:fui-mullin-map
 KIND: definition
 SOURCE: source/paper.txt#def:fui-mullin-map@L1879-L1893
 DISPOSITION: NODE def:fui-mullin-map
 REASON: unlabeled definition of m_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1894:fuist-relation
 KIND: claim
 SOURCE: source/paper.txt#def:fui-mullin-map@L1894-L1901
 DISPOSITION: NODE def:fui-mullin-map
 REASON: relation to FUIST map and enumeration of x_k; definitional under R1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1902:directed-fui
 KIND: definition
 SOURCE: source/paper.txt#def:fui-mullin-map@L1902-L1910
 DISPOSITION: NODE def:fui-mullin-map
 REASON: orientation E_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1911:shifted-maps
 KIND: definition
 SOURCE: source/paper.txt#def:shifted-maps@L1911-L1923
 DISPOSITION: NODE def:shifted-maps
 REASON: m_{a,b}, m_{a,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1924:boundary-arcs
 KIND: definition
-SOURCE: source/paper.txt#def:fui-mullin-map@L1924-L1929
+SOURCE: source/paper.txt#def:fui-mullin-map@L1924-L1927
 DISPOSITION: NODE def:fui-mullin-map
 REASON: left and right boundary arcs of m_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1930:increasing-union
 KIND: claim
-SOURCE: source/paper.txt#def:shifted-maps@L1930-L1932
+SOURCE: source/paper.txt#def:shifted-maps@L1927-L1929
 DISPOSITION: NODE def:fui-mullin-map#increasing-union
 REASON: asserted bridge, SOURCE_GAP
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1932:topological-lemmas
 KIND: claim
-SOURCE: source/paper.txt#def:shifted-maps@L1932-L1937
+SOURCE: source/paper.txt#def:shifted-maps@L1929-L1933
 DISPOSITION: NODE def:fui-mullin-map#topological-lemmas
 REASON: asserted bridge, SOURCE_GAP
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1937:V-exhaustion
 KIND: claim
-SOURCE: source/paper.txt#def:shifted-maps@L1937-L1939
+SOURCE: source/paper.txt#def:shifted-maps@L1933-L1934
 DISPOSITION: NODE def:fui-mullin-map#V-exhaustion
 REASON: asserted bridge, SOURCE_GAP
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1939:time-pair-infinite
 KIND: definition
-SOURCE: source/paper.txt#def:time-pair#infinite@L1939-L1948
+SOURCE: source/paper.txt#def:time-pair#infinite@L1934-L1944
 DISPOSITION: NODE def:time-pair#infinite
 REASON: time pairs for E_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:L1947:window-rule
 KIND: claim
 SOURCE: source/paper.txt#def:time-pair#infinite@L1945-L1952
 DISPOSITION: NODE def:time-pair#window-rule
 REASON: window rule (AUTO-4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:lemma:2.21
 KIND: lemma
 SOURCE: source/paper.txt#lem:2.21@L1953-L1955
 DISPOSITION: NODE lem:2.21
 REASON: statement node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-B/sonnet
 
 ITEM: inv:figure:15
 KIND: display
 SOURCE: source/paper.txt#figure15@L1959-L1959
 DISPOSITION: EXCLUDED
 REASON: illustration for Definition 3.1 (slice C); no content in slice B
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
+REVIEWER: reviewer-B/sonnet
+
+ITEM: inv:L1219:cw-convention
+KIND: definition
+SOURCE: source/paper.txt#heading@L1219-L1222
+DISPOSITION: NODE lem:2.11
+REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)"; recorded in the conclusions of lem:2.11 and lem:2.12
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: reviewer-B/sonnet
+REVIEWER: -
+
+ITEM: inv:remark:L1285:endpoint-hypotheses
+KIND: proof-region
+SOURCE: source/paper.txt#lem:2.13@L1285-L1292
+DISPOSITION: EXCLUDED
+REASON: motivating remark: (2.14) is false without assumption (Figure 11) and both endpoint hypotheses (start in V(m), end in V-bar(m)) are needed; the hypotheses are in lem:2.13 and the counterexamples are an S2 verification, not a source claim used downstream
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: reviewer-B/sonnet
+REVIEWER: -
+
+ITEM: inv:remark:L1667:T-information-2.19
+KIND: proof-region
+SOURCE: source/paper.txt#lem:2.19@L1667-L1672
+DISPOSITION: EXCLUDED
+REASON: motivating remark after the statement of Lemma 2.19: M^L records which edges of P are in T while M^R does not (T^R contains all of P, singly oriented); content is the definition of T^R, E^R in def:geodesicCutMaps / def:2.15; the sentence "without this assumption one would have to condition on additional information" is not a claim
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: reviewer-B/sonnet
 REVIEWER: -
 
 ITEM: inv:heading:L1962

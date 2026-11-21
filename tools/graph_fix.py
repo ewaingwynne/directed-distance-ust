@@ -32,6 +32,9 @@ def fix_edge(line):
     if len(parts) < 2:
         return line
     parts[1] = fix_locs(parts[1].strip())
+    if len(parts) == 3:
+        r = re.sub(r"\|([^|\s]{1,12})\|", r"len(\1)", parts[2])  # |P| -> len(P)
+        parts[2] = r.replace("|", "/")
     return " | ".join(parts)
 
 total = 0
