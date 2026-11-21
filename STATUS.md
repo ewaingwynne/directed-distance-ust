@@ -191,3 +191,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   **Reconstruction closes**: `iso_of_encodingWalk_eq_of_props` (conditional helper) needs, per map, contour nodup/coverage/end
   (→ C2-B), the four non-crossing facts (→ C2-C) and two facts not in the design: `ba` and half edges occur along the contour in
   `ba` / reversed `halves` order (→ C2-C; checked on all walks ≤ 6). Greedy matching existence not built (not needed by C3-B).
+- CM3 (C2-A + C2-B) — LANDED: `Generic/{Tree,TreeGraph,EulerBridge,ContourCycle}.lean` (1227 lines): T spanning tree,
+  `treeReach_iff`, cstep is one cycle (doubled map + DLQG1 Euler bound), `contour_nodup`, `mem_contour_iff`, `contour_length`,
+  `contour_hend` = reconstruction hypotheses hnd/hmem/hend.
