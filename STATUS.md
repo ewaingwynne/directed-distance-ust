@@ -85,7 +85,9 @@ SEALED_THIS_TURN: 0
 - F0c DONE: revision 2 `surface3/Surface.lean` sha256 6a425024…ab48 (report `review/plans/surface-rev2.md`): A-1, A-2,
   B-1, A-7 applied; 21 sorry warnings; 0 oracle disagreements (S2 21,847; cut maps 2,593); DEPS regenerated; freeze dry
   run passes (orchestrator re-verified).
-- AU-M1-surface-C delta audit of revision 2 — running
+- AU-M1-surface-C DONE (`review/audits/AU-M1-surface-C.md`): REVISION_2_VERDICT PASS; C-1 docstring reworded by the
+  orchestrator (docstring only); C-2 `exists_isCouplingSeq` and C-3 iso-invariance are proof obligations (graph).
+- **Packet `review/approvals/M1-M2.md` sent to the author** for candidate sha256 6d330d8d…4a329 (171 defs, 21 anchors).
   AU-M1-surface-B DONE (`review/audits/AU-M1-surface-B.md`): 12/14 anchors PASS, 0 BLOCKER/MAJOR; B-1 MINOR
   `IsCouplingSeq.hLR` independence over all t → restrict to t ≤ n (fails prop_7_2/lemma_7_3 until fixed); B-2 record
   left-limit reversal as AUTO; B-7 non-vacuity of uniform laws (nonempty supports) as companions.
