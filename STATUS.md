@@ -204,3 +204,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   `iso_of_encodingWalk_eq_of_props` has unsatisfiable hypotheses → dead code, remove at M12.
 - CM5 (C1-B) — LANDED: `Generic/{Laws,Transport}.lean` (644 lines): `encodingWalk_iso_invariant` (Prop 2.7 conj 3),
   `orient_iso_invariant` (Lemma 2.10 (1)), `arcLen_halfCount_unmarkedIso`, `eIdx_iso`, MMap-level versions; generic `Transport` API.
+- PR2 (design P2) — LANDED: `Procedure/Surgery{Chain,Basic,PushL,PopR,PushR,PopL,Step,Dict}.lean` (3168 lines): the six one-step
+  surgery lemmas (`pushL_toData`, `pushR_toData`, `popL_toData`, `popR_toData`, `step_cases`), dictionary `ofWalk_baSeg`.
+  Open: `halves` dictionary (≈1k lines, face-path invariant) and orbit-count deltas → PR3/PR4.
