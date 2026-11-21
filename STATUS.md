@@ -226,3 +226,6 @@ SEALED_THIS_TURN: 3 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
 - IA4 (INF-A5 + A7 part 2) — LANDED: `Internal/Thm15/Core.lean` (383 lines): `lemma_3_2` (path form), `exists_isBusemann`,
   `isBusemann_unique` (unconditional), conditional `sdp_stage_eq_of_mono`, `isBusemann_busemannFn_of_mono` (hyps `hmono` =
   `arr_prefix_mono` and `hrestr` = later-stage arrows between old vertices are stage-n arrows, at critical n) → IA5.
+- IA5 (INF-A4) — LANDED: `Infinite/{Monotone,MonotoneCritical}.lean` (511 lines): `orientation_prefix_mono`, `tailM/headM_prefix_stable`,
+  `arr_prefix_mono`, `arr_restrict_critical` (discharge both hypotheses of the Core helpers). Window inclusion E_{c,d} ⊆ E_{0,d}
+  not done (no frozen window-orientation definition; Tier B / §4).
