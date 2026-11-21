@@ -260,4 +260,6 @@ SEALED_THIS_TURN: 10 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   the thm_1_5 measurable Busemann function).
 - M7D (P71b + P71d) — LANDED: `Internal/Prop71/{Tail,Vertex,Level,TriVerts,ResultA,Degree}.lean` (1326 lines): `u_eq_level`,
   `triVerts_red_iff`, `triDeg_le_two_visits`, Result A (`result_A`, `result_A_path`), `visits_tail`, `maxTriDeg_tail`, `tail_constants`.
+- M7E (P71a) — LANDED: `Orientation/DualArrow.lean` (`tpair_iff_dualArrow`, corrected: design's iff false both ways), `Internal/Prop71/
+  Arrow.lean` (`uOf_adj`, **Prop 7.1 (a)** `sdpE_u_le`). Remaining for prop_7_1: P71c chain bound (needs Lemma 2.13) + assembly.
 - TP12 (Jordan lemma TP1 + Lemma 2.11 TP2) running.
