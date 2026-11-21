@@ -73,7 +73,12 @@ SEALED_THIS_TURN: 0
 - K12 Chatterjee Lemma 2.2 + Thm 1.2 (`stein_coupling`) — running. Then K9 (Thms 3.1/3.2), K13–K15.
 - F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
   D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
-- F0b complete statement-surface probe `.lake/probes/surface2/Surface.lean` (pruned carriers + laws + all anchors) — running
+- F0b DONE: `.lake/probes/surface2/Surface.lean` (report `review/plans/surface-statements.md`). Orchestrator edit: the
+  meaning-carrying `IsBrownianRealOn`, `IsTwoSidedPlanarBM`, `Cond3` copied verbatim into the probe (to be frozen;
+  Brownian modules refactored onto the frozen copies after the freeze), Infrastructure imports removed → 192 decls
+  (171 defs, 21 anchors), sha256 eb674f2b…ee2f, elaborates with exactly 21 `sorry` warnings.
+- AU-M1-surface-A (combinatorial carriers + Prop 2.7, Lemmas 2.10/2.18/2.19, Prop 3.5, Prop 7.1) — running;
+  AU-M1-surface-B (probability carriers + main theorems) — next slot
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
