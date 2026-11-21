@@ -165,6 +165,13 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   T18) and probabilistic inputs (Lemmas 5.1, 5.2, 5.3, 5.5); DLQG1 `tauberian_above_one` applies as is; (iii) non-provider `Internal/` helper
   modules (e.g. `Internal/Prop71/{Vertex,Level}`) may be imported by other packets (not relocated); (iv) a design spike for the Lemma 2.19 /
   2.16 provider (cut maps) is commissioned now (D7), exporting the separation of left/right classes and the vertex correspondence CM needs.
+- **AUTO-22 (2026-11-21, D7 Lemma 2.19 design `review/plans/L219-design.md`).** No defect in the frozen geodesic/cut-map definitions (all
+  3 437 walks of `A_{ℓ,r}` of length ≤ 7 and 440 random ones of length 8–12: literal leftmost arc = greedy directed geodesic; both cut maps
+  `IsMullin`; orientation = restricted orientation; (2.25); Φ injective with image `Proj_L × Proj_R`; an abstract glue tested on 2 691
+  rectangle pairs). Route: 19 packets LG1–LG19 (~28k lines; earlier estimates of 5–9k omitted adequacy, Jordan for the non-simple curve
+  `ba ∪ P`, and the orbit counting; nothing frozen can be weakened — the glue is unavoidable). Decisions: (i) the internal class predicates
+  `IsLeftClass`/`IsRightClass` (packet LG2) get a fresh Sonnet statement audit against paper L1682–1704 when they land; (ii) the §4 packet CM
+  starts as soon as LG12 (SEP-LR, vertex correspondence) lands.
 
 ## Source errata
 

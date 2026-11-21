@@ -277,5 +277,8 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   helpers, AUTO-21 (iii)); revisit at M12. TP6b now = dictionaries only (purple starts ↔ `RecordLowR` times; `upperVertices` → `TimeTarget`).
 - M7F **prop_7_1 SEALED** (`Internal/Prop71/Chain.lean`: `geodesic_time_chain`, `sdpE_first_last_le`; provider with c = C of
   `tail_constants`). Full gate: EXTERNALS OK (11 sealed). Audit pending.
+- D7 Lemma 2.19 design — DONE (`review/plans/L219-design.md`, AUTO-22): 19 packets LG1–LG19 ≈28k lines; critical path LG1→LG3→LG4→LG12→LG13→
+  LG14→LG16→LG17→LG19 (~13.6k).
+- S4A (§4 TM + SL) running.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
