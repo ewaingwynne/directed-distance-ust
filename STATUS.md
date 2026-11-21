@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 3 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 3 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -221,4 +221,5 @@ SEALED_THIS_TURN: 3 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
   `measurable_stopped`, `m1`, `busemannFn`, **`measurable_busemannFn`**, `exists_good_of_infinite`.
 - PR4 — LANDED: `Procedure/{Contour,EncodingWalk}.lean` (`contour_ofWalk_append` = stable name for INF-A4, `mullinMap_encodingWalk`),
   `Internal/Prop27/Assembly.lean`. **prop_2_7 SEALED** (provider `Internal/Anchors/Prop_2_7.lean`); full gate passes (EXTERNALS OK,
-  3 sealed theorems). Combinatorial core for Prop 2.7: ≈17k lines (design estimate 24k), all Sonnet. Audit AU-P3 pending.
+  3 sealed theorems). Combinatorial core for Prop 2.7: ≈15.8k lines (design estimate 24k), all Sonnet. Audit
+  `review/audits/AU-P3-prop-2-7.md`: **STATUS: PROVED** (EXCESS 0; conj 2 over arbitrary `D : Type`).
