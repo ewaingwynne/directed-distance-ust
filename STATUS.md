@@ -30,6 +30,9 @@ SEALED_THIS_TURN: 0
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
   structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
   (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
-- D1-A refute-first design audit (fresh Sonnet, brief `briefs/D1A-carrier-audit.md`, cross-checks the Python oracle) — running
+- D1-A design audit DONE (`review/audits/D1A.md`): SOUND-WITH-GAPS; Lean = Python oracle on all 21,845 walks ≤ 7;
+  cut maps valid Mullin maps + Φ bijection for n ≤ 9. 1 BLOCKER (= S2-F1), 5 MAJOR (right map excludes ba∖P;
+  Def 4.1 needs triangulation data; m_{0,∞} decomposition at time a; Def 3.7 predicate; size-0 maps / canonical v̄).
+- D1 revision 2 (original design agent resumed) — running
 - Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
   D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.
