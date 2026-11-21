@@ -15,7 +15,7 @@ theorem**. Read `P/CLAUDE.md` and `P/ERRATA.md` (R1, AUTO-1, AUTO-2, AUTO-17, R4
   strengthened the source's separate uniformity of `v̄` and `ē` to joint uniformity (check it is recorded and correct). The definitions `uniformWalk`,
   `MMap.UnmarkedIso`, `MData.IsUnmarkedIso`, `MMap.vIdx`, `MMap.eIdx`, `MMap.arcLen`, `MMap.halfCount`, `MData.orient` were audited at M1
   (`P/review/audits/AU-M1-surface-{A,B,C}.md`) — bind to those audits if the definition bytes are unchanged since the freeze, otherwise audit them.
-  The sealed `prop_2_7` (audit `P/review/audits/AU-P4-lemma-2-10.md`) is consumed.
+  The sealed `prop_2_7` (audit `P/review/audits/AU-P3-prop-2-7.md`) is consumed.
 
 ## Tasks (skill: pin → reconstruct → verify bytes → five-bin table → semantic closure → seal/axioms)
 
