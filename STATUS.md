@@ -49,6 +49,7 @@ SEALED_THIS_TURN: 0
   (612 lines, sorry-free, standard axioms verified by orchestrator): Krylov–Bogolyubov for Feller kernels
   (`exists_isInvariant_of_isTight_cesaro`), Gaussian chain invariant measure with sub-Gaussian bound (rank-one KM2b).
   Remaining KM2b: e → 0 limit, ~1–1.5k lines (K11 shrinks; no Fable expected).
+- K1 Schauder functions + uniform convergence of Lévy–Ciesielski sums (off-frontier: R2 BM infrastructure) — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
