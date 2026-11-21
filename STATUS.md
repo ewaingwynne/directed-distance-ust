@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 8 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted AU-P6 PROVED; thm_1_7_4 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 9 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted AU-P6 PROVED; thm_1_7_4, prop_7_2 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -250,4 +250,6 @@ SEALED_THIS_TURN: 8 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
 - M7B (MT3) — LANDED: `Infrastructure/Mated/Adequacy{Stack,Tri,Inv,Step,Main,}.lean` (1362 lines): (7.4)–(7.6) for `ofWalk xs`
   (`adqDset_ofWalk`), `matedVertex_nonempty_hom_iff`, `sdpE_matedVertex_eq_open` (need `hi ≤ |xs|`; false beyond the walk, lemma
   `matedVertex_hom_iff_fails_beyond`).
+- M7C **prop_7_2 SEALED** (`Internal/Prop72/{Step4,Assembly}.lean` + provider; `compEvent_of_goodEvent` with constant c³; coupling from
+  `exists_kmt_coupling`, good event from the sealed `lemma_7_3`). Full gate: EXTERNALS OK (9 sealed). Audit pending (batched).
 - T17B (time pairs TP4, right chain, Thm 1.7 (3) provider) running.
