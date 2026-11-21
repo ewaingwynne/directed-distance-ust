@@ -2144,396 +2144,396 @@ KIND: heading
 SOURCE: source/paper.txt#sec3@L1962-L1962
 DISPOSITION: EXCLUDED
 REASON: heading; the section introduction (L1962-1975) only announces results and fixes the setting, which is recorded in SOURCE_HYPOTHESES of every node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L1968:section-setup
 KIND: proof-region
 SOURCE: source/paper.txt#sec3@L1968-L1975
 DISPOSITION: EXCLUDED
 REASON: standing setting of Section 3 (all maps coupled through the same one-sided walk Z; t_{0,inf} and m_{0,inf} determine each other): recorded as the local hypothesis package in each consuming node (no standing assumptions)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:heading:L1976
 KIND: heading
 SOURCE: source/paper.txt#sec3.1@L1976-L1976
 DISPOSITION: EXCLUDED
 REASON: heading; Section 3.1 introduction (L1977-1991) only motivates and cites the counterpart [BG25, Sections 4.1, 4.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L1981:BG25
 KIND: citation
 SOURCE: source/paper.txt#sec3.1@L1981-L1981
 DISPOSITION: EXCLUDED
 REASON: citation used only for attribution/context (analogous result [BG25, Thm 1.4]); nothing in the proof of this paper invokes it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.1
 KIND: definition
 SOURCE: source/paper.txt#def:3.1@L1992-L1995
 DISPOSITION: NODE def:3.1
 REASON: Def 3.1 mapped to its definition node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L1996:intrinsic-cut-vertex-remark
 KIND: proof-region
-SOURCE: source/paper.txt#def:3.1#remark@L1996-L2004
+SOURCE: source/paper.txt#def:3.1#remark@L1996-L2002
 DISPOSITION: EXCLUDED
 REASON: remark: more intrinsic definition of boundary cut vertices, 'proof omitted for brevity'; never used (consumers cite Def 3.1 and (3.1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.2
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.2@L2005-L2007
 DISPOSITION: NODE lem:3.2
 REASON: statement node; proof split into lem:3.2#edge-structure, #boundary-decomposition, #exit-through-u_n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2008
 KIND: proof-region
 SOURCE: source/paper.txt#lem:3.2#proof@L2008-L2021
 DISPOSITION: NODE lem:3.2#edge-structure, lem:3.2#boundary-decomposition, lem:3.2#exit-through-u_n
 REASON: edge structure of m_{0,n}, boundary decomposition at a critical edge, planar separation at u_n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2022:coalescence-remark
 KIND: proof-region
 SOURCE: source/paper.txt#sec3.1#remark@L2022-L2026
 DISPOSITION: EXCLUDED
 REASON: motivational remark ('forced to coalesce at boundary cut vertices'); the claim is proved as Cors 3.8-3.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.1
 KIND: display
 SOURCE: source/paper.txt#eq:3.1@L2024-L2030
 DISPOSITION: NODE eq:3.1
 REASON: critical edge iff running-minimum condition, via Lemma 2.20
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.3
 KIND: definition
 SOURCE: source/paper.txt#def:3.3@L2031-L2038
 DISPOSITION: NODE def:simultaneousRunningMinTimes, def:3.3#T-k
 REASON: anchor for S; ordinary node for T_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.2
 KIND: display
 SOURCE: source/paper.txt#def:3.3@L2032-L2034
 DISPOSITION: NODE def:simultaneousRunningMinTimes
 REASON: (3.2) is the defining condition of S
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.4
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.4@L2041-L2047
-DISPOSITION: NODE lem:3.4, lem:3.4#stopping-time, lem:3.4#strong-markov-excursions
+DISPOSITION: NODE lem:3.4, lem:3.4#stopping-time, lem:3.4#strong-markov-excursions, lem:3.4#shift-invariance
 REASON: stopping time and strong-Markov excursion decomposition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.3
 KIND: display
 SOURCE: source/paper.txt#lem:3.4@L2044-L2046
 DISPOSITION: NODE lem:3.4
 REASON: (3.3) is part of the conclusion of Lemma 3.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proposition:3.5
 KIND: proposition
 SOURCE: source/paper.txt#prop:3.5@L2053-L2056
 DISPOSITION: NODE prop:3.5, prop:3.5#cut-vertices
 REASON: root anchor and its 'in particular' consequence
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2057
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#proof@L2057-L2075
 DISPOSITION: NODE prop:3.5#reversal, prop:3.5#dw15-bound, prop:3.5#expectation-diverges, prop:3.5#renewal, prop:3.5#route-dw15, prop:3.5#cut-vertices
 REASON: source route; AUTO-5 route nodes (prop:3.5#horizontal-decoupling, #ballot-bound, #amgm-bound, #route-ballot) are added beside it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.4
 KIND: display
 SOURCE: source/paper.txt#prop:3.5#proof@L2060-L2062
 DISPOSITION: NODE prop:3.5#reversal
 REASON: (3.4) time reversal
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2063:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#proof@L2063-L2064
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: cited result is an external leaf used for the c/n bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.5
 KIND: display
 SOURCE: source/paper.txt#prop:3.5#proof@L2066-L2069
 DISPOSITION: NODE prop:3.5#expectation-diverges
 REASON: (3.5) divergence of E[#S]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2070:geometric-count
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#proof@L2070-L2075
 DISPOSITION: NODE prop:3.5#renewal
 REASON: unlabeled substantive claim: #S geometric when P[T_1=inf]>0, so finite expectation; hence T_1<inf a.s. and all T_k<inf by Lemma 3.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2100:footnote-4
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#fn4@L2100-L2104
 DISPOSITION: NODE prop:3.5#dw15-bound
 REASON: footnote 4: reduction to a cone walk from (1,1) via the first two steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:remark:3.6
 KIND: claim
 SOURCE: source/paper.txt#rem:3.6@L2076-L2084
 DISPOSITION: EXCLUDED
 REASON: Remark 3.6 (continuum heuristics; EXTRACTION_SPEC section 7); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2079:Shi85
 KIND: citation
 SOURCE: source/paper.txt#rem:3.6@L2079-L2080
 DISPOSITION: EXCLUDED
 REASON: inside excluded Remark 3.6; attribution/context only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2087
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2086-L2134
 DISPOSITION: NODE thm:1.5#proof, thm:1.5#reduction, thm:1.5#define-X, thm:1.5#splitting, thm:1.5#uniqueness, thm:1.5#measurable-version, sec3#m1-witness, sec3#branch-through-cut
 REASON: assembly node plus the construction (3.6), splitting (3.7)-(3.8), uniqueness, measurability (AUTO-8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2090:reduction-to-m
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2087-L2090
 DISPOSITION: NODE thm:1.5#reduction
 REASON: unlabeled substantive claim: replacing M_{0,inf} by m_{0,inf}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2091:uniqueness
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2091-L2093
 DISPOSITION: NODE thm:1.5#uniqueness
 REASON: unlabeled substantive claim: uniqueness from X(0)=0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2102:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#fn4@L2102-L2102
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: footnote 4 citation (inside the proof of Prop 3.5, page footer of the Thm 1.5 proof)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2103:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#fn4@L2103-L2103
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: footnote 4 citation: V(x) positive for x in K^+
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.6
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2112-L2113
 DISPOSITION: NODE thm:1.5#define-X
 REASON: (3.6) definition of X(k)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.7
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2124-L2128
 DISPOSITION: NODE thm:1.5#splitting
 REASON: (3.7) splitting at the cut vertex
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.8
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2132-L2132
 DISPOSITION: NODE thm:1.5#splitting
 REASON: (3.8) the same for k'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:heading:L2136
 KIND: heading
 SOURCE: source/paper.txt#sec3.2@L2136-L2140
 DISPOSITION: EXCLUDED
 REASON: heading and one-sentence section introduction
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.7
 KIND: definition
-SOURCE: source/paper.txt#def:3.7@L2142-L2151
+SOURCE: source/paper.txt#def:3.7@L2142-L2153
 DISPOSITION: NODE def:3.7, def:3.7#leftmost-well-defined
 REASON: Def 3.7 (AUTO-12 ordinary node) and the well-definedness of the leftmost infinite geodesic (SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.8
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.8@L2157-L2161
 DISPOSITION: NODE cor:3.8
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2162
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.8#proof@L2162-L2184
 DISPOSITION: NODE cor:3.8#geodesics-nested, cor:3.8#infinite-geodesic, sec3#branch-through-cut, sec3#m1-witness
 REASON: construction of P_k as the limit of leftmost finite geodesics
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:figure:16
 KIND: display
 SOURCE: source/paper.txt#fig:16@L2169-L2171
 DISPOSITION: EXCLUDED
 REASON: illustration for Cor 3.10; its content is in the text of the proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.9
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.9@L2185-L2193
 DISPOSITION: NODE cor:3.9
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2194
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.9#proof@L2194-L2203
 DISPOSITION: NODE cor:3.9#visits-once, cor:3.9#containment, cor:3.9#leftmost-identification
 REASON: three steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.10
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.10@L2204-L2208
 DISPOSITION: NODE cor:3.10
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2209
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.10#proof@L2209-L2226
 DISPOSITION: NODE cor:3.10#coalescence, cor:3.10#busemann-length-difference
 REASON: coalescence and the length identity
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.11
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.11@L2227-L2240
 DISPOSITION: NODE lem:3.11
 REASON: statement and the note on singly vs doubly oriented red edges (L2236-2240)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2241
 KIND: proof-region
 SOURCE: source/paper.txt#lem:3.11#proof@L2241-L2273
-DISPOSITION: NODE lem:3.11#vertex-membership, lem:3.11#apply-2.13, lem:3.11#chain-limit, lem:3.11#first-exit
-REASON: V(m) membership; application of Lemma 2.13; limit; first exit time
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:3.11#vertex-membership, lem:3.11#m1-witness, lem:3.11#apply-2.13, lem:3.11#chain-limit, lem:3.11#first-exit
+REASON: V(m) membership; witness m_1(k); application of Lemma 2.13; limit; first exit time
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.9
 KIND: display
 SOURCE: source/paper.txt#lem:3.11#proof@L2257-L2257
 DISPOSITION: NODE lem:3.11#apply-2.13
 REASON: (3.9) time-pair chain up to j(m)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.10
 KIND: display
 SOURCE: source/paper.txt#lem:3.11#proof@L2261-L2261
 DISPOSITION: NODE lem:3.11#chain-limit
 REASON: (3.10) infinite chain
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:heading:L2274
 KIND: heading
@@ -5546,33 +5546,33 @@ KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#horizontal-decoupling
 REASON: AUTO-5 re-route of Prop 3.5 (no paper text): conditionally on the horizontal steps L, R are independent simple walks
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:ballot-bound
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
-DISPOSITION: NODE prop:3.5#ballot-bound
-REASON: AUTO-5: p(k) >= 1/sqrt(2(k+1))
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE prop:3.5#ballot-bound, prop:3.5#ballot-formula
+REASON: AUTO-5: closed form of p(k) and the inequality p(k) >= 1/sqrt(2(k+1))
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:amgm-bound
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#amgm-bound
 REASON: AUTO-5: P[n in S] >= 1/(n+2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:route-ballot
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#route-ballot
 REASON: AUTO-5 route of Prop 3.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet

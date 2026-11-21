@@ -20,9 +20,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -46,9 +46,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -75,9 +75,9 @@ ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#def:3.1@L1992-L1993 | the active edge lambda_n of t_{0,inf} and its endpoints u_n, v_n
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#def:3.1@L1990-L1992 | the infinite red path dL t_{0,inf} and infinite blue path dR t_{0,inf} forming the boundary of t_{0,inf}
 EDGE: def:fui-mullin-map | source/paper.txt#def:3.1@L1994-L1995 | vertices of m_{0,inf} are the red vertices of t_{0,inf}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -105,9 +105,9 @@ EDGE: def:fui-mullin-map | source/paper.txt#lem:3.2#proof@L2008-L2010 | definiti
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:3.2#proof@L2008-L2009 | planar embedding of t_{0,inf}: red, blue, green edges form non-crossing families
 EDGE: def:fui-mullin-map#increasing-union | source/paper.txt#lem:3.2#proof@L2010-L2013 | m_{0,n} sits inside m_{0,inf}; its edges are identified by the crossing rule
 EDGE: def:mullinMap | source/paper.txt#lem:3.2#proof@L2010-L2013 | Def 2.4: black edges of the finite map m_{0,n} built from blue triangles of t_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -133,9 +133,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.1 | source/paper.txt#lem:3.2#proof@L2014-L2015 | criticality: u_n in dL t_{0,inf}, v_n in dR t_{0,inf}
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:3.2#proof@L2015-L2017 | dL t_{0,n}, dR t_{0,n} are initial segments of the boundary paths of t_{0,inf} (increasing union)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -156,15 +156,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2#edge-structure, lem:3.2#boundary-decomposition, def:fui-mullin-map#V-exhaustion
+DEPS: lem:3.2#edge-structure, lem:3.2#boundary-decomposition, def:fui-mullin-map#increasing-union
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.2#edge-structure | source/paper.txt#lem:3.2#proof@L2017-L2021 | paths in m_{0,inf} cross dt_{0,n} only through red edges at the vertex u_n; black edges cross only blue edges
 EDGE: lem:3.2#boundary-decomposition | source/paper.txt#lem:3.2#proof@L2017-L2021 | dt_{0,n} is the closed curve whose crossings are excluded except at u_n
-EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#lem:3.2#proof@L2017-L2018 | vertices of m_{0,n} versus vertices of m_{0,inf} outside m_{0,n}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:fui-mullin-map#increasing-union | source/paper.txt#lem:3.2#proof@L2017-L2018 | m_{0,n} is embedded in m_{0,inf}: vertices of m_{0,n} lie in the closed bounded component of C minus dt_{0,n}, vertices of m_{0,inf} outside m_{0,n} in the unbounded one
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -191,9 +191,9 @@ ROUTE_FOR: -
 EDGE: def:3.1 | source/paper.txt#lem:3.2@L2005-L2006 | critical edge hypothesis
 EDGE: lem:3.2#exit-through-u_n | source/paper.txt#lem:3.2#proof@L2021-L2021 | the conclusion for n>=1
 EDGE: def:fui-mullin-map | source/paper.txt#lem:3.2@L2005-L2007 | the map m_{0,inf}, m_{0,n} and their vertex sets
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -219,9 +219,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.1 | source/paper.txt#eq:3.1@L2024-L2026 | criticality of lambda_n
 EDGE: lem:2.20 | source/paper.txt#eq:3.1@L2024-L2026 | (2.28),(2.29): u_n=x_{-k} iff L(n)=min L=-k; v_n=y_k iff R(n)=min R=-k; the boundary vertices of t_{0,inf} are the x_{-k} resp. y_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -230,7 +230,7 @@ NOTE: 'It follows from Lemma 2.20' (L2024). One-line derivation, kept as a displ
 NODE: def:simultaneousRunningMinTimes
 KIND: definition
 TITLE: Set S of simultaneous running minimum times of Z
-STATEMENT_SOURCE: source/paper.txt#def:3.3@L2031-L2034
+STATEMENT_SOURCE: source/paper.txt#def:3.3@L2031-L2036
 PROOF_SOURCE: -
 CONTRACT_ID: paper.simultaneousRunningMinTimes
 CONTRACT_VERSION: 1
@@ -246,13 +246,13 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#def:3.3@L2031-L2034 | Z is the walk with increments in Step; coordinates L, R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Definition anchor. Display (3.2) mapped here. Z+ = positive integers, so 0 is not in S (S3-Q1); T_0:=0 is a convention (node def:3.3#T-k). The anchor table lists the range L2036-2050; the source text of the definition is L2031-2034.
+NOTE: Definition anchor. Display (3.2) mapped here. Z+ = positive integers, so 0 is not in S (S3-Q1); T_0:=0 is a convention (node def:3.3#T-k). The statement of the definition is L2031-L2036 (condition (3.2) and the sentence defining S and #S); the anchor table lists L2036-L2050, which also covers Lemma 3.4, and is not a source locator for this node.
 
 NODE: def:3.3#T-k
 KIND: definition
@@ -273,9 +273,9 @@ DEPS: def:simultaneousRunningMinTimes
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#def:3.3@L2035-L2038 | the set S and its cardinality #S
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -300,9 +300,9 @@ DEPS: def:3.3#T-k
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2039-L2041 | T_k is the k-th element of S; membership of n in S depends only on Z on [0,n]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -323,17 +323,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.4#stopping-time, ext:strong-markov-walk, def:Step, def:walkLaw, def:3.3#T-k
+DEPS: lem:3.4#stopping-time, lem:3.4#shift-invariance, ext:strong-markov-walk, def:Step, def:walkLaw, def:3.3#T-k
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.4#stopping-time | source/paper.txt#lem:3.4@L2039-L2040 | T_j are stopping times, so the strong Markov property applies
 EDGE: ext:strong-markov-walk | source/paper.txt#lem:3.4@L2039-L2040 | 'direct consequence of ... the strong Markov property of Z'
 EDGE: def:Step | source/paper.txt#lem:3.4@L2041-L2047 | Z has i.i.d. steps
 EDGE: def:walkLaw | source/paper.txt#lem:3.4@L2041-L2047 | Z has the law of the one-sided simple random walk
-EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2041-L2047 | excursion lengths T_j-T_{j-1} and the shifted walk's own cut time T_1
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2041-L2047 | excursion lengths T_j-T_{j-1}
+EDGE: lem:3.4#shift-invariance | source/paper.txt#lem:3.4@L2041-L2047 | T_{k+1}-T_k is the first simultaneous running minimum time of the shifted walk Z(.+T_k)-Z(T_k), so it is a function of the shifted walk alone and has the law of T_1
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -359,9 +360,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.4#stopping-time | source/paper.txt#lem:3.4@L2041-L2042 | first assertion
 EDGE: lem:3.4#strong-markov-excursions | source/paper.txt#lem:3.4@L2042-L2047 | second assertion and (3.3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -388,9 +389,9 @@ ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#prop:3.5#proof@L2058-L2060 | n in S is the event L(n)=min L, R(n)=min R
 EDGE: def:walkLaw | source/paper.txt#prop:3.5#proof@L2058-L2060 | reversibility and symmetry of Z: (Z(n-j)-Z(n))_{0<=j<=n} has the law of Z on [0,n]
 EDGE: def:Step | source/paper.txt#prop:3.5#proof@L2058-L2060 | increments are i.i.d. symmetric on the four unit vectors
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -415,9 +416,9 @@ DEPS: def:simultaneousRunningMinTimes
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#prop:3.5#proof@L2064-L2069 | #S=sum_n 1[n in S]; Tonelli and divergence of the harmonic series
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -443,9 +444,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.4 | source/paper.txt#prop:3.5#proof@L2070-L2075 | i.i.d. renewal structure: #S counts finite T_k, number of successes before the first failure is geometric
 EDGE: def:3.3#T-k | source/paper.txt#prop:3.5#proof@L2070-L2075 | T_k finite iff #S>=k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -472,9 +473,9 @@ ROUTE_FOR: -
 EDGE: ext:dw15-cone | source/paper.txt#prop:3.5#fn4@L2100-L2104 | cited for the cone survival probability from x=(1,1) in K^+ (V(x)>0 by the statement of [DW15, Thm 1])
 EDGE: def:walkLaw | source/paper.txt#prop:3.5#fn4@L2100-L2102 | probability 1/16 for the first two steps; Markov property of the walk at time 2
 EDGE: def:Step | source/paper.txt#prop:3.5#fn4@L2100-L2102 | steps (1,0) and (0,1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -501,9 +502,9 @@ ROUTE_FOR: -
 EDGE: prop:3.5#reversal | source/paper.txt#prop:3.5#proof@L2058-L2062 | start from P[min L = min R = 0 on [0,n]]
 EDGE: def:Step | source/paper.txt#prop:3.5#proof@L2058-L2062 | each step is horizontal or vertical with probability 1/2 independently, direction +-1 independent
 EDGE: def:walkLaw | source/paper.txt#prop:3.5#proof@L2058-L2062 | law of the walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -511,29 +512,30 @@ NOTE: Not in the source: adopted re-route AUTO-5 (ballot-bound proof replacing [
 
 NODE: prop:3.5#ballot-bound
 KIND: step
-TITLE: Ballot bound p(k)=C(k,floor(k/2))2^{-k} >= 1/sqrt(2(k+1))
+TITLE: Central-binomial inequality: p(k) >= 1/sqrt(2(k+1))
 STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
 PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
 CONTRACT_ID: C.prop.3.5.ballot-bound
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: k>=0; p(k)=P[simple random walk of k steps stays >= 0]
+SOURCE_HYPOTHESES: k>=0; p(k)=P[simple random walk of k steps stays >= 0] (closed form from prop:3.5#ballot-formula)
 SOURCE_QUANTIFIERS: for all k>=0
-SOURCE_CONCLUSION: p(k) = C(k,floor(k/2)) 2^{-k} >= 1/sqrt(2(k+1))
+SOURCE_CONCLUSION: p(k) >= 1/sqrt(2(k+1))
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: -
+DEPS: prop:3.5#ballot-formula
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#ballot-formula | ERRATA.md#AUTO-5@L53-L55 | closed form of p(k) used in the inequality
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Not in the source: AUTO-5. Elementary ballot/reflection count plus a central-binomial inequality (S3 checked k<=10^4; p(2j)=p(2j+1)=C(2j,j)4^{-j} >= 1/sqrt(4j+2)). No external input.
+NOTE: Not in the source: AUTO-5. Elementary inequality on central binomial coefficients (S3 checked k<=10^4). With p(2j-1)=p(2j)=C(2j,j)4^{-j} it reduces to C(2n,n)4^{-n} >= 1/sqrt(4n) for n>=1 (k=2n-1 and k=2n: 2(k+1)=4n resp. 4n+2) and p(0)=1; note the printed S3 line 'p(2j)=p(2j+1)' is mis-indexed. No external input.
 
 NODE: prop:3.5#amgm-bound
 KIND: step
@@ -555,9 +557,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:3.5#horizontal-decoupling | source/paper.txt#prop:3.5#proof@L2064-L2066 | P[n in S]=E[p(K)p(n-K)]
 EDGE: prop:3.5#ballot-bound | source/paper.txt#prop:3.5#proof@L2064-L2066 | lower bound on each factor p(K), p(n-K)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -585,9 +587,9 @@ EDGE: prop:3.5#reversal | source/paper.txt#prop:3.5#proof@L2058-L2062 | (3.4)
 EDGE: prop:3.5#dw15-bound | source/paper.txt#prop:3.5#proof@L2063-L2064 | c/n lower bound on the last term of (3.4)
 EDGE: prop:3.5#expectation-diverges | source/paper.txt#prop:3.5#proof@L2064-L2069 | (3.5) with a=0
 EDGE: prop:3.5#renewal | source/paper.txt#prop:3.5#proof@L2070-L2075 | E[#S]=infinity implies #S=infinity a.s.
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -614,9 +616,9 @@ ROUTE_FOR: prop:3.5
 EDGE: prop:3.5#amgm-bound | source/paper.txt#prop:3.5#proof@L2064-L2066 | replaces the [DW15] lower bound
 EDGE: prop:3.5#expectation-diverges | source/paper.txt#prop:3.5#proof@L2064-L2069 | (3.5) with a=2
 EDGE: prop:3.5#renewal | source/paper.txt#prop:3.5#proof@L2070-L2075 | same renewal argument as in the source
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -644,9 +646,9 @@ EDGE: def:simultaneousRunningMinTimes | source/paper.txt#prop:3.5@L2053-L2055 | 
 EDGE: def:walkLaw | source/paper.txt#prop:3.5@L2053-L2055 | the one-sided simple random walk law
 EDGE: prop:3.5#route-dw15 | source/paper.txt#prop:3.5#proof@L2057-L2075 | source route via [DW15, Thm 1 and Example 2]
 EDGE: prop:3.5#route-ballot | ERRATA.md#AUTO-5@L53-L55 | AUTO-5 route via the ballot bound
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -659,7 +661,7 @@ STATEMENT_SOURCE: source/paper.txt#prop:3.5@L2054-L2055
 PROOF_SOURCE: source/paper.txt#prop:3.5#proof@L2074-L2075
 CONTRACT_ID: C.prop.3.5.cut-vertices
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; T_m as in Definition 3.3; hypothesis: all T_m finite (Prop 3.5)
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; T_m as in Definition 3.3
 SOURCE_QUANTIFIERS: a.s., for all m>=0
 SOURCE_CONCLUSION: u_{T_m} is a boundary cut vertex of m_{0,inf} (lambda_{T_m} critical), and these are infinitely many; T_m strictly increasing so T_m -> infinity
 CONSTANT_SCOPE: none
@@ -675,9 +677,9 @@ EDGE: eq:3.1 | source/paper.txt#prop:3.5#proof@L2074-L2075 | n in S iff lambda_n
 EDGE: def:3.1 | source/paper.txt#prop:3.5#proof@L2074-L2075 | boundary cut vertex u_n for critical lambda_n
 EDGE: def:3.3#T-k | source/paper.txt#prop:3.5#proof@L2074-L2075 | T_m is the m-th element of S
 EDGE: lem:2.20 | source/paper.txt#prop:3.5#proof@L2074-L2075 | 'the second claim then follows from Lemma 2.20'
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -686,13 +688,13 @@ NOTE: 'In particular' sentence of the statement and the last line of the proof. 
 NODE: sec3#m1-witness
 KIND: step
 TITLE: Choice of m_1(k): x_k (finitely many k) are vertices of m_{0,T_m} for m large
-STATEMENT_SOURCE: source/paper.txt#thm:1.5#proof@L2096-L2099
-PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2096-L2099
+STATEMENT_SOURCE: source/paper.txt#thm:1.5#proof@L2097-L2099
+PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2097-L2099
 CONTRACT_ID: C.sec3.m1-witness
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; times T_m (Def 3.3) all finite
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; times T_m as in Definition 3.3
 SOURCE_QUANTIFIERS: a.s., for every k in Z
-SOURCE_CONCLUSION: there is m_1(k) in Z+ such that x_k is a vertex of t_{0,T_m} and of m_{0,T_m} for all m>=m_1(k); for two indices m_2(k,k')=m_1(k) v m_1(k') works for both x_k and x_{k'}
+SOURCE_CONCLUSION: there is m_1(k) in Z+ such that x_0 and x_k are both vertices of t_{0,T_m} and of m_{0,T_m} for all m>=m_1(k); for two indices m_2(k,k')=m_1(k) v m_1(k') works for x_0, x_k and x_{k'}
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -705,9 +707,9 @@ EDGE: prop:3.5#cut-vertices | source/paper.txt#thm:1.5#proof@L2096-L2097 | T_m f
 EDGE: def:fui-mullin-map#increasing-union | source/paper.txt#thm:1.5#proof@L2096-L2098 | t_{0,inf} is the union of t_{0,n}, so each vertex lies in some t_{0,n}
 EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#thm:1.5#proof@L2096-L2099 | x_k lies in m_{0,n} iff x_k in V(m_{0,n}); V(m_{0,n}) increase to {x_k}
 EDGE: def:xVertex | source/paper.txt#thm:1.5#proof@L2096-L2099 | the vertices x_k, k in Z
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -716,28 +718,29 @@ NOTE: Witness/parameter choice shared by the proof of Thm 1.5 (L2096-2099, L2117
 NODE: sec3#branch-through-cut
 KIND: step
 TITLE: Infinite tree branch from x_k to infinity is a directed path through u_{T_m}; finite directed path from x_k to u_{T_m}
-STATEMENT_SOURCE: source/paper.txt#thm:1.5#proof@L2104-L2109
-PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2104-L2109
+STATEMENT_SOURCE: source/paper.txt#thm:1.5#proof@L2098-L2110
+PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2098-L2110
 CONTRACT_ID: C.sec3.branch-through-cut
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; k in Z; m>=m_1(k)
 SOURCE_QUANTIFIERS: a.s., for all k in Z, m>=m_1(k)
-SOURCE_CONCLUSION: the infinite branch in T_{0,inf} from x_k to infinity is an infinite directed path in (m_{0,inf},E_{0,inf}) and goes through u_{T_m}; hence there is a finite directed path from x_k to u_{T_m}
+SOURCE_CONCLUSION: for x in {x_0,x_k}: the infinite branch in T_{0,inf} from x to infinity is an infinite directed path in (m_{0,inf},E_{0,inf}) and goes through u_{T_m}; hence there are finite directed paths from x_0 and from x_k to u_{T_m}
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2, sec3#m1-witness, def:FutureVertex, def:fui-mullin-map
+DEPS: lem:3.2, prop:3.5#cut-vertices, sec3#m1-witness, def:FutureVertex, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.2 | source/paper.txt#thm:1.5#proof@L2104-L2109 | the infinite branch starts at x_k in m_{0,T_m} and ends outside the finite map m_{0,T_m}, so passes through the cut vertex u_{T_m}
-EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2104-L2105 | x_k vertex of m_{0,T_m} for m>=m_1(k)
-EDGE: def:FutureVertex | source/paper.txt#thm:1.5#proof@L2104-L2106 | orientation of the FUIST map: tree branches are directed paths (the left branch is singly oriented along its direction, other tree edges doubly oriented)
-EDGE: def:fui-mullin-map | source/paper.txt#thm:1.5#proof@L2104-L2106 | T_{0,inf} is an infinite connected spanning tree; infinite branches
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:3.2 | source/paper.txt#thm:1.5#proof@L2098-L2108 | the infinite branch starts at a vertex of the finite map m_{0,T_m} and ends outside it, so it passes through the cut vertex u_{T_m}
+EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2097-L2099 | x_0 and x_k vertices of m_{0,T_m} for m>=m_1(k)
+EDGE: def:FutureVertex | source/paper.txt#thm:1.5#proof@L2099-L2108 | orientation of the FUIST map: tree branches are directed paths (the left branch is singly oriented along its direction, other tree edges doubly oriented)
+EDGE: def:fui-mullin-map | source/paper.txt#thm:1.5#proof@L2099-L2108 | T_{0,inf} is an infinite connected spanning tree; infinite branches
+EDGE: prop:3.5#cut-vertices | source/paper.txt#thm:1.5#proof@L2095-L2099 | lambda_{T_m} is critical (u_{T_m} boundary cut vertex), the premise of Lemma 3.2 at n=T_m
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -763,9 +766,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-map | source/paper.txt#thm:1.5#proof@L2087-L2090 | directed FUI Mullin map and its orientation
 EDGE: def:FutureVertex | source/paper.txt#thm:1.5#proof@L2087-L2090 | FUIST map = FUI Mullin map with half edges deleted (R1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -792,9 +795,9 @@ ROUTE_FOR: -
 EDGE: sec3#branch-through-cut | source/paper.txt#thm:1.5#proof@L2108-L2110 | finite directed paths from x_0 and x_k to u_{T_{m_1(k)}}, so the shortest directed paths are finite
 EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2110-L2112 | the index m_1(k) in (3.6)
 EDGE: def:sdpE | source/paper.txt#thm:1.5#proof@L2110-L2112 | SDP: length of a shortest directed path (Def 1.3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -815,16 +818,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2, thm:1.5#define-X, sec3#m1-witness, def:sdpE
+DEPS: lem:3.2, prop:3.5#cut-vertices, thm:1.5#define-X, sec3#m1-witness, def:sdpE
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.2 | source/paper.txt#thm:1.5#proof@L2119-L2123 | every directed path to w_j beyond m_{0,T_{m_2}} passes through the cut vertex
+EDGE: lem:3.2 | source/paper.txt#thm:1.5#proof@L2119-L2122 | every directed path to w_j beyond m_{0,T_{m_2}} passes through the cut vertex
 EDGE: thm:1.5#define-X | source/paper.txt#thm:1.5#proof@L2124-L2132 | X(k), X(k') as defined by (3.6) are inserted into (3.7), (3.8)
-EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2114-L2118 | m_2(k,k')=m_1(k) v m_1(k') and finiteness of m_{0,T_{m_2}}
+EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2116-L2118 | m_2(k,k')=m_1(k) v m_1(k') and finiteness of m_{0,T_{m_2}}
 EDGE: def:sdpE | source/paper.txt#thm:1.5#proof@L2124-L2132 | additivity SDP(x,w)=SDP(x,u)+SDP(u,w) when every directed path from x to w passes u
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#thm:1.5#proof@L2119-L2122 | lambda_{T_{m_1(k)}} and lambda_{T_{m_1(k')}} are critical, the premise of Lemma 3.2 at these n
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -850,9 +854,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm:1.5#proof@L2091-L2093 | existence of an admissible sequence (non-vacuity of the (w_j) quantifier) so that (1.5) determines X(k)-X(0)
 EDGE: def:IsBusemann | source/paper.txt#thm:1.5#proof@L2091-L2093 | the defining property (1.5) of X
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -861,31 +865,36 @@ NOTE: 'Uniqueness is clear as we have fixed X(0)=0.' Needs the non-vacuity of ad
 NODE: thm:1.5#measurable-version
 KIND: step
 TITLE: Measurable version omega -> X(omega) of the Busemann function (AUTO-8)
-STATEMENT_SOURCE: source/paper.txt#thm:1.5#proof@L2086-L2134
-PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2110-L2113
+STATEMENT_SOURCE: ERRATA.md#AUTO-8@L63-L67
+PROOF_SOURCE: source/paper.txt#thm:1.5#proof@L2110-L2134
 CONTRACT_ID: C.thm.1.5.measurable-version
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; frozen form of Theorem 1.5 per AUTO-8
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7
 SOURCE_QUANTIFIERS: a.s.
-SOURCE_CONCLUSION: there is a jointly measurable X : (N -> Step) -> Z -> Z with X(omega) satisfying the Busemann property for a.e. omega; X(omega)(k) is given by (3.6) with a fixed measurable rule for m_1(k)
+SOURCE_CONCLUSION: there is a measurable X : (N -> Step) -> Z -> Z such that for a.e. omega, X(omega) satisfies the Busemann property of Theorem 1.5; X(omega)(k) is given by (3.6) with a fixed rule for m_1(k) (e.g. the first m with x_0, x_k vertices of m_{0,T_m}), extended by 0 off the a.s. event
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.5#define-X, def:walkLaw, sec3#m1-witness
+DEPS: thm:1.5#define-X, thm:1.5#splitting, sec3#m1-witness, lem:3.4#stopping-time, def:3.3#T-k, def:fui-mullin-map, def:sdpE, def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.5#define-X | source/paper.txt#thm:1.5#proof@L2110-L2113 | X is an explicit function of the walk through (3.6)
 EDGE: def:walkLaw | source/paper.txt#thm:1.5#proof@L2086-L2087 | measure space of walks
-EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2096-L2099 | a measurable rule for m_1(k): first index m with x_k in m_{0,T_m}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: sec3#m1-witness | source/paper.txt#thm:1.5#proof@L2097-L2099 | a fixed rule for m_1(k): first index m with x_0, x_k in m_{0,T_m}
+EDGE: thm:1.5#splitting | source/paper.txt#thm:1.5#proof@L2114-L2134 | the explicit X satisfies (1.5) for every admissible sequence on the a.s. event
+EDGE: lem:3.4#stopping-time | source/paper.txt#thm:1.5#proof@L2094-L2095 | T_m is a stopping time, hence a measurable function of the walk
+EDGE: def:3.3#T-k | source/paper.txt#thm:1.5#proof@L2094-L2095 | the times T_m
+EDGE: def:fui-mullin-map | source/paper.txt#thm:1.5#proof@L2110-L2113 | m_{0,T_m} depends measurably on the finite walk Z/[0,T_m]
+EDGE: def:sdpE | source/paper.txt#thm:1.5#proof@L2110-L2113 | SDP in the finite-type data entering (3.6)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: AUTO-8 (not in the printed proof): the frozen anchor additionally asserts existence of a measurable version, which the paper does not discuss; recorded as a node so that the measurability obligation is visible. Choice-independence of m_1(k) from uniqueness.
+NOTE: SOURCE_GAP: AUTO-8 (not in the printed proof): the frozen anchor additionally asserts existence of a measurable version, which the paper does not discuss; the measurability obligation (T_m, finite maps, SDP, joint measurability in (omega,k)) is exposed here. By splitting the property holds for any admissible rule for m_1, so choice-independence is not needed for existence; uniqueness is used only to identify the version with the paper's X.
 
 NODE: thm:1.5#proof
 KIND: step
@@ -913,9 +922,9 @@ EDGE: thm:1.5#splitting | source/paper.txt#thm:1.5#proof@L2114-L2134 | existence
 EDGE: thm:1.5#uniqueness | source/paper.txt#thm:1.5#proof@L2091-L2093 | uniqueness
 EDGE: thm:1.5#measurable-version | source/paper.txt#thm:1.5#proof@L2110-L2113 | measurable version (AUTO-8)
 EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm:1.5#proof@L2114-L2116 | non-vacuity of the sequences (w_j), 'the existence of such a sequence has already been proved' (footnote 3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -924,7 +933,7 @@ NOTE: Assembly node owned by slice C; the root thm:1.5 (slice A) depends on it. 
 NODE: def:3.7
 KIND: definition
 TITLE: Infinite directed geodesic and leftmost infinite directed geodesic
-STATEMENT_SOURCE: source/paper.txt#def:3.7@L2141-L2151
+STATEMENT_SOURCE: source/paper.txt#def:3.7@L2142-L2153
 PROOF_SOURCE: -
 CONTRACT_ID: C.def.3.7
 CONTRACT_VERSION: 1
@@ -939,26 +948,26 @@ FROZEN_ABI_SHA256: -
 DEPS: def:2.14, def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:2.14 | source/paper.txt#def:3.7@L2141-L2147 | directed geodesic for finite segments
-EDGE: def:planar-map-boundary | source/paper.txt#def:3.7@L2148-L2151 | planar map with boundary
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:2.14 | source/paper.txt#def:3.7@L2142-L2147 | directed geodesic for finite segments
+EDGE: def:planar-map-boundary | source/paper.txt#def:3.7@L2147-L2153 | planar map with boundary
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: AUTO-12: ordinary node, not a frozen anchor. The citation in the proof of Cor 3.10 'Definition 2.14' for Def 3.7 is a typo (S3-T5).
+NOTE: AUTO-12: ordinary node, not a frozen anchor. The only printed citation of Def 2.14 near Section 3.2 is in the proof of Cor 3.8 (L2178), for the FINITE leftmost geodesics P_{k,m}, and is correct; S3-T5's remark concerns a TeX \Cref label, not a typo in the printed text.
 
 NODE: def:3.7#leftmost-well-defined
 KIND: step
 TITLE: The union of infinite geodesics is a directed planar map with boundary; the leftmost infinite geodesic is its boundary arc and is unique
-STATEMENT_SOURCE: source/paper.txt#def:3.7@L2147-L2151
-PROOF_SOURCE: source/paper.txt#def:3.7@L2147-L2151
+STATEMENT_SOURCE: source/paper.txt#def:3.7@L2147-L2153
+PROOF_SOURCE: source/paper.txt#def:3.7@L2147-L2153
 CONTRACT_ID: C.def.3.7.leftmost-well-defined
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: (M,E) an infinite directed planar map with boundary; x on the boundary; nonempty set of infinite directed geodesics from x
+SOURCE_HYPOTHESES: (M,E) an infinite directed planar map with boundary; x a vertex of M; the set of infinite directed geodesics from x to infinity is nonempty
 SOURCE_QUANTIFIERS: for all such (M,E,x)
-SOURCE_CONCLUSION: the union of all infinite directed geodesics from x to infinity forms a directed planar map with boundary and has a unique directed infinite boundary arc from x with the union on its right
+SOURCE_CONCLUSION: the union of all infinite directed geodesics from x to infinity forms a directed planar map with boundary and has a unique directed infinite boundary arc started at x with the union on its right
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -967,11 +976,11 @@ FROZEN_ABI_SHA256: -
 DEPS: def:3.7, def:2.14#boundary-arc-directed
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:3.7 | source/paper.txt#def:3.7@L2147-L2151 | the object being asserted well defined
-EDGE: def:2.14#boundary-arc-directed | source/paper.txt#def:3.7@L2147-L2151 | finite analogue: the clockwise boundary arc of the union of geodesics is a directed path
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:3.7 | source/paper.txt#def:3.7@L2147-L2153 | the object being asserted well defined
+EDGE: def:2.14#boundary-arc-directed | source/paper.txt#def:3.7@L2147-L2153 | finite analogue: the clockwise boundary arc of the union of geodesics is a directed path
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -992,20 +1001,22 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec3#branch-through-cut, lem:3.2, def:leftmostGeodesic, def:2.14
+DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:leftmostGeodesic, def:2.14
 ROUTES: -
 ROUTE_FOR: -
-EDGE: sec3#branch-through-cut | source/paper.txt#cor:3.8#proof@L2163-L2176 | existence of finite directed paths from x_k to u_{T_m}, so P_{k,m} is defined
-EDGE: lem:3.2 | source/paper.txt#cor:3.8#proof@L2177-L2179 | every path from x_k to u_{T_{m'}} passes through u_{T_m}
+EDGE: sec3#branch-through-cut | source/paper.txt#cor:3.8#proof@L2172-L2176 | existence of finite directed paths from x_k to u_{T_m}, so P_{k,m} is defined
+EDGE: lem:3.2 | source/paper.txt#cor:3.8#proof@L2178-L2179 | every path from x_k to u_{T_{m'}} passes through u_{T_m}
 EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.8#proof@L2176-L2181 | P_{k,m} is the leftmost directed geodesic (Def 2.14) and is unique
 EDGE: def:2.14 | source/paper.txt#cor:3.8#proof@L2176-L2181 | directed geodesic
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2
+EDGE: sec3#m1-witness | source/paper.txt#cor:3.8#proof@L2164-L2167 | the range m>=m_1(k)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Repair route: greedy leftmost description and induction on m.
+NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Scope: the leftmost geodesic from the boundary vertex x_k to the boundary vertex u_{T_m} of the infinite map m_{0,inf} is outside the instance (x1 -> x2 of a finite Mullin map) for which def:2.14#boundary-arc-directed (S2-P1) records the planar-map-with-boundary claim; the source uses Def 2.14 here without argument.
 
 NODE: cor:3.8#infinite-geodesic
 KIND: step
@@ -1027,9 +1038,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.8#proof@L2181-L2184 | consistency of the P_{k,m}
 EDGE: def:3.7 | source/paper.txt#cor:3.8#proof@L2181-L2184 | infinite directed geodesic: all finite segments geodesics
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1050,16 +1061,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.8#infinite-geodesic, def:3.7#leftmost-well-defined, prop:3.5, sec3#m1-witness
+DEPS: cor:3.8#infinite-geodesic, def:3.7#leftmost-well-defined, prop:3.5, sec3#m1-witness, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.8#infinite-geodesic | source/paper.txt#cor:3.8#proof@L2181-L2184 | existence
-EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.8@L2158-L2161 | 'in particular' uniqueness of the leftmost infinite geodesic
+EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.8@L2158-L2161 | 'in particular' uniqueness of the leftmost infinite geodesic (the set of infinite geodesics is nonempty by the existence part)
 EDGE: prop:3.5 | source/paper.txt#cor:3.8#proof@L2162-L2164 | T_m all finite
 EDGE: sec3#m1-witness | source/paper.txt#cor:3.8#proof@L2164-L2167 | m_1(k) with x_k a vertex of m_{0,T_{m_1(k)}}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:fui-mullin-map | source/paper.txt#cor:3.8@L2157-L2161 | m_{0,inf} is an infinite directed planar map with boundary, the premise of the uniqueness claim of Def 3.7
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1080,14 +1092,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2, cor:3.8
+DEPS: lem:3.2, prop:3.5#cut-vertices, cor:3.8, def:3.7, def:2.14
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.2 | source/paper.txt#cor:3.9#proof@L2194-L2195 | P_k must pass through u_{T_m}; a second visit would contradict that P_k is a geodesic (minimality)
+EDGE: lem:3.2 | source/paper.txt#cor:3.9#proof@L2194-L2195 | P_k starts in the finite map m_{0,T_m} and is infinite, so it passes through u_{T_m}
 EDGE: cor:3.8 | source/paper.txt#cor:3.9#proof@L2194-L2195 | P_k is an infinite directed geodesic
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.9#proof@L2194-L2195 | lambda_{T_m} critical, the premise of Lemma 3.2
+EDGE: def:3.7 | source/paper.txt#cor:3.9#proof@L2194-L2195 | every finite segment of P_k is a directed geodesic
+EDGE: def:2.14 | source/paper.txt#cor:3.9#proof@L2194-L2195 | a second visit would give a segment of positive length from u_{T_m} to u_{T_m}, contradicting minimality (remark L1465-L1468)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1108,16 +1123,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.9#visits-once, lem:3.2, def:shifted-maps, def:time-pair#window-rule
+DEPS: cor:3.9#visits-once, lem:3.2, prop:3.5#cut-vertices, def:shifted-maps, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
-EDGE: cor:3.9#visits-once | source/paper.txt#cor:3.9#proof@L2198-L2203 | second visit of u_{T_m} excluded
-EDGE: lem:3.2 | source/paper.txt#cor:3.9#proof@L2196-L2201 | every re-entry/exit goes through u_{T_m}
-EDGE: def:shifted-maps | source/paper.txt#cor:3.9#proof@L2199-L2203 | the maps m_{0,T_m}, m_{T_m,inf} and orientations E_{0,T_m}, E_{T_m,inf}
-EDGE: def:time-pair#window-rule | source/paper.txt#cor:3.9#proof@L2199-L2203 | darts of P_k belong to E_{0,T_m} resp. E_{T_m,inf} (dart identification via time pairs)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: cor:3.9#visits-once | source/paper.txt#cor:3.9#proof@L2198-L2199 | second visit of u_{T_m} excluded
+EDGE: lem:3.2 | source/paper.txt#cor:3.9#proof@L2195-L2199 | every re-entry/exit goes through u_{T_m}
+EDGE: def:shifted-maps | source/paper.txt#cor:3.9#proof@L2196-L2201 | the maps m_{0,T_m}, m_{T_m,inf} and orientations E_{0,T_m}, E_{T_m,inf}
+EDGE: def:time-pair#window-rule | source/paper.txt#cor:3.9#proof@L2196-L2201 | darts of P_k belong to E_{0,T_m} resp. E_{T_m,inf} (dart identification via time pairs)
+EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.9#proof@L2195-L2199 | lambda_{T_m} critical, the premise of Lemma 3.2
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1145,9 +1161,9 @@ EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203-L2203 | both pa
 EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map
 EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
 EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203-L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1175,9 +1191,9 @@ EDGE: cor:3.8 | source/paper.txt#cor:3.9@L2185-L2186 | P_k as in Cor 3.8
 EDGE: cor:3.9#visits-once | source/paper.txt#cor:3.9@L2186-L2187 | first claim
 EDGE: cor:3.9#containment | source/paper.txt#cor:3.9@L2188-L2193 | parts contained in the sub-maps
 EDGE: cor:3.9#leftmost-identification | source/paper.txt#cor:3.9@L2189-L2193 | second claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1203,9 +1219,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.9 | source/paper.txt#cor:3.10#proof@L2213-L2220 | both geodesics visit u_{T_{m_2}} once and their tails are the leftmost infinite geodesic of (m_{T_{m_2},inf},E_{T_{m_2},inf}), a unique object
 EDGE: sec3#m1-witness | source/paper.txt#cor:3.10#proof@L2209-L2213 | m_2(k,k')=m_1(k) v m_1(k') with x_k, x_{k'} vertices of m_{0,T_{m_2}}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1226,16 +1242,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.10#coalescence, thm:1.5, def:IsBusemann, cor:3.9
+DEPS: cor:3.10#coalescence, thm:1.5, def:IsBusemann, cor:3.9, cor:3.8
 ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.10#coalescence | source/paper.txt#cor:3.10#proof@L2221-L2224 | the common tail supplies the sequence (w_j)
 EDGE: thm:1.5 | source/paper.txt#cor:3.10#proof@L2221-L2224 | the Busemann function X and property (1.5)
 EDGE: def:IsBusemann | source/paper.txt#cor:3.10#proof@L2221-L2224 | (1.5) with the sequence (w_j) of distinct vertices reachable from x_k and x_{k'}
-EDGE: cor:3.9 | source/paper.txt#cor:3.10#proof@L2221-L2226 | segments of P_k, P_{k'} are geodesics, so their lengths are SDP distances to w_j
-TOPOLOGY_STATUS: PROPOSED
+EDGE: cor:3.9 | source/paper.txt#cor:3.10#proof@L2221-L2226 | each of P_k, P_{k'} visits u_{T_{m_2}} once and shares the tail
+EDGE: cor:3.8 | source/paper.txt#cor:3.10#proof@L2221-L2226 | P_k, P_{k'} are infinite directed geodesics: segments are geodesics (lengths are SDP distances to w_j) and the tail vertices are distinct
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1261,9 +1278,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.10#coalescence | source/paper.txt#cor:3.10@L2204-L2206 | first claim
 EDGE: cor:3.10#busemann-length-difference | source/paper.txt#cor:3.10@L2206-L2208 | second claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1289,13 +1306,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:boundary-sets | source/paper.txt#lem:3.11#proof@L2241-L2243 | V(m): boundary vertex set of a finite Mullin map
 EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#lem:3.11#proof@L2243-L2244 | V(m_{0,j}) increase to {x_k}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Recalled from 'below Lemma 2.12'; the exhaustion is the slice-B SOURCE_GAP node (asserted as a remark in Section 2.7).
+NOTE: SOURCE_GAP: the 'hence' of the source (x_k lies in m_{0,n} iff x_k in V(m_{0,n})) is not a consequence of 'V(m_{0,j}) increase to {x_k}' alone: only 'if' is immediate; 'only if' needs that a vertex of m_{0,n} that is a boundary vertex of m_{0,inf} already lies in V(m_{0,n}). S3 (Lemma 3.11 paragraph) verifies the instances needed (x_{-j} on the left arc, x_k, k>0, via a half edge). Recalled from 'below Lemma 2.12'; the exhaustion is the slice-B SOURCE_GAP node.
 
 NODE: lem:3.11#apply-2.13
 KIND: application
@@ -1312,19 +1329,22 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.13, lem:3.2, cor:3.8, def:time-pair#infinite, def:fui-mullin-triangulation, sec3#m1-witness, def:boundary-sets
+DEPS: lem:2.13, lem:3.2, prop:3.5#cut-vertices, cor:3.8, cor:3.9#containment, def:time-pair#infinite, def:fui-mullin-triangulation, def:shifted-maps, lem:3.11#m1-witness, def:boundary-sets
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.13 | source/paper.txt#lem:3.11#proof@L2254-L2257 | time pairs along a directed simple path from V to V-bar are ordered
 EDGE: lem:3.2 | source/paper.txt#lem:3.11#proof@L2252-L2254 | P_k goes through u_{T_m}
-EDGE: cor:3.8 | source/paper.txt#lem:3.11#proof@L2247-L2249 | the leftmost infinite geodesic P_k and its darts
+EDGE: cor:3.8 | source/paper.txt#lem:3.11#proof@L2247-L2249 | the leftmost infinite geodesic P_k and its darts; a geodesic is a simple path (hypothesis of Lemma 2.13)
 EDGE: def:time-pair#infinite | source/paper.txt#lem:3.11#proof@L2247-L2250 | time pairs of the darts of E_{0,inf}; head of the dart with pair (a,b) is u_b
 EDGE: def:fui-mullin-triangulation | source/paper.txt#lem:3.11#proof@L2244-L2246 | u_j is the red endpoint of the j-th active edge lambda_j
-EDGE: sec3#m1-witness | source/paper.txt#lem:3.11#proof@L2250-L2253 | m_1(k) such that x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k)
-EDGE: def:boundary-sets | source/paper.txt#lem:3.11#proof@L2254-L2256 | V(m_{0,T_m}) and V-bar(m_{0,T_m}) as the hypotheses of Lemma 2.13
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:boundary-sets | source/paper.txt#lem:3.11#proof@L2254-L2256 | V(m_{0,T_m}) and V-bar(m_{0,T_m}) as the endpoint hypotheses of Lemma 2.13
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:3.11#proof@L2252-L2254 | lambda_{T_m} critical, the premise of Lemma 3.2
+EDGE: cor:3.9#containment | source/paper.txt#lem:3.11#proof@L2254-L2256 | the part of P_k from x_k to u_{T_m} is a directed path in (m_{0,T_m},E_{0,T_m}), the finite directed map to which Lemma 2.13 is applied
+EDGE: def:shifted-maps | source/paper.txt#lem:3.11#proof@L2254-L2256 | the finite directed Mullin map (m_{0,T_m},E_{0,T_m})
+EDGE: lem:3.11#m1-witness | source/paper.txt#lem:3.11#proof@L2250-L2253 | m_1(k) with x_k in V(m_{0,T_m}) and x_k != u_{T_m} for m>=m_1(k)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1345,18 +1365,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.11#apply-2.13, prop:3.5#cut-vertices
+DEPS: lem:3.11#apply-2.13, prop:3.5#cut-vertices, lem:3.11#m1-witness, cor:3.9#visits-once
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.11#apply-2.13 | source/paper.txt#lem:3.11#proof@L2258-L2262 | (3.9) for every large m; consistent as the darts are those of the same P_k
 EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:3.11#proof@L2258-L2259 | T_m -> infinity so m can be taken arbitrarily large
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:3.11#m1-witness | source/paper.txt#lem:3.11#proof@L2259-L2260 | the u_{T_m} take infinitely many distinct values
+EDGE: cor:3.9#visits-once | source/paper.txt#lem:3.11#proof@L2259-L2260 | P_k visits each u_{T_m} exactly once, so distinct u_{T_m} sit at unboundedly large positions j(m)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Limit passage; display (3.10) mapped here.
+NOTE: SOURCE_GAP: 'since j(m) -> infinity as m -> infinity' is asserted: j(m) is the position of u_{T_m} on P_k, unbounded because infinitely many distinct vertices u_{T_m} lie on a path that visits each of them once. Limit passage; display (3.10) mapped here.
 
 NODE: lem:3.11#first-exit
 KIND: step
@@ -1365,7 +1387,7 @@ STATEMENT_SOURCE: source/paper.txt#lem:3.11#proof@L2263-L2273
 PROOF_SOURCE: source/paper.txt#lem:3.11#proof@L2263-L2273
 CONTRACT_ID: C.lem.3.11.first-exit
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; k in Z; n in Z>=0 with x_k a vertex of m_{0,n}; chain (3.10)
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; k in Z; n in Z>=0 with x_k a vertex of m_{0,n}; a_j, b_j the time pairs of the successive darts of P_k
 SOURCE_QUANTIFIERS: a.s.
 SOURCE_CONCLUSION: T=smallest T in Z+ with b_T>n; darts j<=T-1 (a_j,b_j<=n) belong to E_{0,n}; dart T (b_T>n) does not; darts j>=T+1 (a_j>=b_T>n) belong to E_{n,inf}; thus the part of P_k after its T-th directed edge is an infinite directed path in (m_{n,inf},E_{n,inf})
 CONSTANT_SCOPE: none
@@ -1373,16 +1395,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.11#chain-limit, def:time-pair#window-rule, def:shifted-maps, lem:3.11#vertex-membership
+DEPS: lem:3.11#chain-limit, def:time-pair#window-rule, def:shifted-maps
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.11#chain-limit | source/paper.txt#lem:3.11#proof@L2263-L2273 | (3.10): b_j strictly increasing, so T exists
+EDGE: lem:3.11#chain-limit | source/paper.txt#lem:3.11#proof@L2263-L2273 | (3.10): b_j strictly increasing integers, so the smallest T with b_T>n exists
 EDGE: def:time-pair#window-rule | source/paper.txt#lem:3.11#proof@L2263-L2273 | membership of darts e_(a,b) in E_{0,n} and E_{n,inf} (AUTO-4: black darts need a>n)
 EDGE: def:shifted-maps | source/paper.txt#lem:3.11#proof@L2263-L2273 | (m_{n,inf},E_{n,inf}) and (m_{0,n},E_{0,n})
-EDGE: lem:3.11#vertex-membership | source/paper.txt#lem:3.11#proof@L2263-L2264 | x_k lies in m_{0,n} so T exists
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1403,20 +1424,105 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.11#vertex-membership, lem:3.11#apply-2.13, lem:3.11#first-exit, cor:3.8
+DEPS: lem:3.11#apply-2.13, lem:3.11#first-exit, cor:3.8
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.11#vertex-membership | source/paper.txt#lem:3.11@L2227-L2232 | hypothesis x_k in m_{0,n} versus V(m_{0,n})
 EDGE: lem:3.11#apply-2.13 | source/paper.txt#lem:3.11#proof@L2244-L2257 | time-pair chain
 EDGE: lem:3.11#first-exit | source/paper.txt#lem:3.11#proof@L2263-L2273 | the conclusion
 EDGE: cor:3.8 | source/paper.txt#lem:3.11@L2227-L2229 | P_k exists and goes to infinity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
+REVIEWER: reviewer-C/sonnet
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Used in Lemma 4.2/Prop 4.4 (slice D) and Section 6. The hypothesis 'x_k is a vertex of m_{0,n}' is a premise of the statement; the printed proof uses it only through the identification of T (the first dart outside E_{0,n}) and never needs vertex-membership (that step feeds lem:3.11#m1-witness).
+
+NODE: lem:3.4#shift-invariance
+KIND: step
+TITLE: Shift invariance of simultaneous running minimum times at a time T_k<infinity
+STATEMENT_SOURCE: source/paper.txt#lem:3.4@L2039-L2041
+PROOF_SOURCE: source/paper.txt#lem:3.4@L2039-L2041
+CONTRACT_ID: C.lem.3.4.shift-invariance
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: Z=(L,R) a walk on Z^2 started at the origin; k>=0; T_k<infinity; Z' := Z(.+T_k)-Z(T_k)
+SOURCE_QUANTIFIERS: for every walk path and every k with T_k<infinity (deterministic)
+SOURCE_CONCLUSION: for n>T_k: n in S(Z) iff n-T_k in S(Z'); hence T_{k+j}-T_k equals the j-th simultaneous running minimum time of Z' for every j>=1 (in particular T_{k+1}-T_k = T_1(Z'))
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: def:simultaneousRunningMinTimes, def:3.3#T-k
+ROUTES: -
+ROUTE_FOR: -
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:3.4@L2039-L2041 | n in S iff L(n), R(n) are running minima; at T_k both coordinates are at their running minimum, so the condition at n>T_k only involves Z on [T_k,n]
+EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2041-L2047 | T_k is the k-th element of S
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-C/sonnet
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Used in Lemma 4.2/Prop 4.4 (slice D) and Section 6.
+NOTE: Expansion of the printed 'direct consequence of Definition 3.3'. Not a SOURCE_GAP (the source claims it is direct); exposed because it is a reused deterministic walk lemma used by Lemma 3.4 (and again in Lemma 4.5/4.7 of slice D).
+
+NODE: prop:3.5#ballot-formula
+KIND: step
+TITLE: Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
+STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
+PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
+CONTRACT_ID: C.prop.3.5.ballot-formula
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: k>=0; simple random walk on Z with steps +-1 started at 0
+SOURCE_QUANTIFIERS: for all k>=0
+SOURCE_CONCLUSION: P[S_1,...,S_k >= 0] = C(k,floor(k/2)) 2^{-k} =: p(k)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-C/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Not in the source: AUTO-5 (S3 states the formula without proof). Reflection principle / ballot theorem; the formula is not in Mathlib in this form.
+
+NODE: lem:3.11#m1-witness
+KIND: step
+TITLE: Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
+STATEMENT_SOURCE: source/paper.txt#lem:3.11#proof@L2250-L2253
+PROOF_SOURCE: source/paper.txt#lem:3.11#proof@L2250-L2253
+CONTRACT_ID: C.lem.3.11.m1-witness
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; times T_m as in Definition 3.3; k in Z
+SOURCE_QUANTIFIERS: a.s., for every k in Z
+SOURCE_CONCLUSION: there is m_1(k) in Z+ such that for all m>=m_1(k): x_k is a vertex of V(m_{0,T_m}) and x_k != u_{T_m}; the vertices u_{T_m}, m>=0, take infinitely many distinct values
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: prop:3.5#cut-vertices, lem:3.11#vertex-membership, lem:2.20, def:xVertex, eq:2.27
+ROUTES: -
+ROUTE_FOR: -
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:3.11#proof@L2250-L2251 | T_m finite and T_m -> infinity
+EDGE: lem:3.11#vertex-membership | source/paper.txt#lem:3.11#proof@L2241-L2244 | x_k in V(m_{0,T_m}) once x_k is a vertex of m_{0,T_m}
+EDGE: lem:2.20 | source/paper.txt#lem:3.11#proof@L2244-L2246 | u_{T_m} = x_{-L(T_m)} with L(T_m) the running minimum
+EDGE: def:xVertex | source/paper.txt#lem:3.11#proof@L2250-L2253 | the x_{-j}, j>=0, are pairwise distinct, x_k equals at most one of them
+EDGE: eq:2.27 | source/paper.txt#lem:3.11#proof@L2250-L2253 | liminf L = -infinity a.s., so the running minimum L(T_m) tends to -infinity along T_m -> infinity
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-C/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP: the source says 'since T_m -> infinity there exists m_1(k) such that ... x_k != u_{T_m}'. T_m -> infinity alone does not give it: consecutive cut times may have the same running minimum, so u_{T_m} = x_{-L(T_m)} may repeat; one needs L(T_m) -> -infinity (recurrence of L, S3-P2(d)) and that x_k coincides with at most one x_{-j}. Differs from the witness of Theorem 1.5 (sec3#m1-witness), which only needs x_k a vertex of m_{0,T_m}.
+
 
 ## Coverage
 
@@ -1425,393 +1531,393 @@ KIND: heading
 SOURCE: source/paper.txt#sec3@L1962-L1962
 DISPOSITION: EXCLUDED
 REASON: heading; the section introduction (L1962-1975) only announces results and fixes the setting, which is recorded in SOURCE_HYPOTHESES of every node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L1968:section-setup
 KIND: proof-region
 SOURCE: source/paper.txt#sec3@L1968-L1975
 DISPOSITION: EXCLUDED
 REASON: standing setting of Section 3 (all maps coupled through the same one-sided walk Z; t_{0,inf} and m_{0,inf} determine each other): recorded as the local hypothesis package in each consuming node (no standing assumptions)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:heading:L1976
 KIND: heading
 SOURCE: source/paper.txt#sec3.1@L1976-L1976
 DISPOSITION: EXCLUDED
 REASON: heading; Section 3.1 introduction (L1977-1991) only motivates and cites the counterpart [BG25, Sections 4.1, 4.2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L1981:BG25
 KIND: citation
 SOURCE: source/paper.txt#sec3.1@L1981-L1981
 DISPOSITION: EXCLUDED
 REASON: citation used only for attribution/context (analogous result [BG25, Thm 1.4]); nothing in the proof of this paper invokes it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.1
 KIND: definition
 SOURCE: source/paper.txt#def:3.1@L1992-L1995
 DISPOSITION: NODE def:3.1
 REASON: Def 3.1 mapped to its definition node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L1996:intrinsic-cut-vertex-remark
 KIND: proof-region
-SOURCE: source/paper.txt#def:3.1#remark@L1996-L2004
+SOURCE: source/paper.txt#def:3.1#remark@L1996-L2002
 DISPOSITION: EXCLUDED
 REASON: remark: more intrinsic definition of boundary cut vertices, 'proof omitted for brevity'; never used (consumers cite Def 3.1 and (3.1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.2
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.2@L2005-L2007
 DISPOSITION: NODE lem:3.2
 REASON: statement node; proof split into lem:3.2#edge-structure, #boundary-decomposition, #exit-through-u_n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2008
 KIND: proof-region
 SOURCE: source/paper.txt#lem:3.2#proof@L2008-L2021
 DISPOSITION: NODE lem:3.2#edge-structure, lem:3.2#boundary-decomposition, lem:3.2#exit-through-u_n
 REASON: edge structure of m_{0,n}, boundary decomposition at a critical edge, planar separation at u_n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2022:coalescence-remark
 KIND: proof-region
 SOURCE: source/paper.txt#sec3.1#remark@L2022-L2026
 DISPOSITION: EXCLUDED
 REASON: motivational remark ('forced to coalesce at boundary cut vertices'); the claim is proved as Cors 3.8-3.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.1
 KIND: display
 SOURCE: source/paper.txt#eq:3.1@L2024-L2030
 DISPOSITION: NODE eq:3.1
 REASON: critical edge iff running-minimum condition, via Lemma 2.20
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.3
 KIND: definition
 SOURCE: source/paper.txt#def:3.3@L2031-L2038
 DISPOSITION: NODE def:simultaneousRunningMinTimes, def:3.3#T-k
 REASON: anchor for S; ordinary node for T_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.2
 KIND: display
 SOURCE: source/paper.txt#def:3.3@L2032-L2034
 DISPOSITION: NODE def:simultaneousRunningMinTimes
 REASON: (3.2) is the defining condition of S
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.4
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.4@L2041-L2047
-DISPOSITION: NODE lem:3.4, lem:3.4#stopping-time, lem:3.4#strong-markov-excursions
+DISPOSITION: NODE lem:3.4, lem:3.4#stopping-time, lem:3.4#strong-markov-excursions, lem:3.4#shift-invariance
 REASON: stopping time and strong-Markov excursion decomposition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.3
 KIND: display
 SOURCE: source/paper.txt#lem:3.4@L2044-L2046
 DISPOSITION: NODE lem:3.4
 REASON: (3.3) is part of the conclusion of Lemma 3.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proposition:3.5
 KIND: proposition
 SOURCE: source/paper.txt#prop:3.5@L2053-L2056
 DISPOSITION: NODE prop:3.5, prop:3.5#cut-vertices
 REASON: root anchor and its 'in particular' consequence
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2057
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#proof@L2057-L2075
 DISPOSITION: NODE prop:3.5#reversal, prop:3.5#dw15-bound, prop:3.5#expectation-diverges, prop:3.5#renewal, prop:3.5#route-dw15, prop:3.5#cut-vertices
 REASON: source route; AUTO-5 route nodes (prop:3.5#horizontal-decoupling, #ballot-bound, #amgm-bound, #route-ballot) are added beside it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.4
 KIND: display
 SOURCE: source/paper.txt#prop:3.5#proof@L2060-L2062
 DISPOSITION: NODE prop:3.5#reversal
 REASON: (3.4) time reversal
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2063:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#proof@L2063-L2064
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: cited result is an external leaf used for the c/n bound
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.5
 KIND: display
 SOURCE: source/paper.txt#prop:3.5#proof@L2066-L2069
 DISPOSITION: NODE prop:3.5#expectation-diverges
 REASON: (3.5) divergence of E[#S]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2070:geometric-count
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#proof@L2070-L2075
 DISPOSITION: NODE prop:3.5#renewal
 REASON: unlabeled substantive claim: #S geometric when P[T_1=inf]>0, so finite expectation; hence T_1<inf a.s. and all T_k<inf by Lemma 3.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2100:footnote-4
 KIND: proof-region
 SOURCE: source/paper.txt#prop:3.5#fn4@L2100-L2104
 DISPOSITION: NODE prop:3.5#dw15-bound
 REASON: footnote 4: reduction to a cone walk from (1,1) via the first two steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:remark:3.6
 KIND: claim
 SOURCE: source/paper.txt#rem:3.6@L2076-L2084
 DISPOSITION: EXCLUDED
 REASON: Remark 3.6 (continuum heuristics; EXTRACTION_SPEC section 7); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2079:Shi85
 KIND: citation
 SOURCE: source/paper.txt#rem:3.6@L2079-L2080
 DISPOSITION: EXCLUDED
 REASON: inside excluded Remark 3.6; attribution/context only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2087
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2086-L2134
 DISPOSITION: NODE thm:1.5#proof, thm:1.5#reduction, thm:1.5#define-X, thm:1.5#splitting, thm:1.5#uniqueness, thm:1.5#measurable-version, sec3#m1-witness, sec3#branch-through-cut
 REASON: assembly node plus the construction (3.6), splitting (3.7)-(3.8), uniqueness, measurability (AUTO-8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2090:reduction-to-m
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2087-L2090
 DISPOSITION: NODE thm:1.5#reduction
 REASON: unlabeled substantive claim: replacing M_{0,inf} by m_{0,inf}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:L2091:uniqueness
 KIND: proof-region
 SOURCE: source/paper.txt#thm:1.5#proof@L2091-L2093
 DISPOSITION: NODE thm:1.5#uniqueness
 REASON: unlabeled substantive claim: uniqueness from X(0)=0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2102:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#fn4@L2102-L2102
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: footnote 4 citation (inside the proof of Prop 3.5, page footer of the Thm 1.5 proof)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:cite:L2103:DW15
 KIND: citation
 SOURCE: source/paper.txt#prop:3.5#fn4@L2103-L2103
 DISPOSITION: NODE ext:dw15-cone, prop:3.5#dw15-bound
 REASON: footnote 4 citation: V(x) positive for x in K^+
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.6
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2112-L2113
 DISPOSITION: NODE thm:1.5#define-X
 REASON: (3.6) definition of X(k)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.7
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2124-L2128
 DISPOSITION: NODE thm:1.5#splitting
 REASON: (3.7) splitting at the cut vertex
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.8
 KIND: display
 SOURCE: source/paper.txt#thm:1.5#proof@L2132-L2132
 DISPOSITION: NODE thm:1.5#splitting
 REASON: (3.8) the same for k'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:heading:L2136
 KIND: heading
 SOURCE: source/paper.txt#sec3.2@L2136-L2140
 DISPOSITION: EXCLUDED
 REASON: heading and one-sentence section introduction
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:definition:3.7
 KIND: definition
-SOURCE: source/paper.txt#def:3.7@L2142-L2151
+SOURCE: source/paper.txt#def:3.7@L2142-L2153
 DISPOSITION: NODE def:3.7, def:3.7#leftmost-well-defined
 REASON: Def 3.7 (AUTO-12 ordinary node) and the well-definedness of the leftmost infinite geodesic (SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.8
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.8@L2157-L2161
 DISPOSITION: NODE cor:3.8
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2162
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.8#proof@L2162-L2184
 DISPOSITION: NODE cor:3.8#geodesics-nested, cor:3.8#infinite-geodesic, sec3#branch-through-cut, sec3#m1-witness
 REASON: construction of P_k as the limit of leftmost finite geodesics
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:figure:16
 KIND: display
 SOURCE: source/paper.txt#fig:16@L2169-L2171
 DISPOSITION: EXCLUDED
 REASON: illustration for Cor 3.10; its content is in the text of the proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.9
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.9@L2185-L2193
 DISPOSITION: NODE cor:3.9
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2194
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.9#proof@L2194-L2203
 DISPOSITION: NODE cor:3.9#visits-once, cor:3.9#containment, cor:3.9#leftmost-identification
 REASON: three steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:corollary:3.10
 KIND: corollary
 SOURCE: source/paper.txt#cor:3.10@L2204-L2208
 DISPOSITION: NODE cor:3.10
 REASON: statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2209
 KIND: proof-region
 SOURCE: source/paper.txt#cor:3.10#proof@L2209-L2226
 DISPOSITION: NODE cor:3.10#coalescence, cor:3.10#busemann-length-difference
 REASON: coalescence and the length identity
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:lemma:3.11
 KIND: lemma
 SOURCE: source/paper.txt#lem:3.11@L2227-L2240
 DISPOSITION: NODE lem:3.11
 REASON: statement and the note on singly vs doubly oriented red edges (L2236-2240)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:proof:L2241
 KIND: proof-region
 SOURCE: source/paper.txt#lem:3.11#proof@L2241-L2273
-DISPOSITION: NODE lem:3.11#vertex-membership, lem:3.11#apply-2.13, lem:3.11#chain-limit, lem:3.11#first-exit
-REASON: V(m) membership; application of Lemma 2.13; limit; first exit time
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:3.11#vertex-membership, lem:3.11#m1-witness, lem:3.11#apply-2.13, lem:3.11#chain-limit, lem:3.11#first-exit
+REASON: V(m) membership; witness m_1(k); application of Lemma 2.13; limit; first exit time
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.9
 KIND: display
 SOURCE: source/paper.txt#lem:3.11#proof@L2257-L2257
 DISPOSITION: NODE lem:3.11#apply-2.13
 REASON: (3.9) time-pair chain up to j(m)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:eq:3.10
 KIND: display
 SOURCE: source/paper.txt#lem:3.11#proof@L2261-L2261
 DISPOSITION: NODE lem:3.11#chain-limit
 REASON: (3.10) infinite chain
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet

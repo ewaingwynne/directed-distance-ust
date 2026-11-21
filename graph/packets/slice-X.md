@@ -70,33 +70,33 @@ KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#horizontal-decoupling
 REASON: AUTO-5 re-route of Prop 3.5 (no paper text): conditionally on the horizontal steps L, R are independent simple walks
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:ballot-bound
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
-DISPOSITION: NODE prop:3.5#ballot-bound
-REASON: AUTO-5: p(k) >= 1/sqrt(2(k+1))
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE prop:3.5#ballot-bound, prop:3.5#ballot-formula
+REASON: AUTO-5: closed form of p(k) and the inequality p(k) >= 1/sqrt(2(k+1))
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:amgm-bound
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#amgm-bound
 REASON: AUTO-5: P[n in S] >= 1/(n+2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet
 
 ITEM: inv:AUTO-5:route-ballot
 KIND: claim
 SOURCE: ERRATA.md#AUTO-5@L53-L56
 DISPOSITION: NODE prop:3.5#route-ballot
 REASON: AUTO-5 route of Prop 3.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-C/sonnet

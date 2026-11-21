@@ -9,3 +9,7 @@
 - Records added by slice reviewers (PROPOSED, reviewer-authored) must be reviewed by the global reviewer:
   B: `def:2.15`, `lem:2.18#l0-identification`, `inv:L1219:cw-convention`, `inv:remark:L1285:endpoint-hypotheses`,
   `inv:remark:L1667:T-information-2.19`.
+- From review C: `def:leftmostGeodesic` / `def:2.14#boundary-arc-directed` are scoped to the finite Mullin instance x¹→x²;
+  Cors 3.8/3.9 use leftmost geodesics between boundary vertices x_k and u_{T_m}, outside that scope (SOURCE_GAP recorded in
+  review C F12) — check the modelling is consistent graph-wide. Reviewer-C-added records (PROPOSED): see the deferred list
+  printed by mark_reviewed for slice C (`lem:3.4#shift-invariance`, `prop:3.5#ballot-*` split, `lem:3.11#m1-witness`).
