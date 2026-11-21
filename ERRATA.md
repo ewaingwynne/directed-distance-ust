@@ -85,6 +85,12 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   description is a lemma. Public index arguments are typed (`Fin`) wherever the source index is bounded, so
   no out-of-range default is observable through a frozen definition.
 
+- **AUTO-13 (2026-11-21, AU-M1-surface-B B-2).** Thm 1.6: the negative-time half of the limit process is read
+  through DLQG1's `wholeLineGlueZero`, i.e. `X(−·)|[0,∞)` is the càdlàg version `s ↦ X((−s)−)` (left limits),
+  the same convention DLQG1 records for [BG25, Thm 1.6]. For a càdlàg process the printed `X(−·)` is not
+  càdlàg; the left-limit version is the only càdlàg reading and has the same finite-dimensional laws at
+  continuity points.
+
 ## Source errata
 
 - **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:
