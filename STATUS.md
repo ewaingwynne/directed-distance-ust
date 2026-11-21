@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 1 theorem (lemma_7_3, 2026-11-21; audit pending) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -158,4 +158,7 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
 - HT4 (FCLT packets F4 + F6b) — LANDED: `HeavyTail/{LocalEval,WindowRestrict,Cutoff,LevyFields}.lean` (802 lines; own re-proofs of
   the DLQG1 cutoff/restriction calculus per AUTO-14 (Billingsley Thm 16.2 `continuousAt_restrictWindow`, `cutoffFactor`,
   `measurable_of_measurable_finiteCutoffWindows`); `levy_of_stablePartitionChar` = 4 of the 7 fields of the frozen predicate).
-- M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7. P1 (lemma_7_3 provider) running.
+- M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7.
+- P1 **lemma_7_3 SEALED** (provider `Internal/Anchors/Lemma_7_3.lean` + `Internal/Lemma73/{Extension,Cond1,Cond2,Cond3}.lean`,
+  665 lines; c₀ = max(c₃, 1, 10(b₁+p)/b₀); bridge `extB`: IsBrownianRealOn n extended by an independent Wiener path). Full gate
+  passes: ABI OK (192), EXTERNALS OK (status PROVED, standard axioms). Fresh Sonnet audit AU-P1 pending.
