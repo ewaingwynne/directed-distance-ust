@@ -35,13 +35,16 @@ SEALED_THIS_TURN: 0
   every measurable version X with ∀ᵐ ω, IsBusemann ω (X ω), and add a measurable-version existence clause to Thm 1.5.
   Author items from D2: Thm 1.6 Lévy predicate, Lemma 2.18 replacement, Lemma 7.3 reading.
 - S5 source audit §§6–7 + GHS20 Lemmas 2.2/3.4 + `tools/ref/mated.py` — running
-- Queue: S4 (§5), statement-surface review (fresh Sonnet), carrier implementation for freezing
+- F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
+- Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
+  (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
   structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
   (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
 - D1-A design audit DONE (`review/audits/D1A.md`): SOUND-WITH-GAPS; Lean = Python oracle on all 21,845 walks ≤ 7;
   cut maps valid Mullin maps + Φ bijection for n ≤ 9. 1 BLOCKER (= S2-F1), 5 MAJOR (right map excludes ba∖P;
   Def 4.1 needs triangulation data; m_{0,∞} decomposition at time a; Def 3.7 predicate; size-0 maps / canonical v̄).
-- D1 revision 2 (original design agent resumed) — running
+- D1 revision 2 DONE (carriers.md Rev 2): all D1A §5 corrections addressed, Appendix A self-contained and
+  elaborating; cut maps 0 failures on 9,109 walks; window rule corrected. AUTO-7 (Def 4.1 on refinement; 2.12(b)).
 - Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
   D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.

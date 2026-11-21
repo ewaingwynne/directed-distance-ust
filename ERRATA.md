@@ -49,6 +49,15 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
 - **AUTO-6 (2026-11-20, S3-P1).** Thm 1.7(1) "the increments are independent" is read as mutual
   independence of the ℤ-indexed family; the paper's cut-independence argument gives it after a short
   induction, which the formalization supplies.
+- **AUTO-7 (2026-11-20, carriers.md Rev 2 OQ6/OQ7).** Def 4.1 (infinite left/right geodesic maps) is
+  defined on the common refinement of t_{0,∞} and M̄_{0,∞} (the planar regions of the paper rendered
+  combinatorially; the half-edge time rule is a lemma). Lemma 2.12(b) for C¹ = C² is read as "every dart
+  of the reversed boundary tour, half edges excluded, is oriented" (S2-Q5; contains the empty reading).
+- **AUTO-8 (2026-11-20, orchestrator; D2 §3.1).** "The Busemann function" in Thms 1.6–1.8 is formalized
+  as: for every measurable `X : (ℕ → Step) → ℤ → ℤ` with `∀ᵐ ω, IsBusemann ω (X ω)`, the property holds.
+  Thm 1.5 asserts a.s. existence and uniqueness and the existence of such a measurable version. By
+  uniqueness this is equivalent to the paper's statements; it avoids defining the Busemann function by
+  choice before Thm 1.5 is proved (lean-orchestrator, "Admit definitions by their mathematics").
 
 ## Source errata
 

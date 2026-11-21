@@ -1,15 +1,41 @@
-# D1: carrier design for the Mullin procedure, Mullin maps and their orientations
+# D1: carrier design for the Mullin procedure, Mullin maps and their orientations (Revision 2)
 
-Status: design spike (brief `briefs/D1-carrier-design.md`), nothing frozen. Written against R0-R3 of
-`ERRATA.md` (R1 especially) and `review/M0-dlqg1-api.md` §A. Every Lean fragment quoted here is a
-verbatim excerpt of **Appendix A**, which elaborates as one module (`lake env lean`, Lean v4.36.0-rc2,
-Mathlib 9d581dff, module system, imports DLQG1 `DirectedDistances.DirectedPath.Distance`). The probes
-that produced the evidence in §2 are deleted; the code that mattered is in Appendix A and the commands
-and results are in Appendix B. All evidence is exhaustive **for walks of length at most 7 or 8** (up to
-65 536 walks per length), plus the three figure walks that the paper prints. Nothing here is a proof.
+Status: design spike (brief `briefs/D1-carrier-design.md`), nothing frozen. Revision 2 answers the audit
+`review/audits/D1A.md` (verdict SOUND-WITH-GAPS), the source audits `S1.md`, `S2.md` and the orchestrator
+decision AUTO-1 (route (b) granted; Lemma 2.19 on encoding walks; loop-freeness a lemma). Written against R0-R3
+of `ERRATA.md` and `review/M0-dlqg1-api.md` §A. Every Lean fragment quoted here is a verbatim excerpt of
+**Appendix A**, which elaborates as one module (`lake env lean`, Lean v4.36.0-rc2, Mathlib 9d581dff, module
+system, imports DLQG1 `DirectedDistances.DirectedPath.Distance`). Appendix A now contains every evidence
+battery of §2 (as definitions; the `#eval` lines are listed, with results, in Appendix B). All evidence is exhaustive
+**for walks of length at most 7 or 8** (up to 65 536 walks per length) unless a different range is stated, plus the
+figure walks the paper prints. Nothing here is a proof. The probe directory is deleted at the end.
 
-Source locators are `paper.txt:Lx-Ly`; formulas were read from `prelim.tex`, `Cut_vertex.tex`,
-`Increments.tex`, `Universality.tex`. Numbering below is the PDF numbering (TeX labels in brackets).
+Source locators are `paper.txt:Lx-Ly`; formulas were read from `prelim.tex`, `Cut_vertex.tex`, `Increments.tex`,
+`Universality.tex`. Numbering below is the PDF numbering (TeX labels in brackets).
+
+## Revision 2 changelog (what changed, per finding)
+
+| Finding | Resolution in this revision | Where |
+|---|---|---|
+| **D1A-1 / S2-F1** Lemma 2.18 is false for ℓ ≥ 1 | The Boltzmann law is defined directly by (2.18): weight `4^{-|w|}` on `A_{ℓ,r}` = walks ending at their simultaneous running minimum `(-ℓ,-r)` (equivalently on intrinsic Mullin maps with the four boundary counts); never through `τ`. Candidate replacement statements (finiteness/positivity with the explicit bound `C ≤ 4^{ℓ+1}`, the true ℓ = 0 identity, the bijection `A_{ℓ,r} ↔ maps`) are elaborated (`IsA`, `boltzWeight`, `boltzC`, `boltzC_bounds`, `lem218_ell0`) and the printed claim has a decided counterexample. Counts `|A|` versus `F` (walks with `τ = n+1`) are re-run. | §4.1; App. A; App. B |
+| **D1A-2** right map must exclude `ba ∖ P`; marks and corners | Cut rule made exact (left: `I` and non-`R̂` faces; right: `P` and `R̂` faces), marks `v̄ = x²`, `ē = ∅`, corners of `m^L`, `m^R` specified and **implemented** (`cutMaps`); 9 109 cut maps checked: size additivity, `f3`, `f2∘f1∘f3 = id` up to isomorphism (`isoCheck`), `IsMullin` of both cut maps, right object set excludes `ba ∖ P`, `S_L`/`S_R` membership, `Φ` injective. | Q5; §4.2; App. A `cutMaps`, `cutCheck`, `cutBattery` |
+| **D1A-3** Def 4.1 (infinite geodesic maps) for k > 0 | Faithful definition on the **common refinement** `R` of `t` and `M̄` (blue/purple edges subdivided at midpoints, black half edges as edges) with `I_k` an explicit edge set of `R`; equivalent time rule for half edges at `x_k` (`h_j` left iff `j ≤ η_k`) stated as the lemma to prove; fan-contiguity of the old triangles at `x_k` checked (n ≤ 8). | Q7 |
+| **D1A-4** dart-level decomposition at a time `a`, `E^cross`, Lemma 4.3 (4.5), Lemma 5.1 | Decomposition lemma stated and probed: `E_{0,a} = {q ≤ a}`; cross arrows are black `(p,q)` with `p ≤ a < q`, from a blue half edge of `m_{0,a}` to a purple half edge of `m_{a,n}`; interface lemma (S) on all darts; with empty red arc new darts at old vertices sit at `u_a` only and darts of `m_{a,n}` biject with new darts; empty blue arc ⇒ no cross arrow; contiguity at `u_a`. | Q7; App. A `decompOK`, `decompDarts` |
+| **D1A-6 / S2-F2** shift lemma / window rule off by one for black edges | Corrected window rule: red `(b-1,b)`: `c ≤ a`; black `(a,b)`: `c < a`, `b ≤ d`. Checked on all `c ≤ d ≤ n ≤ 6`: 0 failures corrected, 2 672 with the printed rule. Erratum for `prelim.tex` L575 to be logged by the orchestrator. | Q3(b), Q7; App. A `windowOK` |
+| **D1A-5** Def 3.7 predicate | Reworded: relative to the incoming dart, candidates are the arrows of `U_∞(x)`, start corner specified, stated with the eventual rotation functional along the path. | Q5 |
+| **D1A-7** size-0 maps and canonical `v̄` | `MMap = point ∣ proper (MData)`; `MData` stores `v̄` as `vidx : ℕ` (index along `ba`), `ē` as `Option` of a half-edge dart; `f3` generic on `MData` agrees with the literal `f3` (all walks n ≤ 8, `f3rt`). The product count `(|ba|+1)(H+1)` of Lemma 2.10 is now right. | Q2; App. A `MData`, `MMap`, `f3rt` |
+| **D1A-8** `ba` simple path in `IsMullin` | `MData.IsMullinB` has the clause; holds on all literal maps (n ≤ 7) and all cut maps. | §4.2; App. A |
+| **D1A-9** Appendix A not self-contained | Batteries added to Appendix A and re-run: `eulerOK`, `convCheck`, `windowOK`, `tpInj`, `contourPrefix`, `lastKind`, `dualTree`, `prefStable`, plus the new ones. | App. A, App. B |
+| **D1A-10** mated map is a multigraph | `matedKinds` keeps multiplicities with the kind (red/blue/green); formula `matedFormulaK` equals it as multisets, n ≤ 8; double edges occur (2 walks at n = 2). | Q8 |
+| **D1A-11** missing planar helper lemmas | Added to Q4: "every face is dual-connected to the external face avoiding `P`" (checked, `cutStruct`) and interface lemma (S) (checked on all darts, `decompOK`). | Q4 |
+| **D1A-12** statement choice | Lemma 2.19 candidate statement `lem219` (cross-multiplied conditional independence on encoding walks) elaborated. | §4.2 |
+| S2-Q1, S2-Q2, S2-Q5, S2-Q7 | Leftmost := greedy (literal definition kept as lemma, 0 disagreements); left/right sets by flood fill over faces of `I`; Lemma 2.12(b) for `C¹ = C²` read as "every dart of the reversed boundary tour (half edges excluded) is oriented" (not probed); simple directed path = distinct vertices, k ≥ 1. | Q4, Q5 |
+
+Loops (length-1 cycles) are now inside every cycle battery (`cycles` accepts `p.length ≥ 1`). Not resolved: nothing is
+left open by D1A §5; the new design items (Def 4.1 for k > 0 on the refinement, `IsRotInf`) are definitions plus
+obligations, not yet tested beyond what is listed in §2.
+
+---------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------------
 
@@ -32,63 +58,72 @@ corner. A **corner of the external face is a dart whose left face is the externa
 `C¹`, `C²` are named by such darts. The **contour exploration** is the orbit of
 `x ↦ (if x ∈ T then σ̂⁻¹(α̂ x) else σ̂⁻¹ x)` from `σ̂⁻¹ C¹` until the next state is `σ̂⁻¹ C²`; the
 orientation `E_m` (Def 2.9) is read off positions in this list. `ba` is the `φ̂`-segment from `C¹` to
-`C²`. Everything the brief lists as a *lemma* is a lemma here: time pairs, Lemmas 2.3/2.8/2.20,
-(3.1), (7.4)-(7.6) (all are checked by `#eval`, Appendix B), and `f3 ∘ f2 ∘ f1 = id`.
+`C²`. The marked vertex is the index `vidx` along `ba`; `ē` is `Option` of a half-edge dart; the size-0 map is
+a separate constructor. One generic type `MData` (intrinsic Def 2.4/2.5 data) carries contour, `f3`,
+size; the literal map is `toM (build xs)`. Everything the brief lists as a *lemma* is a lemma: time pairs,
+Lemmas 2.3/2.8/2.20, (3.1), (7.4)-(7.6) and `f3 ∘ f2 ∘ f1 = id`.
 
-**Evidence that the literal construction is the paper's object** (§2): `f3∘f2∘f1 = id` for all
-4^n walks, n ≤ 8; Lemma 2.3 for n ≤ 8; Euler characteristic 2 for `t_n` (n ≤ 6) and `m_n` (n ≤ 7); the
-Figure 6 and Figure 9-middle walks reproduce the printed sizes, arcs and `C¹ = C²`; quadrant
-excursions of length 2n give exactly `C_n C_{n+1}` maps with `n` edges, no half edges, `ba` trivial
-(Thm 2.2 shape); the time-pair description (L1305-1349), Lemma 2.13 (61 558 simple LV-to-UV paths for
-n = 7, no violation), Lemma 2.11 (no clockwise cycle among 8 688 simple directed cycles for n = 7),
-(7.6), and the embedding `m_{a,n} ⊂ m_{0,n}` through time labels all hold.
+**Decisions taken by the orchestrator (AUTO-1) and used here.** Route (b) for Lemma 2.19: full Prop 2.7 for
+intrinsic Mullin maps (Def 2.5 plus "`ba` is a simple path"), Lemma 2.19 stated on the encoding walks
+`f3(m^L)`, `f3(m^R)`, loop-freeness a lemma.
 
-**Lemma 2.19 (recommendation, details §4).** Route **(b)**: an intrinsic theory of Mullin maps on
-dart structures (Def 2.5), the cut and glue operations of Defs 2.15/Lemma 2.19 on it, and the
-**surjectivity half of Prop 2.7 for intrinsic Mullin maps** (`f2∘f1∘f3 = id` on maps satisfying Def 2.5).
-This is **not** covered by R1 as literally worded (R1 excludes surjectivity onto *abstract ST maps*)
-and it is needed already to *state* Lemma 2.16 for literal maps. It is a question for the orchestrator
-(Open question OQ1). Route (a), a walk-level surgery, is not recommended; the evidence that a
-walk-level bijection exists is strong (the generating-function identity of §4 holds exactly), but
-constructing and verifying it is at least as hard as (b) and has no safety net.
+**Corrections from the audits that change the design:** (i) Lemma 2.18 is false for ℓ ≥ 1, the Boltzmann law is
+(2.18) on `A_{ℓ,r}` directly (§4.1); (ii) the right geodesic map does not contain `ba ∖ P` and the cut maps carry
+the marks `v̄ = x²`, `ē = ∅` (Q5); (iii) the window rule for `E_{c,d}` inside `E_{0,n}` is `c ≤ a` for red and
+`c < a` for black darts (Q3(b)); (iv) Def 4.1 for k > 0 needs the refined planar map (Q7).
 
-**Biggest risks.** (1) The combinatorial Jordan lemma (J) in genus 0 (needed for "clockwise",
-"left set", Lemmas 2.11, 2.12, 2.16, 4.2): a planar-map toolkit of about 3 500 lines, medium risk.
-(2) Lemma 2.13: the topological proof must be replaced by an interface/stack argument, high risk.
-(3) Intrinsic surjectivity and gluing (route (b)): 10-15 k lines, highest risk, needs OQ1.
-(4) Infinite maps: planar notions need a stage-wise eventual rotation, defined as a relation.
+**Evidence that the literal construction is the paper's object** (§2): `f3∘f2∘f1 = id` for all 4^n walks,
+n ≤ 8 (also through the generic canonical-`v̄` `f3`); Lemma 2.3 for n ≤ 8; the Figure 6 and Figure 9-middle
+walks reproduce the printed sizes, arcs and `C¹ = C²`; quadrant excursions of length 2n give exactly
+`C_n C_{n+1}` maps (Thm 2.2 shape); time pairs, Lemma 2.13 (61 558 simple LV-to-UV paths for n = 7, no
+violation), Lemma 2.11 (no clockwise cycle among 8 688 simple directed cycles for n = 7, loops included),
+(7.6) with multiplicities, the corrected window rule and the decomposition at a time `a`; and, for the cut
+maps, 9 109 checked `Φ`-instances with 0 failures. The independent Python oracle of D1A agrees with the
+Lean definitions on all 21 845 walks of length ≤ 7 (D1A §2).
 
-**Size.** About 25-30 k lines for M4 (Mullin procedure to Lemma 2.21, mated map) and 12-18 k lines for
-M5 (intrinsic theory and Lemma 2.19). A parallel plan is in §3 Q9.
+**Biggest risks.** (1) The combinatorial Jordan lemma (J) in genus 0 (needed for "clockwise", "left set",
+Lemmas 2.11, 2.12, 2.16, 4.2): about 3 500 lines, medium. (2) Lemma 2.13: the topological proof must be
+replaced by an interface/stack argument, high. (3) Intrinsic surjectivity and gluing (route (b)): 12-17 k lines,
+highest. (4) Infinite maps and Def 4.1 (k > 0): the refined map and the eventual rotation, medium-high.
+
+**Size.** About 27-30 k lines for M4 (Mullin procedure to Lemma 2.21, mated map, Def 4.1 and decomposition) and
+12-17 k lines for M5 (intrinsic theory and Lemma 2.19). A parallel plan is in §3 Q9.
 
 ---------------------------------------------------------------------------------------------------
 
-## 2. Evidence table (probes; commands in Appendix B)
+## 2. Evidence table (definitions in Appendix A, commands and outputs in Appendix B)
 
 | Claim checked by `#eval` | Range | Result |
 |---|---|---|
-| Lemma 2.3 `#∂_L = -min L`, `#∂_R = -min R`, `#∂^L = L(n) - min L`, `#∂^R = R(n) - min R` (counts of yellow, purple, red, blue stack darts) | all walks n ≤ 8 | true |
-| `rotCW = φ∘α` has exactly `V` orbits (vertex tags consistent with rotation) | n ≤ 6 | true |
+| Lemma 2.3 (counts of yellow, red, blue, purple stack darts = `-min L`, `L - min L`, ...) | all walks n ≤ 8 | true |
+| `rotCW = φ∘α` has exactly `V` orbits (`eulerOK`) | n ≤ 6 | true |
 | Euler char `V - E + F = 2` of `m_n` (half edges as pendant darts, `F` = `φ̂`-orbits) | n ≤ 7 | true |
-| **Prop 2.7** `f3 ∘ f2 ∘ f1 = id` (contour read by Def 2.6) | all walks n ≤ 8 | true |
-| contour of `m_{n-1}` is a prefix of the contour of `m_n`, length `n` | n ≤ 8 | true |
-| time pairs: `a < b`, edge points from `u_a` to `u_b`; pair determines the edge | n ≤ 7 | true |
-| `E_n ⊆ E_{n+1}` as dart sets (dart ids stable) | n ≤ 7 | true |
-| `ba` (stack `lst`) = `φ̂`-segment from `C¹` to `C²` | n ≤ 7 | true |
-| Lemma 2.11: no clockwise simple directed cycle (loops included) | n ≤ 7: 8 688 cycles (6 736 loops) | 0 clockwise |
-| sanity of `isCW`: reversed ccw cycles are all clockwise | n ≤ 7: 1 952 cycles | all |
-| Lemma 2.13: time pairs strictly chain on every simple directed LV-UV path | n ≤ 7: 61 558 paths | 0 violations |
-| dual tree: faces of `m_n` = {ext} + one per black edge, entered at the first crossing | n = 1..7 | true |
-| (7.6): triangle adjacency of `t_n` (dual cubic map minus external face) = formula | n ≤ 8 | true |
-| `m_{a,n}` embeds in `m_{0,n}` via time labels (vertex map well defined, injective, arrows + time pairs match) | n ≤ 7, all a | true |
-| Def 2.14 vs greedy leftmost geodesic (clockwise boundary arc of the union of all geodesics = greedy) | n ≤ 7: 19 k nontrivial cases | 0 disagreements |
-| **Lemma 2.19 counting**: `Σ_n W[n] z^n = z^{-s} A(z) B(z)` for six `(ℓ,r,s)`, `W,A,B` the three classes of literal maps | n ≤ 8 | exact equality |
-| Fig. 6 walk (printed, 16 steps) | | size 16, 6 red vertices, `|ba| = 2` (the two red edges at `v̄`), arcs (1,1,1,1) |
-| Fig. 9 middle (20 steps, listed in `prelim.tex` below Def 2.6) | | size 20, `C¹ = C²`, `ba` trivial |
-| Thm 2.2 shape: quadrant excursions of length 2n | n ≤ 5 | counts 1, 2, 10, 70, 588, 5544 `= C_n C_{n+1}`; `n` edges, no half edges, `ba` trivial, `C¹ = C²`, size `2n` |
+| `build` prefix-stable in `vred`, `edges`, `tris` (`prefStable`) | n ≤ 7 | true |
+| **Prop 2.7** `f3 ∘ f2 ∘ f1 = id`: literal `TS.f3` and generic canonical-`v̄` `MData.f3` (`testF3`, `f3rt`) | all walks n ≤ 8 | true, true |
+| contour of `m_{n-1}` is a prefix of the contour of `m_n`, length `n` (`contourPrefix`); last dart is one of six kinds (`lastKind`) | n ≤ 8; n = 5 | true; six kinds |
+| time pairs: `a < b`, edge from `u_a` to `u_b` (`tpairOK`); pair determines the arrow (`tpInj`, n ≤ 8); `E_n ⊆ E_{n+1}` (`EdirsMono`) | n ≤ 7 | true |
+| `ba` = `φ̂`-segment `C¹ → C²` (`baOK`); `ba` is a simple path (`baSimple`) | n ≤ 7; n ≤ 8 | true |
+| `IsMullinB` (Def 2.5 + simple `ba`) of the literal maps / of both cut maps | n ≤ 7 / 9 821 `A`-walks (ℓ,r ≤ 3, n ≤ 8; ℓ = 0 trivially) | true / true |
+| Lemma 2.11: no clockwise simple directed cycle (`cycStats`, loops included) | n ≤ 7: 8 688 cycles (6 736 loops) | 0 clockwise |
+| sanity of `isCW`: reversed cycles are all clockwise (`revStats`) | n ≤ 7: 8 688 | all |
+| Lemma 2.13: time pairs chain on every simple directed LV-to-UV path (`lem213`) | n ≤ 7: 61 558 paths | 0 violations |
+| dual tree: faces of `m_n` = {ext} + one per black edge (`dualTree`) | n = 1..7 | true |
+| **corrected window rule** `E_{c,d}` (time labels) = `{E_{0,d}: red c ≤ a; black c < a}` (`windowOK`) | all `c ≤ d ≤ n ≤ 6` | 0 failures; **printed rule: 2 672 failures** |
+| decomposition at a time `a`: `E_{0,a}`, cross arrows blue→purple, interface (S) on all darts, `u_a` rule, contiguity at `u_a` (`decompOK`) | n ≤ 7, all `a` | true |
+| dart-level decomposition: empty red arc ⇒ new darts biject with `m_{a,n}`; empty blue arc ⇒ no cross arrow (`decompDarts`) | n ≤ 7, all `a` | true |
+| Def 4.1 (k > 0): triangles at `x_k` of birth ≤ η_k are one rotation interval (`fanContig`) | n ≤ 8, all `k` | true |
+| (7.6) with multiplicities and kinds (`matedMulti`); set version `matedOK`; multi-edges occur (`hasMulti`) | n ≤ 8 | true; true; counts 0,0,2,16,92,... |
+| leftmost (clockwise boundary arc of the union of geodesics) = greedy (`cmpLeftmost`) | n ≤ 7: 19 790 nontrivial | 0 disagreements |
+| `A_{ℓ,r}[n]` = quadrant walks `0 → (ℓ,r)`; `F_{ℓ,r}[m]` = walks with `τ = m+1` | (ℓ,r) ∈ {0,1,2}², m ≤ 8 | `F = A` iff ℓ = 0; `F ≠ A` for ℓ ≥ 1 |
+| `Σ_{n≤N} A[n]4^{-n} < 4^{ℓ+1}` (`Cnum`) | five (ℓ,r), N ≤ 8 | true |
+| cut maps (`cutBattery`): size additivity, `f3` length = size, `f2∘f1∘f3 = id` up to iso, `S_L`/`S_R` membership, right set excludes `ba ∖ P`, face reach avoiding `P`, `Φ` injective | `A`-walks, 1 ≤ ℓ ≤ 4, 0 ≤ r ≤ 4, n ≤ 8: 9 109 | 0 failures in each |
+| Lemma 2.19 counting `W = conv(A,B')` (`convCheck`) | six (ℓ,r,s), n ≤ 8 | exact equality |
+| Fig. 6 walk | | size 16, 6 red vertices, `|ba| = 2`, arcs (1,1,1,1), `C¹ ≠ C²` |
+| Fig. 9 middle (20 steps, `prelim.tex` below Def 2.6) | | size 20, `C¹ = C²`, `ba` trivial |
+| Thm 2.2 shape: quadrant excursions of length 2n | n ≤ 5 | counts 1, 2, 10, 70, 588, 5544; `n` edges, no half edges, `ba` trivial, `C¹ = C²` |
 
-Not tested: Figure 9 right (its 22-step walk is not legible in the transcript), cut maps themselves
-(Def 2.15) and any statement on infinite maps beyond prefix stability.
+Not tested: Figure 9 right (22-step walk not legible), Def 4.1 itself on the refined map, `IsRotInf`/infinite
+geodesics beyond finite prefixes, Lemma 2.12(b) in the `C¹ = C²` reading (S2-Q5), (J) and (S) are only tested.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -173,13 +208,20 @@ purple/blue boundary half edges (after/before `ē`). **Size** `s(m) = 2·|full e
 `UV` in Appendix A are the paper's definitions read off `m` (`x¹` plus vertices of `∂_L` edges and of
 `∂_R` half edges, resp. `x²` plus `∂^L`, `∂^R`).
 
-*Generic carrier shared with the intrinsic theory (needed for §4):* `PMap` / `MData` (Appendix A) is
-the abstract version of the same six-tuple: darts of any type, `α` involution (fixed points = half
-edges), clockwise rotation `σ` with inverse, `T` as an `α`-invariant set of non-half-edge darts, `C¹,C²`
-as darts, `v̄` as a dart based at the marked vertex, `ē : Option D`. **Recommendation:** the contour,
-orientation, size and `f3` are defined once on `MData` and the literal map is `toMData (mullinMap xs)`
-with `D` a subtype of `ℕ ⊕ ℕ` (finite). One definition then serves Prop 2.7 (literal maps) and the
-intrinsic Def 2.5 (cut maps, §4).
+*Generic carrier shared with the intrinsic theory (needed for §4), revised (D1A-7):* `PMap` / `MData` /
+`MMap` (Appendix A). `PMap` is `α` (involution, fixed points = half edges), the clockwise rotation `σ` and
+its inverse; the laws are a predicate `PMap.Laws` (so the literal instance needs no proofs in a probe; in
+production they are fields or part of `IsMullin`). `MData` adds `tree : D → Bool` (an `α`-invariant set of
+non-half-edge darts), the corners `c1, c2` (the dart following the corner clockwise), **`vidx : ℕ` = the
+number of `ba` edges before `v̄`** (so `v̄` is canonical: the vertex at index `vidx` along `ba`, with
+`0 ≤ vidx ≤ |ba|`), and `ebar : Option D` (a half-edge dart or `none`; canonical because a half edge is one
+dart). `MMap D = point ∣ proper (m : MData D)` where `point` is the size-0 map (a Boltzmann sample for
+ℓ = r = 0, the left cut map when `x¹ = x²`; encoding walk `[]`). Contour, `baSeg`, `restSeg`, `f3` and `sizeG`
+are defined once on `MData` (`f3` classifies by position along `ba` relative to `vidx`, by position among the
+boundary half edges from `C²` relative to `ebar`, and by first/second visit otherwise: literal Def 2.6).
+The literal map is `TS.toM (build xs)` with `D` a subtype of `ℕ ⊕ ℕ`; `f3rt` checks `f3 (mullinMap xs) = xs`
+for all walks n ≤ 8. With a canonical `v̄` the fibre of `(M̄,T,C¹,C²)` over the markers has exactly
+`(|ba|+1)(H+1)` elements (`H` = number of half edges), as Lemma 2.10 needs.
 
 ### Q3. Contour exploration and orientation (L1053-1065, Def 2.9, L1157-1204)
 
@@ -221,12 +263,18 @@ the old end state. ~3 000 lines including the insertion lemma of Q1. Injectivity
 (b) **Time pairs** (L1305-1349) *as a lemma about the literal construction*: define `tpair x` by the
 paper (`triOf (al d)` for red/yellow darts, the two triangles of the blue edge for black ones; Appendix A
 `TS.tpair`), then prove: `a < b`, `x` points from `u_a` to `u_b` (checked `tpairOK`), a red dart has
-`(b-1,b)`, a black one has step `b = (0,-1)`, `tpair` is injective on `E`, `x ∈ E_c,d ↔ c ≤ a < b ≤ d`
-(shift lemma: `m_{a,n}` embeds in `m_{0,n}` through time labels, checked `shiftOK`). Proof by the
+`(b-1,b)`, a black one has step `b = (0,-1)`, `tpair` is injective on `E`, and the **corrected window rule** (S2-F2 / D1A-6): the arrows of `E_{c,d}`
+(built from the shifted walk and carried by time labels) are exactly the arrows of `E_{0,d}` with, for a red
+dart `(b-1,b)`: `c ≤ a` (equivalently the triangle `Δ_b` has `c < b`), and for a black dart `(a,b)`:
+`c < a` and `b ≤ d` (the triangle of step `a` must lie in `(c,d]`). The printed rule
+(`prelim.tex` L575: `c ≤ a < b ≤ d` for both kinds) is false for black darts with `a = c` (smallest example
+the walk `NS`, `c = 1`, `d = 2`: the black edge `(1,2)` needs the step-1 triangle, which is not in `m_{1,2}`);
+`windowOK` checks the corrected rule on all `c ≤ d ≤ n ≤ 6` (0 failures) and the printed rule fails 2 672 times.
+Lemma 2.21 (`lem:disjoint orientation`) is unaffected. Injectivity of `tpair` is part of the same battery. Proof by the
 contour correspondence of (a): the time at which `x` (resp. `α̂ x`) is processed is `b` (resp. `a`).
 (c) **Lemma 2.10** (L1204): second claim immediate; the *first* claim (conditional uniformity of `v̄`, `ē`) is
 a counting statement about the fibre of `(M̄, T, C¹, C²)`, hence needs that the marker-changed
-tuples are again literal maps: this is another consumer of the intrinsic surjectivity (OQ1).
+tuples are again literal maps: this is another consumer of the intrinsic surjectivity (granted by AUTO-1).
 
 ### Q4. Planar topology without the Jordan curve theorem
 
@@ -241,9 +289,14 @@ tuples are again literal maps: this is another consumer of the intrinsic surject
   by dual steps across edges not in `C` (`isCW`). In genus 0 this is "the unbounded component of
   `ℂ∖C` lies to the left". Faithfulness is by (J) below; the definition is sanity checked: reversed
   non-clockwise cycles are all clockwise (1 952 cycles for n = 7).
-* *Left set* of `I = ba ∪ P` (Def 2.15): `R̂(I)` = faces reachable from the external face across edges
-  not in `I`; the *left set* is `P` together with the faces not in `R̂(I)`. Vertices/edges/half edges of
-  `m^L`/`m^R` are the incident objects. "Bounded connected components of `ℂ∖I`" never appears.
+* *Left and right sets* of `I = ba ∪ P` (Def 2.15), **corrected (D1A-2)**: `R̂(I)` = faces of `M̄` reachable
+  from the external face across edges not in `I`. An edge or half edge `e ∉ I` belongs to the left set iff
+  its face(s) are not in `R̂(I)`, and to the right set iff they are in `R̂(I)`; edges of `I` are in the left
+  set; edges of `P` are in **both** sets; edges of `ba ∖ P` are in the **left set only** (the external face
+  lies in `R̂`, but the paper's right set is `P ∪` the open unbounded component of `ℂ∖I`, which does not contain
+  `ba ∖ P`); a vertex is left if it is on `I` or lies in a left face, right if it is on `P` or lies in an `R̂`
+  face. "Bounded connected components of `ℂ∖I`" never appears. Implemented as `cutMaps`
+  (`DL`, `DR`: darts of the two cut maps; rotation restricted by `firstIn`).
 
 **(J) Combinatorial Jordan lemma** (infrastructure `PlanarMap/Jordan.lean`): for a connected genus-0
 map and a simple cycle `C`, the faces split into two classes `L̂(C)`, `R̂(C)` with `L̂ ∩ R̂ = ∅`, and
@@ -253,6 +306,12 @@ adjacent faces across a non-`C` edge lie in the same class. Two routes: (R-a) th
 edges; checked n ≤ 7). Size 1 500-2 500 lines, medium risk; used by 2.11, 2.12, 2.16, 4.2, the leftmost
 geodesic and the cut maps.
 
+**Helper lemmas (D1A-11).** (H1) *Faces of the left set are dual-connected to the external face by a path
+avoiding `P`* (they cross `ba` edges): needed in Lemma 2.16 to conclude that the closed curve `P[x,x'] ∪ S`
+has the external face on its left; checked (`cutStruct`: with only `P`-edges removed, all faces are reachable).
+(H2) *Interface lemma (S)*: every dart of `m_n` born after `a` whose base is a vertex of `m_a` is based in
+`V̄(m_a) = UV`, and at `u_a` only when the red arc of `t_a` is empty (checked on all darts, n ≤ 7, `decompOK`).
+
 **Per lemma** (statement numbers as in the PDF; TeX labels in brackets):
 
 | Lemma | planar notion in the statement | proof route on this carrier | needs |
@@ -260,12 +319,12 @@ geodesic and the cut maps.
 | 2.11 [no clockwise directed cycle], L1223 | "clockwise simple cycle" | The paper's argument with faces. Crossing dart `z` moves the contour from `face (α̂ z)` to `face z`; the first crossing of a black edge (its `E`-dart) goes right to left; classes `L̂,R̂` of `C` are closed under non-`C` crossings; the contour starts in the external face; if the external face is in `L̂`, the first time the contour enters `R̂` is the second crossing of some `C`-edge, whose first crossing happened earlier in `R̂`: contradiction. A non-tree edge exists in every simple cycle (`T` acyclic) and the contour crosses it. | (J); contour = the list of Q3; first-crossing lemma |
 | 2.12 [no cycle determines orientation], L1249 | fundamental cycle `I_e = e ∪ B_e`, "clockwise order of `I_e`", ccw boundary arc | `B_e` = tree path (unique in `T`); orient `I_e` clockwise (external face on the left); local dart fact: a `ba` dart has the external face on its left, so `B_e` traversed clockwise is a directed path in both orientations (uses (J)); requirement (4) then forces `e` against it. Second claim: the ccw arc of `∂` from `x¹` to `x²` is `E`-directed (cases cut edge in `ba`, tree edge outside `ba`, non-tree edge via `I_e`). | (J), 2.11 |
 | 2.13 [aj bj increasing], L1350 | "closure of bounded component of `ℂ∖I`", "point set `I`", "topological reasons" | Replace the point-set argument by the **interface lemma (S)**: in `m_n`, an edge between `V(m_b)` and its complement has its `V(m_b)`-endpoint in `UV(m_b)`, and an arrow with `a' ≤ b < b'` leaves a half edge of `∂^R m_b` (stack discipline: future steps touch only stack tops). With (S), the two cases `a_{j+1} < b_{j+1} ≤ b_j` and `a_{j+1} < b_j < b_{j+1}` are handled by: the first produces a clockwise simple directed cycle in `m_{b_j}` (first hitting vertex of the remaining path on `∂m_{b_j}`) and contradicts 2.11 *applied to `m_{b_j}`*, available because `E_{b} ⊆ E_n` (checked); the second needs non-crossing of black edges (parenthesis structure of the stack) to exclude. | (S), 2.11, `E_b ⊆ E_n`, non-crossing lemma |
-| 2.16 [ST in left and right], L1537 | left/right sets, "segment `S` of the branch" | `T^L` has no cycle, no half edge, spans `V(m^L)`; connectivity: if the branch from `x²` leaves `m^L` then a segment `S` outside `ig` with doubly oriented edges closes a clockwise cycle with a piece of `ig`; contradict 2.11 (here the cycle is shown clockwise from (J) and the definition of the right set). | (J), 2.11, Q5 definitions |
+| 2.16 [ST in left and right], L1537 | left/right sets, "segment `S` of the branch" | `T^L` has no cycle, no half edge, spans `V(m^L)`; connectivity: if the branch from `x²` leaves `m^L` then a segment `S` outside `ig` with doubly oriented edges closes a clockwise cycle with a piece of `ig`; contradict 2.11 (here the cycle is shown clockwise from (J), (H1) and the definition of the right set). | (J), (H1), 2.11, Q5 definitions |
 | 3.2 [boundary cut vertex], L2005 | none ("path in `m_{0,∞}`") | **Purely graph-theoretic invariant, no topology**: at a critical time `n` (`L(n) = min L`, `R(n) = min R` up to `n`; (3.1)) both arcs `∂^L`, `∂^R` are empty, so every `M̄`-edge created later has both ends in `{u_n} ∪ {vertices born after n}` (new red edges attach to `u_n` or to later vertices; later pops only touch later red edges; black edges pair half edges of later triangles). Hence every path from old to new passes `u_n`. ~300 lines. | WF invariant + (3.1) = Def 3.3 |
 | 3.11 [every geodesic into two parts], L2227 | none | already time-pair based: from 2.13, split at the first `T` with `b_T > n`. | 2.13, 3.2, shift lemma |
 | 4.2 [geodesic in submap], L2504 | "clockwise directed simple cycle in `m_{0,η_k}`" | as in the paper, with 2.11 on the finite map `m_{0,η_k}` and the first-edge facts of the stack; `x_{-k}` is born at `τ_k`. | 2.11, 3.11, `E_{0,n}` monotone |
 | 2.20, 2.21 [infinite boundary / disjoint orientation] | none | 2.20 = Lemma 2.3 plus stability of stack bottoms; 2.21 = time pairs with `b ≤ a` versus `a' ≥ a`, injectivity of `tpair`. | Q3(b), Q7 |
-| 3.1, 3.3 (definitions) | `u_n ∈ ∂_L t_{0,∞}` | `∂_L t_{0,∞} := ⋃_n` yellow arcs (vertex ids stable); critical iff `u_n` yellow-arc vertex and `v_n` purple-arc vertex; lemma `critical n ↔ L(n)=min L ∧ R(n)=min R` (eq. (3.1)). | Q1, Q7 |
+| 3.1, 3.3 (definitions) | `u_n ∈ ∂_L t_{0,∞}` | `∂_L t_{0,∞} := ⋃_n` yellow arcs (vertex ids stable); critical iff `u_n` yellow-arc vertex and `v_n` purple-arc vertex; lemma `critical n ↔ L(n)=min L ∧ R(n)=min R` (L2020 eq (3.1)). | Q1, Q7 |
 
 Planar notions that appear *in statements*: "clockwise simple cycle" (2.11), "left set"/`m^L`/`m^R`
 (Def 2.15, 2.16, 2.19), "leftmost" geodesic (Defs 2.14, 3.7), the infinite geodesic maps of Def 4.x.
@@ -280,78 +339,103 @@ lemma and gives the same size; recommended only if (R-a) of (J) turns out heavie
 
 * `IsDirectedGeodesic P x y` is `P : Quiver.Path x y` with `P.length = sdp x y` (reuse DLQG1 `IsShortest`).
 * *Arrows on some geodesic from `x` to `y`*: `sdp x (tail a) + 1 + sdp (head a) y = sdp x y`
-  (`geoArrows`, with `bfsDist` standing in for `sdp` in the probe). The union `U` is the submap with these
-  edges (and their reverses), with the rotation inherited from `σ̂` (`firstIn`: the first `U`-dart in
-  rotation order).
-* **Leftmost directed geodesic (Def 2.14, literal)**: the clockwise boundary arc of `U` from `x¹` to
-  `x²`, i.e. the `φ_U`-segment from the first `U`-dart clockwise after the sector `C¹` to the first
-  `U`-dart clockwise after `C²` (`leftmostArc`). Faithful because "clockwise boundary arc of the union"
-  is exactly a segment of the outer-face walk with the external face on the left.
-* **Greedy lemma (used by proofs)**: starting with `C¹`, at each step take the first geodesic *arrow*
-  in clockwise order after `α̂` of the previous dart (`greedyArc`). Verified equal to the literal
-  definition on all walks n ≤ 7 (0 disagreements, 19 k non-trivial instances). Proof route: induction
-  along the arc using that every dart of the outer boundary of `U` is a geodesic arrow (the only
-  non-arrow darts of `U` are reverses), i.e. a local statement about `σ_U`.
-* **Left/right geodesic maps (Def 2.15)**: `I = ba ∪ P` as undirected edges; left set and right set as
-  in Q4; `M̄^L`, `M̄^R` are the restrictions of `(σ̂, α̂)` (restriction of a rotation to a dart subset
-  closed under `α` and under "first dart in rotation order"), `T^L = T ∩`, `T^R = (T ∩) ∪ P`, orientations
-  as in the paper (`P` singly oriented in `E^R`); corners `C^{1,L}`, `C^{2,L}` etc. are the boundary
-  darts at `x¹`, `x²` incident to `ba` (resp. `P`). The degenerate case `x¹ = x²` is the case
-  `I = {x¹}`: left set `{x¹}`, right set everything, as in L1514.
-  *Not elaborated here; to be tested in the first M4 probe on intrinsic `MData`* (§6, OQ3).
-* **Infinite (Def 3.7)**: predicate, not choice. `IsInfGeodesic P x` = every finite prefix is a geodesic
-  in `m_{0,∞}`; `IsLeftmostInfGeodesic P x` = infinite geodesic from `x` that, at every vertex, takes the
-  leftmost outgoing dart (in the eventual rotation, Q7) among those starting an infinite geodesic. Cor 3.8
-  is then `∃! P, IsLeftmostInfGeodesic P x_k`, proved via boundary cut vertices (Cut_vertex.tex, proof of
-  Cor. 3.8: leftmost geodesics to `u_{T_m}` are consistent in `m`).
+  (`geoArrows`, `bfsDist` standing in for `sdp` in the probe). The union `U` is the submap with these edges
+  (and their reverses), rotation inherited from `σ̂` (`firstIn`: the first `U`-dart in rotation order).
+* **Leftmost directed geodesic (Def 2.14)**, S2-Q1: *defined* as the greedy path (below); the literal
+  definition (clockwise boundary arc of `U` from `x¹` to `x²`, the `φ_U`-segment from the first `U`-dart
+  clockwise after the sector `C¹` to the first one after `C²`, `leftmostArc`) is kept as a lemma and the two
+  agree on all walks n ≤ 7 (0 disagreements, 19 790 nontrivial instances). **Greedy**: starting with `C¹`, at
+  each step take the first geodesic *arrow* in clockwise order after `α̂` of the previous dart (`greedyArc`).
+  Proof route for the equivalence: induction along the arc; the only non-arrow darts of `U` are reverses.
+* **Cut maps (Def 2.15), exact.** Given a directed geodesic `P` from `x¹` to `x²` (any simple directed path
+  works, S2): `I = ba ∪ P` as undirected edges, `R̂(I)` as in Q4. Objects (vertices, edges, half edges):
+  left `= I ∪ {e ∉ I : faces ∉ R̂}`, right `= P ∪ {e ∉ I : faces ∈ R̂}` (so `ba ∖ P` is **not** in `M̄^R`).
+  `M̄^L`, `M̄^R` carry the restriction of `(σ̂, α̂)` to their dart sets (first dart of the set in clockwise order).
+  `T^L = T ∩ M̄^L`, `T^R = P ∪ (T ∩ M̄^R)` (`P` may use black edges, which become tree edges of `m^R`).
+  Orientations: `E^L = E ∩ M̄^L`, `E^R = E ∩ M̄^R` with the edges of `P` singly oriented along `P`.
+  **Marks and corners of the cut maps**: `m^L = (M̄^L, T^L, C^{1,L}, C^{2,L}, x², ∅)` with
+  `C^{1,L}` named by the first dart of `ba` (bottom of the left stack), `C^{2,L} = φ_L(last dart of ba)`,
+  `vidx = |ba| = ℓ` (so `v̄ = x²`, `#∂^L = 0`), `ebar = none`; `m^R = (M̄^R, T^R, C^{1,R}, C^{2,R}, x², ∅)` with the
+  same rule for `P` (`vidx = |P| = s`). Degenerate case `x¹ = x²`: `I = {x¹}`, left = the point map, right = `m`
+  (`MMap.point`, encoding walk `[]`), `Φ` is the identity on the right factor.
+  Implemented as `cutMaps`; `cutCheck` verifies, for each `A`-walk: `f3(m^L)`, `f3(m^R)` have length `size`,
+  `s(m) = s(m^L) + s(m^R) - s`, and `m^L ≅ f2f1(f3 m^L)`, `m^R ≅ f2f1(f3 m^R)` (this *is* the surjectivity
+  statement on these maps, checked by `isoCheck`: a bijection of darts commuting with `α`, `σ`, `tree`,
+  `C¹, C²`, `vidx`, `ebar`). 9 109 maps, 0 failures. The orientation identities `E^L = E_{m^L}`,
+  `E^R = E_{m^R}` are lemmas via 2.11 + 2.12 and were checked by D1A.
+* **Infinite (Def 3.7), D1A-5.** Predicate, not choice. Work in `m_{0,∞}` with the eventual rotation `IsRotInf`
+  (Q7). `IsInfGeodesic P x`: every finite prefix of the arrow sequence `P` from `x` is a geodesic.
+  `U∞(x)`: the arrows that are some `P i` of some infinite geodesic from `x`. The start sector of `x = x_k` is the
+  external-face corner at `x_k` containing the dart `∂_L`-incoming (for `k ≤ 0`, the corner after the arrow
+  `x_{k+1} → x_k`) or the green dart `λ_{η_k}` (for `k > 0`). `IsLeftmostInfGeodesic P x` :=
+  `IsInfGeodesic P x ∧` the first arrow `P 1` is the first element of `U∞(x)` in clockwise order after the
+  start sector `∧ ∀ i ≥ 1`, `P (i+1)` is the first element of `U∞(x)` in clockwise order after `α̂ (P i)`,
+  where every vertex of `P` has a functional `IsRotInf`. This is the boundary arc of the union of all infinite
+  geodesics from `x` having the union on its right ("relative to the incoming dart", arrows of `U∞(x)`, not
+  "darts that start some infinite geodesic"). Cor 3.8 is `∃! P, IsLeftmostInfGeodesic P x_k`, proved via
+  boundary cut vertices (`Cut_vertex.tex`, proof of Cor 3.8).
 
-### Q6. Lemma 2.19 under R1: see §4.
+### Q6. Lemma 2.19 under R1 / AUTO-1: see §4.
 
-### Q7. Infinite maps (§2.7, L1817-1950)
+### Q7. Infinite maps (§2.7, L1817-1950), Def 4.1 and decompositions
 
-* Walk: `Z : ℕ → Step` (so no hypothesis `Z(j)-Z(j-1) ∈ {...}` is needed; the paper's `ℕ → ℤ²` walks are
-  `walkPos`). `t_{0,n} = build (take n Z)`. Because `build` is append-only, `t_{0,n}` is an initial
-  segment of `t_{0,n+1}` in `vred`, `edges`, `tris` (checked) and dart ids of `M̄` are stable; the maps
-  are an **increasing union** in the literal sense. The recolouring is a view: `colInf e := if yellow then
-  red, if purple then blue`.
-* `t_{0,∞}`, `m_{0,∞}` are not new structures but the `ℕ`-indexed families. Orientation: `E_{0,∞} := ⋃_n E_{0,n}`
-  (total; checked monotone). This equals the FUIST orientation of Def 1.4 by R1 (FUIST map := `m_{0,∞}` minus
-  half edges, i.e. the quiver whose arrows are the `E_{0,∞}` darts of red/yellow and black edges). The
-  vertex set is `ℕ` (red vertex ids); `Quiver` instance as in Q3 with `E_{0,∞}`.
-* `x_{-k}` = the vertex at position `k` from the bottom of the yellow arc of any `t_{0,n}` with
-  `-min_{j ≤ n} L(j) ≥ k` (bottom entries never change); `y_k` likewise with `R`; `τ_k`, `η_k` hitting
-  times of `-k` by `L`, `R` (as `Option ℕ`, `some` iff finite); `x_k` (k ≥ 1) = red vertex of the
-  triangle `Δ_{η_k}` (L1953 and Increments.tex: "the `η_k`-th step adds the blue triangle with red vertex
-  `x_k`"). So `x_k` is a function `ℕ → Option ℕ`; theorems quantify over the a.s. event `(2.27)`.
-* Shifted maps `t_{a,b} = build (drop a (take b Z))` have fresh vertex ids. **Embedding lemma** (checked
-  for all `a`, n ≤ 7): the time-label map `u^{(a)}_t ↦ u^{(0)}_{a+t}` is a well-defined injection `V(m_{a,n}) →
-  V(m_{0,n})` carrying every arrow with time pair `(p,q)` to an arrow with pair `(a+p, a+q)`; `m_{a,n}` is
-  *not* a subcomplex of `m_{0,n}` (a `(-1,0)` that pushes yellow in the shifted construction pops an old red
-  edge in the full one), and edges singly oriented in `E_{a,n}` may be doubly oriented in `E_{0,∞}`, as the
-  paper remarks (`Cut_vertex.tex`, remark after Lemma 3.11). This lemma gives Lemma 2.21 and the identities
-  (5.7)-(5.10) of Lemma 5.1.
-* **Infinite planar notions.** `σ̂_n` changes only at the active corner, so for a fixed dart `e` the
-  value `σ̂_n e` may change infinitely often only if the vertex of `e` is active infinitely often. Define
-  the eventual rotation as a **relation** `IsRotInf e e' := ∃ N, ∀ n ≥ N, σ̂_n e = e'` (no default value);
-  it is a function when each vertex is active finitely often, which is a consequence of `(2.27)`
-  (`liminf L = liminf R = -∞`). Faces, left/right of a dart, leftmost infinite geodesic and the infinite
-  geodesic maps of Def 4.x are stated for darts where `IsRotInf` is functional; the a.s. event enters
-  the theorem hypotheses, not the definitions. Boundary cut vertices (Def 3.1) and Lemma 3.2 need no
-  planar notion (Q4 table).
-* Which statements need `(2.27)`: Cor 3.8 (existence/uniqueness of `P_k`), Thm 1.5 (Busemann function),
-  the identification `x_{-k}, y_k` existing, Lemma 2.20 (a "for all k" statement), Lemma 3.2 does not.
+* Walk: `Z : ℕ → Step`; `t_{0,n} = build (take n Z)`; `build` is append-only, so `t_{0,n}` is an initial segment of
+  `t_{0,n+1}` in `vred`, `edges`, `tris` (`prefStable`) and the dart ids of `M̄` are stable: the maps are an
+  **increasing union** in the literal sense. Recolouring is a view (`yellow ↦ red`, `purple ↦ blue`).
+* Orientation `E_{0,∞} := ⋃_n E_{0,n}` (total; monotone, `EdirsMono`); the FUIST map is `m_{0,∞}` minus half edges
+  (R1); `Quiver` instance as in Q3. `x_{-k}`, `y_k`: bottoms of the yellow/purple arcs (stable), `τ_k`, `η_k` hitting times
+  (`Option ℕ`), `x_k` (k ≥ 1) = red vertex of `Δ_{η_k}`. Theorems quantify over the a.s. event `(2.27)`.
+* **Window rule and the embedding of `m_{a,b}`** (corrected, D1A-6): see Q3(b). The time-label map is a well-defined
+  injection of vertices and carries `E_{c,d}` onto the window of `E_{0,d}`; `m_{a,n}` is *not* a subcomplex of
+  `m_{0,n}` (a `(-1,0)` that pushes yellow in the shifted construction pops an old red edge in the full one).
+* **Decomposition at a time `a` (D1A-4; supports Lemma 4.3 (4.5), the identities after Lemma 4.4, Lemma 5.1, `E^cross`).**
+  Write `m_{0,n}` for the map at stage `n ≥ a`. (i) *Old part*: `E_{0,a} = {arrows of E_{0,n} with q ≤ a}` and the
+  darts of `M̄_{0,a}` are the darts of `M̄_{0,n}` of birth `≤ a` (stable ids). (ii) *New part*: the arrows of
+  `E_{a,n}` (shifted, by time labels, corrected window). (iii) *Cross arrows* `E^cross_a`: the black arrows with `p ≤ a < q`;
+  each is a blue half edge of `m_{0,a}` (in `∂^R t_a`) paired with a purple half edge `∂_R` of `m_{a,n}` (checked:
+  `inr p` is an unpaired blue half edge of `m_{0,a}` and `inr (q-a)` an unpaired purple half edge of `m_{a,n}`).
+  (iv) *Interface lemma (S)*: darts born after `a` at vertices of `m_{0,a}` are based in `V̄(m_{0,a})`; **if
+  `∂^L t_a = ∅` (the case `a = τ_k`)** they are based at `u_a` only, the new darts of `m_{0,n}` are in bijection
+  (time labels) with the darts of `m_{a,n}` (`decompDarts`), and the old darts at `u_a` form one interval of the
+  rotation (contiguity: the new part is inserted at the corner `C²` of `m_{0,a}`); **if `∂^R t_a = ∅`
+  (`a = η_k`)** there is no cross arrow. All checked for all walks n ≤ 7 and all `a` (`decompOK`,
+  `decompDarts`). The paper's unions `M̄^{-k,R}_{0,∞} = M̄^R_{τ_k,∞} ∪ M̄_{0,τ_k}` etc. are then statements about
+  dart sets with the half-edge pairing across the cut; the rotation compatibility at `u_a` is the contiguity
+  statement.
+* **Def 4.1 (infinite geodesic maps), D1A-3.** For `k ≤ 0` the curve `I_k = P_k ∪ (red arc of ∂_L from x_k to ∞)` consists
+  of `M̄`-edges and the flood-fill rule of Q4 applies in `M̄_{0,∞}` (with the eventual rotation). For `k > 0`, `I_k`
+  contains the green edge `λ_{η_k}`, the blue arc `y_k → y_0`, `λ_0` and the yellow arc: objects of `t_{0,∞}`. Faithful
+  definition: let `R` be the **common refinement** of `t` and `M̄`: vertices = red vertices, blue vertices, midpoints
+  of blue/purple edges; edges = red/yellow edges, green edges, the two halves of each blue/purple edge, and, for
+  each blue/purple triangle, the black half edge from its red vertex to the midpoint. `R` is a planar map with the
+  same dart-level data as `TS` (`phi`, `rotCW`, append-only), its faces are the sub-triangles. `I_k` is a set of
+  `R`-edges: `P_k` (a black edge of `P_k` is the pair of black half edges through its midpoint, locally
+  crossing the blue edge), `λ_{η_k}`, the blue halves on the arc `y_k → y_0` (boundary blue edges of
+  `t_{0,η_k}`), `λ_0`, the yellow arc. The left set is `I_k` plus the `R`-faces not reachable from the external
+  face across non-`I_k` edges; objects of `M̄_{0,∞}` (vertices, edges, half edges) are read from `R`. This is the
+  same flood-fill definition as in Q4, one level finer. **Lemma to prove (remark (2) after Def 4.1)**: a half
+  edge `h_j` at `x_k` is in `M̄^{k,L}` iff `j ≤ η_k` (equivalently it lies in a blue triangle of
+  `t_{0,η_k}`), all others are in `M̄^{k,R}`. Support: at `x_k` the corners of triangles with birth `≤ η_k` form a single rotation interval
+  (`fanContig`, all `k`, n ≤ 8), so `λ_{η_k}` and the first arrow of `P_k` cut the rotation at `x_k` into exactly
+  the old and the new fan. Size ≈ 800-1 200 lines on top of Q4; the `infiniteGeodesicMap` anchor depends on it.
+* **Eventual rotation** (Q5): `IsRotInf e e' := ∃ N, ∀ n ≥ N, σ̂_n e = e'` as a relation; functional once every
+  vertex is active finitely often (a consequence of `(2.27)`); faces, `U∞`, Def 3.7, Def 4.1 hypotheses use it.
+  Statements needing `(2.27)`: Thm 1.5, Cor 3.8-3.10, existence of `x_{-k}, y_k, x_k`; Lemma 3.2 does not.
 
 ### Q8. Discrete mated map `t*_{0,n}` (§7.1, L4200-4240; (7.4)-(7.6), L4390-4425)
 
-**Definition (literal)**: vertices `{1..n}` (triangles `Δ_j`), with an edge `{i,j}` for every edge of
-`t_n` that has both darts in triangles `Δ_i`, `Δ_j` (the dual cubic map minus the external face and its
-incident edges), `matedEdges` in Appendix A; `E*` = the edges `i* → j*` with `i < j` (`Fin n` quiver).
-**(7.4)-(7.6) are lemmas**: `i* ~ j*` iff `L(i-1) = L(j) < min_{i≤k≤j-1} L(k)` or the `R`
-analogue or `j = i + 1` (`matedFormula`, checked equal for n ≤ 8). Proof: the red edge created at step
-`i` has stack distance from the left boundary computed by Lemma 2.3 and is popped at the first
-`j > i` with `L(j) = L(i-1)`; the green case is `λ_i` shared by `Δ_i, Δ_{i+1}`. ~600 lines. The induced
-maps `t*_{i,j}` are the induced subgraphs on `{i+1..j}` (hence determined by `Z|[i,j]`, as claimed).
-Prop 7.1 uses the time pairs (Q3(b)), Lemma 2.13 (7.3), and the degree event `E_n`.
+**Definition (literal)**: vertices `{1..n}` (triangles `Δ_j`), with **one edge for every edge of `t_n` that has both
+darts in triangles `Δ_i`, `Δ_j`** (the dual cubic map minus the external face and its incident edges): a
+**multigraph** (D1A-10), `matedKinds`; `E*` = the edges `i* → j*` with `i < j`. Double edges occur (the walks
+`EW`, `NS`: shared red/blue edge and the green edge; `hasMulti` counts 2, 16, 92, 464, ... walks for n = 2, 3, 4, 5, ...).
+All consumers (Prop 7.1, `SDP`) are insensitive to multiplicity; the Lean quiver is built on the *set* of pairs
+(`Hom i j` a `Prop`-valued edge relation) and the multigraph facts are kept as a remark. **(7.4)-(7.6) are lemmas**:
+the multiset of `(i,j,kind)` over the edges of `t_n` equals the multiset of `(i,j,kind)` over the three conditions
+`L(i-1) = L(j) < min_{i≤k≤j-1} L(k)` (kind red), the `R` analogue (blue), `j = i + 1` (green) (`matedFormulaK`,
+`matedMulti`, n ≤ 8); the set version `matedOK` also holds. Proof: the red edge created at step `i` is popped at
+the first `j > i` with `L(j) = L(i-1)` (Lemma 2.3), the green case is `λ_i` shared by `Δ_i, Δ_{i+1}`. ~600 lines. The induced
+maps `t*_{i,j}` are the induced subgraphs on `{i+1..j}`. Prop 7.1 uses time pairs (Q3(b)), Lemma 2.13 (7.3) and the
+degree event `E_n`.
 
 ### Q9. File plan, sizes, parallelism
 
@@ -368,11 +452,11 @@ Prop 7.1 uses the time pairs (Q3(b)), Lemma 2.13 (7.3), and the degree event `E_
 | `Orientation.lean` | Def 2.9, `Quiver`, time pairs, `E_b ⊆ E_n`, Lemma 2.10 (2nd claim) | 1 800 | Bijection |
 | `Planar/{Faces,DualTree,Jordan}.lean` | faces, dual tree, (J) | 3 500 | Generic (independent of the Mullin procedure) |
 | `Topology/{Cycles,Unique,Increasing}.lean` | Lemmas 2.11, 2.12, 2.13, interface lemma (S) | 5 000 | Orientation, Planar |
-| `Geodesic/{Def,Greedy,Cut}.lean` | Defs 2.14, 2.15, 3.7, greedy lemma, Lemma 2.16 | 3 500 | Topology |
-| `Infinite/{Maps,Embedding,Boundary}.lean` | `m_{0,∞}`, `m_{a,b}`, Lemmas 2.20, 2.21, 3.2, 3.11, `x_k, y_k` | 3 000 | Orientation |
+| `Geodesic/{Def,Greedy,Cut,Refined,InfCut}.lean` | Defs 2.14, 2.15, 3.7, 4.1 (refined map `R`, `IsRotInf`), greedy lemma, Lemma 2.16 | 4 800 | Topology |
+| `Infinite/{Maps,Embedding,Boundary,Decomp}.lean` | `m_{0,∞}`, `m_{a,b}`, corrected window rule, decomposition at a time `a`, `E^cross`, Lemmas 2.20, 2.21, 3.2, 3.11, `x_k, y_k` | 3 800 | Orientation |
 | `Mated.lean` | `t*`, (7.4)-(7.6) | 1 000 | Triangulation |
-| **M4 total** | | **≈ 27 000** | |
-| `Intrinsic/{Def,Peel,Surj}.lean` | Def 2.5 on `MData`, peeling, `f2∘f1∘f3 = id` (needs OQ1) | 6 000-8 000 | Bijection, Planar |
+| **M4 total** | | **≈ 29 500** | |
+| `Intrinsic/{Def,Peel,Surj}.lean` | `IsMullin` (Def 2.5 + simple `ba`, point case), peeling, `f2∘f1∘f3 = id` (AUTO-1) | 6 000-8 000 | Bijection, Planar |
 | `Glue.lean`, `Phi.lean` | cut/glue, `Φ`, `Φ⁻¹`, size additivity (2.25), Lemma 2.19 | 6 000-9 000 | Intrinsic, Geodesic |
 | **M5 total** | | **≈ 12 000-17 000** | |
 
@@ -383,67 +467,85 @@ other). M5 after `Geodesic`; `Intrinsic/Peel` can start as soon as `MData` and `
 
 ---------------------------------------------------------------------------------------------------
 
-## 4. Lemma 2.19 under R1
+## 4. The Boltzmann law and Lemma 2.19 (AUTO-1: route (b) granted)
 
-**What the proof needs** (prelim.tex, proof of Lemma `conditional independence of Boltzmann Mullin map`):
-(i) `m^L`, `m^R` are Mullin maps in the sense of the *intrinsic* Def 2.5, with orientations `E^L, E^R`
-equal to the intrinsic Def 2.9 orientations (Lemma 2.12 uniqueness + Lemma 2.11); (ii) `Φ: S_W → S_L × S_R`
-is a **bijection**, where the target sets consist of Mullin maps; its inverse glues two maps along the
-geodesic and the glued map is again a Mullin map; (iii) the Mullin bijection (Prop 2.7) turns maps
-into walks, with weight `4^{-s}`, and `s(m) = s(m^L) + s(m^R) - s` (2.25). Under R1 the Boltzmann law
-(Def 2.17 via Lemma 2.18, which under R1 needs only injectivity of `f2∘f1`) is the law of `m_{τ-1}`
-conditioned on `E_{ℓ,r}`, supported on **literal** maps. Then (i) "cut maps are literal" and (ii)
-"glued maps are literal" are statements of the form `f2∘f1∘f3 = id` for these specific maps.
+### 4.1 The Boltzmann law, corrected Lemma 2.18 (D1A-1 / S2-F1)
 
-**Evidence that the literal sets factor** (probe `convCheck`): with `B(ℓ,r)` the walks of length `n` whose
-coordinates both end at their running minima `-ℓ`, `-r`, put
-`W(ℓ,r,s) = {w ∈ B(ℓ,r) | sdp(x¹,x²) = s}` (the class `S_W`), `A(ℓ,s) = {w ∈ B(ℓ,0) | sdp = s, ccw boundary arc
-is the unique directed geodesic of length s}` (`S_L`), `B'(s,r) = {w ∈ B(s,r) | sdp = s}` (`S_R`). Then
-`#W[n] = Σ_{a + b - s = n} #A[a] · #B'[b]` exactly for `(ℓ,r,s) ∈ {(1,0,1),(1,1,1),(2,0,1),(2,1,2),(2,0,2),(3,1,2)}`,
-n ≤ 8 (e.g. `W = [0,1,0,5,0,35,0,294,0]` for `(1,0,1)`, `[0,0,2,0,16,0,140,0,1344]` for `(1,1,1)`). This confirms the
-definitions of `S_L`, `S_R`, the size additivity, and that `Φ` is a bijection *between literal sets* in
-that range.
+**The printed Lemma 2.18 is false for ℓ ≥ 1.** Definition 2.17 weights *every* Mullin map with
+`#∂_L = ℓ, #∂_R = r, #∂^L = #∂^R = 0` by `4^{-n}`, i.e. every walk that ends at its simultaneous running minimum
+`(-ℓ,-r)`: `A_{ℓ,r}`. The conditioned-walk law of Lemma 2.18 only charges the walks of `A_{ℓ,r}` that have **no earlier**
+`τ`-time (an index `m` with `L(m) = min_{j<m} L(j) - 1` and `R(m) = min_{j≤m} R(j)`). Smallest counterexample
+`(ℓ,r) = (1,0)`, `w = [(-1,0)]`: `w ∈ A_{1,0}` and `tauBefore w` holds, hence it has probability 0 under the
+conditioned law and `C_{1,0} ≠ 4 P[E_{1,0}]` (Lean: `example : isW 1 0 [.n1] = true ∧ tauBefore [.n1] = true := by decide`).
+Re-run counts by length (Appendix B, `Acount`, `Fcount`, `quadCount`), `A = F` coefficientwise exactly when ℓ = 0:
 
-**Routes.**
+| (ℓ,r) | `A[n]`, n = 0..8 | `F[n]` |
+|---|---|---|
+| (0,0) | 1,0,2,0,10,0,70,0,588 | same |
+| (0,1) | 0,1,0,5,0,35,0,294,0 | same |
+| (1,0) | 0,1,0,5,0,35,0,294,0 | 0,0,0,1,0,11,0,114,0 |
+| (1,1) | 0,0,2,0,16,0,140,0,1344 | 0,0,0,0,2,0,30,0,376 |
+| (2,1) | 0,0,0,3,0,35,0,378,0 | 0,0,0,0,0,2,0,41,0 |
 
-(a) *Walk-level surgery.* Use time pairs: the leftmost geodesic `P` has time pairs
-`0 ≤ a_1 < b_1 ≤ a_2 < ... ≤ b_s ≤ n` (Lemma 2.13), so the walk is cut at `a_j, b_j` into `2s + 1`
-segments, and `m^L`, `m^R` are encoded by walks assembled from these segments in some order, with `Φ⁻¹`
-the reverse assembly. One must still prove (1) that the assembled walks encode the cut maps (a statement about
-`f2∘f1` of surgered walks, i.e. the local-surgery lemma generalised from one step to arbitrary sub-walks),
-(2) that gluing literal maps is `f2∘f1` of the assembled walk, and (3) that the assembled walk has
-geodesic length exactly `s` and `P` is leftmost, which requires the understanding of `sdp` in the glued
-map that the paper obtains for free from the planar picture. No simple description of the assembly is
-known to me; the counting identity shows that one exists, but nothing more. Size: 10 000+ lines, risk very
-high. **Not recommended.**
+and `A_{ℓ,r}[n]` equals the number of quadrant walks `0 → (ℓ,r)` of length `n` (time reversal, `quadCount`), all rows checked.
 
-(b) *Intrinsic Mullin-map theory* (recommended). Define `IsMullin (m : MData D)` = Def 2.5 conditions on
-dart data (connected, genus 0 via Euler, `T` a spanning tree without half edges, `C¹, C²` corners of the
-external face, `ba` = `φ̂`-segment from `C¹` to `C²` with no half edge and all in `T`, `v̄` on `ba`, `ē` a
-half edge or empty), with `size`, contour and `E` from the generic `MData` code. Then:
- 1. **Surjectivity** `IsMullin m → m ≅ toMData (mullinMap (f3 m))` by induction on `size` using a *peeling*
-    operation: the last contour dart determines which of the six local surgeries of Q3(a) to undo; each
-    undo preserves `IsMullin` (planarity by Euler count, connectivity, `ba` condition) and
-    `step ∘ peel = id` up to isomorphism. This is Bernardi's proof of the Mullin bijection for maps with
-    boundary; the six cases are exactly those enumerated in Q3(a).
- 2. **Cut**: left/right sets by dual reachability (Q4), restrictions of `σ, α`, new corners; prove
-    `IsMullin m^L`, `IsMullin m^R` (Lemma 2.16: the paper's argument via 2.11) and the orientation identities
-    via Lemma 2.12 (`E_{m^L} = E|_{M̄^L}`, `E_{m^R}` = restriction with `P` single).
- 3. **Glue**: union of dart sets with identification of the two arcs; `IsMullin` of the glued map; `cut ∘ glue = id`
-    and `glue ∘ cut = id`; size additivity (counting darts).
- 4. **Φ on walks**: `Φ(w) = (f3 m^L, f3 m^R)`, bijection by 1-3 and Prop 2.7 for intrinsic maps, weights by
-    additivity, giving the factorisation `P[m^L = a, m^R = b | |P| = s] ∝ 4^{-s(a)} 4^{-s(b)}`.
- Size: intrinsic theory and surjectivity 6 000-8 000 lines; cut/glue/`Φ` 6 000-9 000. Risk highest, but each step
- is local dart combinatorics with a unit test in the probe style (`convCheck` is the integration test).
+**Definition (replaces "via Lemma 2.18").** `boltzmannMullin ℓ r` is the measure on `A_{ℓ,r}` (equivalently on
+intrinsic Mullin maps with the four boundary counts, through the bijection of Prop 2.7 once AUTO-1 holds) with
+weight `4^{-|w|} / C_{ℓ,r}`, `C_{ℓ,r} := Σ_{w ∈ A_{ℓ,r}} 4^{-|w|}`. Elaborated: `IsA`, `boltzWeight`, `boltzC`.
 
-(c) *Weaken the statement.* Not acceptable (the anchor must be Lemma 2.19 as printed).
+**Candidate statements replacing the anchor "Lemma 2.18"** (elaborated, Appendix A):
+1. *(finiteness and positivity)* `boltzC_bounds : ∀ ℓ r, 0 < C_{ℓ,r} ∧ C_{ℓ,r} ≤ 4^{ℓ+1}`. Proof sketch: by time reversal
+   `C_{ℓ,r} = Σ_n 4^{-n}·#{quadrant walks 0 → (ℓ,r)} = G(0,(ℓ,r))`, the Green function of the simple walk killed on leaving
+   the quadrant. Positivity: one path `0 → (ℓ,r)`. Upper bound: `G(0,x) ≤ G(x,x) = 1/(1-p)` where `p` = probability to return to
+   `x` before leaving the quadrant, and `p ≤ 1 - 4^{-(ℓ+1)}` because `ℓ+1` steps `W` from `x` leave the quadrant without returning
+   (`Cnum`: `Σ_{n ≤ N} A[n]4^{N-n} < 4^{ℓ+1}·4^N` checked for five `(ℓ,r)`, `N ≤ 8`; e.g. `(0,0)`: 77 996 vs 262 144 at `N = 8`). (The audit's "≤ 2" argument is only for ℓ = r = 0.)
+2. *(the true content of the paper's later use, `lem:existence of Boltzmann Mullin map`)* the Mullin bijection restricts to a
+   bijection `A_{ℓ,r} ↔ {maps with the four boundary counts}` (immediate from `f3∘f2∘f1 = id` plus Lemma 2.8) and
+   `size = |w|`; the law of the map `m` of `Z|[0,τ_m]` given `Z|[τ_m,∞)`, for `τ_m` the simultaneous-running-minimum time, is this Boltzmann
+   law (a strong Markov statement for the walk, lives in the M6/M7 packets).
+3. *(the true ℓ = 0 identity)* `lem218_ell0 : ∀ r w, IsA 0 r w → tauBefore w = false`, hence for ℓ = 0 the conditioned
+   law of Lemma 2.18 is Boltzmann(0,r) and `C_{0,r} = 4 P[E_{0,r}]`. (Checked: `A = F` for ℓ = 0.)
 
-**Requires explicit orchestrator decision** (OQ1): route (b) needs the surjectivity half of Prop 2.7 for
-**intrinsic Mullin maps** (Def 2.5), which is not an ST-map statement and is not excluded by the letter of
-R1, but R1 says "surjectivity ... not formalized". Without it, Lemma 2.16 can only be stated as "the cut
-maps satisfy Def 2.5", Lemma 2.19 cannot be proved, and Lemma 2.10 (first claim) has the same gap. With
-it, Prop 2.7 holds in full for Def 2.5 maps (a stronger anchor than R1 asks for), and the Mullin bijection with
-abstract ST maps (the `Q1` option) remains the only thing not done.
+Lemma 2.19 uses only the weights of Def 2.17, not Lemma 2.18; the paper's main line is unaffected. The orchestrator logs
+the erratum and replaces the PLAN anchor list entry "Lemma 2.18" by statements 1 and 3 (statement 2 is a walk-law statement).
+
+### 4.2 Lemma 2.19 on encoding walks
+
+**What the proof needs** (prelim.tex): (i) `m^L`, `m^R` are Mullin maps in the intrinsic Def 2.5 sense with orientations
+`E^L = E_{m^L}`, `E^R = E_{m^R}` (Lemma 2.12 uniqueness + Lemma 2.11); (ii) `Φ : S_W → S_L × S_R` is a bijection
+(inverse: glue along the geodesic); (iii) `s(m) = s(m^L) + s(m^R) - s` (2.25) and weights `4^{-s}`.
+
+**Route (b), granted by AUTO-1** (route (a), walk-level surgery, stays rejected: the counting identity shows a bijection exists,
+but verifying a surgered walk encodes the cut maps is as hard as (b) without a safety net).
+
+1. **`IsMullin (m : MData D)`** = Def 2.5 plus the S1-P2 repair: `PMap.Laws`, `tree` `α`-invariant without half edges,
+   `V - E + F = 2` (genus 0), `T` a spanning tree (`|T edges| = V - 1`, connected), `C¹, C²` corners of the same face
+   (the external face), `ba = baSeg` consists of tree darts with **no repeated vertex** (simple path; the clause D1A-8 asked for),
+   `vidx ≤ |ba|`, `ebar` a half-edge dart on the boundary from `C²`. Elaborated as `MData.IsMullinB` (decidable, on a dart list);
+   it holds for all literal maps n ≤ 7 and for both cut maps of all 9 821 `A`-walks tested (`isMullinLit`, `cutMullin`).
+   `MMap.point` is the size-0 map (`IsMullin` is true by definition, `f3 = []`).
+2. **Surjectivity** `IsMullin m → m ≅ toM (build (f3 m))` by induction on size: *peeling* by the type of the last contour dart
+   (the six kinds of `lastKind`); each undo preserves `IsMullin` (planarity by Euler count, connectivity, simple `ba`) and
+   `step ∘ peel = id` up to isomorphism. `cutCheck`'s `isoCheck` is the executable form of the isomorphism notion
+   (bijection of darts commuting with `α, σ, tree, C¹, C², vidx, ebar`).
+3. **Cut** (Q5): `IsMullin m^L`, `IsMullin m^R` (Lemma 2.16), marks `v̄ = x²`, `ē = ∅`, corners as specified, orientations by 2.11/2.12.
+4. **Glue**: union of dart sets, identification of `ba`-like arcs dart by dart, `IsMullin` of the glued map, `cut ∘ glue = id`,
+   `glue ∘ cut = id`, size additivity.
+5. **Statement (D1A-12), on encoding walks.** With `F_L, F_R : A_{ℓ,r} → List Step` the encoding walks of the cut maps and
+   `|P|` the length of the leftmost geodesic (`encWalks`), for all `ℓ r s a b`:
+   `P[F_L = a, F_R = b, |P| = s] · P[|P| = s] = P[F_L = a, |P| = s] · P[F_R = b, |P| = s]` under the Def 2.17 law
+   (cross-multiplied to avoid division; `lem219`, elaborated). When `s = 0` (`ℓ = 0`) `F_L = []`, `F_R = f3 m`, trivially true.
+   The marks `v̄ = x²`, `ē = ∅` are part of the map; `E^L, E^R` are functions of `(F_L, F_R)` (and conversely, by `f3` injectivity,
+   i.e. AUTO-1).
+
+**Evidence.** (a) the counting identity `W = A * B'` exactly (six `(ℓ,r,s)`, n ≤ 8: e.g. `(1,0,1)`: `[0,1,0,5,0,35,0,294,0]`,
+`(1,1,1)`: `[0,0,2,0,16,0,140,0,1344]`, `(3,1,2)`: `[0,0,0,0,0,0,6,0,120]`); (b) for **every** `A`-walk with 1 ≤ ℓ ≤ 4, r ≤ 4, n ≤ 8
+(9 109 walks): the implemented cut gives maps with `|f3| = size`, `size(m) = size(m^L) + size(m^R) - s`, `m^L ≅ f2f1(f3 m^L)`,
+`m^R ≅ f2f1(f3 m^R)`, `f3(m^L) ∈ S_L`, `f3(m^R) ∈ S_R`, no `Φ`-collisions, right set excludes `ba ∖ P`, all faces reachable from
+the external face avoiding `P` — 0 failures; with (a) this makes `Φ` a bijection in that range. D1A re-derived (b) independently in
+Python up to n = 9 (175 groups, 44 008 walks).
+
+---------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------------
 
@@ -452,79 +554,68 @@ abstract ST maps (the `Q1` option) remains the only thing not done.
 | Name | Source | Notes |
 |---|---|---|
 | `Step`, `Step.vec`, `walkPos` | (2.2), (2.7) increments | carrier of walks (departure 1) |
-| `triangulation : List Step → MullinTriangulation` (`build`) | Def 2.1 | with `TS.step` as the one-step recursion; the structure fields are the data of Q1 |
-| `MullinTriangulation.leftLower/leftUpper/rightLower/rightUpper` | Properties (1)-(3), L895-940 | the four boundary arcs `∂_L t, ∂^L t, ∂_R t, ∂^R t` |
-| `mullinMap : List Step → MullinMap` (`f2 ∘ f1`) | Def 2.4, L962-1010 | `MData` over the dart subtype |
-| `MullinMap.size`, `IsMullinMap` | Def 2.5, L1014 | intrinsic, over `MData` |
-| `MullinMap.contour` | L1053-1065 | contour exploration |
+| `triangulation : List Step → MullinTriangulation` (`build`) | Def 2.1 | with `TS.step`; loop-freeness is a lemma (OQ4) |
+| `MullinTriangulation.leftLower/leftUpper/rightLower/rightUpper` | Properties (1)-(3), L895-940 | the four boundary arcs |
+| `mullinMap : List Step → MMap` (`f2 ∘ f1`), `MData`, `MMap` | Def 2.4, L962-1010 | `MData` with canonical `vidx`, `ebar : Option`, point case |
+| `MData.IsMullin`, `MData.size` | Def 2.5, L1014 (+ simple `ba`, S1-P2) | intrinsic |
+| `MData.contour` | L1053-1065 | contour exploration |
 | `encodingWalk` (`f3`) | Def 2.6, L1083 | |
-| `MullinMap.boundaryPieces` (`∂_L, ∂^L, ∂_R, ∂^R`) and `LV`, `UV` | L1066-1077, L1278-1300 | `V(m), V̄(m)` of the paper |
-| `MullinMap.orientation`, `directedMap` (quiver) | Def 2.9, L1157 | `Quiver` instance, uses DLQG1 `sdp` |
-| `MullinMap.timePair` | L1305-1349 | the paper's definition via right triangle / blue edge; description as lemma |
-| `IsDirectedGeodesic`, `leftmostGeodesic` | Def 2.14, L1450 | predicate form |
-| `leftGeodesicMap`, `rightGeodesicMap` | Def 2.15, L1470 | on `MData` |
-| `boltzmannMullin ℓ r` (law on literal maps) | Def 2.17, L1579 | via Lemma 2.18 under R1 |
-| `futureMullinTriangulation`, `futureMullinMap`, `shiftedMap a b`, `x k`, `y k` | §2.7, L1817-1950 | |
+| `boundaryPieces`, `LV`, `UV` | L1066-1077, L1278-1300 | |
+| `orientation`, `directedMap` (quiver) | Def 2.9, L1157 | `Quiver`, DLQG1 `sdp` |
+| `timePair` | L1305-1349 | definition by the right triangle / blue edge; window rule **corrected** (red `c ≤ a`, black `c < a`) |
+| `IsDirectedGeodesic`, `leftmostGeodesic` (greedy) | Def 2.14, L1450 | literal arc form is a lemma |
+| `leftGeodesicMap`, `rightGeodesicMap` | Def 2.15, L1470 | flood fill over faces of `I`; right excludes `ba ∖ P`; marks `x²`, `∅` |
+| `AMap ℓ r`, `boltzmannMullin ℓ r`, `boltzC` | Def 2.17, L1579 | defined on `A_{ℓ,r}` directly (not via Lemma 2.18) |
+| `futureMullinTriangulation`, `futureMullinMap`, `shiftedMap a b`, `x k`, `y k` | §2.7, L1817-1950 | window rule corrected; decomposition at a time `a` |
 | `IsCritical`, `IsBoundaryCutVertex`, `simultaneousRunningMinTimes` | Defs 3.1, 3.3 | |
-| `IsLeftmostInfiniteGeodesic` | Def 3.7, L2142 | predicate |
-| `infiniteGeodesicMap` | Def 4.x (Increments.tex) | |
-| `matedMap`, `matedOrientation` | §7.1, L4200-4240 | with (7.4)-(7.6) as lemmas |
+| `IsLeftmostInfiniteGeodesic`, `IsRotInf` | Def 3.7, L2142 | predicate (Q5) |
+| `refinedMap`, `infiniteGeodesicMap` | Def 4.1 (Increments.tex) | refinement `R` of Q7, k ≤ 0 and k > 0 |
+| `matedMap`, `matedOrientation` | §7.1, L4200-4240 | multigraph; (7.4)-(7.6) as lemmas |
 
-Theorem anchors that this design determines the *form* of (not frozen here): Prop 2.7 (R1 form plus, if
-OQ1 is granted, surjectivity), Lemmas 2.3/2.8, 2.10, 2.18, 2.19, 2.20, 2.21.
+Theorem anchors whose *form* this design determines (not frozen here): Prop 2.7 in full for `IsMullin` maps (AUTO-1), Lemmas 2.3/2.8, 2.10
+(with the `(|ba|+1)(H+1)` count), the replacements of Lemma 2.18 (§4.1), Lemma 2.19 on encoding walks (`lem219`), Lemmas 2.20, 2.21 (window rule).
 
 ---------------------------------------------------------------------------------------------------
 
 ## 6. Departures from the literal text, risks, open questions
 
 **Departures (each with reason).**
-1. Walks are `ℕ → Step` (steps), not `ℕ → ℤ²` with a hypothesis; `walkPos` recovers the walk. Reason: the
-   increment condition becomes the type; the law is the product of uniform measures on `Step`. A bijection
-   lemma to nearest-neighbour walks started at 0 is provided.
-2. Dart ids are `ℕ` with `d xor 1` in the probe; production uses subtypes with the `WF` invariant. Reason:
-   `#eval`/`decide` on small walks and append-only ids.
-3. Black half edges are darts; the midpoint of the blue edge is not a vertex. Reason: pairing becomes `α̂`.
+1. Walks are `ℕ → Step` (steps), not `ℕ → ℤ²` with a hypothesis; `walkPos` recovers the walk. The increment condition becomes the type.
+2. Dart ids are `ℕ` with `d xor 1` in the probe; production uses subtypes with a `WF` invariant (append-only ids, `#eval`/`decide`).
+3. Black half edges are darts; the midpoint is not a vertex in `M̄` (it is one in the refinement `R` of Q7, used only for Def 4.1).
 4. A corner of the external face is a dart whose left face is the external face (apex = its tail).
-   Equivalent to "prime end of the face".
-5. The contour stops by fuel at the first arrival at `C²` (at least one step). The paper says "ends at
-   the corner `C²`"; the lemma "the stop occurs, after `s(m)` steps" is provable and was tested.
-6. "Clockwise" is `ext ∈ L̂(C)`, "left set" is the complement of the dual-reachability class of the external
-   face; faithful by (J) in genus 0.
-7. `E_{0,∞} := ⋃ E_{0,n}` and the eventual rotation as a relation; the a.s. event `(2.27)` is a hypothesis of
-   theorems. Reason: definitions must be total.
-8. `v̄`, `ē` are computed from the stacks (junction yellow/red, last blue dart) and the marked data are part of
-   the intrinsic `MData`; the probe reads Def 2.6 by colour (equivalent; the lemma is `f3`-agreement).
+5. The contour stops by fuel at the first arrival at `C²` (at least one step); lemma: it stops after `s(m)` steps (tested).
+6. "Clockwise" is `ext ∈ L̂(C)`; left/right sets are flood fills; faithful by (J).
+7. `E_{0,∞} := ⋃ E_{0,n}`; eventual rotation as a relation; the a.s. event `(2.27)` is a theorem hypothesis.
+8. `v̄` is `vidx` (index along `ba`), `ē` is `Option` of a half-edge dart; the size-0 map is a separate constructor (D1A-7).
+9. **Boltzmann law on `A_{ℓ,r}`** (Def 2.17 directly), not through the false Lemma 2.18 (D1A-1).
+10. **Right geodesic map excludes `ba ∖ P`**; cut maps carry `v̄ = x²`, `ē = ∅`.
+11. The window rule for `E_{c,d} ⊂ E_{0,d}` is `c ≤ a` (red), `c < a` (black); the paper's L575 is off by one.
+12. The mated map is a multigraph; the Lean quiver uses the edge relation.
 
-**Risks.** (1) (J) and everything planar: 5 000 lines, medium. (2) Lemma 2.13 via interface lemma (S): the
-topological proof is replaced, not transcribed; computational evidence is strong (61 558 paths) but the
-formal argument is new, high. (3) Surjectivity/peeling and gluing (route (b)): very high, needs OQ1.
-(4) Isomorphism of maps: the intrinsic theory works up to relabelling of darts; the random variables
-`m^L, m^R` must be valued in iso-classes or canonical forms (contour labelling), otherwise conditional
-independence of labelled objects is stated for the wrong objects; plan: the anchor of Lemma 2.19 is stated on
-the encoding walks `f3 m^L`, `f3 m^R` (canonical, provably equal to the maps' iso classes under OQ1).
-(5) Infinite planar notions: only needed for Def 3.7, Def 4.x and Cor 3.8-3.10; if `IsRotInf` proves heavy, the
-fallback is the stage-wise characterisation via boundary cut vertices (proof of Cor 3.8), which is faithful
-but not literal.
+**Risks.** (1) (J) and everything planar, 5 000 lines, medium. (2) Lemma 2.13 via the interface lemma (S): the formal argument is
+new, high (evidence: 61 558 paths, 166 270 arrow/time checks by D1A). (3) Surjectivity/peeling and gluing (route (b)), highest;
+mitigated by the executable `isoCheck`/`IsMullinB` probes, which are the unit tests. (4) Isomorphism of maps: `Φ` is stated on
+encoding walks (AUTO-1), so no quotient types are needed. (5) Def 4.1 (k > 0) and `IsRotInf`: new definitions on the refinement, medium-high;
+if too heavy the fallback is the stage-wise characterisation via boundary cut vertices (faithful, not literal).
 
-**Open questions for the orchestrator.**
-- **OQ1** Grant the surjectivity half of Prop 2.7 for intrinsic Mullin maps (Def 2.5), route (b) of §4?
-  (Without it, Lemmas 2.10 (first claim), 2.16 as a statement about Mullin maps, and 2.19 are not provable.)
-- **OQ2** Anchor form of Lemma 2.19: on encoding walks (canonical, recommended) or on iso-classes of
-  `MData`.
-- **OQ3** Authorise one further probe before freezing: compute the cut maps `m^L`, `m^R` on `MData`, apply the
-  generic contour and `f3`, and check `f3(m^L) ∈ S_L`, `f3(m^R) ∈ S_R`, `f2∘f1∘f3 = id` on them and size
-  additivity for all walks n ≤ 8 (about 150 lines on top of Appendix A; the counting identity of §4 is already
-  consistent).
-- **OQ4** Is the loopless-ness / "no self loops" statement of Def 2.1 expected as an anchor? (It is a WF lemma.)
+**Open questions for the orchestrator** (OQ1 and OQ4 closed by AUTO-1, OQ2 closed: Lemma 2.19 on encoding walks, OQ3 answered by D1A §3 and by §4.2 here).
+- **OQ5.** The orchestrator logs two source errata: Lemma 2.18 (false for ℓ ≥ 1; replacement statements in §4.1) and `prelim.tex` L575
+  (window rule off by one for black edges), and updates the PLAN anchor list (replace "Lemma 2.18" by the statements of §4.1).
+- **OQ6.** Def 4.1 (k > 0) is defined on the refinement `R` with the half-edge time rule as the lemma to prove; confirm this is accepted
+  as the faithful definition (the alternative is the explicit time rule as the *definition*, which weakens faithfulness).
+- **OQ7.** Lemma 2.12(b) when `C¹ = C²` (S2-Q5): the reading "every dart of the reversed boundary tour, half edges excluded, is oriented" is
+  proposed; it was not probed in this revision.
 
 ---------------------------------------------------------------------------------------------------
 
+## Appendix A. Elaborated code (verbatim; the `H1.lean` file of the deleted probe directory)
 
-## Appendix A. Elaborated code (verbatim; the file `Final.lean` of the deleted probe directory)
-
-Compiles with `lake env lean` (0 errors; only an unused-variable linter warning) as a `module` named by its
-path, namespace `D1`. All `#eval` batteries were run on a copy of this file (Appendix B). Departures
-from production style are listed in §6 (junk-state lookups with `[i]!`, `List`-based, `ℕ` ids, no docstrings).
+Compiles with `lake env lean` (0 errors; only unused-variable linter warnings) as a `module`, namespace `D1`.
+It contains the construction, the generic intrinsic carrier (`PMap`, `MData`, `MMap`), cut maps, `IsMullinB`,
+the candidate statements (`boltzC_bounds`, `lem218_ell0`, `lem219`) and every evidence battery of §2.
+Departures from production style are listed in §6 (junk-state lookups with `[i]!`, `List`-based, `ℕ` ids,
+no docstrings on helpers, laws as predicates).
 
 ```lean
 module
@@ -532,6 +623,7 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.Range
 public import Mathlib.Data.List.Sort
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Combinatorics.Quiver.Basic
 public import DirectedDistances.DirectedPath.Distance
 
@@ -815,7 +907,7 @@ def TS.cycles (s : TS) (c : List MD) : List (List MD) :=
         (arr.filter (fun a => a.1 == cur)).flatMap fun a =>
           let p := path ++ [a.2.2]
           if a.2.1 == v0 then
-            (if (p.map (fun y => min (keyM y) (keyM (s.alp y)))).Nodup && p.length ≥ 2 then [p] else [])
+            (if (p.map (fun y => min (keyM y) (keyM (s.alp y)))).Nodup && p.length ≥ 1 then [p] else [])
           else if visited.contains a.2.1 then [] else go f (visited ++ [a.2.1]) a.2.1 p
     go nv [v0] v0 []
     |>.filter (fun p => p.head? == some x0)
@@ -1046,30 +1138,36 @@ def EdirsMono (xs : List Step) : Bool :=
   (a.Edirs (a.contour (xs.length + 1))).all fun x => (b.Edirs (b.contour (xs.length + 2))).contains x
 
 /-! ### Generic intrinsic carrier (Def 2.4/2.5 data) and its contour -/
+
+/-! ### Intrinsic carrier (Def 2.4/2.5 data), revised (D1A-7): canonical `v̄`, point case -/
 structure PMap (D : Type) where
   alp : D → D
   sig : D → D
   sigInv : D → D
-  alp_invol : ∀ d, alp (alp d) = d
-  sig_sigInv : ∀ d, sig (sigInv d) = d
-  sigInv_sig : ∀ d, sigInv (sig d) = d
 
-/-- Def 2.4 data: tree darts, corners `C¹, C²` (named by the dart following the corner clockwise),
-marked vertex (a dart based at it) and marked half edge. -/
+/-- the laws a `PMap` must satisfy (kept as a predicate so the literal instance needs no proofs here) -/
+def PMap.Laws {D : Type} (m : PMap D) : Prop :=
+  (∀ d, m.alp (m.alp d) = d) ∧ (∀ d, m.sig (m.sigInv d) = d) ∧ (∀ d, m.sigInv (m.sig d) = d)
+
+/-- Def 2.4 data. Corners are named by the dart following them clockwise. `v̄` is canonical:
+`vidx` = number of `ba` edges before `v̄` (so `v̄` is the vertex at index `vidx` along `ba`);
+`ē` is a half-edge dart or `none`. -/
 structure MData (D : Type) extends PMap D where
   tree : D → Bool
-  tree_alp : ∀ d, tree (alp d) = tree d
-  tree_full : ∀ d, tree d = true → alp d ≠ d
   c1 : D
   c2 : D
-  vbar : D
+  vidx : ℕ
   ebar : Option D
+
+/-- a Mullin map is either the one-vertex map (size 0, encoding walk `[]`) or proper -/
+inductive MMap (D : Type)
+  | point
+  | proper (m : MData D)
 
 def MData.phi {D : Type} (m : MData D) (d : D) : D := m.sig (m.alp d)
 def MData.cstep {D : Type} (m : MData D) (x : D) : D :=
   if m.tree x then m.sigInv (m.alp x) else m.sigInv x
 
-/-- contour exploration: list of processed darts, from the state `σ⁻¹ c1` until the next state is `σ⁻¹ c2` -/
 def MData.contour {D : Type} [DecidableEq D] (m : MData D) (fuel : ℕ) : List D :=
   let rec go : ℕ → D → List D → List D
     | 0, _, acc => acc.reverse
@@ -1078,6 +1176,123 @@ def MData.contour {D : Type} [DecidableEq D] (m : MData D) (fuel : ℕ) : List D
       if y = m.sigInv m.c2 then (x :: acc).reverse else go k y (x :: acc)
   go fuel (m.sigInv m.c1) []
 
+/-- clockwise boundary segment from corner `C¹` to corner `C²` (empty if `C¹ = C²`): the arc `ba` -/
+def MData.baSeg {D : Type} [DecidableEq D] (m : MData D) (fuel : ℕ) : List D :=
+  let rec go : ℕ → D → List D → List D
+    | 0, _, acc => acc.reverse
+    | k + 1, x, acc => if x = m.c2 then acc.reverse else go k (m.phi x) (x :: acc)
+  go fuel m.c1 []
+
+/-- boundary segment clockwise from `C²` to `C¹` (the whole cycle if `C¹ = C²`) -/
+def MData.restSeg {D : Type} [DecidableEq D] (m : MData D) (fuel : ℕ) : List D :=
+  let rec go : ℕ → D → List D → List D
+    | 0, _, acc => acc.reverse
+    | k + 1, x, acc => let y := m.phi x; if y = m.c1 then (x :: acc).reverse else go k y (x :: acc)
+  go fuel m.c2 []
+
+/-- Def 2.6 on intrinsic data -/
+def MData.f3 {D : Type} [DecidableEq D] (m : MData D) (fuel : ℕ) : List Step :=
+  let c := m.contour fuel
+  let ba := m.baSeg fuel
+  let halves := (m.restSeg fuel).filter (fun x => m.alp x = x)
+  let rec go : List D → List D → List Step
+    | [], _ => []
+    | x :: rest, seen =>
+      let st : Step :=
+        if ba.contains x then (if (ba.idxOf x) < m.vidx then .n1 else .e1)
+        else if m.tree x then (if seen.contains (m.alp x) then .n1 else .e1)
+        else if m.alp x = x then
+          (match m.ebar with
+           | some e => if halves.idxOf x ≤ halves.idxOf e then .e2 else .n2
+           | none => .n2)
+        else (if seen.contains (m.alp x) then .n2 else .e2)
+      st :: go rest (x :: seen)
+  go c []
+
+def MData.sizeG {D : Type} [DecidableEq D] (m : MData D) (darts : List D) (fuel : ℕ) : ℕ :=
+  let full := (darts.filter (fun x => m.alp x != x)).length / 2
+  let H := (darts.filter (fun x => m.alp x = x)).length
+  2 * full + H - (m.baSeg fuel).length
+
+/-- the literal Mullin map as intrinsic data -/
+def TS.toM (s : TS) : MData MD :=
+  { alp := s.alp, sig := s.sig, sigInv := s.sigInv, tree := s.inT, c1 := s.startM, c2 := s.endM,
+    vidx := (s.lst.filter (s.dcol · = .yellow)).length,
+    ebar := ((s.rst.filter (s.dcol · = .blue)).getLast?).bind fun q =>
+      (s.triOf (al q)).map fun t => Sum.inr t.birth }
+
+def mullinMap (xs : List Step) : MMap MD :=
+  if xs.isEmpty then .point else .proper (build xs).toM
+
+def MMap.f3 : MMap MD → ℕ → List Step
+  | .point, _ => []
+  | .proper m, fuel => m.f3 fuel
+
+def f3rt (xs : List Step) : Bool := (mullinMap xs).f3 (xs.length + 2) == xs
+
+/-- `ba` is a simple path (D1A-8): distinct vertices along the arc -/
+def baSimple (xs : List Step) : Bool :=
+  xs.isEmpty ||
+  (let s := build xs
+   let m := s.toM
+   let b := m.baSeg (xs.length + 2)
+   let vs := (b.map s.tailM) ++ (match b.getLast? with | some x => [s.tailM (s.alp x)] | none => [s.tailM s.startM])
+   vs.Nodup)
+
+/-! ### Boltzmann weights on `A_{ℓ,r}` (D1A-1 / S2-F1) -/
+structure Info where
+  L : Int
+  R : Int
+  minL : Int
+  minR : Int
+
+def stepInfo (i : Info) (x : Step) : Info :=
+  let L := i.L + x.vec.1
+  let R := i.R + x.vec.2
+  { L := L, R := R, minL := min i.minL L, minR := min i.minR R }
+
+/-- all walks of length n with minL ≥ -ℓ, minR ≥ -r ending at simultaneous minima -/
+def genB (ℓ r n : ℕ) : List (List Step) :=
+  let rec go : ℕ → Info → List Step → List (List Step)
+    | 0, i, acc => if i.L == i.minL && i.R == i.minR then [acc.reverse] else []
+    | k + 1, i, acc =>
+      [Step.e1, .e2, .n1, .n2].flatMap fun x =>
+        let j := stepInfo i x
+        if j.minL < -(ℓ : Int) || j.minR < -(r : Int) then [] else go k j (x :: acc)
+  go n ⟨0, 0, 0, 0⟩ []
+
+def isW (ℓ r : ℕ) (xs : List Step) : Bool :=
+  let i := xs.foldl stepInfo ⟨0,0,0,0⟩
+  i.minL == -(ℓ:Int) && i.minR == -(r:Int)
+
+/-- `A_{ℓ,r}[n]`: walks of length n ending at the simultaneous running minimum `(-ℓ,-r)` -/
+def Acount (ℓ r n : ℕ) : ℕ := ((genB ℓ r n).filter (isW ℓ r)).length
+
+/-- there is an index `1 ≤ m ≤ n` with `L(m) = min_{j<m} L(j) - 1` and `R(m) = min_{j≤m} R(j)` (the `τ` test) -/
+def tauBefore (xs : List Step) : Bool :=
+  let ps := walkPos xs
+  (List.range' 1 xs.length).any fun m =>
+    let Ls := (ps.take (m + 1)).map (·.1)
+    let Rs := (ps.take (m + 1)).map (·.2)
+    Ls[m]! == (Ls.take m).foldl min 0 - 1 && Rs[m]! == Rs.foldl min 0
+
+/-- `F_{ℓ,r}[m]`: walks of length m in `A_{ℓ,r}` with `τ = m + 1` (no earlier `τ`-time) -/
+def Fcount (ℓ r m : ℕ) : ℕ := ((genB ℓ r m).filter fun w => isW ℓ r w && !(tauBefore w)).length
+
+/-- quadrant walks `0 → (ℓ,r)` of length n (time reversal of `A_{ℓ,r}[n]`) -/
+def quadCount (ℓ r n : ℕ) : ℕ :=
+  let rec go : ℕ → Int → Int → ℕ
+    | 0, l, q => if l == ℓ && q == r then 1 else 0
+    | k + 1, l, q =>
+      [Step.e1, .e2, .n1, .n2].foldl (fun acc x =>
+        let l' := l + x.vec.1
+        let q' := q + x.vec.2
+        if l' < 0 || q' < 0 then acc else acc + go k l' q') 0
+  go n 0 0
+
+/-- partial sum `Σ_{n ≤ N} A[n] 4^{N-n}` (numerator of `C_N` over `4^N`) -/
+def Cnum (ℓ r N : ℕ) : ℕ :=
+  (List.range (N + 1)).foldl (fun acc n => acc + Acount ℓ r n * 4 ^ (N - n)) 0
 
 /-- quadrant excursions of length 2n -/
 def quadExc : ℕ → List (List Step)
@@ -1112,40 +1327,510 @@ def baOK (xs : List Step) : Bool :=
   xs.isEmpty || (let s := build xs; s.baSeg == s.lst.reverse.map Sum.inl)
 
 
+
+
+def p4 (n : ℕ) : ℕ := (List.replicate n 4).foldl (· * ·) 1
+
+/-! ### Cut maps (Def 2.15 corrected, D1A-2), as intrinsic data -/
+structure Cut where
+  mL : MData MD
+  mR : MData MD
+  DL : List MD
+  DR : List MD
+  ell : ℕ
+  s : ℕ
+
+def reach (adj : List (ℕ × ℕ)) (start : List ℕ) (fuel : ℕ) : List ℕ :=
+  let rec bfs : ℕ → List ℕ → List ℕ
+    | 0, seen => seen
+    | f + 1, seen =>
+      let nxt := adj.flatMap fun (a, b) => (if seen.contains a then [b] else []) ++ (if seen.contains b then [a] else [])
+      let seen' := (seen ++ nxt).eraseDups
+      if seen'.length == seen.length then seen else bfs f seen'
+  bfs fuel start.eraseDups
+
+def eidOf (t : TS) (y : MD) : ℕ := min (keyM y) (keyM (t.alp y))
+
+/-- faces of `M̄` reachable from the external face across edges not in `I` -/
+def rightFaces (t : TS) (IE : List ℕ) : List ℕ :=
+  let full := t.mdarts.filter (fun y => !(t.isHalf y) && !(IE.contains (eidOf t y)))
+  reach (full.map fun y => (t.faceId y, t.faceId (t.alp y))) [t.faceId t.endM] (t.mdarts.length + 2)
+
+def cutMaps (xs : List Step) : Option Cut :=
+  let t := build xs
+  let c := t.contour (xs.length + 2)
+  let arr := t.arrows c
+  let nv := t.vred.length
+  let x2 := t.dtail t.act
+  let d1 := bfsDist nv arr 0
+  let d2 := revDist nv arr x2
+  match d1[x2]!, greedyArc xs with
+  | some len, some P =>
+    if len == 0 || t.lst.isEmpty then none else
+    let N := t.mdarts.length + 2
+    let baE := t.lst.map fun d => eidOf t (Sum.inl d)
+    let PE := P.map (eidOf t)
+    let IE := baE ++ PE
+    let R := rightFaces t IE
+    let darts := t.mdarts
+    let inR := fun y => R.contains (t.faceId y)
+    let leftD := fun y => IE.contains (eidOf t y) || !(inR y)
+    let rightD := fun y => PE.contains (eidOf t y) || (!(IE.contains (eidOf t y)) && inR y)
+    let DL := darts.filter leftD
+    let DR := darts.filter rightD
+    let sigOn := fun (S : List MD) (z : MD) => (firstIn t S N (t.sig z)).getD z
+    let sigInvOn := fun (S : List MD) (y : MD) => (S.find? (fun x => sigOn S x == y)).getD y
+    let baD : List MD := t.lst.reverse.map Sum.inl
+    let phiOn := fun (S : List MD) (z : MD) => sigOn S (t.alp z)
+    match baD.head?, baD.getLast?, P.head?, P.getLast? with
+    | some b1, some bl, some p1, some pl =>
+      let mL : MData MD := MData.mk (PMap.mk t.alp (sigOn DL) (sigInvOn DL))
+        t.inT b1 (phiOn DL bl) baD.length none
+      let mR : MData MD := MData.mk (PMap.mk t.alp (sigOn DR) (sigInvOn DR))
+        (fun y => t.inT y || PE.contains (eidOf t y)) p1 (phiOn DR pl) P.length none
+      some { mL := mL, mR := mR, DL := DL, DR := DR, ell := baD.length, s := P.length }
+    | _, _, _, _ => none
+  | _, _ => none
+
+/-- isomorphism of intrinsic data: bijection extended from the start dart along `α`, `σ` -/
+def isoCheck (m1 m2 : MData MD) (D1 D2 : List MD) : Bool :=
+  let fuel := D1.length + D2.length + 4
+  let rec go : ℕ → List (MD × MD) → List (MD × MD) → Option (List (MD × MD))
+    | 0, _, acc => some acc
+    | _, [], acc => some acc
+    | f + 1, (x, y) :: rest, acc =>
+      match acc.find? (fun p => p.1 == x), acc.find? (fun p => p.2 == y) with
+      | some p, _ => if p.2 == y then go f rest acc else none
+      | none, some _ => none
+      | none, none =>
+        if m1.tree x != m2.tree y || (m1.alp x == x) != (m2.alp y == y) then none else
+        go f (rest ++ [(m1.alp x, m2.alp y), (m1.sig x, m2.sig y)]) ((x, y) :: acc)
+  match go (4 * fuel) [(m1.c1, m2.c1)] [] with
+  | none => false
+  | some acc =>
+    acc.length == D1.length && D1.length == D2.length &&
+    (acc.find? (fun p => p.1 == m1.c2)).map (·.2) == some m2.c2 && m1.vidx == m2.vidx &&
+    (match m1.ebar, m2.ebar with
+     | none, none => true
+     | some e1, some e2 => (acc.find? (fun p => p.1 == e1)).map (·.2) == some e2
+     | _, _ => false)
+
+/-- the full check of one walk in `A_{ℓ,r}`: returns `(ok, encodes)` -/
+def cutCheck (xs : List Step) : Option (Bool × (List Step × List Step) × ℕ) :=
+  match cutMaps xs with
+  | none => none
+  | some ct =>
+    let t := build xs
+    let fuel := xs.length + 6
+    let wL := ct.mL.f3 fuel
+    let wR := ct.mR.f3 fuel
+    let szL := ct.mL.sizeG ct.DL fuel
+    let szR := ct.mR.sizeG ct.DR fuel
+    let okSize := szL == wL.length && szR == wR.length && xs.length + ct.s == szL + szR
+    let litL := (build wL).toM
+    let litR := (build wR).toM
+    let okIsoL := isoCheck ct.mL litL ct.DL (build wL).mdarts
+    let okIsoR := isoCheck ct.mR litR ct.DR (build wR).mdarts
+    some (okSize && okIsoL && okIsoR, (wL, wR), ct.s)
+
+
+def sdpOf (xs : List Step) : Option ℕ :=
+  let s := build xs
+  let c := s.contour (xs.length + 2)
+  let arr := s.arrows c
+  (bfsDist s.vred.length arr 0)[s.dtail s.act]!
+
+def ccwUnique (xs : List Step) (s : ℕ) : Bool :=
+  let t := build xs
+  let c := t.contour (xs.length + 2)
+  let arr := t.arrows c
+  match t.lst.getLast? with
+  | none => false
+  | some d0 =>
+    let orb := t.faceOrb (Sum.inl d0)
+    let rest := orb.drop t.lst.length
+    let arc := rest.reverse.map t.alp
+    let E := t.Edirs c
+    decide (rest.length = s) && arc.all (fun y => E.contains y) &&
+      (countPaths t.vred.length arr 0 (t.dtail t.act) s == 1)
+
+/-- extra structural checks of the cut: right object set excludes `ba ∖ P`; faces reach the external face avoiding `P` only -/
+def cutStruct (xs : List Step) : Bool :=
+  match cutMaps xs, greedyArc xs with
+  | some ct, some P =>
+    let t := build xs
+    let PE := P.map (eidOf t)
+    let baE := t.lst.map fun d => eidOf t (Sum.inl d)
+    let exclOK := ct.DR.all fun y => !(baE.contains (eidOf t y)) || PE.contains (eidOf t y)
+    let full := t.mdarts.filter (fun y => !(t.isHalf y) && !(PE.contains (eidOf t y)))
+    let R' := reach (full.map fun y => (t.faceId y, t.faceId (t.alp y))) [t.faceId t.endM] (t.mdarts.length + 2)
+    let allFaces := (t.mdarts.map t.faceId).eraseDups
+    exclOK && allFaces.all R'.contains
+  | _, _ => true
+
+/-- tallies over all walks of `A_{ℓ,r}` with ℓ ≥ 1 of length ≤ N: (checked, failures, structFailures, memberFailures, dupPairs) -/
+def cutBattery (N : ℕ) (maxL maxR : ℕ) : ℕ × ℕ × ℕ × ℕ × ℕ :=
+  let groups := (List.range (maxL + 1)).flatMap fun l => (List.range (maxR + 1)).map fun r => (l, r)
+  groups.foldl (fun (acc : ℕ × ℕ × ℕ × ℕ × ℕ) (l, r) =>
+    if l == 0 then acc else
+    (List.range (N + 1)).foldl (fun (a : ℕ × ℕ × ℕ × ℕ × ℕ) n =>
+      let ws := (genB l r n).filter (isW l r)
+      let res := ws.filterMap fun w => (cutCheck w).map fun x => (w, x)
+      let fails := (res.filter fun (_, x) => !x.1).length
+      let st := (res.filter fun (w, _) => !(cutStruct w)).length
+      let mem := (res.filter fun (_, x) =>
+        !(isW l 0 x.2.1.1 && sdpOf x.2.1.1 == some x.2.2 && ccwUnique x.2.1.1 x.2.2 &&
+          isW x.2.2 r x.2.1.2 && sdpOf x.2.1.2 == some x.2.2)).length
+      let pairs := res.map fun (_, x) => (x.2.1, x.2.2)
+      let dup := pairs.length - pairs.eraseDups.length
+      (a.1 + res.length, a.2.1 + fails, a.2.2.1 + st, a.2.2.2.1 + mem, a.2.2.2.2 + dup)) acc) (0, 0, 0, 0, 0)
+
+
+/-! ### Evidence batteries carried over (D1A-9) -/
+def orbitsOf (f : ℕ → ℕ) (ds : List ℕ) : ℕ :=
+  let rec go (fuel : ℕ) (todo : List ℕ) (seen : List ℕ) (cnt : ℕ) : ℕ :=
+    match fuel, todo with
+    | 0, _ => cnt
+    | _, [] => cnt
+    | fuel+1, d :: rest =>
+      if seen.contains d then go fuel rest seen cnt
+      else
+        let orb := (List.range ds.length).foldl (fun (acc : List ℕ) _ =>
+          let l := acc.getLast?.getD d
+          if acc.contains (f l) then acc else acc ++ [f l]) [d]
+        go fuel rest (seen ++ orb) (cnt + 1)
+  go (ds.length + 1) ds [] 0
+
+/-- orbits of `rotCW` are exactly the vertices -/
+def eulerOK (xs : List Step) : Bool :=
+  let s := build xs
+  decide (orbitsOf s.rotCW (List.range (2 * s.edges.length)) = s.vred.length)
+
+def contourPrefix (xs : List Step) : Bool :=
+  if xs.isEmpty then true else
+  let a := (build xs.dropLast).contour (xs.length + 1)
+  let b := (build xs).contour (xs.length + 2)
+  a.isPrefixOf b && b.length == xs.length
+
+def lastKind (xs : List Step) : String :=
+  let s := build xs
+  let c := s.contour (xs.length + 2)
+  match c.getLast?, xs.getLast? with
+  | some (.inl d), some x => s!"{repr x} inl col={repr (s.dcol d)} ba={decide ((ba s).contains (d/2))}"
+  | some (.inr j), some x => s!"{repr x} inr half={s.isHalf (.inr j)}"
+  | _, _ => "none"
+
+def dualTree (xs : List Step) : Bool :=
+  xs.isEmpty ||
+  (let s := build xs
+   let c := s.contour (xs.length + 2)
+   let blackFirst := c.filter fun x => match x with
+     | .inr _ => !(s.isHalf x) && (List.idxOf x c) < (List.idxOf (s.alp x) c)
+     | _ => false
+   let childFaces := blackFirst.map s.faceId
+   let allFaces := (s.mdarts.map s.faceId).eraseDups
+   let ext := s.faceId s.endM
+   childFaces.Nodup && !(childFaces.contains ext) && (childFaces.length + 1 == allFaces.length) &&
+   allFaces.all fun f => f == ext || childFaces.contains f)
+
+def prefStable (xs : List Step) : Bool :=
+  let a := build xs.dropLast
+  let b := build xs
+  xs.isEmpty || (a.vred.isPrefixOf b.vred &&
+    (a.edges.map (fun e => (e.tail, e.head, e.birth))).isPrefixOf (b.edges.map (fun e => (e.tail, e.head, e.birth))) &&
+    (a.tris.map (fun t => (t.d1,t.d2,t.d3,t.birth))).isPrefixOf (b.tris.map (fun t => (t.d1,t.d2,t.d3,t.birth))))
+
+/-- the counting identity of Lemma 2.19 on literal walk sets -/
+def classCount (ℓ r s N : ℕ) (extra : List Step → Bool) : List ℕ :=
+  (List.range (N + 1)).map fun n =>
+    ((genB ℓ r n).filter fun xs => isW ℓ r xs && sdpOf xs == some s && extra xs).length
+
+def convCheck (ℓ r s N : ℕ) : String :=
+  let Nn := N + s
+  let W := classCount ℓ r s N (fun _ => true)
+  let A := classCount ℓ 0 s Nn (fun xs => ccwUnique xs s)
+  let B := classCount s r s Nn (fun _ => true)
+  let conv := (List.range (N + 1)).map fun n =>
+    ((List.range (n + s + 1)).map fun a => (A[a]?.getD 0) * (B[n + s - a]?.getD 0)).foldl (· + ·) 0
+  s!"(l,r,s)=({ℓ},{r},{s}) W={W} conv={conv} ok={decide (W = conv)}"
+
+/-! ### Corrected window rule and decomposition at a time `a` (D1A-4, D1A-6, S2-F2) -/
+def edgeK (xs : List Step) : List (ℕ × ℕ × ℕ × ℕ × ℕ) :=   -- (kind 0 red | 1 black, p, q, tailV, headV)
+  let s := build xs
+  let c := s.contour (xs.length + 2)
+  (s.Edirs c).map fun x =>
+    let p := s.tpair x
+    ((match x with | .inl _ => 0 | .inr _ => 1), p.1, p.2, s.tailM x, s.hd x)
+
+def keyK (e : ℕ × ℕ × ℕ × ℕ × ℕ) : ℕ := e.1 + 2 * (e.2.1 + 100 * (e.2.2.1 + 100 * (e.2.2.2.1 + 100 * e.2.2.2.2)))
+def sortK (l : List (ℕ × ℕ × ℕ × ℕ × ℕ)) : List (ℕ × ℕ × ℕ × ℕ × ℕ) :=
+  l.mergeSort (fun a b => decide (keyK a ≤ keyK b))
+
+/-- `E_{c,d}` (built from the shifted walk, mapped by time labels) versus `E_{0,d}` filtered by the window.
+`black0`: the threshold for black arrows (`corrected` : `c < p`, printed: `c ≤ p`). -/
+def windowOK (corrected : Bool) (xs : List Step) (c : ℕ) : Bool :=
+  let ys := xs                      -- ambient m_{0,d}
+  let zs := xs.drop c               -- m_{c,d}
+  let u0 := uList ys
+  let ua := uList zs
+  let E0 := edgeK ys
+  let Ea := (edgeK zs).map fun (k, p, q, vt, vh) =>
+    (k, p + c, q + c, u0[c + ua.idxOf vt]!, u0[c + ua.idxOf vh]!)
+  let want := E0.filter fun (k, p, _, _, _) => if k == 0 then c ≤ p else (if corrected then c < p else c ≤ p)
+  decide (sortK Ea = sortK want)
+where uList (ws : List Step) : List ℕ := (List.range (ws.length + 1)).map (uAt ws)
+
+def windowFails (corrected : Bool) (N : ℕ) : ℕ :=
+  (List.range (N + 1)).foldl (fun acc n =>
+    acc + ((allWalks n).foldl (fun a w => a + ((List.range (n + 1)).filter fun c => !(windowOK corrected w c)).length) 0)) 0
+
+def birthM (s : TS) : MD → ℕ
+  | .inl d => (s.edges[d / 2]!).birth
+  | .inr j => j
+
+/-- decomposition at time a: E_{0,a} part, cross arrows, interface lemma (S), contiguity at u_a -/
+def decompOK (xs : List Step) (a : ℕ) : Bool :=
+  let s0 := build xs
+  let ys := xs.take a
+  let zs := xs.drop a
+  let sa := build ys
+  let sz := build zs
+  let E0 := edgeK xs
+  -- (1) E_{0,a} = arrows with q ≤ a
+  let part1 := sortK (edgeK ys) == sortK (E0.filter fun (_, _, q, _, _) => q ≤ a)
+  -- (3) cross arrows: black with p ≤ a < q: half edge at stage a (blue boundary), purple half edge of the shifted map
+  let cross := E0.filter fun (k, p, q, _, _) => k == 1 && p ≤ a && a < q
+  let blueHalf := (sa.mdarts.filter fun x => sa.isHalf x && (match x with | .inr j => sa.dcol (sa.ng (sa.tri j)) = .blue | _ => false))
+  let purpHalf := (sz.mdarts.filter fun x => sz.isHalf x && (match x with | .inr j => sz.dcol (sz.ng (sz.tri j)) = .purple | _ => false))
+  let part3 := cross.all fun (_, p, q, _, _) => blueHalf.contains (Sum.inr p) && purpHalf.contains (Sum.inr (q - a))
+  -- (4) interface lemma (S): new darts at old vertices are based at V̄(m_a); if the red arc is empty, at u_a only
+  let oldV := (List.range sa.vred.length).filter fun v => sa.vred[v]!
+  let ua := uAt xs a
+  let redEmpty := (sa.lst.filter (sa.dcol · = .red)).isEmpty
+  let part4 := s0.mdarts.all fun y =>
+    !(a < birthM s0 y) || !(oldV.contains (s0.tailM y)) ||
+      (sa.UV.contains (s0.tailM y) && (!redEmpty || s0.tailM y == ua))
+  -- (5) contiguity of old darts in the rotation at u_a
+  let atUa := s0.mdarts.filter fun y => s0.tailM y == ua
+  let part5 :=
+    match atUa.head? with
+    | none => true
+    | some y0 =>
+      let orb := (List.range (atUa.length + 1)).foldl (fun (acc : List MD) _ =>
+        let l := acc.getLast?.getD y0
+        let nx := s0.sig l
+        if acc.contains nx then acc else acc ++ [nx]) [y0]
+      let flags := orb.map fun y => decide (birthM s0 y ≤ a)
+      let runs := (List.range flags.length).filter (fun i => flags[i]! && !(flags[(i + flags.length - 1) % flags.length]!))
+      runs.length ≤ 1
+  part1 && part3 && part4 && part5
+
+/-- Def 4.1, k > 0: corners of the triangulation at `x_k` with birth ≤ η_k form one rotation interval -/
+def fanContig (xs : List Step) : Bool :=
+  let s := build xs
+  let ps := walkPos xs
+  let etas := (List.range' 1 8).filterMap fun k =>
+    (List.range' 1 xs.length).find? (fun m => (ps[m]!).2 == -(k : Int) && (ps.take m).all (fun q => q.2 > -(k : Int)))
+  etas.all fun η =>
+    let xk := s.redV (s.tri η)
+    match (List.range (2 * s.edges.length)).find? (fun d => s.dtail d == xk) with
+    | none => true
+    | some d0 =>
+      let orb := (List.range (2 * s.edges.length + 1)).foldl (fun (acc : List ℕ) _ =>
+        let l := acc.getLast?.getD d0
+        let nx := s.rotCW l
+        if acc.contains nx then acc else acc ++ [nx]) [d0]
+      let flags := orb.map fun e => match s.triOf (s.rotCW e) with | some t => decide (t.birth ≤ η) | none => false
+      let runs := (List.range flags.length).filter (fun i => flags[i]! && !(flags[(i + flags.length - 1) % flags.length]!))
+      runs.length ≤ 1
+
+/-! ### Mated map as a multigraph (D1A-10) -/
+def matedKinds (xs : List Step) : List (ℕ × ℕ × ℕ) :=
+  let s := build xs
+  (List.range s.edges.length).filterMap fun k =>
+    match s.triOf (2 * k), s.triOf (2 * k + 1) with
+    | some t1, some t2 =>
+      some (min t1.birth t2.birth, max t1.birth t2.birth,
+        (match s.edges[k]!.col with | .red => 0 | .yellow => 0 | .blue => 1 | .purple => 1 | .green => 2))
+    | _, _ => none
+
+def matedFormulaK (xs : List Step) : List (ℕ × ℕ × ℕ) :=
+  let n := xs.length
+  let ps := walkPos xs
+  let L := fun k => (ps[k]!).1
+  let R := fun k => (ps[k]!).2
+  let ks := fun i j => List.range' i (j - i)
+  (List.range' 1 n).flatMap fun i => (List.range' (i + 1) (n - i)).flatMap fun j =>
+    (if L (i-1) == L j && (ks i j).all (fun k => L j < L k) then [(i, j, 0)] else []) ++
+    (if R (i-1) == R j && (ks i j).all (fun k => R j < R k) then [(i, j, 1)] else []) ++
+    (if j == i + 1 then [(i, j, 2)] else [])
+
+def matedMulti (xs : List Step) : Bool :=
+  let srt := fun (l : List (ℕ × ℕ × ℕ)) => l.mergeSort (fun a b => decide (a.1 + 100 * (a.2.1 + 100 * a.2.2) ≤ b.1 + 100 * (b.2.1 + 100 * b.2.2)))
+  srt (matedKinds xs) == srt (matedFormulaK xs)
+
+/-- multiplicity ≥ 2 occurs -/
+def hasMulti (xs : List Step) : Bool :=
+  let l := (matedKinds xs).map fun p => (p.1, p.2.1)
+  l.length != l.eraseDups.length
+
+
+/-- decomposition, dart level (D1A-4): with empty red arc at time a, new darts of m_{0,n} are in bijection (by time labels) with darts of m_{a,n} and
+there is no cross arrow when the blue arc is empty -/
+def decompDarts (xs : List Step) (a : ℕ) : Bool :=
+  let s0 := build xs
+  let sa := build (xs.take a)
+  let sz := build (xs.drop a)
+  let redEmpty := (sa.lst.filter (sa.dcol · = .red)).isEmpty
+  let blueEmpty := (sa.rst.filter (sa.dcol · = .blue)).isEmpty
+  let newD := (s0.mdarts.filter fun y => a < birthM s0 y).length
+  let E0 := edgeK xs
+  let crossEmpty := (E0.filter fun (k, p, q, _, _) => k == 1 && p ≤ a && a < q).isEmpty
+  (!redEmpty || newD == sz.mdarts.length) && (!blueEmpty || crossEmpty)
+
+
+/-! ### `IsMullin` (Def 2.5 with AUTO-1's repair: `ba` is a simple path), as a decidable check on a dart list -/
+def MData.orb {D : Type} [DecidableEq D] (f : D → D) (x : D) (fuel : ℕ) : List D :=
+  (List.range fuel).foldl (fun (acc : List D) _ =>
+    let l := acc.getLast?.getD x
+    if acc.contains (f l) then acc else acc ++ [f l]) [x]
+
+def MData.IsMullinB (m : MData MD) (darts : List MD) : Bool :=
+  let fuel := darts.length + 2
+  let lawsOK := darts.all fun d => m.alp (m.alp d) == d && m.sig (m.sigInv d) == d && m.sigInv (m.sig d) == d &&
+    darts.contains (m.alp d) && darts.contains (m.sig d)
+  let nOrb := fun (f : MD → MD) =>
+    (darts.foldl (fun (acc : List (List MD)) d =>
+      if acc.any (fun o => o.contains d) then acc else acc ++ [MData.orb f d fuel]) []).length
+  let V := nOrb m.sig
+  let F := nOrb m.phi
+  let fullE := (darts.filter fun d => m.alp d != d).length / 2
+  let eulerOK := (V : Int) - fullE + F == 2
+  let T := darts.filter m.tree
+  let treeSym := T.all fun d => m.tree (m.alp d) && m.alp d != d
+  let treeCount := T.length / 2 + 1 == V
+  let vOf := fun d => MData.orb m.sig d fuel
+  let tconn :=
+    let rec go : ℕ → List MD → List MD
+      | 0, seen => seen
+      | f + 1, seen =>
+        let ext := ((T.filter fun d => seen.contains d).map m.alp).flatMap vOf
+        let seen' := (seen ++ ext).eraseDups
+        if seen'.length == seen.length then seen else go f seen'
+    let r := go fuel (vOf m.c1)
+    darts.all fun d => r.contains d
+  let ba := m.baSeg fuel
+  let vKey := fun d => (MData.orb m.sig d fuel).foldl (fun a e => min a (keyM e)) (keyM d)
+  let baOK := ba.all (fun d => m.tree d) &&
+    ((ba.map vKey) ++ (match ba.getLast? with | some d => [vKey (m.alp d)] | none => [])).Nodup
+  let c12 := (MData.orb m.phi m.c1 fuel).contains m.c2
+  let vOK := decide (m.vidx ≤ ba.length)
+  let eOK := match m.ebar with
+    | none => true
+    | some e => (m.restSeg fuel).contains e && m.alp e == e
+  lawsOK && eulerOK && treeSym && treeCount && tconn && baOK && c12 && vOK && eOK
+
+def isMullinLit (xs : List Step) : Bool := xs.isEmpty || (build xs).toM.IsMullinB (build xs).mdarts
+
+def cutMullin (xs : List Step) : Bool :=
+  match cutMaps xs with
+  | none => true
+  | some ct => ct.mL.IsMullinB ct.DL && ct.mR.IsMullinB ct.DR
+
+/-! ### Candidate statements (Lemma 2.18 corrected, Lemma 2.19 on encoding walks) -/
+/-- Def 2.17 support: walks ending at the simultaneous running minimum `(-ℓ,-r)` -/
+def IsA (ℓ r : ℕ) (w : List Step) : Prop :=
+  let i := w.foldl stepInfo ⟨0, 0, 0, 0⟩
+  i.L = i.minL ∧ i.R = i.minR ∧ i.minL = -(ℓ : Int) ∧ i.minR = -(r : Int)
+
+open ENNReal Classical in
+/-- Boltzmann weight `4^{-|w|}` on `A_{ℓ,r}` -/
+noncomputable def boltzWeight (ℓ r : ℕ) (w : List Step) : ℝ≥0∞ :=
+  if IsA ℓ r w then (4⁻¹ : ℝ≥0∞) ^ w.length else 0
+
+open ENNReal in
+noncomputable def boltzC (ℓ r : ℕ) : ℝ≥0∞ := ∑' w : List Step, boltzWeight ℓ r w
+
+/-- candidate: finiteness and positivity, with the explicit bound `4^{ℓ+1}` -/
+def boltzC_bounds : Prop := ∀ ℓ r : ℕ, 0 < boltzC ℓ r ∧ boltzC ℓ r ≤ (4 : ENNReal) ^ (ℓ + 1)
+
+/-- candidate: the true `ℓ = 0` identity (no walk of `A_{0,r}` has an earlier `τ`-time, so `C_{0,r} = 4 P[E_{0,r}]`) -/
+def lem218_ell0 : Prop := ∀ r : ℕ, ∀ w : List Step, IsA 0 r w → tauBefore w = false
+
+/-- the printed claim fails for ℓ = 1: the walk `[W]` has an earlier τ-time (itself) -/
+example : isW 1 0 [Step.n1] = true ∧ tauBefore [Step.n1] = true := by decide
+
+/-- encoding walks `(F_L, F_R)` of the cut maps and `|P|` -/
+def encWalks (w : List Step) : Option (List Step × List Step × ℕ) :=
+  (cutCheck w).map fun x => (x.2.1.1, x.2.1.2, x.2.2)
+
+open ENNReal Classical in
+/-- Lemma 2.19 on encoding walks, cross-multiplied: `P[a,b,s]·P[s] = P[a,s]·P[b,s]` under the Def 2.17 law -/
+def lem219 : Prop := ∀ ℓ r s : ℕ, ∀ a b : List Step,
+  (∑' w : List Step, if IsA ℓ r w ∧ encWalks w = some (a, b, s) then boltzWeight ℓ r w else 0) *
+    (∑' w : List Step, if IsA ℓ r w ∧ (encWalks w).map (·.2.2) = some s then boltzWeight ℓ r w else 0) =
+  (∑' w : List Step, if IsA ℓ r w ∧ (encWalks w).map (fun x => (x.1, x.2.2)) = some (a, s) then boltzWeight ℓ r w else 0) *
+    (∑' w : List Step, if IsA ℓ r w ∧ (encWalks w).map (fun x => (x.2.1, x.2.2)) = some (b, s) then boltzWeight ℓ r w else 0)
+
+
+/-- time pairs determine the arrow -/
+def tpInj (xs : List Step) : Bool :=
+  let E := (edgeK xs).map fun e => (e.1, e.2.1, e.2.2.1)
+  E.Nodup
+
+/-
+Evidence batteries (run as `#eval` on copies of this module; outputs in Appendix B):
+  lemma23 / `testF3` / `f3rt` / `baOK` / `baSimple` / `eulerOK` / `contourPrefix` / `dualTree` / `prefStable` / `tpairOK` / `tpInj` /
+  `EdirsMono` : `(List.range 9).map fun n => (allWalks n).all <battery>`   (n ≤ 8; some n ≤ 7, see Appendix B)
+  `cycStats`, `revStats`, `lem213`, `cmpLeftmost` : summed over `allWalks n`, n ≤ 7
+  `windowFails true 6`, `windowFails false 6`, `decompOK`, `decompDarts`, `fanContig`, `matedMulti`, `hasMulti`, `matedOK`
+  `convCheck ℓ r s 8` for (1,0,1) (1,1,1) (2,0,1) (2,1,2) (2,0,2) (3,1,2)
+  `cutBattery 8 4 4`, `isMullinLit`, `cutMullin`, `Acount`/`Fcount`/`quadCount`/`Cnum`, `quadExc`/`thm22`, `stats fig6`, `stats fig9mid`
+-/
+
 end D1
 ```
 
 ---------------------------------------------------------------------------------------------------
 
-## Appendix B. Probe commands and results
+## Appendix B. Probe commands and results (Revision 2 re-runs)
 
 All commands from `P = ~/directed-distance-ust`, after `export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"`:
-`lake env lean .lake/probes/D1/<File>.lean` (harmless `getpwuid_r`/canonicalize warnings filtered). Probe
-files were edits of the appendix file plus one battery each; `allWalks n` enumerates all `4^n` walks.
+`lake env lean .lake/probes/D1/<File>.lean` (copies of Appendix A with one `#eval` battery each; harmless
+`getpwuid_r`/canonicalize warnings filtered). `allWalks n` enumerates all `4^n` walks. Files: `Rev2b`, `E1`-`E6`, `G1`, `H2`-`H5`.
 
-| Probe | Battery (as `#eval`) | Output |
+| Battery (file) | Range | Output |
 |---|---|---|
-| `A1` | `(List.range 9).map fun n => (allWalks n).all lemma23` | `[true ×9]` (n = 0..8) |
-| `A1` | `(List.range 7).map fun n => (allWalks n).all eulerOK` (orbits of `rotCW` = `V`) | `[true ×7]` |
-| `A2` | `testF3` with clockwise contour state | `[true,true,false,...]` (fails from n = 2: wrong direction; fixed in `A3`) |
-| `A3` | `(List.range 9).map fun n => (allWalks n).all testF3` (`f3∘f2∘f1 = id`) | `[true ×9]`, 40 s |
-| `A4` | `tpairOK`, n ≤ 7; `cycStats` (cycles of length ≥ 2): totals `(clockwise, cycles)` | `[true ×8]`; `[(0,0),(0,0),(0,0),(0,0),(0,4),(0,40),(0,307),(0,1952)]` |
-| `A4` | `revStats` (reversed cycles, count clockwise) | `(0,0)...(4,4),(40,40),(307,307),(1952,1952)` |
-| `A4` | `eulerM` for `m_n` (`n ≥ 1`) | `[true ×8]` (n ≤ 7) |
-| `A5` | `stats fig6`, `stats fig9mid` | Fig. 6: `redV=6 |T|=5 black=3 half=2 |ba|=2 size=16 contourLen=16 arcs=(1,1,1,1) C1==C2:false`; Fig. 9 mid: `redV=6 |T|=5 black=2 half=6 |ba|=0 size=20 contourLen=20 arcs=(0,0,4,2) C1==C2:true` |
-| `A6` | `lem213` (violations, paths tested) summed per length | `(0,0),(0,2),(0,15),(0,92),(0,502),(0,2586),(0,12788),(0,61558)` for n = 0..7 |
-| `A7` | `convCheck ℓ r s 8` | six lines, all `ok=true`, e.g. `(1,0,1) W=[0,1,0,5,0,35,0,294,0] conv=same`, `(1,1,1) W=[0,0,2,0,16,0,140,0,1344]`, `(3,1,2) W=[0,0,0,0,0,0,6,0,120]`; 61 s |
-| `A8` | `cmpLeftmost` summed `(agree, disagree, trivial)` per length | `(0,0,1),(2,0,2),(11,0,5),(50,0,14),(214,0,42),(892,0,132),(3667,0,429),(14954,0,1430)` |
-| `B1` | `import DirectedDistances.DirectedPath.Distance`, `Quiver (Vtx xs)`, `sdp` | elaborates; `sdp : {V} → [Quiver V] → V → V → ℕ∞` |
-| `B2` | `matedOK` (n ≤ 8), `prefStable` (n ≤ 7) | `[true ×9]`, `[true ×8]` |
-| `B3` | `shiftOK w a` for all `a ≤ n`; `tpInj` | `[true ×8]`, `[true ×8]` (n ≤ 7), 107 s |
-| `B4` | `contourPrefix` (n ≤ 8); `lastKind` over n = 5 | `[true ×9]`; six kinds: e1 red-ba visit, e2 half edge, n1 red non-ba (pop), n2 half edge, n2 paired (black 2nd crossing), n1 yellow ba (push) |
-| `B5` | `dualTree` | `[false,true,true,true,true,true,true,true]` (false only for the empty walk) |
-| `C1` | cycles including loops: `(clockwise, cycles, loops)` totals | `(0,0,0),(0,0,0),(0,1,1),(0,8,8),(0,54,50),(0,312,272),(0,1693,1386),(0,8688,6736)` |
-| `C2` | `quadExc n` and `thm22` | `[(1,true),(2,true),(10,true),(70,true),(588,true),(5544,true)]` |
-| `C3` | `baOK` (`baSeg = lst`) | `[true ×8]` |
-| `Final2` | `EdirsMono` (n ≤ 7), `matedOK`, `tpairOK` (n ≤ 6), `stats fig6/fig9mid` | all `true`; same figure lines as `A5` |
+| `f3rt` (generic canonical-`v̄` `f3`), `baSimple` (Rev2b) | n ≤ 8 | `[true ×9]`, `[true ×9]` |
+| `Acount`, `quadCount`, `Fcount` for (ℓ,r) = (0,0),(0,1),(0,2),(1,0),(1,1),(2,0),(2,1), n = 0..8 (Rev2b) | | `A = quadCount` in all rows; `F = A` for ℓ = 0 only; `A_{1,0} = [0,1,0,5,0,35,0,294,0]`, `F_{1,0} = [0,0,0,1,0,11,0,114,0]`; `A_{1,1} = [0,0,2,0,16,0,140,0,1344]`, `F_{1,1} = [0,0,0,0,2,0,30,0,376]`; `A_{2,1} = [0,0,0,3,0,35,0,378,0]`, `F_{2,1} = [0,0,0,0,0,2,0,41,0]` |
+| `Cnum l r N < 4^(l+1)·4^N`, N = 0..8, (ℓ,r) ∈ {(0,0),(1,0),(1,1),(2,1),(0,2)} (H5) | | all `true`; N = 8: (0,0) 77 996 < 262 144, (1,0) 24 920 < 1 048 576, (1,1) 15 872 < 1 048 576, (2,1) 6 824 < 4 194 304 |
+| `eulerOK` (E1) | n ≤ 6 | `[true ×7]` |
+| `contourPrefix` (E1) | n ≤ 8 | `[true ×9]` |
+| `dualTree` (E1) | n ≤ 7 | `[true ×8]` (the empty walk counts as true) |
+| `prefStable` (E1) | n ≤ 7 | `[true ×8]` |
+| `lastKind` over n = 5 (E1) | | six kinds: `e1 inl red ba`, `e2 inr half`, `n1 inl red non-ba` (pop), `n2 inr half`, `n2 inr paired` (black 2nd crossing), `n1 inl yellow ba` (push) |
+| `matedMulti`, `hasMulti` counts, `matedOK` (E1) | n ≤ 8 | `[true ×9]`; `[0,0,2,16,92,464,2184,9856,43248]`; `[true ×9]` |
+| `windowFails true 6`, `windowFails false 6` (E2) | all `c ≤ n ≤ 6` | `0` (corrected rule), `2672` (printed rule) |
+| `decompOK` (E3) | n ≤ 7, all `a ≤ n` | `[true ×8]` |
+| `fanContig` (E3) | n ≤ 8 | `[true ×9]` |
+| `decompDarts` (G1) | n ≤ 7, all `a` | `[true ×8]` |
+| `convCheck` six triples (E4), 61 s | n ≤ 8 | `(1,0,1) W=conv=[0,1,0,5,0,35,0,294,0]`; `(1,1,1) [0,0,2,0,16,0,140,0,1344]`; `(2,0,1) [0,0,0,0,1,0,13,0,146]`; `(2,1,2) [0,0,0,3,0,33,0,346,0]`; `(2,0,2) [0,0,1,0,8,0,71,0,694]`; `(3,1,2) [0,0,0,0,0,0,6,0,120]`, all `ok=true` |
+| `cutBattery 8 4 4` (E6), 85 s | `A_{ℓ,r}`, 1 ≤ ℓ ≤ 4, r ≤ 4, n ≤ 8 | `(9109, 0, 0, 0, 0)` = (checked, failures of size/f3/iso, structural failures, `S_L/S_R` membership failures, `Φ` collisions) |
+| `isMullinLit` (H2) | n ≤ 7 | `[true ×8]` |
+| `cutMullin` (H3) | ℓ,r ≤ 3, n ≤ 8 | `(9821, 0)` (walks, failures; ℓ = 0 gives no cut) |
+| `tpInj` (H4) | n ≤ 8 | `[true ×9]` |
+| `testF3`, `tpairOK`, `EdirsMono`, `baOK` (E5) | n ≤ 8 / 7 / 7 / 7 | all `true` |
+| `quadExc`/`thm22` (E5) | n = 0..5 | `[(1,true),(2,true),(10,true),(70,true),(588,true),(5544,true)]` |
+| `cycStats` with loops, `revStats` with loops (G1) | n ≤ 7 | `[(0,0),(0,0),(0,1),(0,8),(0,54),(0,312),(0,1693),(0,8688)]` (clockwise, cycles); reversed: `[(0,0),(0,0),(1,1),(8,8),(54,54),(312,312),(1693,1693),(8688,8688)]` (without loops, E5: `(0,4),(0,40),(0,307),(0,1952)` for n = 4..7) |
+| `eulerM` (E5) | n ≤ 7 | `[true ×8]` |
+| `lem213` (E5) | n ≤ 7 | `(0,0),(0,2),(0,15),(0,92),(0,502),(0,2586),(0,12788),(0,61558)` (violations, paths) |
+| `cmpLeftmost` (E5) | n ≤ 7 | `(0,0,1),(2,0,2),(11,0,5),(50,0,14),(214,0,42),(892,0,132),(3667,0,429),(14954,0,1430)` (agree, disagree, trivial) |
+| `stats fig6`, `stats fig9mid`, `f3rt` on both (E5) | | Fig. 6: `redV=6 |T|=5 black=3 half=2 |ba|=2 size=16 contourLen=16 arcs=(1,1,1,1) C1==C2:false`; Fig. 9 mid: `redV=6 |T|=5 black=2 half=6 |ba|=0 size=20 contourLen=20 arcs=(0,0,4,2) C1==C2:true`; `f3rt` true, true |
+| decided examples (G1) | | `isW 1 0 [n1] = true`, `tauBefore [n1] = true`, `Fcount 1 0 1 = 0`, `Acount 1 0 1 = 1`; no walk of `A_{0,r}` (r ≤ 2, n ≤ 8) has an earlier `τ`-time |
 
-Probe directory `.lake/probes/D1/` is deleted after this document is written (the only file created
-outside it is this one). No `lake build` was run; no file under `DirectedUST/`, `.lake/packages/` or
-`tools/ref/` was touched or read for dependence (S1's `tools/ref/mullin.py` was not used).
+Elaborated statements (no proofs): `boltzC_bounds`, `lem218_ell0`, `lem219` (Appendix A); the one proved fact is
+`example : isW 1 0 [Step.n1] = true ∧ tauBefore [Step.n1] = true := by decide`.
+
+Probe directory `.lake/probes/D1/` is deleted after this document is written; the only file written outside it is
+this one. No `lake build` was run; nothing under `DirectedUST/`, `.lake/packages/` or `tools/ref/` was touched;
+S1's `tools/ref/mullin.py` was not used.
