@@ -53,7 +53,9 @@ SEALED_THIS_TURN: 0
   functions, covariance identity s·t + Σ s_{n,k}s_{n,k} = covPartial → min, Gaussian maxima, a.s. uniform convergence.
   Process note: worker briefly had a `sorry` draft in a tracked path (fixed before landing) — keep the probes-only rule
   prominent in briefs.
-- K2 Lévy–Ciesielski limit is Brownian on [0,1] (Gaussian fdd, covariance, measurability) — next
+- K2 DONE (`Brownian/{GaussianLimit,LevyCiesielski}.lean`, 473 lines, verified): `lcProcess_isBrownianRealOn` —
+  projective-family laws on [0,1], every path continuous, measurable; `hasLaw_of_ae_tendsto` (Gaussian limits).
+- K3 gluing to ℝ≥0, `exists_wiener`, two-sided planar BM existence — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
