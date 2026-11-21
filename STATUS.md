@@ -247,4 +247,7 @@ SEALED_THIS_TURN: 8 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
 - M7A (§7 MT1 + MT2 + P72a) — LANDED: `Infrastructure/Mated/{Stretch,Window,LevelSet}.lean`, `Internal/Prop72/{LevelCore,Steps13}.lean`
   (1264 lines): window lemmas, integer and Brownian level-set lemmas, steps (1)–(3) of Prop 7.2 (in the open meandric system;
   composed with MT3 adequacy in P72b).
+- M7B (MT3) — LANDED: `Infrastructure/Mated/Adequacy{Stack,Tri,Inv,Step,Main,}.lean` (1362 lines): (7.4)–(7.6) for `ofWalk xs`
+  (`adqDset_ofWalk`), `matedVertex_nonempty_hom_iff`, `sdpE_matedVertex_eq_open` (need `hi ≤ |xs|`; false beyond the walk, lemma
+  `matedVertex_hom_iff_fails_beyond`).
 - T17B (time pairs TP4, right chain, Thm 1.7 (3) provider) running.
