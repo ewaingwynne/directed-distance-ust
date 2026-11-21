@@ -244,4 +244,7 @@ SEALED_THIS_TURN: 8 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
 - T17A **thm_1_7_4 SEALED** (`Internal/Thm17/{PathBound,LChain,GeomTail}.lean`, 334 lines; arrow x_k → x_{k−1} from `arrow_xVertex_neg`);
   `walkLaw_rMinCount` (≤ (3/4)^m), conditional `exp_tail_of_pathBound` for Thm 1.7 (3). Full gate: EXTERNALS OK (8 sealed). Audit
   AU-P7 pending. Note for TH3: `rMinCount` is `ncard` (0 on infinite sets) — derive a.s. finiteness of `rMinTimes`.
-- M7A (§7 MT1 + MT2 + Prop 7.2 steps 1–3) running.
+- M7A (§7 MT1 + MT2 + P72a) — LANDED: `Infrastructure/Mated/{Stretch,Window,LevelSet}.lean`, `Internal/Prop72/{LevelCore,Steps13}.lean`
+  (1264 lines): window lemmas, integer and Brownian level-set lemmas, steps (1)–(3) of Prop 7.2 (in the open meandric system;
+  composed with MT3 adequacy in P72b).
+- T17B (time pairs TP4, right chain, Thm 1.7 (3) provider) running.
