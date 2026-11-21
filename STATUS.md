@@ -34,7 +34,11 @@ SEALED_THIS_TURN: 0
   correction pending: `busemann` by choice before Thm 1.5 is proved violates the skill order → restate Thms 1.6–1.8 for
   every measurable version X with ∀ᵐ ω, IsBusemann ω (X ω), and add a measurable-version existence clause to Thm 1.5.
   Author items from D2: Thm 1.6 Lévy predicate, Lemma 2.18 replacement, Lemma 7.3 reading.
-- S5 source audit §§6–7 + GHS20 Lemmas 2.2/3.4 + `tools/ref/mated.py` — running
+- S5 source audit §§6–7 DONE (`review/source-audit/S5.md`): T4 P5 Q7 F0. R2 1-D KMT suffices for both couplings in
+  (7.9); [GHS20, Lemma 3.4] replaced by an in-project geometric degree bound in t_{0,n} (P[D_n > 2k+2] ≤ (n+1)(3/4)^k);
+  [GM21a, Lemma 5.4] stated and proof route given; Thm 6.4(1) case split incomplete (repair: Case A := e ∈ O_{n,∞});
+  Lemma 7.3 off-by-one in the cell count; §7.3 union bound needs uniformity in block length. `tools/ref/mated.py` passes.
+- S4 source audit §5 (Tauberian hypotheses vs DLQG1 `tauberian_above_one`, shared c₂) — running
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
