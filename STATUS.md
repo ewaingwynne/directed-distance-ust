@@ -152,3 +152,7 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   `dist_scalingPathR_glue_le`, `measurable_scalingPathR`, `tendstoInDistribution_of_dist_le`; standard axioms).
 - HT2 (FCLT packet F2, the risk packet) — LANDED: `HeavyTail/{ImproperIntegral,TailBounds,TailExpansion}.lean` (889 lines;
   `tailKappa_im_pos`, `powerTailBound_of_tails`, `charFun_expansion_of_tails`; standard axioms). Closed form of κ: ~300 lines (Q3).
+- HT3 (FCLT packet F3) — LANDED: `HeavyTail/{WindowTight,WindowLimit}.lean` (872 lines; `halfWindow_tight`, `halfWindow_fdd`,
+  `halfWindow_tendsto_pair(_of_tails)` with stochastic continuity at every t < T and the partition char. function at all times;
+  `WindowFdd` package, non-vacuity `halfWindow_limit`; standard axioms).
+- M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7. P1 (lemma_7_3 provider) running.
