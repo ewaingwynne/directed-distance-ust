@@ -19119,7 +19119,7 @@
         "module": "DirectedUST.Internal.Anchors.Prop_7_1",
         "export": "DirectedUST.Internal.prop_7_1"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "a9d6cdb4140bb4b257fcb187d9c62698234a584683ff3517c406145bd231025d",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {

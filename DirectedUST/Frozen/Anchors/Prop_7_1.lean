@@ -67,7 +67,7 @@ theorem prop_7_1 (p : ℝ) (hp : 0 ≤ p) : ∃ c : ℝ, 0 < c ∧
               (MullinVertex.u (prefixList ω n) (Fin.last (prefixList ω n).length)) + 1)))})
       =O[atTop] fun n : ℕ => (n : ℝ) ^ (-p) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.prop_7_1 p hp
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
