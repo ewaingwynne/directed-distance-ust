@@ -836,10 +836,10 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.3, eq:4.3
+DEPS: def:simultaneousRunningMinTimes, eq:4.3
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:3.3 | source/paper.txt#eq4.6@L2733-L2737 | T_k simultaneous running minimum times
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#eq4.6@L2733-L2737 | T_k simultaneous running minimum times
 EDGE: eq:4.3 | source/paper.txt#eq4.6@L2735-L2737 | tau_m the first time L hits -m
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
@@ -864,10 +864,10 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.3, eq:4.6
+DEPS: def:simultaneousRunningMinTimes, eq:4.6
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:3.3 | source/paper.txt#lem:4.5-proof@L2788-L2792 | simultaneous running minimum time (4.12)
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.5-proof@L2788-L2792 | simultaneous running minimum time (4.12)
 EDGE: eq:4.6 | source/paper.txt#lem:4.5-proof@L2770-L2771 | A_{l,r} are the realizations of Z restricted to [0,T_{k_m}]
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
@@ -892,12 +892,12 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.5#setup, eq:4.6, def:3.3, def:walkLaw
+DEPS: lem:4.5#setup, eq:4.6, def:simultaneousRunningMinTimes, def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.5#setup | source/paper.txt#lem:4.5-proof@L2799-L2810 | trajectory class A_{l,r} and event H_l
 EDGE: eq:4.6 | source/paper.txt#lem:4.5-proof@L2797-L2808 | T_{k_m} the last simultaneous running minimum time before tau_m
-EDGE: def:3.3 | source/paper.txt#lem:4.5-proof@L2806-L2809 | terminal time of w a simultaneous running minimum time
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.5-proof@L2806-L2809 | terminal time of w a simultaneous running minimum time
 EDGE: def:walkLaw | source/paper.txt#lem:4.5-proof@L2809-L2810 | independent increments at the deterministic time n; each w has probability 4^{-n}
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
@@ -1040,12 +1040,12 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.3, lem:2.8, def:3.3, def:4.1
+DEPS: lem:2.3, lem:2.8, def:simultaneousRunningMinTimes, def:4.1
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#lem:4.6-pre@L2900-L2902 | dR t_{0,T} is a single point at a simultaneous running minimum time
 EDGE: lem:2.8 | source/paper.txt#lem:4.6-pre@L2900-L2903 | boundary lengths of m_{0,T}: the upper right boundary is empty
-EDGE: def:3.3 | source/paper.txt#lem:4.6-pre@L2900-L2901 | T_{k_m} is a simultaneous running minimum time
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.6-pre@L2900-L2901 | T_{k_m} is a simultaneous running minimum time
 EDGE: def:4.1 | source/paper.txt#lem:4.6-pre@L2891-L2896 | the infinite geodesic maps being restricted
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
@@ -1190,10 +1190,10 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.3, eq:4.3, eq:4.6
+DEPS: def:simultaneousRunningMinTimes, eq:4.3, eq:4.6
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:3.3 | source/paper.txt#lem:4.7-proof@L2938-L2940 | cone/simultaneous running minimum times of Z and of Z_m (T_{k_m} is itself such a time)
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.7-proof@L2938-L2940 | cone/simultaneous running minimum times of Z and of Z_m (T_{k_m} is itself such a time)
 EDGE: eq:4.3 | source/paper.txt#lem:4.7-proof@L2938-L2940 | tau_{m+1} for Z as tau(Z_m) after the shift
 EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2938-L2940 | definition of k_m, k_{m+1}
 TOPOLOGY_STATUS: PROPOSED
@@ -1307,11 +1307,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.6, def:3.3
+DEPS: eq:4.6, def:simultaneousRunningMinTimes
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2972-L2975 | definition of k_m
-EDGE: def:3.3 | source/paper.txt#lem:4.7-proof@L2975-L2977 | T_k and min L on [0,T_k] are sums/minima over the excursions X_1..X_k (each excursion ends at its own running minimum)
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.7-proof@L2975-L2977 | T_k and min L on [0,T_k] are sums/minima over the excursions X_1..X_k (each excursion ends at its own running minimum)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
@@ -2546,7 +2546,7 @@ REVIEWER: -
 
 **Counts.** 65 nodes (63 ordinary, 2 external): the four assembly proofs `thm:1.7.1#proof`, `thm:1.7.2#proof`, `thm:1.7.3#proof`, `thm:1.7.4#proof`; Def 4.1 with four child steps; Lemmas 4.2, 4.3, 4.5, 4.6, 4.7 and Prop 4.4 with their steps; `eq:4.3`, `eq:4.6`, `eq:4.18`; the shared bridges `sec4#fuist-vs-fui-mullin-map` and `sec4#boundary-arcs-directed`. 198 `EDGE:` lines (one per DEPS entry); no ROUTES and no `KIND: route` nodes. Slice D owns no frozen anchor (none in `graph/anchor-table.md` has slice D), so all `FROZEN_*` fields are `-`. Coverage: 72 `ITEM:` records (57 inventory items of slice D plus 15 added unlabeled items/displays: `inv:L2288`, `L2293`, `L2396`, `L2466`, `L2493`, `L2561`, `L2590:eq-4.5`, `L2600`, `L2723`, `L2784:eq-4.11`, `L2802:eq-4.14`, `L2933:eq-4.20`, `L2885`, `L2900`, `L2859`); 56 mapped to nodes, 16 EXCLUDED (7 figures, 4 headings, 2 attribution citations, the section intro, the Lemma 4.2 intro line, the Prop 4.4 roadmap paragraph).
 
-**Cross-slice edges (targets not owned by D).** Slice A: `prop:2.7`, `lem:2.3`, `lem:2.8`, `def:orientation`, `def:FutureVertex`, `def:xVertex`, `def:IsBusemann`, `def:sdpE`, `def:walkLaw`, `def:MMap.size`. Slice B: `def:fui-mullin-map`, `def:fui-mullin-triangulation#properties`, `def:shifted-maps`, `def:time-pair#window-rule`, `lem:2.11`, `lem:2.12`, `lem:2.19`, `lem:2.20`, `lem:2.21`, `def:2.14`, `def:2.15#left-right-sets`, `def:geodesicCutMaps`, `def:boltzmannLaw`. Slice C (spec canonical forms): `lem:3.2`, `def:3.3`, `lem:3.4`, `prop:3.5`, `def:3.7`, `cor:3.8`, `cor:3.9`, `cor:3.10`, `lem:3.11`; external `ext:strong-markov-walk`. Slice A's `thm:1.7.1..4` DEPS on my four `#proof` nodes, all present.
+**Cross-slice edges (targets not owned by D).** Slice A: `prop:2.7`, `lem:2.3`, `lem:2.8`, `def:orientation`, `def:FutureVertex`, `def:xVertex`, `def:IsBusemann`, `def:sdpE`, `def:walkLaw`, `def:MMap.size`. Slice B: `def:fui-mullin-map`, `def:fui-mullin-triangulation#properties`, `def:shifted-maps`, `def:time-pair#window-rule`, `lem:2.11`, `lem:2.12`, `lem:2.19`, `lem:2.20`, `lem:2.21`, `def:2.14`, `def:2.15#left-right-sets`, `def:geodesicCutMaps`, `def:boltzmannLaw`. Slice C (spec canonical forms): `lem:3.2`, `def:simultaneousRunningMinTimes`, `lem:3.4`, `prop:3.5`, `def:3.7`, `cor:3.8`, `cor:3.9`, `cor:3.10`, `lem:3.11`; external `ext:strong-markov-walk`. Slice A's `thm:1.7.1..4` DEPS on my four `#proof` nodes, all present.
 
 **Alternate routes.** None (no AUTO-5/AUTO-9-type re-route in Section 4).
 
@@ -2556,7 +2556,7 @@ REVIEWER: -
 
 **Uncertainties.**
 1. Ownership of `ext:strong-markov-walk` (assumed slice C); if C does not cite it, D must own it.
-2. I cite `def:3.3` as instructed; the anchor table also has `def:simultaneousRunningMinTimes` (slice C). The orchestrator should confirm both denote the same node.
+2. I cite `def:simultaneousRunningMinTimes` as instructed; the anchor table also has `def:simultaneousRunningMinTimes` (slice C). The orchestrator should confirm both denote the same node.
 3. `def:time-pair#infinite` is mentioned in notes but not an edge (S3-P3 dart identification is carried via `def:shifted-maps` and `def:time-pair#window-rule`); a reviewer may want an explicit edge.
 4. Def 4.1 granularity: `def:4.1`, `#interface-sets`, `#edge-conventions`, `#remarks`, `#noncrossing-geodesics`; the last is a source claim (non-crossing from uniqueness) used by Thm 1.7(1),(2), parked under Def 4.1.
 5. `thm:1.7.1#cut-independence` treats k=0 as Prop 4.4 and k<0, k>0 via the jointly independent triples at tau_{-k}, eta_k; the source says this in one sentence.
