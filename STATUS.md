@@ -30,7 +30,12 @@ SEALED_THIS_TURN: 0
   directly (never uses Lemma 2.18) → main line intact; S2-F2 never triggered in §§3–4; Thm 1.7(1) mutual independence
   needs a 3-line induction (S3-P1); Prop 3.5 via P[n∈S] ≥ 1/(n+2) (no DW15); S3-P3 sub-map vertices identified only
   through time pairs. `tools/ref/busemann.py` selftest passes.
-- D2 statement design (`briefs/D2-statement-design.md`) — running
+- D2 statement design DONE (`review/plans/statements.md`, all statements elaborated on carrier stubs). Orchestrator
+  correction pending: `busemann` by choice before Thm 1.5 is proved violates the skill order → restate Thms 1.6–1.8 for
+  every measurable version X with ∀ᵐ ω, IsBusemann ω (X ω), and add a measurable-version existence clause to Thm 1.5.
+  Author items from D2: Thm 1.6 Lévy predicate, Lemma 2.18 replacement, Lemma 7.3 reading.
+- S5 source audit §§6–7 + GHS20 Lemmas 2.2/3.4 + `tools/ref/mated.py` — running
+- Queue: S4 (§5), statement-surface review (fresh Sonnet), carrier implementation for freezing
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
   structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
   (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
