@@ -2540,648 +2540,648 @@ KIND: heading
 SOURCE: source/paper.txt#inv:heading:L2274@L2274-L2274
 DISPOSITION: EXCLUDED
 REASON: section or subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:17
 KIND: display
 SOURCE: source/paper.txt#inv:figure:17@L2282-L2282
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 17)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2289:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L2289:BG25@L2289-L2289
 DISPOSITION: EXCLUDED
 REASON: citation for attribution (counterpart of [BG25, Thm 1.7(i),(ii)]); no proof of this slice uses it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2290:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L2290:BG25@L2290-L2290
 DISPOSITION: EXCLUDED
 REASON: citation for attribution (proofs inspired by [BG25, Sections 4, 5]); not invoked as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2310
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L2310@L2310-L2310
 DISPOSITION: EXCLUDED
 REASON: section or subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2313
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2313@L2313-L2313
-DISPOSITION: NODE thm:1.7.3#proof, thm:1.7.3#green-edge-chain, thm:1.7.3#edges-oriented, thm:1.7.3#directed-path-bound, thm:1.7.3#d-count, thm:1.7.3#geometric-tail
+DISPOSITION: NODE thm:1.7.3#proof, thm:1.7.3#green-edge-chain, thm:1.7.3#edges-oriented, thm:1.7.3#directed-path-bound, thm:1.7.3#d-count, thm:1.7.3#geometric-tail, sec4#boundary-arcs-directed
 REASON: proof of Theorem 1.7(3) split into construction, orientation claim, bound (4.1), counting (4.2), and geometric tail
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.1
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.1@L2354-L2354
 DISPOSITION: NODE thm:1.7.3#directed-path-bound
 REASON: display (4.1) is the conclusion of this step
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.2@L2361-L2361
 DISPOSITION: NODE thm:1.7.3#d-count
 REASON: display (4.2) is the counting condition of this step
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2369
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2369@L2369-L2369
 DISPOSITION: NODE thm:1.7.4#proof, sec4#boundary-arcs-directed
 REASON: proof of Theorem 1.7(4): Busemann inequality along the left boundary arc; the arc claim is the shared bridge node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2374
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L2374@L2374-L2374
 DISPOSITION: EXCLUDED
 REASON: section or subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:18
 KIND: display
 SOURCE: source/paper.txt#inv:figure:18@L2380-L2380
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 18)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:19
 KIND: display
 SOURCE: source/paper.txt#inv:figure:19@L2385-L2385
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 19)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.3@L2394-L2394
 DISPOSITION: NODE eq:4.3, eq:4.3#active-edge-times
 REASON: definition of tau_k, eta_k and the Lemma 2.20 reading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:definition:4.1
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:4.1@L2410-L2410
 DISPOSITION: NODE def:4.1, def:4.1#interface-sets, def:4.1#edge-conventions, def:4.1#remarks, def:4.1#noncrossing-geodesics
 REASON: ordinary definition node (AUTO-12) with its construction steps, the three remarks, and the non-crossing consequence used by Theorem 1.7(1),(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:20
 KIND: display
 SOURCE: source/paper.txt#inv:figure:20@L2498-L2498
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 20)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.2
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:4.2@L2504-L2504
 DISPOSITION: NODE lem:4.2
 REASON: statement of Lemma 4.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2509
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2509@L2509-L2509
-DISPOSITION: NODE lem:4.2#P-minus-k, lem:4.2#P-plus-k, lem:4.2
+DISPOSITION: NODE lem:4.2#P-minus-k, lem:4.2#P-plus-k, lem:4.2#leftmost-in-submap, lem:4.2
 REASON: proof split into the two directed-path claims and the uniqueness conclusion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:21
 KIND: display
 SOURCE: source/paper.txt#inv:figure:21@L2554-L2554
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 21)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.3
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:4.3@L2578-L2578
 DISPOSITION: NODE lem:4.3
 REASON: statement of Lemma 4.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.4@L2583-L2583
 DISPOSITION: NODE lem:4.3#law-claim
 REASON: display (4.4) is the law claim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2624
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2624@L2624-L2624
 DISPOSITION: NODE lem:4.3#law-claim, lem:4.3#orientation-on-Pk, lem:4.3#map-decomposition
 REASON: first claim by strong Markov and Lemma 4.2; second claim by Definition 4.1, Lemma 4.2 and the orientation subtlety
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2640
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L2640@L2640-L2640
 DISPOSITION: EXCLUDED
 REASON: section or subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2648
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2648@L2648-L2648
-DISPOSITION: NODE thm:1.7.2#proof, thm:1.7.2#increment-determined, thm:1.7.2#equal-laws
+DISPOSITION: NODE thm:1.7.2#proof, thm:1.7.2#increment-determined, thm:1.7.2#equal-laws, def:4.1#noncrossing-geodesics, def:4.1#Pj-determined-by-map
 REASON: proof of Theorem 1.7(2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proposition:4.4
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:4.4@L2668-L2668
 DISPOSITION: NODE prop:4.4
 REASON: statement of Proposition 4.4 (ordinary node per AUTO-12)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2675
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2675@L2675-L2675
-DISPOSITION: NODE thm:1.7.1#proof, thm:1.7.1#measurability, thm:1.7.1#strong-markov-split, thm:1.7.1#joint-independence-at-stopping-times, thm:1.7.1#cut-independence, thm:1.7.1#induction-mutual
+DISPOSITION: NODE thm:1.7.1#proof, thm:1.7.1#measurability, thm:1.7.1#strong-markov-split, thm:1.7.1#joint-independence-at-stopping-times, thm:1.7.1#cut-independence, thm:1.7.1#induction-mutual, def:4.1#noncrossing-geodesics, def:4.1#Pj-determined-by-map
 REASON: proof of Theorem 1.7(1) given Prop 4.4; the final mutual-independence induction is the AUTO-6 step
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:22
 KIND: display
 SOURCE: source/paper.txt#inv:figure:22@L2704-L2704
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 22)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.6@L2737-L2737
 DISPOSITION: NODE eq:4.6
 REASON: definition of k_m
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.5
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:4.5@L2744-L2744
 DISPOSITION: NODE lem:4.5
 REASON: statement of Lemma 4.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2750
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2750@L2750-L2750
 DISPOSITION: NODE lem:4.5#setup, lem:4.5#factorization, lem:4.5#conditional-law, lem:4.5#mullin-restriction
 REASON: proof of Lemma 4.5: setup, factorization, conditional law, Mullin translation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.7@L2755-L2755
 DISPOSITION: NODE lem:4.5#setup
 REASON: definition of nearest-neighbour trajectories
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.8
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.8@L2762-L2762
 DISPOSITION: NODE lem:4.5#setup
 REASON: boundary condition of A_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.9
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.9@L2768-L2768
 DISPOSITION: NODE lem:4.5#setup
 REASON: simultaneous running minimum condition of A_{l,r}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.10@L2776-L2776
 DISPOSITION: NODE lem:4.5#setup
 REASON: one-sided infinite trajectories
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.12
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.12@L2791-L2791
 DISPOSITION: NODE lem:4.5#setup
 REASON: event H_l
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.13@L2797-L2797
 DISPOSITION: NODE lem:4.5#factorization
 REASON: shifted walk Z_m used in the factorization
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.15
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.15@L2817-L2817
 DISPOSITION: NODE lem:4.5#conditional-law
 REASON: sum over A of (4.14)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.16
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.16@L2830-L2830
 DISPOSITION: NODE lem:4.5#conditional-law
 REASON: normalizing identity
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.17
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.17@L2851-L2851
 DISPOSITION: NODE lem:4.5#conditional-law
 REASON: conditional law of the prefix
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.18
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.18@L2888-L2888
 DISPOSITION: NODE eq:4.18
 REASON: definition of F_m
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.6
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:4.6@L2905-L2905
 DISPOSITION: NODE lem:4.6
 REASON: statement of Lemma 4.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2909
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2909@L2909-L2909
 DISPOSITION: NODE lem:4.6#P0-prefix, lem:4.6#identify-finite-maps, lem:4.6#conditional-law-given-Fm, lem:4.6
 REASON: proof of Lemma 4.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.7
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:4.7@L2921-L2921
 DISPOSITION: NODE lem:4.7
 REASON: statement of Lemma 4.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2924
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L2924@L2924-L2924
-DISPOSITION: NODE lem:4.7#decreasing, lem:4.7#iid-excursions, lem:4.7#permutation-invariance-event, lem:4.7#sdp-sum, lem:4.7#permutation-invariance-F, lem:4.7#limit-event-cap
+DISPOSITION: NODE lem:4.7, lem:4.7#shift-recursion, lem:4.7#sdp-additivity, lem:4.7#decreasing, lem:4.7#iid-excursions, lem:4.7#permutation-invariance-event, lem:4.7#sdp-sum, lem:4.7#permutation-invariance-F, lem:4.7#limit-event-cap
 REASON: proof of Lemma 4.7: monotonicity and Hewitt-Savage tail triviality
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.19
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.19@L2928-L2928
 DISPOSITION: NODE lem:4.7#shift-recursion
 REASON: rewriting of the shifted walks
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.21
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.21@L2940-L2940
 DISPOSITION: NODE lem:4.7#shift-recursion
 REASON: shift recursion
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.22
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.22@L2946-L2946
 DISPOSITION: NODE lem:4.7#sdp-additivity
 REASON: SDP additivity at the cut vertex
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.23
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.23@L2957-L2957
 DISPOSITION: NODE lem:4.7#iid-excursions
 REASON: the i.i.d. excursions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.24
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.24@L2970-L2970
 DISPOSITION: NODE lem:4.7#permutation-invariance-F
 REASON: trace sigma-algebra on {k_m>=k}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.25
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.25@L2974-L2974
 DISPOSITION: NODE lem:4.7#permutation-invariance-event
 REASON: description of {k_m>=k}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.26
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.26@L2989-L2989
 DISPOSITION: NODE lem:4.7#sdp-sum
 REASON: sum decomposition of SDP
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.27
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.27@L3002-L3002
 DISPOSITION: NODE lem:4.7#limit-event-cap
 REASON: identity of intersections
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L3010
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L3010@L3010-L3010
 DISPOSITION: NODE prop:4.4, prop:4.4#sub-maps, prop:4.4#event-Em, prop:4.4#submap-determined, prop:4.4#cond-indep-on-Em, prop:4.4#limit-m, prop:4.4#independence-at-s, prop:4.4#exhaustion-s
 REASON: proof of Proposition 4.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:23
 KIND: display
 SOURCE: source/paper.txt#inv:figure:23@L3023-L3023
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 23)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.28
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.28@L3050-L3050
 DISPOSITION: NODE prop:4.4#event-Em
 REASON: event E_m
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.29
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.29@L3071-L3071
 DISPOSITION: NODE prop:4.4#cond-indep-on-Em
 REASON: functionals X^L, X^R
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.30
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.30@L3077-L3077
 DISPOSITION: NODE prop:4.4#cond-indep-on-Em
 REASON: conditional independence identity on E_m
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.31
 KIND: display
 SOURCE: source/paper.txt#inv:eq:4.31@L3085-L3085
 DISPOSITION: NODE prop:4.4#limit-m
 REASON: limit identity
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2288:section-intro
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2288:section-intro@L2288-L2291
 DISPOSITION: EXCLUDED
 REASON: announcement of the section structure and attribution to [BG25]; no mathematical claim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2293:section-setup
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2293:section-setup@L2293-L2308
 DISPOSITION: NODE sec4#fuist-vs-fui-mullin-map
 REASON: unlabeled recap of the setting: coupling through Z, x_k, y_k, red/blue triangles, FUIST map = FUI Mullin map minus half edges (carrier change)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2396:eq-4.3-reading
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2396:eq-4.3-reading@L2396-L2400
 DISPOSITION: NODE eq:4.3#active-edge-times
 REASON: consequence of Lemma 2.20 for tau_k, eta_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2466:def41-remarks
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2466:def41-remarks@L2466-L2491
 DISPOSITION: NODE def:4.1#remarks
 REASON: Remarks (1)-(3) after Definition 4.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2493:lemma42-intro
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2493:lemma42-intro@L2493-L2495
 DISPOSITION: EXCLUDED
 REASON: announcement of Lemma 4.2; no separate claim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2561:shifted-geodesic-maps
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2561:shifted-geodesic-maps@L2561-L2577
 DISPOSITION: NODE lem:4.3#shifted-geodesic-maps, lem:4.3#cross-edges
 REASON: unlabeled paragraph defining the shifted geodesic maps and E^cross
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2590:eq-4.5
 KIND: display
 SOURCE: source/paper.txt#inv:L2590:eq-4.5@L2590-L2598
 DISPOSITION: NODE lem:4.3#map-decomposition
 REASON: display (4.5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2600:union-interpretation
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2600:union-interpretation@L2600-L2621
 DISPOSITION: NODE lem:4.3#map-decomposition
 REASON: interpretation of the unions in (4.5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2723:prop44-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2723:prop44-strategy@L2723-L2731
 DISPOSITION: EXCLUDED
 REASON: roadmap of the proof of Prop 4.4 and attribution to [BG25, Prop 4.7]; the argument is carried by Lemmas 4.5-4.7 and the proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2784:eq-4.11
 KIND: display
 SOURCE: source/paper.txt#inv:L2784:eq-4.11@L2784-L2786
 DISPOSITION: NODE lem:4.5#setup
 REASON: definition of sigma_{l,m}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2802:eq-4.14
 KIND: display
 SOURCE: source/paper.txt#inv:L2802:eq-4.14@L2802-L2804
 DISPOSITION: NODE lem:4.5#factorization
 REASON: display (4.14)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2933:eq-4.20
 KIND: display
 SOURCE: source/paper.txt#inv:L2933:eq-4.20@L2933-L2936
 DISPOSITION: NODE lem:4.7#shift-recursion
 REASON: definitions of tau(Z_m), T(Z_m)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2885:active-edge-notation
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2885:active-edge-notation@L2885-L2888
 DISPOSITION: NODE eq:4.18
 REASON: notation u_n, v_n and definition (4.18) of F_m
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2900:restriction-no-ambiguity
 KIND: proof-region
-SOURCE: source/paper.txt#inv:L2900:restriction-no-ambiguity@L2900-L2903
+SOURCE: source/paper.txt#inv:L2900:restriction-no-ambiguity@L2890-L2903
 DISPOSITION: NODE lem:4.6#restriction-well-defined
 REASON: unlabeled paragraph: restrictions to m_{0,T_{k_m}} are unambiguous
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2859:mullin-translation
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L2859:mullin-translation@L2859-L2883
 DISPOSITION: NODE lem:4.5#mullin-restriction
 REASON: translation of the walk statement through the Mullin bijection
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L3094
 KIND: heading

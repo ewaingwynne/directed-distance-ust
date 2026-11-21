@@ -5468,9 +5468,9 @@ EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#sec4-setup@L229
 EDGE: def:FutureVertex | source/paper.txt#sec4-setup@L2304-L2306 | FUIST map of Def 1.4 (R1: built from Z)
 EDGE: def:xVertex | source/paper.txt#sec4-setup@L2295-L2300 | the vertices x_k, y_k of Def 1.4
 EDGE: def:sdpE | source/paper.txt#sec4-setup@L2306-L2308 | directed distance SDP on the two maps
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5498,9 +5498,9 @@ EDGE: lem:2.12 | source/paper.txt#sec4-arcs@L2346-L2349 | last claim of Lemma 2.
 EDGE: def:fui-mullin-map | source/paper.txt#sec4-arcs@L2347-L2349 | m_{0,infinity} and E_{0,infinity} as the n to infinity limit of m_{0,n}, E_{0,n} (increasing union)
 EDGE: def:orientation | source/paper.txt#sec4-arcs@L2331-L2336 | orientation convention: edges of dL singly oriented away from x_0
 EDGE: def:fui-mullin-map#topological-lemmas | source/paper.txt#sec4-arcs@L2346-L2349 | the conclusion of Lemma 2.12 for m_{0,n} is transferred to m_{0,infinity} by sending n to infinity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5526,9 +5526,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#fuist-vs-fui-mullin-map | source/paper.txt#thm1.7.3-proof@L2313-L2317 | blue vertex y_k joined by green edges to the red vertices x_k, x_{k+1}; triangle structure of t_{0,infinity}
 EDGE: def:fui-mullin-map | source/paper.txt#thm1.7.3-proof@L2322-L2329 | red edges of t_{0,infinity} are edges of m_{0,infinity}; black edges cross blue edges
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5556,13 +5556,13 @@ EDGE: thm:1.7.3#green-edge-chain | source/paper.txt#thm1.7.3-proof@L2330-L2333 |
 EDGE: sec4#boundary-arcs-directed | source/paper.txt#thm1.7.3-proof@L2345-L2349 | black case: right boundary arc of m_{0,infinity} is an infinite directed path (Lemma 2.12 limit)
 EDGE: def:orientation | source/paper.txt#thm1.7.3-proof@L2333-L2338 | doubly oriented red edges off dL; dL edges oriented toward infinity
 EDGE: def:fui-mullin-map | source/paper.txt#thm1.7.3-proof@L2339-L2345 | orientation E_{0,infinity} of the FUI map; y_k on the right boundary gives an infinite path in the external face
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Third case uses a planar-topology argument (infinite path in the external face, Figure 17 right) that is only sketched.
+NOTE: SOURCE_GAP: the third case (e_j black, crossing a blue edge at y_k) is argued only from Figure 17 right: an infinite path from y_k to infinity in the external face of t_{0,infinity} is turned into an infinite path from the right side of e_j to infinity in the external face of m_{0,infinity}, whence e_j lies on the right boundary arc (a directed path by sec4#boundary-arcs-directed). In case 1 the order of u_{k,j-1}, u_{k,j} along dL t_{0,infinity} is read off the clockwise order of g_{j-1}, g_j and not proved. Planar-topology content, no argument supplied here.
 
 NODE: thm:1.7.3#directed-path-bound
 KIND: step
@@ -5571,7 +5571,7 @@ STATEMENT_SOURCE: source/paper.txt#eq4.1@L2351-L2354
 PROOF_SOURCE: source/paper.txt#thm1.7.3-proof@L2351-L2354
 CONTRACT_ID: D.thm-1.7.3-directed-path-bound
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X the Busemann function of Theorem 1.5; d=d_k as above
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X the Busemann function of Theorem 1.5 (AUTO-8: any measurable a.s.-Busemann X); d=d_k as above
 SOURCE_QUANTIFIERS: almost surely; k>=0
 SOURCE_CONCLUSION: e_1 e_2 ... e_d is a directed path in (m_{0,infinity}, E_{0,infinity}) from x_k to x_{k+1}, so X(k) <= X(k+1)+d, i.e. X(k+1)-X(k) >= -d
 CONSTANT_SCOPE: none
@@ -5579,19 +5579,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:1.7.3#edges-oriented, def:IsBusemann, def:sdpE
+DEPS: thm:1.7.3#edges-oriented, thm:1.5#admissible-sequence, def:IsBusemann, def:sdpE
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.3#edges-oriented | source/paper.txt#thm1.7.3-proof@L2350-L2352 | concatenation of the directed edges e_1..e_d is a directed path x_k to x_{k+1}
-EDGE: def:IsBusemann | source/paper.txt#thm1.7.3-proof@L2352-L2354 | Busemann property (1.5): X(k)-X(k+1) <= sdp(x_k,x_{k+1})
-EDGE: def:sdpE | source/paper.txt#thm1.7.3-proof@L2352-L2354 | sdp(x_k,x_{k+1}) <= d from the explicit path of length d
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:IsBusemann | source/paper.txt#thm1.7.3-proof@L2352-L2354 | (1.5) for the pair k, k+1 along such a sequence: X(k+1)-X(k)=SDP(x_{k+1},w_j)-SDP(x_k,w_j)
+EDGE: def:sdpE | source/paper.txt#thm1.7.3-proof@L2352-L2354 | triangle inequality SDP(x_k,w_j)<=d+SDP(x_{k+1},w_j) via the explicit path of length d
+EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm1.7.3-proof@L2352-L2354 | an admissible sequence (w_j), each w_j reachable from x_k and x_{k+1}, exists (footnote 3), so (1.5) can be instantiated for the pair k, k+1
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: k=0 and k>=1 are treated uniformly (the statement of Theorem 1.7(3) is for k=0).
+NOTE: The source writes "X(k) <= X(k+1)+d" directly (4.1). It is the Busemann identity (1.5) for the pair (k,k+1) plus the triangle inequality for directed distances along the path e_1...e_d; non-vacuity of (1.5) is footnote 3 (S3-P2(a)). k=0 and k>=1 are treated uniformly (Theorem 1.7(3) is for k=0).
 
 NODE: thm:1.7.3#d-count
 KIND: step
@@ -5614,9 +5615,9 @@ ROUTE_FOR: -
 EDGE: lem:2.20 | source/paper.txt#thm1.7.3-proof@L2357-L2361 | times n at which y_k is the blue endpoint of lambda_n are exactly those with R(n)=min R=-k (2.29)
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#thm1.7.3-proof@L2357-L2358 | (lambda_n) enumerate all green edges of t_{0,infinity}
 EDGE: thm:1.7.3#green-edge-chain | source/paper.txt#thm1.7.3-proof@L2358-L2359 | g_0..g_d are exactly the green edges at y_k, so d+1 counts them
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5642,9 +5643,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.3#d-count | source/paper.txt#thm1.7.3-proof@L2362-L2364 | d+1 counts the times n with (4.2)
 EDGE: def:walkLaw | source/paper.txt#thm1.7.3-proof@L2363-L2366 | law of the simple walk: R moves down with probability 1/4 at each step, independently of the past (Markov at deterministic times, strong Markov at the visit times)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5657,7 +5658,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.3@L464-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.3-proof@L2313-L2367
 CONTRACT_ID: D.thm-1.7.3-proof
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: there is c_1>0 with P[X(1)-X(0) <= -x] <= exp(-c_1 x) for all x in R_+ (1.6)
 CONSTANT_SCOPE: none
@@ -5671,9 +5672,9 @@ ROUTE_FOR: -
 EDGE: thm:1.7.3#directed-path-bound | source/paper.txt#thm1.7.3-proof@L2351-L2356 | (4.1) reduces the tail of X(k+1)-X(k) to that of d
 EDGE: thm:1.7.3#geometric-tail | source/paper.txt#thm1.7.3-proof@L2356-L2367 | exponential tail of d
 EDGE: sec4#fuist-vs-fui-mullin-map | source/paper.txt#thm1.7.3-proof@L2313-L2317 | setup: FUIST map, x_k, y_k and distances read on m_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5686,7 +5687,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.4@L464-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.4-proof@L2369-L2372
 CONTRACT_ID: D.thm-1.7.4-proof
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: X(k)-X(k-1) <= 1 for all k in Z<=0 (1.7)
 CONSTANT_SCOPE: none
@@ -5694,15 +5695,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec4#boundary-arcs-directed, def:IsBusemann, sec4#fuist-vs-fui-mullin-map
+DEPS: sec4#boundary-arcs-directed, thm:1.5#admissible-sequence, def:IsBusemann, sec4#fuist-vs-fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#boundary-arcs-directed | source/paper.txt#thm1.7.4-proof@L2370-L2372 | dL t_{0,infinity} viewed as an infinite directed path from x_0 gives a directed edge from x_k to x_{k-1} for each k<=0
-EDGE: def:IsBusemann | source/paper.txt#thm1.7.4-proof@L2369-L2370 | Busemann property: X(k)-X(k-1) <= sdp(x_k,x_{k-1}) <= 1
+EDGE: def:IsBusemann | source/paper.txt#thm1.7.4-proof@L2369-L2370 | Busemann property: X(k)-X(k-1)=SDP(x_k,w_j)-SDP(x_{k-1},w_j)<=SDP(x_k,x_{k-1})<=1
 EDGE: sec4#fuist-vs-fui-mullin-map | source/paper.txt#thm1.7.4-proof@L2370-L2372 | x_k for k<=0 are the successive vertices of dL t_{0,infinity}; distances read on m_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm1.7.4-proof@L2369-L2370 | an admissible sequence for the pair (k-1,k) exists (footnote 3), so (1.5) is non-vacuous
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5727,9 +5729,9 @@ DEPS: def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:walkLaw | source/paper.txt#eq4.3@L2390-L2394 | Z a one-sided simple random walk from (0,0); L, R its coordinates
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5750,15 +5752,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.3, lem:2.20, sec4#fuist-vs-fui-mullin-map
+DEPS: eq:4.3, lem:2.20, sec4#fuist-vs-fui-mullin-map, def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.3 | source/paper.txt#eq4.3@L2396-L2397 | definition of tau_k, eta_k
 EDGE: lem:2.20 | source/paper.txt#eq4.3@L2396-L2397 | times at which x_{-k} is the red (resp. y_k blue) endpoint of lambda_n
 EDGE: sec4#fuist-vs-fui-mullin-map | source/paper.txt#eq4.3@L2398-L2400 | for k>=1, x_k, y_{k-1}, y_k form a blue triangle of t_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#eq4.3@L2398-L2400 | Mullin procedure (Def 2.1): the eta_k-th step (a downward step of R to a new minimum) adds exactly this blue triangle
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5779,18 +5782,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.7, cor:3.8, prop:3.5, def:fui-mullin-map, eq:4.3, def:2.15#left-right-sets
+DEPS: def:3.7, cor:3.8, prop:3.5#cut-vertices, cor:3.9, def:fui-mullin-map, eq:4.3, def:2.15#left-right-sets
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.7 | source/paper.txt#def:4.1@L2410-L2413 | P_k is a leftmost infinite directed geodesic (Definition 3.7)
 EDGE: cor:3.8 | source/paper.txt#def:4.1@L2404-L2408 | existence and uniqueness of the leftmost infinite directed geodesic P_k from x_k
-EDGE: prop:3.5 | source/paper.txt#def:4.1@L2408-L2410 | P_k meets dL t_{0,infinity} in infinitely many boundary cut vertices
 EDGE: def:fui-mullin-map | source/paper.txt#def:4.1@L2436-L2464 | boundary arcs dL, dR of t_{0,infinity}, edge lambda_0
 EDGE: eq:4.3 | source/paper.txt#def:4.1@L2461-L2463 | lambda_{eta_k} is the green active edge with red endpoint x_k and blue endpoint y_k
 EDGE: def:2.15#left-right-sets | source/paper.txt#def:4.1@L2436-L2440 | infinite analogue of the left/right sets of Def 2.15
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#def:4.1@L2408-L2410 | boundary cut vertices u_{T_m} of m_{0,infinity} are infinitely many
+EDGE: cor:3.9 | source/paper.txt#def:4.1@L2408-L2410 | P_k visits every u_{T_m}, hence meets dL t_{0,infinity} infinitely often, so I_k separates C into bounded components and one unbounded component
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5816,9 +5820,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1#interface-sets | source/paper.txt#def:4.1@L2441-L2445 | the left and right sets cut out the vertex/edge/half-edge sets
 EDGE: def:fui-mullin-map | source/paper.txt#def:4.1@L2441-L2459 | M_{0,infinity}, T_{0,infinity}, E_{0,infinity} being restricted
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5846,9 +5850,9 @@ EDGE: def:3.7 | source/paper.txt#def:4.1@L2412-L2413 | leftmost infinite directe
 EDGE: cor:3.8 | source/paper.txt#def:4.1@L2404-L2408 | P_k exists and is unique
 EDGE: def:4.1#interface-sets | source/paper.txt#def:4.1@L2436-L2464 | left and right sets for k<=0 and k>0
 EDGE: def:4.1#edge-conventions | source/paper.txt#def:4.1@L2441-L2459 | vertex/edge/half edge sets, tree, orientations
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5874,9 +5878,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1 | source/paper.txt#def:4.1@L2466-L2491 | consequences of the choice of I_k in Definition 4.1
 EDGE: eq:4.3#active-edge-times | source/paper.txt#def:4.1@L2476-L2480 | blue triangle added at step eta_k with red vertex x_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5902,9 +5906,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1 | source/paper.txt#thm1.7.2-proof@L2648-L2651 | the left and right geodesic maps cut by P_k
 EDGE: cor:3.8 | source/paper.txt#thm1.7.2-proof@L2648-L2649 | uniqueness of the leftmost infinite directed geodesic implies non-crossing
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5925,16 +5929,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.11, eq:4.3#active-edge-times, def:fui-mullin-triangulation#properties, def:shifted-maps
+DEPS: lem:3.11, cor:3.8, eq:4.3#active-edge-times, def:MullinTriangulation.ofWalk, def:fui-mullin-triangulation#properties, def:orientation, def:shifted-maps, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.11 | source/paper.txt#lem:4.2@L2510-L2513 | reduction: a geodesic leaving the finite sub-map m_{0,n} through a vertex and not using E_{0,n} stays in m_{n,infinity}
-EDGE: eq:4.3#active-edge-times | source/paper.txt#lem:4.2@L2514-L2517 | tau_k is the first time x_{-k} is the red endpoint of the active edge, so x_{-k} is new at step tau_k
-EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:4.2@L2516-L2519 | only edge of m_{0,tau_k} at x_{-k} lies on dL t_{0,infinity}
+EDGE: lem:3.11 | source/paper.txt#lem:4.2@L2510-L2513 | reduction: a geodesic through a vertex x_{-k} of m_{0,tau_k} whose first edge is not in E_{0,tau_k} stays in m_{tau_k,infinity}
+EDGE: eq:4.3#active-edge-times | source/paper.txt#lem:4.2@L2514-L2517 | tau_k is the first time x_{-k} is the red endpoint of the active edge, so x_{-k} is a vertex of m_{0,tau_k}
+EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:4.2@L2517-L2518 | the only edge of m_{0,tau_k} at x_{-k} is the edge of dL t_{0,infinity} between x_{-k} and x_{-k+1}
 EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2509-L2511 | sub-maps m_{0,tau_k}, m_{tau_k,infinity} inside m_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: cor:3.8 | source/paper.txt#lem:4.2@L2509-L2511 | P_{-k} exists (and is the P_k of Lemma 3.11 for the vertex x_{-k})
+EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#lem:4.2@L2515-L2517 | Mullin procedure: x_{-k} is not red in t_{0,tau_k-1} and is added at step tau_k
+EDGE: def:orientation | source/paper.txt#lem:4.2@L2518-L2520 | that edge is only singly oriented from x_{-k+1} to x_{-k} in E_{0,infinity}
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2520-L2522 | a directed edge of E_{0,infinity} not in E_{0,tau_k} is an edge of E_{tau_k,infinity} (darts identified through time pairs)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5949,28 +5957,30 @@ CONTRACT_ID: D.lem-4.2-P-plus-k
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z+
 SOURCE_QUANTIFIERS: almost surely; k in Z+
-SOURCE_CONCLUSION: P_k is an infinite directed path in (m_{eta_k,infinity}, E_{eta_k,infinity}): by Lemma 3.11 applied to x_k in m_{0,eta_k} it suffices that the first directed edge of P_k is not in E_{0,eta_k}; otherwise P_k first hits dL t_{0,eta_k} at some z and the loop P_k from x_k to z followed by dL t_{0,eta_k} from z to x_k would be a clockwise directed simple cycle in (m_{0,eta_k},E_{0,eta_k}), contradicting Lemma 2.11
+SOURCE_CONCLUSION: P_k is an infinite directed path in (m_{eta_k,infinity}, E_{eta_k,infinity}): by Lemma 3.11 applied to x_k in m_{0,eta_k} it suffices that the first directed edge of P_k is not in E_{0,eta_k}; otherwise (the boundary of t_{0,eta_k} being lambda_0, the lower-left arc pll t_{0,eta_k} in pll t_{0,infinity}, the upper-left red arc pul t_{0,eta_k}, lambda_{eta_k}, and the lower-right arc plr t_{0,eta_k} in plr t_{0,infinity}) P_k can only exit t_{0,eta_k} through pul t_{0,eta_k}; let z be its first hitting point of pul t_{0,eta_k} after x_k; the loop P_k from x_k to z followed by pul t_{0,eta_k} from z to x_k would be a clockwise directed simple cycle in (m_{0,eta_k},E_{0,eta_k}), contradicting Lemma 2.11
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.11, lem:2.11, eq:4.3#active-edge-times, def:fui-mullin-triangulation#properties, def:shifted-maps, lem:2.12
+DEPS: lem:3.11, cor:3.8, lem:2.11, lem:2.12, eq:4.3#active-edge-times, def:fui-mullin-triangulation#properties, def:shifted-maps, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:3.11 | source/paper.txt#lem:4.2@L2524-L2526 | reduction to the first directed edge not lying in E_{0,eta_k}
-EDGE: lem:2.11 | source/paper.txt#lem:4.2@L2545-L2547 | no clockwise directed simple cycle
-EDGE: eq:4.3#active-edge-times | source/paper.txt#lem:4.2@L2524-L2526 | the eta_k-th step adds the blue triangle at x_k; geometry of the boundary of t_{0,eta_k}
+EDGE: lem:2.11 | source/paper.txt#lem:4.2@L2545-L2547 | no clockwise directed simple cycle in the FINITE map (m_{0,eta_k},E_{0,eta_k})
+EDGE: eq:4.3#active-edge-times | source/paper.txt#lem:4.2@L2524-L2526 | the eta_k-th step adds the blue triangle at x_k, so x_k is a vertex of m_{0,eta_k}
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:4.2@L2528-L2536 | red, blue, green edges of t_{0,infinity} do not cross; boundary of t_{0,eta_k} in five parts; black edges cross exactly one blue edge
 EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2524-L2526 | sub-maps m_{0,eta_k}, m_{eta_k,infinity}
-EDGE: lem:2.12 | source/paper.txt#lem:4.2@L2541-L2543 | edges of the left boundary arc of t_{0,eta_k} are singly oriented towards x_k
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.12 | source/paper.txt#lem:4.2@L2541-L2543 | edges of pul t_{0,eta_k} are singly oriented towards x_k in E_{0,eta_k} (finite map, direct use)
+EDGE: cor:3.8 | source/paper.txt#lem:4.2@L2524-L2526 | P_k exists (premise of Lemma 3.11)
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2543-L2549 | darts of E_{0,infinity} outside E_{0,eta_k} are darts of E_{eta_k,infinity}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Topological argument by contradiction (Figure 20 right); S3-P3 applies. The path P_k uses at least one point of the exit boundary arc, which is part of the planar-topology content.
+NOTE: Transcript note: the overline/underline of the boundary arcs is lost in paper.txt (all print as dL); the TeX (Increments.tex L121-122) has pll, pul, plr. The cycle P_C uses pul t_{0,eta_k} (the red arc ending at x_k). The printed 'some point on P_k after x_k that also lies on pll' (TeX) is a typo for pul. SOURCE_GAP: S3-T6: that the part of P_k from x_k to z is a directed path in (m_{0,eta_k},E_{0,eta_k}) is justified by 'the choice of z' but needs the chain structure of Lemma 3.11 (all its darts have time pairs in [0,eta_k] up to z); and that P_C is CLOCKWISE is asserted from Figure 20 right. Topological argument by contradiction; S3-P3 applies.
 
 NODE: lem:4.2
 KIND: lemma
@@ -5987,15 +5997,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.2#P-minus-k, lem:4.2#P-plus-k, cor:3.8
+DEPS: lem:4.2#P-minus-k, lem:4.2#P-plus-k, lem:4.2#leftmost-in-submap
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.2#P-minus-k | source/paper.txt#lem:4.2@L2509-L2522 | P_{-k} is a directed path in the tau_k-shifted map
 EDGE: lem:4.2#P-plus-k | source/paper.txt#lem:4.2@L2524-L2549 | P_k is a directed path in the eta_k-shifted map
-EDGE: cor:3.8 | source/paper.txt#lem:4.2@L2557-L2560 | uniqueness of the leftmost infinite directed geodesic gives the conclusion
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.2#leftmost-in-submap | source/paper.txt#lem:4.2@L2557-L2560 | Conclusion: a directed path of the shifted map that is the leftmost geodesic of the full map is the leftmost infinite directed geodesic of the shifted map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6024,9 +6034,9 @@ EDGE: lem:4.2 | source/paper.txt#lem:4.3-setup@L2564-L2567 | P_{-k} (resp. P_k) 
 EDGE: ext:strong-markov-walk | source/paper.txt#lem:4.3-setup@L2562-L2564 | the shifted maps have the same law as the unshifted map (strong Markov of Z at tau_k, eta_k)
 EDGE: def:shifted-maps | source/paper.txt#lem:4.3-setup@L2561-L2563 | m_{tau_k,infinity}, E_{tau_k,infinity}
 EDGE: eq:4.3 | source/paper.txt#lem:4.3-setup@L2561-L2563 | tau_k, eta_k stopping times
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6054,9 +6064,9 @@ EDGE: ext:strong-markov-walk | source/paper.txt#lem:4.3@L2624-L2625 | strong Mar
 EDGE: lem:4.2 | source/paper.txt#lem:4.3@L2624-L2625 | P_{-k}, P_k play the role of P_0 in the shifted maps, so Def 4.1 applies
 EDGE: lem:4.3#shifted-geodesic-maps | source/paper.txt#lem:4.3@L2624-L2625 | the maps whose law is computed
 EDGE: def:shifted-maps | source/paper.txt#lem:4.3@L2624-L2625 | the shifted maps are the maps of the shifted walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6082,9 +6092,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#lem:4.3-setup@L2575-L2577 | black edges cross exactly one blue edge; no red or green edge is crossed
 EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.3-setup@L2575-L2577 | time-pair window rule locates the half edges before/after tau_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6099,7 +6109,7 @@ CONTRACT_ID: D.lem-4.3-orientation-on-Pk
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z+
 SOURCE_QUANTIFIERS: almost surely; k in Z+
-SOURCE_CONCLUSION: E^{-k,R}_{0,infinity} = E^R_{tau_k,infinity} union E_{0,tau_k} union E^cross_{tau_k} as orientations: edges of P_{-k} are singly oriented along P_{-k} in both, since P_{-k} only uses edges of E_{tau_k,infinity} (Lemma 4.2) and E_{tau_k,infinity}, E_{0,tau_k} are disjoint (Lemma 2.21)
+SOURCE_CONCLUSION: every edge of P_{-k} is singly oriented along P_{-k} both in E^{-k,R}_{0,infinity} (by Definition 4.1) and in E^R_{tau_k,infinity} union E_{0,tau_k} (the requirement of Definition 4.1 is imposed on E^R_{tau_k,infinity} only, not on E_{0,tau_k}), because P_{-k} uses only edges of E_{tau_k,infinity} (Lemma 4.2) and E_{tau_k,infinity}, E_{0,tau_k} are disjoint (Lemma 2.21); this is the only subtlety in the orientation part of (4.5) for E^{-k,R}
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -6111,9 +6121,9 @@ ROUTE_FOR: -
 EDGE: lem:4.2 | source/paper.txt#lem:4.3@L2633-L2634 | P_{-k} only uses edges of E_{tau_k,infinity}
 EDGE: lem:2.21 | source/paper.txt#lem:4.3@L2634-L2636 | E_{tau_k,infinity} and E_{0,tau_k} are disjoint
 EDGE: def:4.1#edge-conventions | source/paper.txt#lem:4.3@L2627-L2632 | edges of P_k singly oriented in E^{k,R}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6134,7 +6144,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1, lem:4.2, lem:4.3#shifted-geodesic-maps, lem:4.3#cross-edges, lem:4.3#orientation-on-Pk, def:4.1#remarks, def:shifted-maps
+DEPS: def:4.1, lem:4.2, lem:4.3#shifted-geodesic-maps, lem:4.3#cross-edges, lem:4.3#orientation-on-Pk, def:4.1#remarks, def:shifted-maps, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1 | source/paper.txt#lem:4.3@L2625-L2626 | definitions of the left/right geodesic maps for the unshifted map
@@ -6144,13 +6154,14 @@ EDGE: lem:4.3#cross-edges | source/paper.txt#lem:4.3@L2594-L2594 | the term E^cr
 EDGE: lem:4.3#orientation-on-Pk | source/paper.txt#lem:4.3@L2626-L2638 | the orientations of edges on P_{-k} agree
 EDGE: def:4.1#remarks | source/paper.txt#lem:4.3@L2476-L2480 | remark (2): half edges at x_k go to M^{k,L} if in blue triangles of t_{0,eta_k}
 EDGE: def:shifted-maps | source/paper.txt#lem:4.3@L2600-L2621 | sub-maps m_{0,tau_k}, m_{0,eta_k}, shifted maps
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.3@L2600-L2621 | the unions in (4.5) are taken through the identification of darts of m_{0,tau_k}, m_{tau_k,infinity} (resp. eta_k) with darts of m_{0,infinity} by time pairs (S3-P3)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P3 (identification of sub-maps via darts and time pairs, gluing along boundary identifications) and an unstated point that, for k<=0 index equal -k, I_{-k} lies in m_{tau_k,infinity} union the left boundary so the left sets agree.
+NOTE: SOURCE_GAP: S3-P3 (identification of sub-maps via darts and time pairs, gluing along boundary identifications) and an unstated point that for the index -k (k in Z+) I_{-k} lies in m_{tau_k,infinity} union the left boundary so the left sets agree. S3-T2: the Figure 21 caption says 'cross pul', the text before Lemma 4.3 says pur; pur is right (at time tau_k the red arc is empty).
 
 NODE: lem:4.3
 KIND: lemma
@@ -6172,9 +6183,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.3#law-claim | source/paper.txt#lem:4.3@L2624-L2625 | first claim (4.4)
 EDGE: lem:4.3#map-decomposition | source/paper.txt#lem:4.3@L2625-L2638 | second claim (4.5)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6182,7 +6193,7 @@ NOTE: (4.4) and (4.5) are printed together; (4.5) is not an inventory display (a
 
 NODE: thm:1.7.2#increment-determined
 KIND: step
-TITLE: X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0
+TITLE: X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0, given P_k, P_{k-1} read from the map
 STATEMENT_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2660
 PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2660
 CONTRACT_ID: D.thm-1.7.2-increment-determined
@@ -6195,20 +6206,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1#noncrossing-geodesics, lem:4.3, cor:3.10, def:IsBusemann
+DEPS: def:4.1#noncrossing-geodesics, def:4.1#Pj-determined-by-map, lem:4.3, cor:3.10, def:IsBusemann
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1#noncrossing-geodesics | source/paper.txt#thm1.7.2-proof@L2648-L2652 | P_j (j<=k) lie in (M^{k,L},E^{k,L}), P_j (j>=k) lie in (M^{k,R},E^{k,R})
-EDGE: lem:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | P_k, P_{k-1} are determined by the geodesic map in a k-independent way (via the shifted maps of (4.5))
+EDGE: lem:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | (4.4)-(4.5) identify M^{-k,L}, M^{k,R} with the maps of the shifted walks, used for the k-independence
 EDGE: cor:3.10 | source/paper.txt#thm1.7.2-proof@L2656-L2658 | X(k)-X(k-1) is determined by P_k and P_{k-1} in a manner independent of k
-EDGE: def:IsBusemann | source/paper.txt#thm1.7.2-proof@L2656-L2658 | X is the Busemann function whose increments are read off
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:IsBusemann | source/paper.txt#thm1.7.2-proof@L2656-L2658 | X is the (measurable, a.s.-Busemann) function whose increments are read off
+EDGE: def:4.1#Pj-determined-by-map | source/paper.txt#thm1.7.2-proof@L2652-L2656 | P_k and P_{k-1} are determined by the geodesic map in a manner that does not depend on k
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Combines three unproved bridges into one function: the k-independence of the reading of P_k, P_{k-1} (SOURCE_GAP: S3-P3, identification only up to darts via time pairs) and Cor 3.10.
+NOTE: The bridge 'P_k, P_{k-1} are determined by the geodesic map' is now the separate SOURCE_GAP node def:4.1#Pj-determined-by-map; this node only composes it with Cor 3.10 and Lemma 4.3 and asserts that the resulting functionals F_L, F_R are measurable (SOURCE_GAP: measurability of F_L, F_R is not discussed in the source).
 
 NODE: thm:1.7.2#equal-laws
 KIND: step
@@ -6229,9 +6241,9 @@ DEPS: lem:4.3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.3 | source/paper.txt#thm1.7.2-proof@L2660-L2662 | (4.4)-(4.5): (M^{-k,L})=(M^L_{tau_k}) and (M^{k,R})=(M^R_{eta_k}) have the law of the k=0 maps
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6244,7 +6256,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.2@L464-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2663
 CONTRACT_ID: D.thm-1.7.2-proof
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: the increments X(k)-X(k-1), k>=1, have the same distribution, and the increments X(k)-X(k-1), k<=0, have the same distribution
 CONSTANT_SCOPE: none
@@ -6257,9 +6269,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.2#increment-determined | source/paper.txt#thm1.7.2-proof@L2656-L2660 | the increment is a k-independent function of the relevant map
 EDGE: thm:1.7.2#equal-laws | source/paper.txt#thm1.7.2-proof@L2660-L2663 | the relevant maps have the same law across k in each half-line
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6280,14 +6292,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:simultaneousRunningMinTimes, eq:4.3
+DEPS: def:simultaneousRunningMinTimes, def:3.3#T-k, eq:4.3
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:simultaneousRunningMinTimes | source/paper.txt#eq4.6@L2733-L2737 | T_k simultaneous running minimum times
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#eq4.6@L2733-L2737 | simultaneous running minimum times (the set S)
 EDGE: eq:4.3 | source/paper.txt#eq4.6@L2735-L2737 | tau_m the first time L hits -m
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:3.3#T-k | source/paper.txt#eq4.6@L2733-L2737 | T_k the k-th element of S (T_0=0), k>=0
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6313,9 +6326,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.5-proof@L2788-L2792 | simultaneous running minimum time (4.12)
 EDGE: eq:4.6 | source/paper.txt#lem:4.5-proof@L2770-L2771 | A_{l,r} are the realizations of Z restricted to [0,T_{k_m}]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6343,9 +6356,9 @@ EDGE: lem:4.5#setup | source/paper.txt#lem:4.5-proof@L2799-L2810 | trajectory cl
 EDGE: eq:4.6 | source/paper.txt#lem:4.5-proof@L2797-L2808 | T_{k_m} the last simultaneous running minimum time before tau_m
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.5-proof@L2806-L2809 | terminal time of w a simultaneous running minimum time
 EDGE: def:walkLaw | source/paper.txt#lem:4.5-proof@L2809-L2810 | independent increments at the deterministic time n; each w has probability 4^{-n}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6366,17 +6379,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.5#factorization
+DEPS: lem:4.5#factorization, lem:4.5#setup, lem:2.18#c-finite
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.5#factorization | source/paper.txt#lem:4.5-proof@L2811-L2846 | summing (4.14) over A gives (4.15), (4.16); dividing yields the density w.r.t. E, hence (4.17) by the defining property of conditional probability
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.5#setup | source/paper.txt#lem:4.5-proof@L2811-L2833 | the set A_{l,r} and the event H_l
+EDGE: lem:2.18#c-finite | source/paper.txt#lem:4.5-proof@L2836-L2853 | the normalizing sum over A_{l,r} of 4^{-len(w)} equals C_{l,r} and lies in (0,infinity), so (4.17) is a probability law
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Defining-property argument for conditional probability on a countable set of prefixes. (4.15)-(4.17) mapped here.
+NOTE: Defining-property argument for conditional probability on a countable set of prefixes. (4.15)-(4.17) mapped here. Notation: Z_m in (4.13) is the future shifted to start at (0,0), while the conditioning sigma-algebra Z|[T_{k_m},infinity) of the lemma and of (4.18) is the unshifted future Z(T_{k_m}+.) (it contains Z(T_{k_m})); the two generate the same sigma-algebra together with Z(T_{k_m}).
 
 NODE: lem:4.5#mullin-restriction
 KIND: step
@@ -6393,7 +6408,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:2.7, lem:2.8, def:boltzmannLaw, def:MMap.size, def:orientation, lem:4.5#conditional-law
+DEPS: prop:2.7, lem:2.8, def:boltzmannLaw, def:MMap.size, def:orientation, lem:4.5#setup, lem:4.5#conditional-law, lem:2.18#c-finite
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:2.7 | source/paper.txt#lem:4.5-proof@L2873-L2876 | the Mullin bijection between walks and Mullin maps
@@ -6402,13 +6417,15 @@ EDGE: def:boltzmannLaw | source/paper.txt#lem:4.5-proof@L2876-L2881 | Definition
 EDGE: def:MMap.size | source/paper.txt#lem:4.5-proof@L2877-L2879 | size of the Mullin map equals len(w)
 EDGE: def:orientation | source/paper.txt#lem:4.5-proof@L2880-L2881 | orientation is determined by the map (Def 2.9)
 EDGE: lem:4.5#conditional-law | source/paper.txt#lem:4.5-proof@L2877-L2879 | weights 4^{-len(w)} on the set A_{l,r}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.5#setup | source/paper.txt#lem:4.5-proof@L2859-L2876 | the trajectory class A_{l,r} put in bijection with Mullin maps of boundary lengths (l,r,0,0)
+EDGE: lem:2.18#c-finite | source/paper.txt#lem:4.5-proof@L2878-L2879 | the normalization C_{l,r} of Definition 2.17 is finite and positive, so proportionality to 4^{-s(m)} identifies the law
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Carrier change walk <-> Mullin map. S3 Q1: the law obtained is the FREE Boltzmann law (2.18) (all walks of A_{l,r}), not the E1-restricted law; Lemma 2.18 is NOT used.
+NOTE: Carrier change walk <-> Mullin map. S3 Q1: the law obtained is the FREE Boltzmann law (2.18) (all walks of A_{l,r}), not the E1-restricted law; the restricted Lemma 2.18 is NOT used, only the normalization claim lem:2.18#c-finite of Definition 2.17 (the part of Lemma 2.18 that L1594 attributes well-definedness to).
 
 NODE: lem:4.5
 KIND: lemma
@@ -6425,16 +6442,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.6, lem:4.5#conditional-law, lem:4.5#mullin-restriction, def:boltzmannLaw
+DEPS: eq:4.6, lem:4.5#conditional-law, lem:4.5#mullin-restriction, def:boltzmannLaw, lem:2.18#c-finite
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.6 | source/paper.txt#lem:4.5@L2744-L2747 | definition of T_{k_m}
 EDGE: lem:4.5#conditional-law | source/paper.txt#lem:4.5-proof@L2850-L2857 | conditional law of the walk prefix given the future
 EDGE: lem:4.5#mullin-restriction | source/paper.txt#lem:4.5-proof@L2859-L2883 | translation to directed Boltzmann Mullin maps
 EDGE: def:boltzmannLaw | source/paper.txt#lem:4.5@L2745-L2747 | Definition 2.17
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.18#c-finite | source/paper.txt#lem:4.5@L2745-L2747 | hypothesis C_{l,r} in (0,infinity) of def:boltzmannLaw for the parameter (-L(T_{k_m}),-R(T_{k_m}))
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6461,9 +6479,9 @@ ROUTE_FOR: -
 EDGE: eq:4.6 | source/paper.txt#eq4.18@L2885-L2888 | T_{k_m}
 EDGE: def:sdpE | source/paper.txt#eq4.18@L2885-L2888 | directed distance SDP on m_{0,infinity} between u_0 and u_{T_{k_m}}
 EDGE: def:fui-mullin-map | source/paper.txt#eq4.18@L2885-L2888 | active edges lambda_n, endpoints u_n, v_n and the map m_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6484,16 +6502,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.3, lem:2.8, def:simultaneousRunningMinTimes, def:4.1
+DEPS: lem:2.3, lem:2.8, def:simultaneousRunningMinTimes, eq:4.6, def:4.1, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#lem:4.6-pre@L2900-L2902 | dR t_{0,T} is a single point at a simultaneous running minimum time
 EDGE: lem:2.8 | source/paper.txt#lem:4.6-pre@L2900-L2903 | boundary lengths of m_{0,T}: the upper right boundary is empty
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.6-pre@L2900-L2901 | T_{k_m} is a simultaneous running minimum time
 EDGE: def:4.1 | source/paper.txt#lem:4.6-pre@L2891-L2896 | the infinite geodesic maps being restricted
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:4.6 | source/paper.txt#lem:4.6-pre@L2900-L2901 | T_{k_m} is one of the T_k
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.6-pre@L2902-L2903 | restriction to m_{0,T} is read on darts through time pairs; no black dart has one half edge inside m_{0,T} and one outside
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6520,9 +6540,9 @@ ROUTE_FOR: -
 EDGE: cor:3.9 | source/paper.txt#lem:4.6@L2909-L2912 | P_0 visits u_{T} exactly once and its initial part is the leftmost geodesic of the finite map
 EDGE: prop:2.7 | source/paper.txt#lem:4.6@L2912-L2914 | the part depends only on the prefix of the walk through the Mullin bijection
 EDGE: eq:4.6 | source/paper.txt#lem:4.6@L2909-L2910 | u_{T_{k_m}} with T_{k_m}=T_k a cone time
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6543,18 +6563,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.6#restriction-well-defined, lem:4.6#P0-prefix, def:4.1, def:geodesicCutMaps, lem:3.2, def:2.15#left-right-sets
+DEPS: lem:4.6#restriction-well-defined, lem:4.6#P0-prefix, def:4.1, def:geodesicCutMaps, lem:3.2, prop:3.5#cut-vertices, def:2.15#left-right-sets, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.6#restriction-well-defined | source/paper.txt#lem:4.6@L2914-L2916 | the restrictions are unambiguous
 EDGE: lem:4.6#P0-prefix | source/paper.txt#lem:4.6@L2909-L2914 | the cutting geodesic is P_0(u_0,u_{T_{k_m}})
 EDGE: def:4.1 | source/paper.txt#lem:4.6@L2914-L2916 | Definition 4.1 for k=0
 EDGE: def:geodesicCutMaps | source/paper.txt#lem:4.6@L2914-L2916 | Definition 2.15: left/right geodesic maps of a finite directed Mullin map
-EDGE: lem:3.2 | source/paper.txt#lem:4.6@L2914-L2916 | u_{T_{k_m}} is a cut vertex separating the finite part from the rest
+EDGE: lem:3.2 | source/paper.txt#lem:4.6@L2914-L2916 | u_{T_{k_m}} separates the finite part from the rest
 EDGE: def:2.15#left-right-sets | source/paper.txt#lem:4.6@L2914-L2916 | left and right sets in the finite map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:4.6@L2914-L2916 | premise of Lemma 3.2: lambda_{T_{k_m}} is a critical edge, u_{T_{k_m}} a boundary cut vertex
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.6@L2914-L2918 | orientations agree: E_{0,infinity} restricted to m_{0,T_{k_m}} equals E_{0,T_{k_m}} through time pairs
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6581,9 +6603,9 @@ ROUTE_FOR: -
 EDGE: lem:4.5 | source/paper.txt#lem:4.6@L2918-L2919 | law of the prefix given the future Z restricted to [T_{k_m},infinity)
 EDGE: eq:4.18 | source/paper.txt#lem:4.6@L2916-L2919 | F_m generated by the future and the geodesic length
 EDGE: lem:4.6#P0-prefix | source/paper.txt#lem:4.6@L2912-L2914 | the geodesic length SDP is a function of the prefix
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6611,9 +6633,9 @@ EDGE: lem:4.6#restriction-well-defined | source/paper.txt#lem:4.6-pre@L2900-L290
 EDGE: lem:4.6#identify-finite-maps | source/paper.txt#lem:4.6@L2914-L2918 | they are the finite left/right geodesic maps cut by P_0(u_0,u_T)
 EDGE: lem:4.6#conditional-law-given-Fm | source/paper.txt#lem:4.6@L2916-L2919 | conditional law of the prefix given F_m
 EDGE: lem:2.19 | source/paper.txt#lem:4.6@L2918-L2919 | conditional independence of the directed left and right geodesic maps given the geodesic length in a directed Boltzmann Mullin map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6634,15 +6656,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:simultaneousRunningMinTimes, eq:4.3, eq:4.6
+DEPS: def:simultaneousRunningMinTimes, def:3.3#T-k, eq:4.3, eq:4.6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.7-proof@L2938-L2940 | cone/simultaneous running minimum times of Z and of Z_m (T_{k_m} is itself such a time)
 EDGE: eq:4.3 | source/paper.txt#lem:4.7-proof@L2938-L2940 | tau_{m+1} for Z as tau(Z_m) after the shift
 EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2938-L2940 | definition of k_m, k_{m+1}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:3.3#T-k | source/paper.txt#lem:4.7-proof@L2938-L2940 | T(Z_m) is the largest such time before tau(Z_m); T_{k_{m+1}}=T_{k_m}+T(Z_m)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6663,20 +6686,22 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2, def:shifted-maps, prop:2.7, def:2.14
+DEPS: lem:3.2, prop:3.5#cut-vertices, def:time-pair#window-rule, def:shifted-maps, prop:2.7, def:2.14
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.2 | source/paper.txt#lem:4.7-proof@L2942-L2946 | every directed path from u_0 to u_{T_{k_{m+1}}} passes through the cut vertex u_{T_{k_m}}; a geodesic leaving a part by a vertex returns to u_{T_{k_m}}
-EDGE: def:shifted-maps | source/paper.txt#lem:4.7-proof@L2948-L2953 | m_{T_{k_m},infinity} determined by Z restricted to [T_{k_m},infinity) through the Mullin bijection
+EDGE: lem:3.2 | source/paper.txt#lem:4.7-proof@L2942-L2946 | every directed path from u_0 to u_{T_{k_{m+1}}} passes the cut vertex u_{T_{k_m}}; a geodesic leaving m_{0,T_{k_m}} returns to u_{T_{k_m}}
+EDGE: def:shifted-maps | source/paper.txt#lem:4.7-proof@L2948-L2953 | m_{T_{k_m},infinity} determined by Z restricted to [T_{k_m},infinity)
 EDGE: prop:2.7 | source/paper.txt#lem:4.7-proof@L2952-L2953 | the shifted map is a function of Z restricted to [T_{k_m},infinity)
 EDGE: def:2.14 | source/paper.txt#lem:4.7-proof@L2948-L2951 | directed geodesic: minimal length, hence no repeated vertex
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:4.7-proof@L2942-L2944 | premise of Lemma 3.2: lambda_{T_{k_m}} is critical, u_{T_{k_m}} a boundary cut vertex
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.7-proof@L2948-L2953 | geodesics outside m_{0,T_{k_m}} consist of darts of E_{T_{k_m},infinity} (identification through time pairs)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: S3-P3: containment of geodesics in m_{T,infinity} is an identification via darts (time pairs).
+NOTE: S3-P3: containment of geodesics in m_{T,infinity} is an identification via darts (time pairs). SOURCE_GAP: Lemma 3.2 is applied to u'=u_{T_{k_{m+1}}}, which must be a vertex outside m_{0,T_{k_m}}; if L(T_{k_{m+1}})=L(T_{k_m}) then u_{T_{k_{m+1}}}=u_{T_{k_m}} (the running minimum need not decrease) and the identity (4.22) is trivial (second term 0); the case split is not stated in the source.
 
 NODE: lem:4.7#decreasing
 KIND: step
@@ -6699,9 +6724,9 @@ ROUTE_FOR: -
 EDGE: lem:4.7#shift-recursion | source/paper.txt#lem:4.7-proof@L2942-L2942 | Z restricted to [T_{k_{m+1}},infinity) is F_m-measurable
 EDGE: lem:4.7#sdp-additivity | source/paper.txt#lem:4.7-proof@L2944-L2954 | SDP(u_0,u_{T_{k_{m+1}}}) is F_m-measurable
 EDGE: eq:4.18 | source/paper.txt#lem:4.7-proof@L2924-L2925 | generators of F_m and F_{m+1}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6722,19 +6747,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.4, ext:hewitt-savage, eq:4.18
+DEPS: lem:3.4, prop:3.5#cut-vertices, def:3.3#T-k, ext:hewitt-savage, eq:4.18
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.4 | source/paper.txt#lem:4.7-proof@L2955-L2958 | the excursions X_j between consecutive simultaneous running minimum times are i.i.d.
+EDGE: lem:3.4 | source/paper.txt#lem:4.7-proof@L2955-L2958 | the excursions X_j between consecutive simultaneous running minimum times are i.i.d. given T_{j-1}<infinity
 EDGE: ext:hewitt-savage | source/paper.txt#lem:4.7-proof@L2958-L2961 | Hewitt-Savage 0-1 law applied to the i.i.d. sequence X_j
 EDGE: eq:4.18 | source/paper.txt#lem:4.7-proof@L2959-L2961 | F_m measurable w.r.t. sigma(Z)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:4.7-proof@L2955-L2958 | T_j<infinity almost surely for all j and T_j->infinity, so the X_j are (unconditionally) i.i.d. and sigma(X_j, j>=1)=sigma(Z)
+EDGE: def:3.3#T-k | source/paper.txt#lem:4.7-proof@L2955-L2958 | T_j, T_{j-1} in the definition (4.23) of X_j
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: S3-P5: Hewitt-Savage is applied to the excursions X_j (countable state space), not to the steps of Z.
+NOTE: S3-P5: Hewitt-Savage is applied to the excursions X_j (countable state space), not to the steps of Z. SOURCE_GAP: S3-P5(b): the events of F_m are events of Omega; Z<->(X_j)_j is a bijection on the full-measure set {T_j<infinity for all j}, and 'unchanged after the permutation' is meant as invariance of the set of sequences; not stated in the source.
 
 NODE: lem:4.7#permutation-invariance-event
 KIND: step
@@ -6751,14 +6778,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.6, def:simultaneousRunningMinTimes
+DEPS: eq:4.6, def:simultaneousRunningMinTimes, lem:4.7#iid-excursions
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2972-L2975 | definition of k_m
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.7-proof@L2975-L2977 | T_k and min L on [0,T_k] are sums/minima over the excursions X_1..X_k (each excursion ends at its own running minimum)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.7#iid-excursions | source/paper.txt#lem:4.7-proof@L2975-L2977 | the excursions X_1..X_k and the action of a finite permutation on Z
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6779,15 +6807,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:3.2, prop:2.7, def:shifted-maps
+DEPS: lem:3.2, prop:3.5#cut-vertices, lem:4.7#sdp-additivity, def:time-pair#window-rule, prop:2.7, def:shifted-maps
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:3.2 | source/paper.txt#lem:4.7-proof@L2979-L2985 | every directed path to u_{T_k} passes the cut vertices u_{T_j}
+EDGE: lem:3.2 | source/paper.txt#lem:4.7-proof@L2979-L2985 | every directed path to u_{T_{k_{m'}}} passes the cut vertices u_{T_j}, 0<=j<=k_{m'}
 EDGE: prop:2.7 | source/paper.txt#lem:4.7-proof@L2992-L2994 | each term is a function of the excursion X_j via the Mullin bijection
 EDGE: def:shifted-maps | source/paper.txt#lem:4.7-proof@L2983-L2985 | windows m_{T_{j-1},T_j}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:4.7-proof@L2979-L2982 | premise of Lemma 3.2 at each T_j: lambda_{T_j} critical
+EDGE: lem:4.7#sdp-additivity | source/paper.txt#lem:4.7-proof@L2982-L2985 | the same containment argument as (4.22), iterated over j
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.7-proof@L2983-L2985 | the part from u_{T_{j-1}} to u_{T_j} lies in E_{T_{j-1},T_j} (darts identified through time pairs)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6808,20 +6839,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.7#permutation-invariance-event, lem:4.7#sdp-sum, eq:4.18, eq:4.6
+DEPS: lem:4.7#permutation-invariance-event, lem:4.7#sdp-sum, lem:4.7#iid-excursions, eq:4.18, eq:4.6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.7#permutation-invariance-event | source/paper.txt#lem:4.7-proof@L2972-L2977 | {k_m>=k} unchanged
-EDGE: lem:4.7#sdp-sum | source/paper.txt#lem:4.7-proof@L2979-L2996 | SDP term sum unchanged since k_{m-prime}>=k_m>=k
-EDGE: eq:4.18 | source/paper.txt#lem:4.7-proof@L2997-L2998 | definition of F_{m-prime}
-EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2977-L2979 | k_{m-prime}>=k_m for m-prime>=m, so Z after T_{k_{m-prime}} is unchanged
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.7#sdp-sum | source/paper.txt#lem:4.7-proof@L2979-L2996 | SDP term sum unchanged since k_{m'}>=k_m>=k
+EDGE: eq:4.18 | source/paper.txt#lem:4.7-proof@L2997-L2998 | definition of F_{m'}
+EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2977-L2979 | k_{m'}>=k_m for m'>=m, so Z after T_{k_{m'}} is unchanged
+EDGE: lem:4.7#iid-excursions | source/paper.txt#lem:4.7-proof@L2962-L2965 | the permutation of X_1..X_k acts on Z; Z after T_k is unchanged
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: S3-P5(a): the index k_{m'} itself is unchanged by the permutation on {k_m>=k} (tau_{m'}>T_k because min_{[0,T_k]}L>-m>=-m', and the walk after T_k is untouched); used silently in (4.26) and in 'Z|[T_{k_{m'}},infinity) remains unchanged'.
 
 NODE: lem:4.7#limit-event-cap
 KIND: step
@@ -6838,14 +6870,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.7#permutation-invariance-F, lem:4.7#decreasing
+DEPS: lem:4.7#permutation-invariance-F, lem:4.7#decreasing, prop:3.5#cut-vertices, eq:4.3
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:4.7#permutation-invariance-F | source/paper.txt#lem:4.7-proof@L2999-L3003 | invariance for each m-prime>=m
-EDGE: lem:4.7#decreasing | source/paper.txt#lem:4.7-proof@L2999-L3002 | F_{m-prime} decreasing in m-prime gives equality of the intersections
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:4.7#permutation-invariance-F | source/paper.txt#lem:4.7-proof@L2999-L3003 | invariance for each m'>=m
+EDGE: lem:4.7#decreasing | source/paper.txt#lem:4.7-proof@L2999-L3002 | F_{m'} decreasing in m' gives equality of the intersections
+EDGE: prop:3.5#cut-vertices | source/paper.txt#lem:4.7-proof@L3006-L3008 | T_k<infinity for every k, so k_m>=k as soon as tau_m>T_k
+EDGE: eq:4.3 | source/paper.txt#lem:4.7-proof@L3006-L3008 | tau_m increases to infinity, so k_m increases to infinity almost surely
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6872,9 +6906,9 @@ ROUTE_FOR: -
 EDGE: lem:4.7#decreasing | source/paper.txt#lem:4.7-proof@L2924-L2954 | first claim
 EDGE: lem:4.7#iid-excursions | source/paper.txt#lem:4.7-proof@L2955-L2965 | reduction to Hewitt-Savage
 EDGE: lem:4.7#limit-event-cap | source/paper.txt#lem:4.7-proof@L2999-L3008 | every event of the intersection is permutation invariant
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6895,15 +6929,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1, prop:3.5, def:fui-mullin-map
+DEPS: def:4.1, prop:3.5#cut-vertices, cor:3.9, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1 | source/paper.txt#prop:4.4-proof@L3012-L3047 | the infinite geodesic maps being intersected with regions
-EDGE: prop:3.5 | source/paper.txt#prop:4.4-proof@L3016-L3019 | infinitely many boundary cut vertices on P_0, so the smallest k exists (x_{-k} on P_0; y_k joined by a green edge to P_0)
 EDGE: def:fui-mullin-map | source/paper.txt#prop:4.4-proof@L3036-L3047 | boundary arcs dL, dR of t_{0,infinity}, green edges of t_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#prop:4.4-proof@L3016-L3019 | infinitely many critical edges lambda_{T_m} with boundary cut vertices u_{T_m}
+EDGE: cor:3.9 | source/paper.txt#prop:4.4-proof@L3016-L3019 | P_0 visits every u_{T_m}, so the smallest k>=s with x_{-k} on P_0 exists; the blue endpoint of lambda_{T_m} is joined to u_{T_m} on P_0 by a green edge, so the smallest k>=s with y_k joined to P_0 exists
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6929,9 +6964,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.18 | source/paper.txt#prop:4.4-proof@L3052-L3052 | F_m contains sigma(Z(T_{k_m}))
 EDGE: eq:4.6 | source/paper.txt#prop:4.4-proof@L3050-L3050 | T_{k_m}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6952,16 +6987,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:4.4#sub-maps, prop:4.4#event-Em, lem:4.6#restriction-well-defined, prop:3.5
+DEPS: prop:4.4#sub-maps, prop:4.4#event-Em, lem:4.6#restriction-well-defined, prop:3.5#cut-vertices, cor:3.9
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:4.4#sub-maps | source/paper.txt#prop:4.4-proof@L3052-L3064 | the submaps of the construction
 EDGE: prop:4.4#event-Em | source/paper.txt#prop:4.4-proof@L3052-L3059 | the event E_m
 EDGE: lem:4.6#restriction-well-defined | source/paper.txt#prop:4.4-proof@L3055-L3058 | restrictions of the geodesic maps to m_{0,T_{k_m}}
-EDGE: prop:3.5 | source/paper.txt#prop:4.4-proof@L3058-L3060 | boundary cut vertices on P_0 at indices at most k_m (those with T_k<tau_m)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#prop:4.4-proof@L3058-L3060 | u_{T_{k_m}}=x_{-l} with l>=s is a boundary cut vertex, so the smallest k is at most k_m
+EDGE: cor:3.9 | source/paper.txt#prop:4.4-proof@L3058-L3060 | P_0 visits u_{T_{k_m}}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -6988,9 +7024,9 @@ ROUTE_FOR: -
 EDGE: lem:4.6 | source/paper.txt#prop:4.4-proof@L3065-L3067 | conditional independence of the restrictions given F_m
 EDGE: prop:4.4#submap-determined | source/paper.txt#prop:4.4-proof@L3065-L3067 | on E_m the submaps are functions of the restrictions
 EDGE: prop:4.4#event-Em | source/paper.txt#prop:4.4-proof@L3066-L3067 | E_m is F_m-measurable so the identity can be multiplied by 1_{E_m}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7019,9 +7055,9 @@ EDGE: lem:4.7 | source/paper.txt#prop:4.4-proof@L3079-L3081 | F_m decreasing wit
 EDGE: ext:backward-martingale | source/paper.txt#prop:4.4-proof@L3079-L3081 | backward (Levy downward) martingale convergence theorem for conditional expectations
 EDGE: prop:4.4#event-Em | source/paper.txt#prop:4.4-proof@L3081-L3083 | 1_{E_m} increases to 1 almost surely
 EDGE: eq:4.6 | source/paper.txt#prop:4.4-proof@L3081-L3083 | T_{k_m} tends to infinity so that min(-L,-R)(T_{k_m}) tends to infinity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7046,9 +7082,9 @@ DEPS: prop:4.4#limit-m
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:4.4#limit-m | source/paper.txt#prop:4.4-proof@L3086-L3087 | (4.31) for all bounded measurable f_L, f_R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7069,15 +7105,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:4.4#sub-maps, prop:4.4#independence-at-s, prop:3.5
+DEPS: prop:4.4#sub-maps, prop:4.4#independence-at-s, prop:3.5#cut-vertices, cor:3.9
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:4.4#sub-maps | source/paper.txt#prop:4.4-proof@L3088-L3091 | the increasing family of submaps
 EDGE: prop:4.4#independence-at-s | source/paper.txt#prop:4.4-proof@L3088-L3091 | independence at each finite s
-EDGE: prop:3.5 | source/paper.txt#prop:4.4-proof@L3088-L3091 | exhaustion uses infinitely many boundary cut vertices
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:3.5#cut-vertices | source/paper.txt#prop:4.4-proof@L3088-L3091 | infinitely many boundary cut vertices exhaust the infinite maps
+EDGE: cor:3.9 | source/paper.txt#prop:4.4-proof@L3088-L3091 | the cut vertices lie on P_0
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7104,9 +7141,9 @@ ROUTE_FOR: -
 EDGE: prop:4.4#independence-at-s | source/paper.txt#prop:4.4-proof@L3086-L3087 | independence for each finite s
 EDGE: prop:4.4#exhaustion-s | source/paper.txt#prop:4.4-proof@L3088-L3091 | s to infinity
 EDGE: def:4.1 | source/paper.txt#prop:4.4@L2668-L2669 | the geodesic maps for k=0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7119,7 +7156,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2686
 PROOF_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2686
 CONTRACT_ID: D.thm-1.7.1-measurability
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z; X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: almost surely; for every k in Z
 SOURCE_CONCLUSION: for every k in Z the increments X(j)-X(j-1), j<=k, are measurable w.r.t. (M^{k,L},E^{k,L}), and the increments X(j)-X(j-1), j>=k+1, are measurable w.r.t. (M^{k,R},E^{k,R})
 CONSTANT_SCOPE: none
@@ -7127,14 +7164,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1#noncrossing-geodesics, cor:3.10
+DEPS: def:4.1#noncrossing-geodesics, def:4.1#Pj-determined-by-map, cor:3.10, def:IsBusemann
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1#noncrossing-geodesics | source/paper.txt#thm1.7.1-proof@L2675-L2679 | P_j (j<=k) lie in the left map; P_j (j>=k) lie in the right map
 EDGE: cor:3.10 | source/paper.txt#thm1.7.1-proof@L2679-L2680 | X(j)-X(j-1) is determined by P_j and P_{j-1}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:4.1#Pj-determined-by-map | source/paper.txt#thm1.7.1-proof@L2679-L2686 | P_j, P_{j-1} are recoverable from the geodesic map, so functions of them are measurable w.r.t. the map
+EDGE: def:IsBusemann | source/paper.txt#thm1.7.1-proof@L2679-L2680 | the Busemann property of the given measurable X, used through Cor 3.10
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7161,9 +7200,9 @@ ROUTE_FOR: -
 EDGE: ext:strong-markov-walk | source/paper.txt#thm1.7.1-proof@L2688-L2688 | strong Markov property of Z at the stopping times tau_k, eta_k
 EDGE: eq:4.3 | source/paper.txt#thm1.7.1-proof@L2688-L2688 | tau_k, eta_k are stopping times
 EDGE: def:shifted-maps | source/paper.txt#thm1.7.1-proof@L2688-L2692 | the finite and infinite shifted maps are functions of the walk pieces Z restricted to [0,a] and Z restricted to [a,infinity)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7190,9 +7229,9 @@ ROUTE_FOR: -
 EDGE: prop:4.4 | source/paper.txt#thm1.7.1-proof@L2693-L2695 | independence of the left and right geodesic maps
 EDGE: thm:1.7.1#strong-markov-split | source/paper.txt#thm1.7.1-proof@L2693-L2699 | (3) transports Prop 4.4 to the shifted maps; (1),(2) give independence of the finite prefix from the shifted maps and hence joint independence
 EDGE: lem:4.3#shifted-geodesic-maps | source/paper.txt#thm1.7.1-proof@L2693-L2699 | the shifted geodesic maps are functions of the shifted map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7219,9 +7258,9 @@ ROUTE_FOR: -
 EDGE: thm:1.7.1#joint-independence-at-stopping-times | source/paper.txt#thm1.7.1-proof@L2717-L2718 | joint independence of the three pieces at tau_{-k} (k<0) or eta_k (k>0)
 EDGE: lem:4.3 | source/paper.txt#thm1.7.1-proof@L2718-L2719 | (4.5): the maps (M^{k,L},M^{k,R}) are functions of two disjoint groups of the three pieces
 EDGE: prop:4.4 | source/paper.txt#thm1.7.1-proof@L2693-L2695 | case k=0 is exactly Proposition 4.4
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7247,9 +7286,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1#measurability | source/paper.txt#thm1.7.1-proof@L2675-L2686 | D_j (j<=k) are functions of the left map at k, D_j (j>k) of the right map at k
 EDGE: thm:1.7.1#cut-independence | source/paper.txt#thm1.7.1-proof@L2717-L2721 | independence of the left and right maps at every cut k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7262,7 +7301,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.1@L464-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2721
 CONTRACT_ID: D.thm-1.7.1-proof
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); X any measurable map (N -> Step) -> Z -> Z whose value satisfies the Busemann property (1.5) of Theorem 1.5 for almost every omega (AUTO-8)
 SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: the increments X(k)-X(k-1), k in Z, are independent (AUTO-6: mutually independent family)
 CONSTANT_SCOPE: none
@@ -7274,9 +7313,9 @@ DEPS: thm:1.7.1#induction-mutual
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1#induction-mutual | source/paper.txt#thm1.7.1-proof@L2720-L2721 | the conclusion follows from cut independence plus measurability, upgraded to mutual independence by the induction
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7300,9 +7339,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7326,13 +7365,77 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: New ext: ID not in the spec table. Invoked at L3079 as "the backward martingale convergence theorem" (S3-P6 records that Mathlib lacks the downward version; Lean status only).
+
+NODE: lem:4.2#leftmost-in-submap
+KIND: step
+TITLE: Conclusion of Lemma 4.2: P_{-k} (resp. P_k) is the leftmost infinite directed geodesic of the tau_k- (resp. eta_k-) shifted map
+STATEMENT_SOURCE: source/paper.txt#lem:4.2@L2557-L2560
+PROOF_SOURCE: source/paper.txt#lem:4.2@L2557-L2560
+CONTRACT_ID: D.lem-4.2-leftmost-in-submap
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z+; P_{-k} is an infinite directed path in (m_{tau_k,infinity},E_{tau_k,infinity}) and P_k an infinite directed path in (m_{eta_k,infinity},E_{eta_k,infinity})
+SOURCE_QUANTIFIERS: almost surely; for every k in Z+
+SOURCE_CONCLUSION: P_{-k} is the leftmost infinite directed geodesic in (m_{tau_k,infinity},E_{tau_k,infinity}) from x_{-k} and P_k is the leftmost infinite directed geodesic in (m_{eta_k,infinity},E_{eta_k,infinity}) from x_k, by uniqueness of leftmost infinite directed geodesics
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:4.2#P-minus-k, lem:4.2#P-plus-k, cor:3.8, ext:strong-markov-walk, def:shifted-maps, def:time-pair#window-rule
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:4.2#P-minus-k | source/paper.txt#lem:4.2@L2557-L2558 | P_{-k} is an infinite directed path of the tau_k-shifted map
+EDGE: lem:4.2#P-plus-k | source/paper.txt#lem:4.2@L2558-L2559 | P_k is an infinite directed path of the eta_k-shifted map
+EDGE: cor:3.8 | source/paper.txt#lem:4.2@L2559-L2560 | uniqueness of the leftmost infinite directed geodesic
+EDGE: ext:strong-markov-walk | source/paper.txt#lem:4.2@L2559-L2560 | Cor 3.8 applies to the shifted walks Z(tau_k+.)-Z(tau_k), Z(eta_k+.)-Z(eta_k), which are copies of Z (the source states this only after the lemma, L2562-2564)
+EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2557-L2560 | the shifted maps m_{tau_k,infinity}, m_{eta_k,infinity}
+EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2557-L2560 | E_{a,infinity} embeds in E_{0,infinity} through time pairs, so sub-map directed paths are directed paths of the full map
+TOPOLOGY_STATUS: REVIEWED
+EXTRACTOR: reviewer-D/sonnet (proposed replacement)
+REVIEWER: reviewer-D/sonnet
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP: the source says only 'the conclusion follows from the uniqueness of leftmost infinite directed geodesics'. Unstated: (a) uniqueness (and existence) in the SHIFTED map needs Cor 3.8 for the shifted walk at the stopping times tau_k, eta_k, simultaneously a.s. for all k; (b) a geodesic of the full map lying in the sub-map is a geodesic of the sub-map, and leftmost among the sub-map geodesics (S3 Part B, Lemma 4.2: 'P_k is a geodesic of the full map lying in the sub-map; sub-map distances are at least the full distances'); S3-P3: the comparison is an identity of darts via time pairs, not of vertex ids. The argument is not supplied here.
+
+NODE: def:4.1#Pj-determined-by-map
+KIND: step
+TITLE: The geodesics P_j, j<=k (resp. j>=k), are determined by the directed left (resp. right) geodesic map at k in a manner that does not depend on k
+STATEMENT_SOURCE: source/paper.txt#thm1.7.2-proof@L2650-L2660
+PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2652-L2656
+CONTRACT_ID: D.def-4.1-Pj-determined-by-map
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); k in Z
+SOURCE_QUANTIFIERS: almost surely; for every k in Z
+SOURCE_CONCLUSION: for every k in Z, the infinite directed paths P_j, j<=k, are recovered from (M^{k,L}_{0,infinity},E^{k,L}) and P_j, j>=k, from (M^{k,R}_{0,infinity},E^{k,R}), by a rule (a function of the directed map) which for k<=0 (left map) and for k>0 (right map of index k-1) does not depend on k; in particular P_k and P_{k-1} are so determined
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: def:4.1#noncrossing-geodesics, lem:4.2, lem:4.3, cor:3.8, ext:strong-markov-walk, def:time-pair#window-rule
+ROUTES: -
+ROUTE_FOR: -
+EDGE: def:4.1#noncrossing-geodesics | source/paper.txt#thm1.7.2-proof@L2648-L2651 | the P_j lie in the geodesic map at k
+EDGE: lem:4.2 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | P_{-k}, P_k are the leftmost infinite geodesics of the shifted maps, so they are read inside the map in the same way as P_0
+EDGE: lem:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | (4.4)-(4.5): the maps M^{-k,L}, M^{k,R} are the geodesic maps of the shifted maps, which have the law of the k=0 maps
+EDGE: cor:3.8 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | uniqueness of the leftmost infinite directed geodesic singles out P_j inside the map
+EDGE: ext:strong-markov-walk | source/paper.txt#thm1.7.2-proof@L2652-L2656 | Lemma 4.2 and Cor 3.8 applied to the shifted walks at tau_{len(k)}, eta_k, in particular for P_{k-1}
+EDGE: def:time-pair#window-rule | source/paper.txt#thm1.7.2-proof@L2652-L2656 | identification of the paths of the map with paths of m_{0,infinity} through time pairs (S3-P3)
+TOPOLOGY_STATUS: REVIEWED
+EXTRACTOR: reviewer-D/sonnet (proposed replacement)
+REVIEWER: reviewer-D/sonnet
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP: the source says only 'it follows from Lemma 4.3 that Pk and Pk-1 are determined by (M^{k,L},E^{k,L}) in a manner that does not depend on k' and, in the Thm 1.7(1) proof, that the increments are 'measurable with respect to' the maps. Unstated: that the leftmost infinite geodesic from x_j computed INSIDE the map (M^{k,L},E^{k,L}) (with geodesic distances of that map, a priori larger than in m_{0,infinity}) coincides with P_j, and that for the index k-1 of the right map (resp. -(k+1) of the left map) one needs Lemma 4.2 for the walk shifted at tau_k (resp. eta_{k-1}) together with tau_{k+1}=tau_k+tau_1' (S3-P3, dart identification). Shared by thm:1.7.1#measurability and thm:1.7.2#increment-determined. No argument supplied here.
 
 NODE: eq:5.1
 KIND: display
@@ -13608,17 +13711,17 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **471**
+* Total nodes: **473**
 * Frozen anchors: **54**
-* Versioned statement contracts: **471**
-* Total edges: **1340**
-* Root-closure nodes: **471**
+* Versioned statement contracts: **473**
+* Total edges: **1391**
+* Root-closure nodes: **473**
 * Dependency leaves in root closure: **40**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **19**
 * Alternative routes: **8**
-* Topology review queue: **289**
-* Explicit source gaps: **83**
+* Topology review queue: **224**
+* Explicit source gaps: **89**
 * Coverage items: **619**; excluded: **159**
 
 ### Roots
@@ -13649,11 +13752,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 * `claim:7.2#arc-dyck-bijection` [PROPOSED] — Arc diagrams of size n correspond to Dyck paths of length 2n via the rule (7.7)
 * `def:2.15` [PROPOSED] — Left and right geodesic maps cut by an arbitrary directed geodesic (Definition 2.15 as printed)
-* `def:4.1` [PROPOSED] — Left and right geodesic maps (M^{k,L}_{0,infinity},E^{k,L}) and (M^{k,R}_{0,infinity},E^{k,R}) cut by P_k
-* `def:4.1#edge-conventions` [PROPOSED] — Vertices, edges, half edges, tree and orientation of the left and right geodesic maps
-* `def:4.1#interface-sets` [PROPOSED] — Interface set I_k and the left and right sets with respect to P_k (cases k<=0 and k>0)
-* `def:4.1#noncrossing-geodesics` [PROPOSED] — The leftmost infinite geodesics P_j (j<=k) lie in (M^{k,L},E^{k,L}) and P_j (j>=k) lie in (M^{k,R},E^{k,R})
-* `def:4.1#remarks` [PROPOSED] — Remarks (1)-(3) after Definition 4.1: coincident x_k, half edges at x_k, interface visibility of T
 * `def:Cond3` [PROPOSED] — Condition (3) of the event E^n for one coordinate: ((7.12), (7.13))
 * `def:GoodEvent` [PROPOSED] — The good event E^n(c): conditions (1)-(3) of (7.10)-(7.13)
 * `def:IsCouplingSeq` [PROPOSED] — A sequence of couplings of Z|[0,n], Z~|[0,n], B|[0,n]
@@ -13661,10 +13759,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `def:MatedVertex` [PROPOSED] — Vertices i* (lo<i<=hi) of the induced discrete mated map t*_{lo,hi}
 * `def:fui-discrete-mated-map` [PROPOSED] — FUI discrete mated map t*_{0,infty}, its orientation, and the (directed) induced discrete mated maps t*_{i,j}
 * `def:infinite-meandric-system` [PROPOSED] — (Directed) infinite meandric system, uniform infinite meandric system and induced open meandric systems MS~_{i,j}
-* `eq:4.18` [PROPOSED] — sigma-algebra F_m = sigma(Z|[T_{k_m},infinity), SDP_{m_{0,infinity}}(u_0,u_{T_{k_m}}))
-* `eq:4.3` [PROPOSED] — Stopping times tau_k = min{n: L(n)=-k}, eta_k = min{n: R(n)=-k}
-* `eq:4.3#active-edge-times` [PROPOSED] — tau_k (resp. eta_k) is the first time x_{-k} (resp. y_k) is the red (resp. blue) endpoint of lambda_n; the eta_k-th step adds the blue triangle with red vertex x_k and blue vertices y_{k-1}, y_k
-* `eq:4.6` [PROPOSED] — k_m = max{k>=0 : T_k < tau_m}
 * `eq:5.1` [PROPOSED] — Definition of f and g (5.1)
 * `eq:5.19` [PROPOSED] — F supported on x<=1 (5.19)
 * `eq:5.2` [PROPOSED] — Characteristic functions F and G (5.2)
@@ -13738,7 +13832,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `eq:7.6#green-edge` [PROPOSED] — Delta_i and Delta_j share a green edge iff j-i=1
 * `eq:7.6#window-determined` [PROPOSED] — The directed induced discrete mated map t*_{i,j} is determined by Z|[i,j]
 * `eq:7.7` [PROPOSED] — Arc criterion (7.7) for the uniform infinite meandric system
-* `ext:backward-martingale` [PROPOSED] — Backward (Levy downward) martingale convergence theorem (cited)
 * `ext:bg25-tauberian` [PROPOSED] — Tauberian Proposition 6.1 Case 2 of [BG25] (cited)
 * `ext:brownian-strong-markov` [PROPOSED] — Strong Markov property and scaling of Brownian motion
 * `ext:durrett-chf` [PROPOSED] — Characteristic function differentiable at 0 under a finite first moment [Dur19, Thm 3.3.18] (cited)
@@ -13746,7 +13839,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:gaussian-tail` [PROPOSED] — Gaussian tail and reflection-principle bound
 * `ext:ghs20-degree` [PROPOSED] — [GHS20, Lemma 3.4]: maximal vertex degree of the bi-infinite spanning-tree decorated map is O(log n) with high probability
 * `ext:gm21a-concentration` [PROPOSED] — Concentration for i.i.d. sums bounded above [GM21a, Lemma 5.4]
-* `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
 * `ext:mullin-count` [PROPOSED] — Number of ST maps with n edges [Mul67, Eq. (4.7)]
@@ -13755,34 +13847,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.18#l0-identification` [PROPOSED] — For l=0 there is no earlier simultaneous running minimum: free law and C_{0,r} = 4P[E_{0,r}]
 * `lem:3.11#m1-witness` [PROPOSED] — Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
 * `lem:3.4#shift-invariance` [PROPOSED] — Shift invariance of simultaneous running minimum times at a time T_k<infinity
-* `lem:4.2` [PROPOSED] — Leftmost infinite geodesics are preserved in the shifted maps
-* `lem:4.2#P-minus-k` [PROPOSED] — P_{-k} is an infinite directed path in (m_{tau_k,infinity},E_{tau_k,infinity})
-* `lem:4.2#P-plus-k` [PROPOSED] — P_k is an infinite directed path in (m_{eta_k,infinity},E_{eta_k,infinity})
-* `lem:4.3` [PROPOSED] — Law and decomposition of the geodesic maps of the shifted FUI maps
-* `lem:4.3#cross-edges` [PROPOSED] — Edges of E_{0,infinity} crossing dR t_{0,tau_k} are black with one half edge in m_{0,tau_k} and one in m_{tau_k,infinity}
-* `lem:4.3#law-claim` [PROPOSED] — The left/right geodesic maps of the shifted maps have the law of (M^L_{0,infinity},E^L),(M^R_{0,infinity},E^R) jointly (4.4)
-* `lem:4.3#map-decomposition` [PROPOSED] — Gluing identities (4.5): M^{-k,L}=M^L_{tau_k}, M^{-k,R}=M^R_{tau_k} union m_{0,tau_k}, M^{k,L}=M^L_{eta_k} union m_{0,eta_k}, M^{k,R}=M^R_{eta_k}, with matching tree and orientation parts
-* `lem:4.3#orientation-on-Pk` [PROPOSED] — Edges of P_{-k} are oriented identically in E^{-k,R}_{0,infinity} and in E^R_{tau_k,infinity} union E_{0,tau_k}
-* `lem:4.3#shifted-geodesic-maps` [PROPOSED] — Geodesic maps of the shifted maps and the crossing set E^cross_{tau_k}
-* `lem:4.5` [PROPOSED] — Conditional law of the prefix m_{0,T_{k_m}} given the future is Boltzmann Mullin with parameter (-L(T_{k_m}),-R(T_{k_m}))
-* `lem:4.5#conditional-law` [PROPOSED] — Conditional law of the prefix given the future (4.15)-(4.17): proportional to 4^{-len(w)} on A_{l,r}
-* `lem:4.5#factorization` [PROPOSED] — Prefix/future factorization (4.14): P[Z|[0,T_{k_m}]=w, Z(T_{k_m})=(-l,-r), Z_m in E] = 4^{-n} P_{(0,0)}[Z in E cap H_l]
-* `lem:4.5#mullin-restriction` [PROPOSED] — The Mullin bijection restricts to a bijection A_{l,r} <-> Mullin maps with boundary lengths (l,r,0,0); size is len(w); orientation determined by the map
-* `lem:4.5#setup` [PROPOSED] — Finite trajectories A_{l,r}, one-sided trajectories, sigma_{l,m}, event H_l (4.7)-(4.12)
-* `lem:4.6` [PROPOSED] — Conditional independence of the restrictions of the left and right geodesic maps given F_m
-* `lem:4.6#P0-prefix` [PROPOSED] — P_0 visits u_{T_{k_m}} exactly once; its initial part is the leftmost geodesic of the finite map and has length SDP(u_0,u_{T_{k_m}}), a function of Z|[0,T_{k_m}] and F_m-measurable data
-* `lem:4.6#conditional-law-given-Fm` [PROPOSED] — Given F_m, the finite prefix has the Boltzmann law with parameter (-L(T_{k_m}),-R(T_{k_m})) conditioned on |P|=s
-* `lem:4.6#identify-finite-maps` [PROPOSED] — The restrictions of the infinite geodesic maps to m_{0,T_{k_m}} are the finite directed left/right geodesic maps of Definition 2.15 cut by P_0(u_0,u_{T_{k_m}})
-* `lem:4.6#restriction-well-defined` [PROPOSED] — Restrictions of the geodesic maps to m_{0,T_{k_m}} are unambiguous
-* `lem:4.7` [PROPOSED] — The sigma-algebras F_m are decreasing with trivial intersection
-* `lem:4.7#decreasing` [PROPOSED] — F_{m+1} is contained in F_m
-* `lem:4.7#iid-excursions` [PROPOSED] — Reduction to the Hewitt-Savage 0-1 law for the i.i.d. excursions X_j (4.23)
-* `lem:4.7#limit-event-cap` [PROPOSED] — Passage to cap_{m-prime} F_{m-prime} (4.27) and increasing limit E cap {k_m>=k} up to E
-* `lem:4.7#permutation-invariance-F` [PROPOSED] — Every event of F_{m-prime} cap {k_m>=k} is unchanged by permuting X_1..X_k, for m<=m-prime (4.24)
-* `lem:4.7#permutation-invariance-event` [PROPOSED] — The event {k_m>=k} = {min_{0<=j<=T_k} L(j) > -m} is invariant under permuting X_1..X_k (4.25)
-* `lem:4.7#sdp-additivity` [PROPOSED] — SDP additivity (4.22) and containment of geodesics from u_{T_{k_m}} to u_{T_{k_{m+1}}} in m_{T_{k_m},infinity}
-* `lem:4.7#sdp-sum` [PROPOSED] — SDP(u_0,u_{T_{k_{m-prime}}}) = sum_{j<=k_{m-prime}} SDP(u_{T_{j-1}},u_{T_j}) with the j-th term a function of X_j (4.26)
-* `lem:4.7#shift-recursion` [PROPOSED] — Shift recursion (4.19)-(4.21): T_{k_{m+1}}=T_{k_m}+T(Z_m), Z_{m+1}=Z_m(.+T(Z_m)); Z|[T_{k_{m+1}},infinity) is measurable w.r.t. Z|[T_{k_m},infinity)
 * `lem:5.1` [PROPOSED] — Busemann relations under one step of the walk (Lemma 5.1)
 * `lem:5.1#case-1` [PROPOSED] — Lemma 5.1, case (1) of the first step
 * `lem:5.1#case-2` [PROPOSED] — Lemma 5.1, case (2) of the first step
@@ -13825,14 +13889,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:7.3#ghs20-reading` [PROPOSED] — Reading of [GHS20, Lemma 2.2] for E^n(C0): constants, window [0,n], two couplings, item (iv) dropped
 * `lem:7.3#union-assembly` [PROPOSED] — Union bound over the failure events of conditions (1),(2),(3) with C0=C0(p)
 * `prop:3.5#ballot-formula` [PROPOSED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
-* `prop:4.4` [PROPOSED] — The directed left and right geodesic maps (M^L_{0,infinity},E^L) and (M^R_{0,infinity},E^R) are independent
-* `prop:4.4#cond-indep-on-Em` [PROPOSED] — On E_m, (M^L_s,E^L_s) and (M^R_s,E^R_s) are conditionally independent given F_m (4.29)-(4.30)
-* `prop:4.4#event-Em` [PROPOSED] — Event E_m = {min(-L(T_{k_m}),-R(T_{k_m}))>=s} is F_m-measurable (4.28)
-* `prop:4.4#exhaustion-s` [PROPOSED] — Exhaustion s to infinity: (M^L_s,E^L_s) and (M^R_s,E^R_s) increase to the full left and right geodesic maps, so independence passes to the limit
-* `prop:4.4#independence-at-s` [PROPOSED] — For each s, (M^L_s,E^L_s) and (M^R_s,E^R_s) are independent
-* `prop:4.4#limit-m` [PROPOSED] — Passage m to infinity: E[X^L X^R]=E[X^L]E[X^R] (4.31)
-* `prop:4.4#sub-maps` [PROPOSED] — Finite directed submaps (M^L_s,E^L_s), (M^R_s,E^R_s) of the infinite geodesic maps, s in Z+
-* `prop:4.4#submap-determined` [PROPOSED] — On E_m, (M^L_s,E^L_s) and (M^R_s,E^R_s) are directed submaps of the restrictions to m_{0,T_{k_m}} and are determined by them
 * `prop:7.1` [PROPOSED] — Proposition 7.1: comparison of directed distances in m_{0,n} and t*_{0,n}
 * `prop:7.1#auto9-creation-decomposition` [PROPOSED] — Triangles at a red vertex created at time s: at most 2V+2, V=#{t in [s,tau): L(t)=L(s)}
 * `prop:7.1#auto9-geometric` [PROPOSED] — V is geometric with parameter 1/4: P[V>=k]<=(3/4)^k
@@ -13865,8 +13921,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:7.2#step2-dm-to-ms` [PROPOSED] — Step (2): bound SDP_{MS~_{0,n}} above in terms of SDP_{t*_{0,n}} (first upper bound in (7.8))
 * `prop:7.2#step3-g-to-dm` [PROPOSED] — Step (3): bound SDP_{t*_{0,n}} above in terms of SDP_{G_{0,n}} (second lower bound in (7.8)); (7.19)
 * `prop:7.2#step4-dm-to-g` [PROPOSED] — Step (4): bound SDP_{G_{0,n}} above in terms of SDP_{t*_{0,n}} (second upper bound in (7.8)); (7.20),(7.21)
-* `sec4#boundary-arcs-directed` [PROPOSED] — The left boundary arc dL t_{0,infinity} and the right boundary arc of m_{0,infinity} (half edges excluded) are infinite directed paths from x_0 in E_{0,infinity}
-* `sec4#fuist-vs-fui-mullin-map` [PROPOSED] — Section 4 setup: FUIST map = FUI Mullin map without half edges; same orientation and directed distances; red/blue triangle structure
 * `thm:1.10#conditional-transfer` [PROPOSED] — Transfer of (7.32),(7.33) to the uniform meandric system: P[fail|D_n]<=P[fail]/P[D_n]=O_n(n^{3-p})
 * `thm:1.10#dyck-conditioning` [PROPOSED] — Conditioned on both L~|[0,2n], R~|[0,2n] being Dyck paths, (MS~_{0,2n},E~) has the law of the directed uniform meandric system of size n
 * `thm:1.10#dyck-probability` [PROPOSED] — P[D_n]=(C_n/4^n)^2>=c n^{-3} by the Catalan count and Stirling's formula
@@ -13877,22 +13931,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:1.12#proof` [PROPOSED] — Proof of Theorem 1.12 (§7.3 (1) and (2)): assembly
 * `thm:1.12#upper-bound` [PROPOSED] — Upper bound in (1.12): P[max_{1<=i<=j<=n} SDP_{G_{0,n}}(i,j)>n^{1/3}(log n)^8]=O_n(n^{-p})
 * `thm:1.12#window-law` [PROPOSED] — G_{i,j} is determined by B(t)-B(i), i<=t<=j; law of G_{i,j} equals that of G_{0,j-i}
-* `thm:1.7.1#cut-independence` [PROPOSED] — For every k in Z, (M^{k,L},E^{k,L}) and (M^{k,R},E^{k,R}) are independent
-* `thm:1.7.1#induction-mutual` [PROPOSED] — AUTO-6 induction: from cut independence (sigma(D_j, j<=k) independent of sigma(D_j, j>k) for all k) to mutual independence of (D_j)_{j in Z}, D_j=X(j)-X(j-1)
-* `thm:1.7.1#joint-independence-at-stopping-times` [PROPOSED] — For k>=0: (m_{0,tau_k},E_{0,tau_k}), (M^L_{tau_k},E^L_{tau_k}), (M^R_{tau_k},E^R_{tau_k}) are jointly independent; likewise at eta_k
-* `thm:1.7.1#measurability` [PROPOSED] — Increments X(j)-X(j-1), j<=k, are (M^{k,L},E^{k,L})-measurable; increments j>=k+1 are (M^{k,R},E^{k,R})-measurable
-* `thm:1.7.1#proof` [PROPOSED] — Proof of Theorem 1.7(1) given Proposition 4.4: independent increments
-* `thm:1.7.1#strong-markov-split` [PROPOSED] — Strong Markov at tau_k, eta_k, k>=0: (1) prefix indep. of shifted map, (2) same for eta_k, (3) shifted maps have the law of (m_{0,infinity},E_{0,infinity})
-* `thm:1.7.2#equal-laws` [PROPOSED] — (M^{k,L},E^{k,L}), k<=0, have the same law; (M^{k,R},E^{k,R}), k>=0, have the same law
-* `thm:1.7.2#increment-determined` [PROPOSED] — X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0
-* `thm:1.7.2#proof` [PROPOSED] — Proof of Theorem 1.7(2): stationary increments
-* `thm:1.7.3#d-count` [PROPOSED] — d+1 equals the number of times n with R(n)=min_{j<=n} R(j)=-k (4.2)
-* `thm:1.7.3#directed-path-bound` [PROPOSED] — Deterministic bound X(k+1)-X(k) >= -d (4.1)
-* `thm:1.7.3#edges-oriented` [PROPOSED] — Each directed edge e_j (from u_{k,j-1} to u_{k,j}) lies in E_{0,infinity}
-* `thm:1.7.3#geometric-tail` [PROPOSED] — d is stochastically dominated by a Geometric(1/4) variable; exponential tail
-* `thm:1.7.3#green-edge-chain` [PROPOSED] — Green edges at y_k and the connecting edges e_j between consecutive red endpoints u_{k,j-1}, u_{k,j}
-* `thm:1.7.3#proof` [PROPOSED] — Proof of Theorem 1.7(3): exponential negative tail for k>=1
-* `thm:1.7.4#proof` [PROPOSED] — Proof of Theorem 1.7(4): X(k)-X(k-1) <= 1 for k<=0
 * `thm:1.8#R-expansion` [PROPOSED] — R(t)=i r_3 t^3+o(t^3), r_3 real and non-zero (5.47)
 * `thm:1.8#apply-tauberian` [PROPOSED] — Apply [BG25, Prop 6.1 Case 2] to X(-1)+1 and X(1)1{X(1)>=0}
 * `thm:1.8#branch-selection` [PROPOSED] — Leading term of F-1 and G-1 near 0 with constants w_F,w_G (5.48)-(5.49)
@@ -13955,7 +13993,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `eq:6.27` [PROPOSED] — Stochastic boundedness X_n = O_P(f(n))
 * `eq:6.39` [PROPOSED] — With high probability stochastically bounded away: X_n = Omega_P(g(n))
 * `eq:7.7` [PROPOSED] — Arc criterion (7.7) for the uniform infinite meandric system
-* `ext:backward-martingale` [PROPOSED] — Backward (Levy downward) martingale convergence theorem (cited)
+* `ext:backward-martingale` [REVIEWED] — Backward (Levy downward) martingale convergence theorem (cited)
 * `ext:bg25-tauberian` [PROPOSED] — Tauberian Proposition 6.1 Case 2 of [BG25] (cited)
 * `ext:brownian-strong-markov` [PROPOSED] — Strong Markov property and scaling of Brownian motion
 * `ext:durrett-chf` [PROPOSED] — Characteristic function differentiable at 0 under a finite first moment [Dur19, Thm 3.3.18] (cited)
@@ -13964,7 +14002,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:gaussian-tail` [PROPOSED] — Gaussian tail and reflection-principle bound
 * `ext:ghs20-degree` [PROPOSED] — [GHS20, Lemma 3.4]: maximal vertex degree of the bi-infinite spanning-tree decorated map is O(log n) with high probability
 * `ext:gm21a-concentration` [PROPOSED] — Concentration for i.i.d. sums bounded above [GM21a, Lemma 5.4]
-* `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
+* `ext:hewitt-savage` [REVIEWED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
 * `ext:local-limit` [REVIEWED] — Benjamini-Schramm local limit of UST maps (cited)
@@ -13986,7 +14024,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### External boundary leaves
 
-* `ext:backward-martingale` [PROPOSED] — Backward (Levy downward) martingale convergence theorem (cited)
+* `ext:backward-martingale` [REVIEWED] — Backward (Levy downward) martingale convergence theorem (cited)
 * `ext:bg25-tauberian` [PROPOSED] — Tauberian Proposition 6.1 Case 2 of [BG25] (cited)
 * `ext:brownian-strong-markov` [PROPOSED] — Strong Markov property and scaling of Brownian motion
 * `ext:durrett-chf` [PROPOSED] — Characteristic function differentiable at 0 under a finite first moment [Dur19, Thm 3.3.18] (cited)
@@ -13995,7 +14033,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:gaussian-tail` [PROPOSED] — Gaussian tail and reflection-principle bound
 * `ext:ghs20-degree` [PROPOSED] — [GHS20, Lemma 3.4]: maximal vertex degree of the bi-infinite spanning-tree decorated map is O(log n) with high probability
 * `ext:gm21a-concentration` [PROPOSED] — Concentration for i.i.d. sums bounded above [GM21a, Lemma 5.4]
-* `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
+* `ext:hewitt-savage` [REVIEWED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
 * `ext:local-limit` [REVIEWED] — Benjamini-Schramm local limit of UST maps (cited)
@@ -14029,6 +14067,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:3.9#leftmost-identification` [REVIEWED] — Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
 * `def:2.14#boundary-arc-directed` [REVIEWED] — The clockwise boundary arc of the union of geodesics is a directed simple path
 * `def:3.7#leftmost-well-defined` [REVIEWED] — The union of infinite geodesics is a directed planar map with boundary; the leftmost infinite geodesic is its boundary arc and is unique
+* `def:4.1#Pj-determined-by-map` [REVIEWED] — The geodesics P_j, j<=k (resp. j>=k), are determined by the directed left (resp. right) geodesic map at k in a manner that does not depend on k
 * `def:fui-mullin-map#V-exhaustion` [REVIEWED] — V(m_{0,n}) increases to {x_k}_{k in Z}
 * `def:fui-mullin-map#increasing-union` [REVIEWED] — m_{0,infinity} is the increasing union of m_{0,n}; E_{0,infinity} of E_{0,n}
 * `def:fui-mullin-map#topological-lemmas` [REVIEWED] — Lemmas 2.11, 2.12, 2.13 hold for the infinite directed Mullin map
@@ -14055,9 +14094,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:3.11#chain-limit` [REVIEWED] — Passing m -> infinity: the time-pair chain (3.10) for all j
 * `lem:3.11#m1-witness` [PROPOSED] — Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
 * `lem:3.11#vertex-membership` [REVIEWED] — x_k lies in m_{0,n} iff x_k belongs to V(m_{0,n})
-* `lem:4.3#cross-edges` [PROPOSED] — Edges of E_{0,infinity} crossing dR t_{0,tau_k} are black with one half edge in m_{0,tau_k} and one in m_{tau_k,infinity}
-* `lem:4.3#map-decomposition` [PROPOSED] — Gluing identities (4.5): M^{-k,L}=M^L_{tau_k}, M^{-k,R}=M^R_{tau_k} union m_{0,tau_k}, M^{k,L}=M^L_{eta_k} union m_{0,eta_k}, M^{k,R}=M^R_{eta_k}, with matching tree and orientation parts
-* `lem:4.6#identify-finite-maps` [PROPOSED] — The restrictions of the infinite geodesic maps to m_{0,T_{k_m}} are the finite directed left/right geodesic maps of Definition 2.15 cut by P_0(u_0,u_{T_{k_m}})
+* `lem:4.2#P-plus-k` [REVIEWED] — P_k is an infinite directed path in (m_{eta_k,infinity},E_{eta_k,infinity})
+* `lem:4.2#leftmost-in-submap` [REVIEWED] — Conclusion of Lemma 4.2: P_{-k} (resp. P_k) is the leftmost infinite directed geodesic of the tau_k- (resp. eta_k-) shifted map
+* `lem:4.3#cross-edges` [REVIEWED] — Edges of E_{0,infinity} crossing dR t_{0,tau_k} are black with one half edge in m_{0,tau_k} and one in m_{tau_k,infinity}
+* `lem:4.3#map-decomposition` [REVIEWED] — Gluing identities (4.5): M^{-k,L}=M^L_{tau_k}, M^{-k,R}=M^R_{tau_k} union m_{0,tau_k}, M^{k,L}=M^L_{eta_k} union m_{0,eta_k}, M^{k,R}=M^R_{eta_k}, with matching tree and orientation parts
+* `lem:4.6#identify-finite-maps` [REVIEWED] — The restrictions of the infinite geodesic maps to m_{0,T_{k_m}} are the finite directed left/right geodesic maps of Definition 2.15 cut by P_0(u_0,u_{T_{k_m}})
+* `lem:4.7#iid-excursions` [REVIEWED] — Reduction to the Hewitt-Savage 0-1 law for the i.i.d. excursions X_j (4.23)
+* `lem:4.7#sdp-additivity` [REVIEWED] — SDP additivity (4.22) and containment of geodesics from u_{T_{k_m}} to u_{T_{k_{m+1}}} in m_{T_{k_m},infinity}
 * `lem:5.1#case-3` [PROPOSED] — Lemma 5.1, case (3) of the first step
 * `lem:5.1#case-4` [PROPOSED] — Lemma 5.1, case (4) of the first step
 * `lem:5.1#distance-identity` [PROPOSED] — Distance form of the geodesic choice: P_0 uses e or not (cases (3),(4))
@@ -14071,21 +14114,22 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:2.7#image-is-mullin` [REVIEWED] — f2 f1 of a walk is an intrinsic Mullin map of the same size
 * `prop:2.7#surjectivity` [REVIEWED] — f2 f1 f3 = identity up to isomorphism on intrinsic Mullin maps
 * `prop:3.5#dw15-bound` [REVIEWED] — Cone-survival lower bound P[min L = min R = 0 on [0,n]] >= c/n via [DW15] (footnote 4)
-* `prop:4.4#exhaustion-s` [PROPOSED] — Exhaustion s to infinity: (M^L_s,E^L_s) and (M^R_s,E^R_s) increase to the full left and right geodesic maps, so independence passes to the limit
-* `prop:4.4#limit-m` [PROPOSED] — Passage m to infinity: E[X^L X^R]=E[X^L]E[X^R] (4.31)
-* `prop:4.4#submap-determined` [PROPOSED] — On E_m, (M^L_s,E^L_s) and (M^R_s,E^R_s) are directed submaps of the restrictions to m_{0,T_{k_m}} and are determined by them
+* `prop:4.4#exhaustion-s` [REVIEWED] — Exhaustion s to infinity: (M^L_s,E^L_s) and (M^R_s,E^R_s) increase to the full left and right geodesic maps, so independence passes to the limit
+* `prop:4.4#limit-m` [REVIEWED] — Passage m to infinity: E[X^L X^R]=E[X^L]E[X^R] (4.31)
+* `prop:4.4#submap-determined` [REVIEWED] — On E_m, (M^L_s,E^L_s) and (M^R_s,E^R_s) are directed submaps of the restrictions to m_{0,T_{k_m}} and are determined by them
 * `prop:7.1#ghs20-transfer` [PROPOSED] — Reading of [GHS20, Lemma 3.4] in the one-sided setting (footnote 7)
 * `prop:7.2#1-consecutive` [PROPOSED] — Step (1): consecutive elements k1<k2 of VL are joined by a directed edge of t*_{0,n} ((7.18) and (7.6))
 * `prop:7.2#coupling-glue` [PROPOSED] — Joint coupling of Z|[0,n], Z~|[0,n], B|[0,n] with continuous B on [0,n] and independent coordinates
-* `sec4#boundary-arcs-directed` [PROPOSED] — The left boundary arc dL t_{0,infinity} and the right boundary arc of m_{0,infinity} (half edges excluded) are infinite directed paths from x_0 in E_{0,infinity}
+* `sec4#boundary-arcs-directed` [REVIEWED] — The left boundary arc dL t_{0,infinity} and the right boundary arc of m_{0,infinity} (half edges excluded) are infinite directed paths from x_0 in E_{0,infinity}
 * `thm:1.10#dyck-conditioning` [PROPOSED] — Conditioned on both L~|[0,2n], R~|[0,2n] being Dyck paths, (MS~_{0,2n},E~) has the law of the directed uniform meandric system of size n
 * `thm:1.5#measurable-version` [REVIEWED] — Measurable version omega -> X(omega) of the Busemann function (AUTO-8)
 * `thm:1.5#splitting` [REVIEWED] — Relation (1.5): splitting directed paths at the cut vertex gives (3.7), (3.8) and the subtraction
 * `thm:1.6#joint-gluing` [REVIEWED] — Joint convergence of the two halves and gluing on R
 * `thm:1.6#negative-half` [REVIEWED] — Heavy-tailed FCLT for the reversed increments on k <= 0
 * `thm:1.6#positive-half` [REVIEWED] — Heavy-tailed FCLT for the increments on k >= 1
-* `thm:1.7.1#cut-independence` [PROPOSED] — For every k in Z, (M^{k,L},E^{k,L}) and (M^{k,R},E^{k,R}) are independent
-* `thm:1.7.2#increment-determined` [PROPOSED] — X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0
+* `thm:1.7.1#cut-independence` [REVIEWED] — For every k in Z, (M^{k,L},E^{k,L}) and (M^{k,R},E^{k,R}) are independent
+* `thm:1.7.2#increment-determined` [REVIEWED] — X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0, given P_k, P_{k-1} read from the map
+* `thm:1.7.3#edges-oriented` [REVIEWED] — Each directed edge e_j (from u_{k,j-1} to u_{k,j}) lies in E_{0,infinity}
 * `thm:1.8#branch-selection` [PROPOSED] — Leading term of F-1 and G-1 near 0 with constants w_F,w_G (5.48)-(5.49)
 * `thm:1.8#real-x-transfer` [PROPOSED] — From tails along integers R to real x (1.8) and (1.9)
 * `thm:2.2#construction` [REVIEWED] — Theorem 2.2 (1),(2),(4): the black edges, map M and tree T from t_2n
