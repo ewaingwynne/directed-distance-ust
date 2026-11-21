@@ -197,3 +197,8 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - PR1 (design P1) — LANDED: `Infrastructure/Mullin/Procedure/{WF,PushWF,PopWF,Lookup,Stacks}.lean` (2867 lines): `WF` invariant,
   `step_wf`, `ofWalk_wf`, lookup specs (no junk defaults; `nextFrom` within 3 rotations), **Lemma 2.3** (`lemma_2_3`), dictionary
   parts vidx/c2/dom. Left to PR2: dictionary `baSeg = lst.reverse.map inl`, `halves = rst.map …` (needs the surgery lemma).
+- CM4 (C2-C + C3-B) — LANDED: `Generic/{Faces,WalkBridge,OuterFace,DualTree,TreeContour,BaOrder,HalfOrder,Reconstruct}.lean`
+  (1889 lines). **`iso_of_encodingWalk_eq` PROVED unconditionally** (intrinsic Mullin maps with equal encoding walks are isomorphic
+  = the substance of Prop 2.7 conjunct 2, node `prop:2.7#surjectivity`). Design's `ntpair_no_unmatched`/`tpair_no_unmatched` are
+  false (754 counterexamples each, e.g. `e1 e2 n1`); corrected to `ntpair_no_half`/`tpair_no_ba`. CM2's helper
+  `iso_of_encodingWalk_eq_of_props` has unsatisfiable hypotheses → dead code, remove at M12.
