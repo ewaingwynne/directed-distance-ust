@@ -133,4 +133,6 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   gluing lemma, `IsBridgeLaw`, `bridge_coupling` = Chatterjee Thm 4.1 (C = 6, K = 8c, λ₀ = min(θ₀/2, 1/(24c))).
 - K14 DONE (`KMT/{Skeleton,OneDim,OneDimKernel}.lean`, 1023 lines, verified): `chatterjee_lemma_5_1`, **`kmt_1d`** and
   `kmt_1d_kernel` (skeleton-input kernel, arbitrary Brownian carrier; `_contPath`, `_wiener` non-vacuity). 1-D KMT complete.
-- K15 planar corollary `exists_kmt_coupling` for the frozen `IsCouplingSeq ∧ KMTMoment` — running.
+- K15 DONE (`KMT/{PlanarStep,PlanarGlue,Planar}.lean`, 698 lines, verified, full gate passes): **`exists_kmt_coupling`** for the
+  frozen `IsCouplingSeq ∧ KMTMoment` (non-vacuity of prop_7_2 / lemma_7_3). **Front C infrastructure complete** (Brownian K1–K8,
+  KMT K-S1, K9–K15; ~14k lines, all Sonnet). Remaining front C: the provider of `lemma_7_3` (after graph publication).
