@@ -13,3 +13,5 @@
   Cors 3.8/3.9 use leftmost geodesics between boundary vertices x_k and u_{T_m}, outside that scope (SOURCE_GAP recorded in
   review C F12) — check the modelling is consistent graph-wide. Reviewer-C-added records (PROPOSED): see the deferred list
   printed by mark_reviewed for slice C (`lem:3.4#shift-invariance`, `prop:3.5#ballot-*` split, `lem:3.11#m1-witness`).
+- Review D added `lem:4.2#leftmost-in-submap`, `def:4.1#Pj-determined-by-map` (reset to PROPOSED by the orchestrator: the
+  reviewer's EXTRACTOR field carried a suffix that defeated the self-review guard; `tools/mark_reviewed.py` hardened).

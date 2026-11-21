@@ -15,7 +15,7 @@ deferred = []
 for i, b in enumerate(blocks):
     if not re.search(r"(?m)^(TOPOLOGY|COVERAGE)_STATUS: ", b):
         continue
-    if re.search(rf"(?m)^EXTRACTOR: {re.escape(tag)}\s*$", b):
+    if re.search(rf"(?m)^EXTRACTOR: {re.escape(tag)}(?:\s|$)", b):
         b = re.sub(r"(?m)^TOPOLOGY_STATUS: .*$", "TOPOLOGY_STATUS: PROPOSED", b)
         b = re.sub(r"(?m)^COVERAGE_STATUS: .*$", "COVERAGE_STATUS: PROPOSED", b)
         b = re.sub(r"(?m)^REVIEWER: .*$", "REVIEWER: -", b)
