@@ -156,6 +156,15 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   Brownian twin; (iii) Prop 7.1 is proved on `uniformWalk n` and pushed forward (`walkLaw.map (prefix n) = uniformWalk n` proved as a
   lemma); (iv) the time-pair module `Orientation/TimePairs` (TOPO TP4) is shared with Prop 7.1 (a), (b); Prop 7.1 (b) needs `lemma_2_13`
   (TOPO TP6a). The Brownian law transfer for Thm 1.12 gets its own design later.
+- **AUTO-21 (2026-11-21, D6 §4–§5 design `review/plans/SEC45-design.md`).** No inconsistency in the frozen statements of Thms 1.6,
+  1.7 (1), (2), 1.8 or their definitions. Routes (statements unchanged): (i) for Thms 1.7 (1), (2), 1.8, 1.6 the nodes Def 3.7, Cors 3.8–3.10,
+  Lemma 3.11, Def 4.1, Lemmas 4.2–4.3 and the infinite-map sub-map nodes are bypassed by four pathwise shift identities on `busemannFn`
+  (SI-L, PM-L topology-free; SI-R, PM-R via `no_cw_cycle` + Lemma 2.13 apex with purple start); §6 still consumes some of those nodes and
+  decides separately (it may reuse the stage-level shift identities); global-review Q2 is not needed on this route; (ii) Thm 1.8 splits into
+  an analytic core over a `Prop` package `AnalyticData` (non-vacuity for the real objects is the named lemma proved in the assembly packet
+  T18) and probabilistic inputs (Lemmas 5.1, 5.2, 5.3, 5.5); DLQG1 `tauberian_above_one` applies as is; (iii) non-provider `Internal/` helper
+  modules (e.g. `Internal/Prop71/{Vertex,Level}`) may be imported by other packets (not relocated); (iv) a design spike for the Lemma 2.19 /
+  2.16 provider (cut maps) is commissioned now (D7), exporting the separation of left/right classes and the vertex correspondence CM needs.
 
 ## Source errata
 

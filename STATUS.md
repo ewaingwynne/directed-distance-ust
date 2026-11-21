@@ -270,4 +270,5 @@ SEALED_THIS_TURN: 10 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - TP6a (Lemma 2.13 apex) — Sonnet spike only, no Lean (`review/plans/TP6a-spike.md`): design §3.4's cycle Γ is not simple (≈45%), inside case
   fails for purple starts (needs the (2.17) closure → TP6b), new crossing-case claim (Z) validated. **Fable fallback TP6a-F** (AUTO-19 (v))
   launched on the yellow-start apex form.
-- D6 §4–§5 design (Thm 1.7 (1), (2), Thm 1.8, Thm 1.6 provider) running.
+- D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
+  FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
