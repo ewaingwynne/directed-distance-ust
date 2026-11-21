@@ -202,3 +202,5 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   = the substance of Prop 2.7 conjunct 2, node `prop:2.7#surjectivity`). Design's `ntpair_no_unmatched`/`tpair_no_unmatched` are
   false (754 counterexamples each, e.g. `e1 e2 n1`); corrected to `ntpair_no_half`/`tpair_no_ba`. CM2's helper
   `iso_of_encodingWalk_eq_of_props` has unsatisfiable hypotheses → dead code, remove at M12.
+- CM5 (C1-B) — LANDED: `Generic/{Laws,Transport}.lean` (644 lines): `encodingWalk_iso_invariant` (Prop 2.7 conj 3),
+  `orient_iso_invariant` (Lemma 2.10 (1)), `arcLen_halfCount_unmarkedIso`, `eIdx_iso`, MMap-level versions; generic `Transport` API.
