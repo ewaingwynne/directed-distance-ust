@@ -223,3 +223,6 @@ SEALED_THIS_TURN: 3 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
   `Internal/Prop27/Assembly.lean`. **prop_2_7 SEALED** (provider `Internal/Anchors/Prop_2_7.lean`); full gate passes (EXTERNALS OK,
   3 sealed theorems). Combinatorial core for Prop 2.7: ≈15.8k lines (design estimate 24k), all Sonnet. Audit
   `review/audits/AU-P3-prop-2-7.md`: **STATUS: PROVED** (EXCESS 0; conj 2 over arbitrary `D : Type`).
+- IA4 (INF-A5 + A7 part 2) — LANDED: `Internal/Thm15/Core.lean` (383 lines): `lemma_3_2` (path form), `exists_isBusemann`,
+  `isBusemann_unique` (unconditional), conditional `sdp_stage_eq_of_mono`, `isBusemann_busemannFn_of_mono` (hyps `hmono` =
+  `arr_prefix_mono` and `hrestr` = later-stage arrows between old vertices are stage-n arrows, at critical n) → IA5.
