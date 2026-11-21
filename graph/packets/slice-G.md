@@ -2474,7 +2474,7 @@ EXTRACTOR: extractor-G/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:26
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:26@L4196-L4196
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2573,7 +2573,7 @@ EXTRACTOR: extractor-G/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:27
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:27@L4309-L4309
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2654,7 +2654,7 @@ EXTRACTOR: extractor-G/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:28
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:28@L4475-L4475
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2798,7 +2798,7 @@ EXTRACTOR: extractor-G/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:29
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:29@L4596-L4596
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure

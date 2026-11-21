@@ -62,7 +62,7 @@ NODE: lem:5.1#shifted-busemann
 KIND: step
 TITLE: Busemann function X^1 of the shifted map and its law (stationarity)
 STATEMENT_SOURCE: source/paper.txt#lem5.1-setup@L3111-L3116
-PROOF_SOURCE: source/paper.txt#lem5.1-setup@L3111-L3116; source/paper.txt#lem5.1-proof@L3181-L3187; source/paper.txt#lem5.2-proof@L3257-L3258
+PROOF_SOURCE: source/paper.txt#lem5.1-setup@L3111-L3258
 CONTRACT_ID: E.lem-5.1-shifted-busemann
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Section 5 setting: all maps coupled through one one-sided infinite simple random walk Z=(L,R) on Z^2 from (0,0) via the Mullin bijection; X the Busemann function of Theorem 1.5 with X(0)=0 a.s.; X^k the Busemann function of (m_{k,inf},E_{k,inf}); Z started at (0,0)
@@ -124,8 +124,8 @@ NOTE: Carrier change finite -> infinite for a single step (parenthetical L3149-3
 NODE: lem:5.1#geodesics-persist
 KIND: step
 TITLE: P_{-1} and P_1 remain directed geodesics in the shifted map (tau_1,eta_1>1)
-STATEMENT_SOURCE: source/paper.txt#lem5.1-proof@L3217-L3222; source/paper.txt#lem5.1-proof@L3238-L3242
-PROOF_SOURCE: source/paper.txt#lem5.1-proof@L3217-L3222; source/paper.txt#lem5.1-proof@L3238-L3242
+STATEMENT_SOURCE: source/paper.txt#lem5.1-proof@L3217-L3242
+PROOF_SOURCE: source/paper.txt#lem5.1-proof@L3217-L3242
 CONTRACT_ID: E.lem-5.1-geodesics-persist
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: case (3) or (4) of Lemma 5.1; tau_1,eta_1 as in (4.3)
@@ -154,8 +154,8 @@ NOTE: S4-T3: 'Clearly tau_1>1 and eta_1>1' is correct but terse; kept as a step 
 NODE: lem:5.1#distance-identity
 KIND: step
 TITLE: Distance form of the geodesic choice: P_0 uses e or not (cases (3),(4))
-STATEMENT_SOURCE: source/paper.txt#lem5.1-proof@L3223-L3233; source/paper.txt#lem5.1-proof@L3244-L3256
-PROOF_SOURCE: source/paper.txt#lem5.1-proof@L3223-L3233; source/paper.txt#lem5.1-proof@L3244-L3256
+STATEMENT_SOURCE: source/paper.txt#lem5.1-proof@L3223-L3256
+PROOF_SOURCE: source/paper.txt#lem5.1-proof@L3223-L3256
 CONTRACT_ID: E.lem-5.1-distance-identity
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: case (3) or (4) of Lemma 5.1; e the new directed edge; w a vertex far along P_0
@@ -1700,7 +1700,7 @@ EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:24
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure-24@L3140-L3140
 DISPOSITION: EXCLUDED
 REASON: illustration only; the proof of Lemma 5.1 restates all identifications in text (5.7)-(5.10)

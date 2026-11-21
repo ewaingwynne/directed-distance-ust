@@ -6,7 +6,7 @@ NODE: sec4#fuist-vs-fui-mullin-map
 KIND: step
 TITLE: Section 4 setup: FUIST map = FUI Mullin map without half edges; same orientation and directed distances; red/blue triangle structure
 STATEMENT_SOURCE: source/paper.txt#sec4-setup@L2295-L2308
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#sec4-setup@L2295-L2308
 CONTRACT_ID: D.sec4-fuist-vs-fui-mullin-map
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294); t_{0,infinity}, m_{0,infinity}=(M,T,C) the FUI Mullin triangulation and map of Section 2.7; x_k (k in Z), y_k (k>=0) the vertices of Def 1.4
@@ -48,12 +48,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.12, def:fui-mullin-map, def:orientation
+DEPS: lem:2.12, def:fui-mullin-map, def:orientation, def:fui-mullin-map#topological-lemmas
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.12 | source/paper.txt#sec4-arcs@L2346-L2349 | last claim of Lemma 2.12 (ccw boundary arc is a directed path) applied to m_{0,n}
 EDGE: def:fui-mullin-map | source/paper.txt#sec4-arcs@L2347-L2349 | m_{0,infinity} and E_{0,infinity} as the n to infinity limit of m_{0,n}, E_{0,n} (increasing union)
 EDGE: def:orientation | source/paper.txt#sec4-arcs@L2331-L2336 | orientation convention: edges of dL singly oriented away from x_0
+EDGE: def:fui-mullin-map#topological-lemmas | source/paper.txt#sec4-arcs@L2346-L2349 | the conclusion of Lemma 2.12 for m_{0,n} is transferred to m_{0,infinity} by sending n to infinity
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
@@ -214,7 +215,7 @@ PROOF_SOURCE: source/paper.txt#thm1.7.3-proof@L2313-L2367
 CONTRACT_ID: D.thm-1.7.3-proof
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: there is c_1>0 with P[X(1)-X(0) <= -x] <= exp(-c_1 x) for all x in R_+ (1.6)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -243,7 +244,7 @@ PROOF_SOURCE: source/paper.txt#thm1.7.4-proof@L2369-L2372
 CONTRACT_ID: D.thm-1.7.4-proof
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: X(k)-X(k-1) <= 1 for all k in Z<=0 (1.7)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -774,7 +775,7 @@ PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2660-L2663
 CONTRACT_ID: D.thm-1.7.2-equal-laws
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: the directed left geodesic maps (M^{k,L}_{0,infinity},E^{k,L}), k in Z<=0, have the same law, and the directed right geodesic maps (M^{k,R}_{0,infinity},E^{k,R}), k in Z>=0, have the same law
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -801,7 +802,7 @@ PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2663
 CONTRACT_ID: D.thm-1.7.2-proof
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: the increments X(k)-X(k-1), k>=1, have the same distribution, and the increments X(k)-X(k-1), k<=0, have the same distribution
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -1819,7 +1820,7 @@ PROOF_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2721
 CONTRACT_ID: D.thm-1.7.1-proof
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the one-sided simple random walk Z=(L,R) on Z^2 from (0,0) (Section 4 setting, L2293-2294)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: the increments X(k)-X(k-1), k in Z, are independent (AUTO-6: mutually independent family)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -1902,7 +1903,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:17
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:17@L2282-L2282
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 17)
@@ -1983,7 +1984,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:18
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:18@L2380-L2380
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 18)
@@ -1992,7 +1993,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:19
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:19@L2385-L2385
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 19)
@@ -2019,7 +2020,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:20
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:20@L2498-L2498
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 20)
@@ -2046,7 +2047,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:21
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:21@L2554-L2554
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 21)
@@ -2118,7 +2119,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:22
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:22@L2704-L2704
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 22)
@@ -2361,7 +2362,7 @@ EXTRACTOR: extractor-D/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:23
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:23@L3023-L3023
 DISPOSITION: EXCLUDED
 REASON: illustration; the surrounding text carries all content used by the proof (figure 23)

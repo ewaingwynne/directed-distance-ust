@@ -124,6 +124,9 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
 - Setup: `graph/EXTRACTION_SPEC.md` (frozen), `graph/INVENTORY.md` (445 items, `tools/make_inventory.py`), `graph/anchor-table.md`
   (54 graph anchors: 21 roots + 33 source-facing definitions, `tools/make_anchor_table.py`), `graph/EXTRACTOR_BRIEF.md`,
   `graph/DEPGRAPH.header.md`. 7 slices A–G (A §1+§2.1–2.3, B §2.4–2.7, C §3, D §4, E §5, F §6, G §7+GHS20).
-- Extraction DONE for A (75 nodes), B (58), C (49), D (65), E (56), F (77); G running. `tools/graph_refs.py` checks cross-packet
-  references (def:3.3 → def:simultaneousRunningMinTimes normalized in D). Next: merge, slice reviews A–G, global review + verifier.
+- Extraction DONE for all slices A (75 nodes), B (58), C (49), D (65), E (56), F (77), G (86). `tools/graph_refs.py` checks cross-packet
+  references (def:3.3 → def:simultaneousRunningMinTimes normalized in D). Merged: DEPGRAPH.md 466 nodes / 1272 edges / 19 external leaves / 8 routes; DEPGRAPH_COVERAGE.md 616 items. Orchestrator
+  fixes: `tools/graph_fix.py` (locator/field normalization), cycle def:fui-mullin-map ↔ def:FutureVertex resolved (R1 direction),
+  two reachability edges, `graph/packets/slice-X.md` (11 coverage items). Linter passes every gate except --require-reviewed.
+  Next: slice reviews A–G, global review + verifier.
 - K13 Chatterjee Thm 4.1 (bridge coupling, gluing) — running (Fable fallback if Sonnet fails).

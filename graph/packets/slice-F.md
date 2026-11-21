@@ -623,7 +623,7 @@ NODE: thm:6.1#route-gm21a
 KIND: route
 TITLE: Route 1 (source): cite [GM21a, Lemma 5.4]
 STATEMENT_SOURCE: external:GM21a#lem5.4
-PROOF_SOURCE: -
+PROOF_SOURCE: external:GM21a#lem5.4
 CONTRACT_ID: F.thm.6.1.route-gm21a
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: D_i i.i.d., bounded above, mean 0, with tail of order x^{-3/2}
@@ -1923,7 +1923,7 @@ PROOF_SOURCE: review/source-audit/S5.md#S5-Q1@L123-L123
 CONTRACT_ID: F.thm.6.4.regularity-zero
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: X a strictly stable mean-zero 3/2-stable Levy process started at 0 with only upward jumps (the limit of Thm 1.6)
-SOURCE_QUANTIFIERS: -
+SOURCE_QUANTIFIERS: none beyond those of SOURCE_HYPOTHESES (a single deterministic or almost-sure statement)
 SOURCE_CONCLUSION: P[inf_{0<t<epsilon} X_t < 0]=1 for every epsilon>0 (almost surely hits a negative number instantaneously); equivalently min over [0,1] of X is negative a.s., so P[min_{[0,1]} X < -c] -> 1 as c -> 0
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -2502,7 +2502,7 @@ EXTRACTOR: extractor-F/sonnet
 REVIEWER: -
 
 ITEM: inv:remark:6.3
-KIND: remark
+KIND: claim
 SOURCE: source/paper.txt#remark:6.3@L3882-L3882
 DISPOSITION: EXCLUDED
 REASON: Remark 6.3 (LQG comment; EXTRACTION_SPEC section 7); feeds no root
@@ -2511,7 +2511,7 @@ EXTRACTOR: extractor-F/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:25
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure:25@L3889-L3889
 DISPOSITION: EXCLUDED
 REASON: illustration of Cases A and B; the case split is restated in text (L4053-4075) and mapped to thm:6.4#case-split

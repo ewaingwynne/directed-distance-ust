@@ -437,7 +437,7 @@ KIND: definition
 TITLE: Leftmost directed geodesic (Def 2.14, literal boundary-arc reading)
 STATEMENT_SOURCE: source/paper.txt#def:leftmostGeodesic@L1450-L1470
 PROOF_SOURCE: -
-CONTRACT_ID: paper.leftmostGeodesic`
+CONTRACT_ID: paper.leftmostGeodesic
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: (M,E) directed map with boundary; x,x' on dM; the union of all directed geodesics from x to x' is nonempty and not a single vertex
 SOURCE_QUANTIFIERS: for all directed maps with boundary and boundary vertices x,x'
@@ -494,7 +494,7 @@ KIND: definition
 TITLE: Left and right geodesic maps cut by a directed geodesic (Def 2.15)
 STATEMENT_SOURCE: source/paper.txt#def:geodesicCutMaps@L1470-L1530
 PROOF_SOURCE: -
-CONTRACT_ID: paper.geodesicCutMaps`
+CONTRACT_ID: paper.geodesicCutMaps
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m=(M,T,C1,C2,v,e) finite Mullin map; P a directed geodesic in (m,E_m) from x1 to x2; (frozen: P the leftmost geodesic)
 SOURCE_QUANTIFIERS: for all such m and P
@@ -639,7 +639,7 @@ KIND: definition
 TITLE: Normalizing constant C_{l,r} of the Boltzmann Mullin law (Def 2.17)
 STATEMENT_SOURCE: source/paper.txt#def:boltzC@L1579-L1600
 PROOF_SOURCE: -
-CONTRACT_ID: paper.boltzC`
+CONTRACT_ID: paper.boltzC
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: l,r in Z>=0
 SOURCE_QUANTIFIERS: for all l,r
@@ -667,7 +667,7 @@ KIND: definition
 TITLE: Boltzmann Mullin map with parameter (l,r) and its orientation (Def 2.17)
 STATEMENT_SOURCE: source/paper.txt#def:boltzmannLaw@L1579-L1600
 PROOF_SOURCE: -
-CONTRACT_ID: paper.boltzmannLaw`
+CONTRACT_ID: paper.boltzmannLaw
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: l,r in Z>=0; C_{l,r} in (0,infinity)
 SOURCE_QUANTIFIERS: for all l,r
@@ -725,7 +725,7 @@ KIND: lemma
 TITLE: Normalizing constants and the free law at l=0 (corrected Lemma 2.18, E1)
 STATEMENT_SOURCE: source/paper.txt#lem:2.18@L1603-L1622
 PROOF_SOURCE: source/paper.txt#lem:2.18#proof@L1623-L1640
-CONTRACT_ID: paper.lemma_2_18`
+CONTRACT_ID: paper.lemma_2_18
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: l,r in Z>=0; Z one-sided simple random walk from (0,0); tau, E_{l,r} as printed (printed statement: conditional law of the Mullin map of Z|[0,tau-1] given E_{l,r} is Boltzmann(l,r); C_{l,r}=4P[E_{l,r}])
 SOURCE_QUANTIFIERS: for all l,r in Z>=0
@@ -757,7 +757,7 @@ KIND: lemma
 TITLE: Lemma 2.18 restricted form: conditional law on first-passage walks (E1 repair)
 STATEMENT_SOURCE: source/paper.txt#lem:2.18@L1603-L1622
 PROOF_SOURCE: source/paper.txt#lem:2.18#proof@L1623-L1640
-CONTRACT_ID: paper.lemma_2_18_restricted`
+CONTRACT_ID: paper.lemma_2_18_restricted
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: l,r in Z>=0; Z one-sided simple random walk from (0,0); tau, E_{l,r} as printed
 SOURCE_QUANTIFIERS: for all l,r in Z>=0
@@ -1263,7 +1263,7 @@ KIND: lemma
 TITLE: Conditional independence of the directed left and right geodesic maps given |P|
 STATEMENT_SOURCE: source/paper.txt#lem:2.19@L1643-L1672
 PROOF_SOURCE: source/paper.txt#lem:2.19#proof@L1674-L1815
-CONTRACT_ID: paper.lemma_2_19`
+CONTRACT_ID: paper.lemma_2_19
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: l,r in Z>=0; m(l,r)=(M,T,C1,C2,x2,empty) Boltzmann Mullin map with orientation E(l,r); x1,x2 apexes; P the leftmost directed geodesic from x1 to x2 (exists since dM(C1,C2) is a directed path; x1=x2 allowed); (M^L,E^L),(M^R,E^R) the directed left and right geodesic maps cut by P (Def 2.15)
 SOURCE_QUANTIFIERS: for all l,r in Z>=0
@@ -1473,14 +1473,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:fui-mullin-triangulation, def:fui-mullin-triangulation#properties, def:mullinMap, def:orientation, def:FutureVertex
+DEPS: def:fui-mullin-triangulation, def:fui-mullin-triangulation#properties, def:mullinMap, def:orientation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:fui-mullin-triangulation | source/paper.txt#def:fui-mullin-map@L1879-L1893 | red and blue triangles of t_{0,infinity}
 EDGE: def:fui-mullin-triangulation#properties | source/paper.txt#def:fui-mullin-map@L1886-L1893 | T_{0,infinity} is the red tree; infinite boundary
 EDGE: def:mullinMap | source/paper.txt#def:fui-mullin-map@L1879-L1886 | Def 2.4 generalized to t_{0,infinity}
 EDGE: def:orientation | source/paper.txt#def:fui-mullin-map@L1902-L1910 | orientation E_{0,infinity} defined as in Def 2.9
-EDGE: def:FutureVertex | source/paper.txt#def:fui-mullin-map@L1894-L1901 | relation to the FUIST map and the vertices x_k (R1: FUIST map = FUI Mullin map with half edges deleted)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: -
@@ -1795,7 +1794,7 @@ EXTRACTOR: extractor-B/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:12
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure12@L1339-L1339
 DISPOSITION: EXCLUDED
 REASON: illustration of the proof of Lemma 2.13; the proof text carries all content (the proof refers to it only for orientation)
@@ -1885,7 +1884,7 @@ EXTRACTOR: extractor-B/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:13
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure13@L1483-L1483
 DISPOSITION: EXCLUDED
 REASON: illustration of Def 2.15; the definition text is complete
@@ -2047,7 +2046,7 @@ EXTRACTOR: extractor-B/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:14
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure14@L1649-L1649
 DISPOSITION: EXCLUDED
 REASON: illustration of the bijection Phi; text carries all content
@@ -2254,7 +2253,7 @@ EXTRACTOR: extractor-B/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:15
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#figure15@L1959-L1959
 DISPOSITION: EXCLUDED
 REASON: illustration for Definition 3.1 (slice C); no content in slice B

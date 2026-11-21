@@ -189,7 +189,7 @@ DEPS: def:3.1, lem:3.2#exit-through-u_n, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.1 | source/paper.txt#lem:3.2@L2005-L2006 | critical edge hypothesis
-EDGE: lem:3.2#exit-through-u_n | source/paper.txt#lem:3.2#proof@L2021 | the conclusion for n>=1
+EDGE: lem:3.2#exit-through-u_n | source/paper.txt#lem:3.2#proof@L2021-L2021 | the conclusion for n>=1
 EDGE: def:fui-mullin-map | source/paper.txt#lem:3.2@L2005-L2007 | the map m_{0,inf}, m_{0,n} and their vertex sets
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-C/sonnet
@@ -343,7 +343,7 @@ NODE: lem:3.4
 KIND: lemma
 TITLE: Stopping times T_k and i.i.d. excursions between simultaneous running minimum times
 STATEMENT_SOURCE: source/paper.txt#lem:3.4@L2041-L2047
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#lem:3.4@L2041-L2047
 CONTRACT_ID: C.lem.3.4
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z as in Section 3
@@ -484,7 +484,7 @@ NODE: prop:3.5#horizontal-decoupling
 KIND: step
 TITLE: AUTO-5: given the horizontal-step times, L and R are independent simple walks; P[n in S]=E[p(K)p(n-K)]
 STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
-PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84
+PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
 CONTRACT_ID: C.prop.3.5.horizontal-decoupling
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z the one-sided simple random walk; n in Z+; p(k)=P[simple random walk of k steps stays >= 0]
@@ -513,7 +513,7 @@ NODE: prop:3.5#ballot-bound
 KIND: step
 TITLE: Ballot bound p(k)=C(k,floor(k/2))2^{-k} >= 1/sqrt(2(k+1))
 STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
-PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84
+PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
 CONTRACT_ID: C.prop.3.5.ballot-bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: k>=0; p(k)=P[simple random walk of k steps stays >= 0]
@@ -539,7 +539,7 @@ NODE: prop:3.5#amgm-bound
 KIND: step
 TITLE: P[n in S] >= 1/(n+2) for all n, deterministically in K (AM-GM)
 STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
-PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84
+PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
 CONTRACT_ID: C.prop.3.5.amgm-bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n>=0; K in {0..n}
@@ -597,7 +597,7 @@ NODE: prop:3.5#route-ballot
 KIND: route
 TITLE: Route 2 (AUTO-5): P[n in S] >= 1/(n+2) by the ballot bound, then divergence and renewal
 STATEMENT_SOURCE: ERRATA.md#AUTO-5@L53-L55
-PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84
+PROOF_SOURCE: review/source-audit/S3.md#prop-3.5-rederived@L84-L84
 CONTRACT_ID: C.prop.3.5.route-ballot
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z the one-sided simple random walk
@@ -1141,10 +1141,10 @@ FROZEN_ABI_SHA256: -
 DEPS: cor:3.9#containment, def:leftmostGeodesic, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested
 ROUTES: -
 ROUTE_FOR: -
-EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203 | both parts lie in the sub-maps
-EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.9#proof@L2203 | uniqueness of the leftmost directed geodesic in the finite map
-EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
-EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
+EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203-L2203 | both parts lie in the sub-maps
+EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map
+EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
+EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203-L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: -
@@ -1610,7 +1610,7 @@ EXTRACTOR: extractor-C/sonnet
 REVIEWER: -
 
 ITEM: inv:remark:3.6
-KIND: remark
+KIND: claim
 SOURCE: source/paper.txt#rem:3.6@L2076-L2084
 DISPOSITION: EXCLUDED
 REASON: Remark 3.6 (continuum heuristics; EXTRACTION_SPEC section 7); feeds no root
@@ -1736,7 +1736,7 @@ EXTRACTOR: extractor-C/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:16
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#fig:16@L2169-L2171
 DISPOSITION: EXCLUDED
 REASON: illustration for Cor 3.10; its content is in the text of the proof

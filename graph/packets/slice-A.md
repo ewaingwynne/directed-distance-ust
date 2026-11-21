@@ -299,7 +299,7 @@ NODE: claim:mullin-no-loops
 KIND: claim
 TITLE: Mullin triangulations have no self loops
 STATEMENT_SOURCE: source/paper.txt#def2.1-noloops@L797-L799
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#def2.1-noloops@L797-L799
 CONTRACT_ID: S1.claim-mullin-no-loops
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z walk with increments in Step
@@ -326,7 +326,7 @@ NODE: claim:mullin-prop-1
 KIND: claim
 TITLE: Mullin triangulation property (1): vertex and edge colours
 STATEMENT_SOURCE: source/paper.txt#mullin-properties@L894-L898
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#mullin-properties@L894-L898
 CONTRACT_ID: S1.claim-mullin-prop-1
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
@@ -353,7 +353,7 @@ NODE: claim:mullin-prop-2
 KIND: claim
 TITLE: Mullin triangulation property (2): six boundary arcs in clockwise order
 STATEMENT_SOURCE: source/paper.txt#mullin-properties@L899-L915
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#mullin-properties@L899-L915
 CONTRACT_ID: S1.claim-mullin-prop-2
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
@@ -381,7 +381,7 @@ NODE: claim:mullin-prop-3
 KIND: claim
 TITLE: Mullin triangulation property (3): red/yellow and blue/purple spanning trees
 STATEMENT_SOURCE: source/paper.txt#mullin-properties@L916-L917
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#mullin-properties@L916-L917
 CONTRACT_ID: S1.claim-mullin-prop-3
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
@@ -436,7 +436,7 @@ NODE: lem:2.3
 KIND: lemma
 TITLE: Boundary lengths of t_n (Lemma 2.3)
 STATEMENT_SOURCE: source/paper.txt#lem2.3@L943-L954
-PROOF_SOURCE: source/paper.txt#lem2.3-proof@L956
+PROOF_SOURCE: source/paper.txt#lem2.3-proof@L956-L956
 CONTRACT_ID: S1.lem-2.3
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z=(L,R): {0..n}->Z^2 with increments in Step, Z(0)=(0,0); t_n the Mullin triangulation of Z
@@ -450,8 +450,8 @@ FROZEN_ABI_SHA256: -
 DEPS: def:MullinTriangulation.ofWalk, claim:mullin-prop-2, def:mullin-terminology
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#lem2.3-proof@L956 | induction over the steps of the Mullin procedure
-EDGE: claim:mullin-prop-2 | source/paper.txt#lem2.3-proof@L956 | arc lengths change by the step rule on the six-arc structure
+EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#lem2.3-proof@L956-L956 | induction over the steps of the Mullin procedure
+EDGE: claim:mullin-prop-2 | source/paper.txt#lem2.3-proof@L956-L956 | arc lengths change by the step rule on the six-arc structure
 EDGE: def:mullin-terminology | source/paper.txt#lem2.3@L940-L942 | statement uses the arc notation #D
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
@@ -465,7 +465,7 @@ NODE: thm:2.2#construction
 KIND: step
 TITLE: Theorem 2.2 (1),(2),(4): the black edges, map M and tree T from t_2n
 STATEMENT_SOURCE: source/paper.txt#thm2.2@L875-L885
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#thm2.2@L875-L885
 CONTRACT_ID: S1.thm-2.2-construction
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z quadrant excursion of length 2n; t_2n its Mullin triangulation
@@ -494,7 +494,7 @@ NODE: thm:2.2#boundary
 KIND: step
 TITLE: Theorem 2.2 (3): boundary of t_2n is {u,v}
 STATEMENT_SOURCE: source/paper.txt#thm2.2@L881-L882
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#thm2.2@L881-L882
 CONTRACT_ID: S1.thm-2.2-boundary
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z quadrant excursion of length 2n (starts and ends at (0,0), stays in [0,infty)^2)
@@ -523,7 +523,7 @@ NODE: thm:2.2#root-edge
 KIND: step
 TITLE: Theorem 2.2 (3): root dart (local erratum AUTO-2)
 STATEMENT_SOURCE: source/paper.txt#thm2.2@L882-L884
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#thm2.2@L882-L884
 CONTRACT_ID: S1.thm-2.2-root-edge
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: as thm:2.2#boundary
@@ -693,7 +693,7 @@ NODE: claim:mullin-map-wellposed
 KIND: claim
 TITLE: Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
 STATEMENT_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
 CONTRACT_ID: S1.claim-mullin-map-wellposed
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
@@ -704,13 +704,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:mullinMap, claim:mullin-prop-1, claim:mullin-prop-2, claim:mullin-prop-3
+DEPS: def:mullinMap, claim:mullin-prop-1, claim:mullin-prop-2, claim:mullin-prop-3, claim:mullin-no-loops
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:mullinMap | source/paper.txt#def2.4-wellposed@L997-L1006 | the data of Definition 2.4
 EDGE: claim:mullin-prop-1 | source/paper.txt#def2.4-wellposed@L985-L988 | triangle colour classes
 EDGE: claim:mullin-prop-2 | source/paper.txt#def2.4-wellposed@L998-L1006 | the six arcs
 EDGE: claim:mullin-prop-3 | source/paper.txt#def2.4-wellposed@L997-L998 | red and yellow edges form a tree
+EDGE: claim:mullin-no-loops | source/paper.txt#def2.4-wellposed@L985-L988 | no self loops: each blue or purple triangle has a unique red vertex and a unique blue or purple edge, so the black half edges are well defined
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -858,7 +859,7 @@ NODE: claim:contour-visit-counts
 KIND: claim
 TITLE: Contour exploration visit counts
 STATEMENT_SOURCE: source/paper.txt#contour@L1067-L1070
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#contour@L1067-L1070
 CONTRACT_ID: S1.claim-contour-visit-counts
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Mullin map m of size n
@@ -1034,7 +1035,7 @@ NODE: prop:2.7#iso-invariance
 KIND: step
 TITLE: Encoding walk is invariant under isomorphism
 STATEMENT_SOURCE: source/paper.txt#prop2.7@L1112-L1118
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#prop2.7@L1112-L1118
 CONTRACT_ID: S1.prop-2.7-iso-invariance
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: intrinsic Mullin maps m, m'
@@ -1126,7 +1127,7 @@ NODE: lem:2.8#boundary-correspondence
 KIND: step
 TITLE: Boundary pieces of m correspond to those of t under f2
 STATEMENT_SOURCE: source/paper.txt#def2.5-bdry@L1079-L1081
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#def2.5-bdry@L1079-L1081
 CONTRACT_ID: S1.lem-2.8-boundary-correspondence
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Mullin triangulation t with f2(t) = m
@@ -1156,7 +1157,7 @@ NODE: lem:2.8
 KIND: lemma
 TITLE: Boundary lengths of the Mullin map (Lemma 2.8)
 STATEMENT_SOURCE: source/paper.txt#lem2.8@L1123-L1146
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#lem2.8@L1123-L1146
 CONTRACT_ID: S1.lem-2.8
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Z=(L,R): {0..n}->Z^2 with increments in Step, Z(0)=(0,0); m_n the associated Mullin map
@@ -1185,7 +1186,7 @@ NODE: claim:st-map-mullin-map
 KIND: claim
 TITLE: An ST map is a Mullin map of size 2n; Definitions 1.2 and 2.9 agree
 STATEMENT_SOURCE: source/paper.txt#st-as-mullin@L1048-L1054
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#st-as-mullin@L1048-L1054
 CONTRACT_ID: S1.claim-st-map-mullin-map
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: ST map (M,e,T) with n edges
@@ -1245,7 +1246,7 @@ NODE: lem:2.10#orientation-unmarked
 KIND: step
 TITLE: E_m depends only on (M,T,C^1,C^2)
 STATEMENT_SOURCE: source/paper.txt#lem2.10@L1208-L1210
-PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212
+PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212-L1212
 CONTRACT_ID: S1.lem-2.10-orientation-unmarked
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: uniform Mullin map of size n
@@ -1259,7 +1260,7 @@ FROZEN_ABI_SHA256: -
 DEPS: def:orientation
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:orientation | source/paper.txt#lem2.10-proof@L1212 | Definition 2.9 never reads v or e (and the contour only uses C^1 and T)
+EDGE: def:orientation | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.9 never reads v or e (and the contour only uses C^1 and T)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1272,7 +1273,7 @@ NODE: lem:2.10#marking-count
 KIND: step
 TITLE: Given unmarked data, (v,e) is uniform on arc-vertices x (empty + half edges)
 STATEMENT_SOURCE: source/paper.txt#lem2.10@L1206-L1208
-PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212
+PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212-L1212
 CONTRACT_ID: S1.lem-2.10-marking-count
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: uniform Mullin map of size n
@@ -1286,8 +1287,8 @@ FROZEN_ABI_SHA256: -
 DEPS: def:MMap.IsMullin, def:MMap.size, prop:2.7
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:MMap.IsMullin | source/paper.txt#lem2.10-proof@L1212 | Definition 2.5(4),(5): all such marks are admissible
-EDGE: def:MMap.size | source/paper.txt#lem2.10-proof@L1212 | size does not depend on the marks
+EDGE: def:MMap.IsMullin | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.5(4),(5): all such marks are admissible
+EDGE: def:MMap.size | source/paper.txt#lem2.10-proof@L1212-L1212 | size does not depend on the marks
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | uniform Mullin map of size n = image of the uniform walk under the bijection
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
@@ -1301,7 +1302,7 @@ NODE: lem:2.10
 KIND: lemma
 TITLE: Conditional uniformity of marks in a uniform Mullin map (Lemma 2.10)
 STATEMENT_SOURCE: source/paper.txt#lem2.10@L1204-L1210
-PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212
+PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212-L1212
 CONTRACT_ID: paper.lemma_2_10
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n in Z+; m_n = (M,T,C^1,C^2,v,e) a uniform Mullin map of size n
@@ -1319,8 +1320,8 @@ EDGE: def:uniformWalk | source/paper.txt#lem2.10@L1204-L1206 | uniform Mullin ma
 EDGE: def:mullinMap | source/paper.txt#lem2.10@L1204-L1206 | f2 f1
 EDGE: def:orientation | source/paper.txt#lem2.10@L1208-L1210 | orientation E_m
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | bijection walks <-> Mullin maps
-EDGE: lem:2.10#orientation-unmarked | source/paper.txt#lem2.10-proof@L1212 | orientation claim
-EDGE: lem:2.10#marking-count | source/paper.txt#lem2.10-proof@L1212 | uniformity claim
+EDGE: lem:2.10#orientation-unmarked | source/paper.txt#lem2.10-proof@L1212-L1212 | orientation claim
+EDGE: lem:2.10#marking-count | source/paper.txt#lem2.10-proof@L1212-L1212 | uniformity claim
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1465,7 +1466,7 @@ EDGE: def:xVertex | source/paper.txt#thm1.5@L437-L440 | x_k, x_k'
 EDGE: def:FutureVertex | source/paper.txt#thm1.5@L438-L440 | w_j are vertices of M_{0,inf}
 EDGE: def:sdpE | source/paper.txt#thm1.5@L443-L443 | SDP in (1.5)
 EDGE: def:1.3 | source/paper.txt#thm1.5@L439-L441 | directed paths in the directed FUIST map
-EDGE: def:Step | source/paper.txt#thm1.5@L436-437 | omega is the encoding walk with steps in Step
+EDGE: def:Step | source/paper.txt#thm1.5@L436-L436 | omega is the encoding walk with steps in Step
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1478,7 +1479,7 @@ NODE: thm:1.5#admissible-sequence
 KIND: step
 TITLE: Existence of admissible sequences (footnote 3)
 STATEMENT_SOURCE: source/paper.txt#thm1.5-fn3@L470-L479
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#thm1.5-fn3@L470-L479
 CONTRACT_ID: S1.thm-1.5-admissible-sequence
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: k,k' in Z
@@ -1524,7 +1525,7 @@ ROUTE_FOR: -
 EDGE: thm:1.5#proof | source/paper.txt#thm1.5@L445-L451 | proof owned by slice C (Prop 3.5, Lemma 3.2, Cor 3.8)
 EDGE: def:IsBusemann | source/paper.txt#thm1.5@L436-L443 | the property
 EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm1.5-fn3@L470-L479 | admissible sequences exist, giving uniqueness
-EDGE: def:walkLaw | source/paper.txt#thm1.5@L436-437 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.5@L436-L436 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1651,7 +1652,7 @@ NODE: thm:1.6#joint-gluing
 KIND: application
 TITLE: Joint convergence of the two halves and gluing on R
 STATEMENT_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
 CONTRACT_ID: S1.thm-1.6-joint-gluing
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: positive-half and negative-half limits
@@ -1726,7 +1727,7 @@ EDGE: thm:1.6#proof | source/paper.txt#thm1.6-proof@L526-L527 | proof from Theor
 EDGE: def:IsBusemann | source/paper.txt#thm1.6@L454-L456 | X is the Busemann function of Theorem 1.5
 EDGE: def:IsStrictStableUpwardLevyLaw | source/paper.txt#thm1.6@L456-L457 | limit law
 EDGE: def:scalingPath | source/paper.txt#thm1.6@L454-L456 | rescaled path
-EDGE: def:walkLaw | source/paper.txt#thm1.6@L454-455 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.6@L454-L454 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1755,7 +1756,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1#proof | source/paper.txt#thm1.7.1@L466-L466 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.1@L466-L466 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-1@L466-466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.7-1@L466-L466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1784,7 +1785,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.2#proof | source/paper.txt#thm1.7.2@L468-L469 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.2@L468-L469 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-2@L468-469 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.7-2@L468-L468 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1813,7 +1814,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.3#proof | source/paper.txt#thm1.7.3@L485-L488 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.3@L485-L488 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-3@L485-488 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.7-3@L485-L485 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1842,7 +1843,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.4#proof | source/paper.txt#thm1.7.4@L490-L491 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.4@L490-L491 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-4@L490-491 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.7-4@L490-L490 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -1871,7 +1872,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.8#proof | source/paper.txt#thm1.8@L495-L499 | proof owned by slice E (Section 5, via [BG25, Proposition 6.1])
 EDGE: def:IsBusemann | source/paper.txt#thm1.8@L495-L496 | X is the Busemann function
-EDGE: def:walkLaw | source/paper.txt#thm1.8@L495-496 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+EDGE: def:walkLaw | source/paper.txt#thm1.8@L495-L495 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
@@ -2276,7 +2277,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:1
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:1@L159-L159
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2465,7 +2466,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:2
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:2@L384-L384
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2636,7 +2637,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:3
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:3@L530-L530
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2690,7 +2691,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:4
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:4@L578-L578
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -2870,7 +2871,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:conjecture:1.13
-KIND: conjecture
+KIND: claim
 SOURCE: source/paper.txt#inv:conjecture:1.13@L707-L707
 DISPOSITION: EXCLUDED
 REASON: Conjecture 1.13 is exposition (spec section 7)
@@ -2969,7 +2970,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:5
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:5@L784-L784
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3068,7 +3069,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:6
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:6@L871-L871
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3077,7 +3078,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:7
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:7@L907-L907
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3140,7 +3141,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:8
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:8@L993-L993
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3158,7 +3159,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:9
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:9@L1034-L1034
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3203,7 +3204,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:10
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:10@L1129-L1129
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
@@ -3257,7 +3258,7 @@ EXTRACTOR: extractor-A/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:11
-KIND: figure
+KIND: display
 SOURCE: source/paper.txt#inv:figure:11@L1176-L1176
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure

@@ -1,6 +1,6 @@
 # Proof dependency database: Directed distances in spanning-tree-decorated planar maps
 
-GRAPH_VERSION: 1
+GRAPH_VERSION: 4
 ROOTS: prop:2.7, lem:2.10, lem:2.18, lem:2.18.restricted, lem:2.19, prop:3.5, thm:1.5, thm:1.6, thm:1.7.1, thm:1.7.2, thm:1.7.3, thm:1.7.4, thm:1.8, thm:1.10, thm:1.12, thm:6.1, thm:6.2, thm:6.4, prop:7.1, prop:7.2, lem:7.3
 CORPUS: source/paper.txt sha256:128fd448ff138491d507dcfc73f2fdb574deb18e1c75f8abecfcd2192f606cc8
 CONVENTIONS: see graph/EXTRACTION_SPEC.md §3 (rulings R1-R4, AUTO-1-AUTO-13, E1)
