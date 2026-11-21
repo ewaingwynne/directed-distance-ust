@@ -76,6 +76,15 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   with the walk sampled from the Brownian path by a conditional kernel, subject to the go/no-go spike K-S1;
   fallback: dyadic construction with Tusnády-type quantile coupling. Brownian motion by Lévy–Ciesielski.
 
+- **AUTO-12 (2026-11-21, F0a review).** Frozen-surface scope: Prop 4.4 and the objects only it needs
+  (Def 3.7 leftmost infinite geodesics, Def 4.1 infinite left/right geodesic maps, their finite sub-maps) are
+  graph nodes, not anchors; their Lean forms are designed when proved, audited, and mapped in RESULTS.md.
+  Reason: no main-theorem statement depends on them, they are the least validated carriers, and freezing them
+  would put the whole surface at risk. Thm 1.7(1) stays frozen. "Leftmost directed geodesic" (Def 2.14) is
+  frozen in its literal form (clockwise boundary arc of the union of geodesics); the greedy-leftmost
+  description is a lemma. Public index arguments are typed (`Fin`) wherever the source index is bounded, so
+  no out-of-range default is observable through a frozen definition.
+
 ## Source errata
 
 - **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:

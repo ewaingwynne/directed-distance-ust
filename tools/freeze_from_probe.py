@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NS = "DirectedUST"
 BANNER = "/-\nDirected distances in spanning-tree-decorated planar maps: a Lean formalization.\n-/\n"
-DECL = re.compile(r"^(def|theorem|structure|abbrev|instance) (\S+)")
+DECL = re.compile(r"^(def|theorem|structure|abbrev|instance|inductive) (\S+)")
 
 
 def blocks(text: str) -> dict[str, str]:
