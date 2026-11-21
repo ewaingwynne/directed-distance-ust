@@ -164,6 +164,10 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - HT6 (FCLT packets F6a + F6d) — LANDED: `HeavyTail/{JumpClosed,JumpMass,PartitionJumps}.lean` (531 lines; `halfLine_fclt_pair_levy`:
   one μ for both halves with `LevyFieldsNoMean μ` = all frozen fields except meanZero; `LevyFieldsNoMean.toLaw`). Design's
   `isClosed_jumpLowerBound` with `t ≤ T` is false (counterexample −1_{[T+1/m,∞)}); proved with `t < T`, conclusion unaffected.
+- HT7 (FCLT packets F6c + F7b + F7c) — LANDED: `HeavyTail/{UnifIntegrable,MeanZero,Glue,TwoSided}.lean` (1038 lines).
+  **G1 `heavyTail_twoSided_fclt` PROVED** (design statement verbatim) + `scalingPath` corollaries
+  (`heavyTail_twoSided_fclt_scalingPath_of_increments` = provider shape for Thm 1.6). Generic heavy-tailed FCLT complete:
+  `Infrastructure/LimitTheory/HeavyTail/` 31 files, 6.2k lines (design estimate 9.9k), all Sonnet, standard axioms.
 - M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7.
 - P1 **lemma_7_3 SEALED** (provider `Internal/Anchors/Lemma_7_3.lean` + `Internal/Lemma73/{Extension,Cond1,Cond2,Cond3}.lean`,
   665 lines; c₀ = max(c₃, 1, 10(b₁+p)/b₀); bridge `extB`: IsBrownianRealOn n extended by an independent Wiener path). Full gate
