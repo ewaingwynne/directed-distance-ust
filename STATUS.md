@@ -237,4 +237,6 @@ SEALED_THIS_TURN: 7 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
 - BZ1 **lemma_2_18, lemma_2_18_restricted SEALED** (providers + `Internal/Lemma218/{Basic,Tau,Core,Finite}.lean`, 832 lines; walk-only
   proof: E_{ℓ,r} = disjoint union of cylinders of first-passage walks ++ [n1]; C_{ℓ,r} ≤ 4^{ℓ+1}; Lemma 2.8 not needed by the frozen
   statements). Full gate passes: EXTERNALS OK (7 sealed theorems). Audit `review/audits/AU-P6-lemma-2-18.md`: **both PROVED**.
-- D4 Tier B topology design (Lemmas 2.11–2.13, 2.21, Thm 1.7 (3), (4)) running.
+- D4 Tier B design — DONE (`review/plans/TOPO-design.md`, AUTO-19): ~11.8k lines. W1 track TH1 → TP4 → TH2 → TH3 → TH4 seals
+  Thm 1.7 (3), (4) without topology (~4.8k); W2 track TP1 (Jordan) → TP2 (2.11) → TP3 (2.12) → TP5 (S) → TP6a/b (2.13).
+- D5 §7 design (Props 7.1, 7.2) running.

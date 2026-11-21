@@ -138,6 +138,16 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   lemma; (iii) Lemma 3.2 uses the corrected invariant `CutInv` (the naive "new right-stack endpoints lie in {u_n} ∪ new" is false:
   those darts end at blue vertices); (iv) the Prop 2.7 packets keep `contour m_{j+1} = contour m_j ++ [d]` and `toData_baSeg` under
   stable names (consumed by INF-A3/A4).
+- **AUTO-19 (2026-11-21, D4 Tier B design `review/plans/TOPO-design.md`).** No defect in the frozen orientation/topology definitions (all
+  21 844 walks of length ≤ 7 dumped from Lean and checked independently: Jordan, Lemmas 2.11, 2.12 (n ≤ 5), 2.13, the AUTO-4 window).
+  Routes (statements unchanged): (i) Thm 1.7 (3), (4) by the explicit time-pair dictionary of `E_{0,n}` (red darts = E/W steps, black darts
+  = matched N/S pairs) instead of Lemma 2.12's ccw arc (graph nodes `thm:1.7.3#green-edge-chain`, `#edges-oriented`,
+  `sec4#boundary-arcs-directed`, `thm:1.7.4#proof` discharged by `exists_arrow_xneg` / `exists_path_x0_x1`); (ii) `E_{c,d}` is defined as
+  `orientation ((xs.take d).drop c)` with the time-label identification, and AUTO-4 applies to exactly this object; (iii) Lemma 2.13 first
+  in the apex-ending form both consumers need (general form only if an audit or consumer requires it); (iv) the combinatorial Jordan
+  lemma by a parity potential on the dual tree (no Euler/genus argument); (v) Fable fallback allowed for the Lemma 2.13 apex packet after a
+  failed Sonnet attempt. Non-frozen documentation errors noted: carriers.md's "new darts at u_a only when the red arc is empty" is
+  false as printed; INF-design's `VL` is only half of V(m).
 
 ## Source errata
 
