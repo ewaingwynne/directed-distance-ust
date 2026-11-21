@@ -79,7 +79,10 @@ SEALED_THIS_TURN: 0
   meaning-carrying `IsBrownianRealOn`, `IsTwoSidedPlanarBM`, `Cond3` copied verbatim into the probe (to be frozen;
   Brownian modules refactored onto the frozen copies after the freeze), Infrastructure imports removed → 192 decls
   (171 defs, 21 anchors), sha256 eb674f2b…ee2f, elaborates with exactly 21 `sorry` warnings.
-- AU-M1-surface-A (combinatorial carriers + Prop 2.7, Lemmas 2.10/2.18/2.19, Prop 3.5, Prop 7.1) — running;
+- AU-M1-surface-A DONE (`review/audits/AU-M1-surface-A.md`): 5/7 anchors PASS, 0 BLOCKER, 0 EXCESS; MAJOR A-1 prop_2_7
+  lacks iso-invariance of f3 (one conjunct), MAJOR A-2 `geodesicCutMaps` junk on non-geodesic P (lemma_2_19 fails on
+  closure); 0 oracle mismatches on 21,887 walks.
+- F0c revision 2 of the surface (A-1, A-2 leftmost-only cut maps, B-1, A-7; AUTO-13 left-limit convention) → `surface3/` — running
   AU-M1-surface-B DONE (`review/audits/AU-M1-surface-B.md`): 12/14 anchors PASS, 0 BLOCKER/MAJOR; B-1 MINOR
   `IsCouplingSeq.hLR` independence over all t → restrict to t ≤ n (fails prop_7_2/lemma_7_3 until fixed); B-2 record
   left-limit reversal as AUTO; B-7 non-vacuity of uniform laws (nonempty supports) as companions.
