@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 7 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 7 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted AU-P6 PROVED; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -236,5 +236,5 @@ SEALED_THIS_TURN: 7 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
   `review/audits/AU-P5-thm-1-5.md`: **STATUS: PROVED**.
 - BZ1 **lemma_2_18, lemma_2_18_restricted SEALED** (providers + `Internal/Lemma218/{Basic,Tau,Core,Finite}.lean`, 832 lines; walk-only
   proof: E_{ℓ,r} = disjoint union of cylinders of first-passage walks ++ [n1]; C_{ℓ,r} ≤ 4^{ℓ+1}; Lemma 2.8 not needed by the frozen
-  statements). Full gate passes: EXTERNALS OK (7 sealed theorems). Audit AU-P6 pending.
+  statements). Full gate passes: EXTERNALS OK (7 sealed theorems). Audit `review/audits/AU-P6-lemma-2-18.md`: **both PROVED**.
 - D4 Tier B topology design (Lemmas 2.11–2.13, 2.21, Thm 1.7 (3), (4)) running.
