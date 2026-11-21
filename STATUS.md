@@ -59,8 +59,9 @@ SEALED_THIS_TURN: 0
   `exists_wiener` on the subtype `ContPath` (design form false: continuity is not product-measurable),
   `IsTwoSidedPlanarBM` (shape of statements.md §2.3), `exists_twoSidedPlanarBM(_continuous)` = non-vacuity for Thm 1.12.
 - K47 DONE (`Brownian/{Rotation,Oscillation}.lean`, 432 lines, verified): `isBrownianReal_rotate`, `bm_oscillation_tail`
-  (4 exp(−x²/8), via grid Doob `maximal_ineq` + weak Markov). Brownian layer remaining: K5/K6 (stopping times, strong
-  Markov increment), K8 (bad cell, Cond3).
+  (4 exp(−x²/8), via grid Doob `maximal_ineq` + weak Markov).
+- K56 DONE (`Brownian/{Stopping,StrongMarkov}.lean`, 648 lines, verified): `hitLE`, `hitLEFrom`, stopping-time lemmas,
+  dyadic approximation, `strongMarkov_increment` (+ `_ae`, `_inter_ne_top`). Brownian layer remaining: K8 (bad cell, Cond3).
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
