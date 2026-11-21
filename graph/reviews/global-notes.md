@@ -16,3 +16,8 @@
 - Review D added `lem:4.2#leftmost-in-submap`, `def:4.1#Pj-determined-by-map` (reset to PROPOSED by the orchestrator: the
   reviewer's EXTRACTOR field carried a suffix that defeated the self-review guard; `tools/mark_reviewed.py` hardened).
 - From review E: the explicit Tauberian constant a = −Im(c₂)/√(2π) at ν = 1/2 in `ext:bg25-tauberian` is not printed in the paper; compare with DLQG1/BG25 Prop 6.1 (DLQG1 statement: a = −(ν/Γ(1−ν))/cos(πν/2)·Im c₂).
+- Review F added `thm:6.4#case-A-bounded`, `thm:6.4#case-B-bounded` (PROPOSED, reviewer-authored; replace the old nodes
+  `eq:6.37`, `eq:6.38`, which carried the display labels of the Case A/B formulas `thm:6.4#case-A`/`#case-B`).
+- From review F: new SOURCE_GAP notes at `eq:6.34` (Cors 3.9/3.10 applied to m_{n,∞} need x^n_j ∈ m_{n,T}; the source
+  gives x^n_j ∈ m_{0,T}) and `eq:6.30` (a maximal Hoeffding/Doob form is needed for max_{j≤n}|Z(j)| = O_P(√n)); check
+  `thm:1.5` edges at every consumer of `thm:1.6`/`thm:1.7.*` that discharges the AUTO-8 premise.

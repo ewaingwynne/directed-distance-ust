@@ -98,6 +98,16 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   càdlàg; the left-limit version is the only càdlàg reading and has the same finite-dimensional laws at
   continuity points.
 
+- **AUTO-14 (2026-11-21, H0 FCLT design `review/plans/FCLT-design.md`).** Infrastructure route for the heavy-tailed
+  FCLT behind Thm 1.6 (no frozen statement changes): (i) the generic theorem G1 takes the **tail** hypotheses that the
+  sealed Thms 1.7, 1.8 expose (not characteristic-function expansions), with one common constant for both halves, and is
+  proved through a same-constant pair theorem; (ii) the generic content of DLQG1 modules whose import closure is far above
+  the build budget (`Recursive.BusemannPositiveHalfLaw` 396 modules, `Recursive.BusemannWindowLimitContinuity` 386,
+  `Probability.StableProcessPathSupport` 1226) is **re-proved in-project** (own proofs, not copied code; about 1.4k lines);
+  everything with a small closure (63 modules) is imported; (iii) location `DirectedUST/Infrastructure/LimitTheory/HeavyTail/`;
+  (iv) the `x < ·` vs `x ≤ ·` tail mismatch with DLQG1's `exists_powerTailBound` is handled by a sandwich inside the tail
+  lemma; (v) whether to prove the closed form of `tailKappa` (Fresnel) is decided after packet F2.
+
 ## Source errata
 
 - **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:
