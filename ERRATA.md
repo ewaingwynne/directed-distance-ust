@@ -26,7 +26,14 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
 
 ## AUTO approvals
 
-(none yet)
+- **AUTO-1 (2026-11-20, D1 OQ1).** Prop 2.7 is formalized in full for intrinsic Mullin maps (Def 2.5 on
+  dart structures, with the S1-P2 repair "the arc ∂M(C¹,C²) is a simple path"): f1, f2, f3 are
+  bijections, including surjectivity f2∘f1∘f3 = id up to isomorphism. Reason: this is Prop 2.7 as
+  printed, and the proofs of Lemmas 2.10 (first claim), 2.16 and 2.19 need it
+  (`review/plans/carriers.md` §4, route (b)). R1 excluded only abstract ST maps (Def 1.1 up to
+  isomorphism) and the local limit; those stay out. Lemma 2.19 is stated on the encoding walks
+  f3(m^L), f3(m^R) (canonical representatives); the exact declaration goes to the statement packet.
+  Def 2.1's loop-freeness is a lemma, not an anchor (OQ4).
 
 ## Source errata
 

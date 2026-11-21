@@ -22,6 +22,9 @@ SEALED_THIS_TURN: 0
   (repair: dart at corner C¹=C² containing λ₀); P2 Def 2.5(3) needs 'arc is simple'. Reference model
   `tools/ref/mullin.py` self-test PASSES (Prop 2.7 f3∘f2∘f1=id on all walks ≤ 8; literal Def 2.9 = time pairs).
 - S2 source audit §§2.4–2.7 + `tools/ref/geodesic.py` (exhaustive Lemma 2.19 check) — running
-- D1 carrier design spike → `review/plans/carriers.md` (Sonnet, brief `briefs/D1-carrier-design.md`) — running
+- D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
+  structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
+  (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
+- D1-A refute-first design audit (fresh Sonnet, brief `briefs/D1A-carrier-audit.md`, cross-checks the Python oracle) — running
 - Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
   D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.
