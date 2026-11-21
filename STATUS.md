@@ -62,7 +62,9 @@ SEALED_THIS_TURN: 0
   (4 exp(−x²/8), via grid Doob `maximal_ineq` + weak Markov).
 - K56 DONE (`Brownian/{Stopping,StrongMarkov}.lean`, 648 lines, verified): `hitLE`, `hitLEFrom`, stopping-time lemmas,
   dyadic approximation, `strongMarkov_increment` (+ `_ae`, `_inter_ne_top`). 
-- K8 bad-cell lemma + `cond3_prob` (Brownian half of Lemma 7.3) — running
+- K8 DONE (`Brownian/{BadCell,Cond3}.lean`, 786 lines, verified): `bm_bad_cell`, `Cond3`, `cond3_prob` (design
+  statements verbatim; union over n events). **Brownian layer K1–K8 complete (~3.9k lines); full gate incl. joint
+  import passes (16 modules).** Next front C: KMT layer K9–K15.
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
