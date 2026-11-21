@@ -45,8 +45,10 @@ SEALED_THIS_TURN: 0
   **All five source slices audited: F total 2 (S2-F1 Lemma 2.18, S2-F2 window rule), both handled.**
 - K0 design DONE (`review/plans/KMT-design.md`): Lévy–Ciesielski BM; KMT via Chatterjee 2012 (Stein) + kernel sampling;
   ~31k lines (K1–K16); hardest K11 (invariant measure, Krylov–Bogolyubov). AUTO-11 route (b) subject to K-S1.
-- K-S1 go/no-go spike (Krylov–Bogolyubov for Feller kernels + KMT chain; off-frontier: source-independent KMT
-  infrastructure, decides route) → `DirectedUST/Infrastructure/KMT/` — running
+- K-S1 spike DONE, **GO** for KMT route (b): `Infrastructure/KMT/{KrylovBogolyubov,SubGaussian,FellerChain}.lean`
+  (612 lines, sorry-free, standard axioms verified by orchestrator): Krylov–Bogolyubov for Feller kernels
+  (`exists_isInvariant_of_isTight_cesaro`), Gaussian chain invariant measure with sub-Gaussian bound (rank-one KM2b).
+  Remaining KM2b: e → 0 limit, ~1–1.5k lines (K11 shrinks; no Fable expected).
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
