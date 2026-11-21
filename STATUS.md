@@ -194,3 +194,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - CM3 (C2-A + C2-B) — LANDED: `Generic/{Tree,TreeGraph,EulerBridge,ContourCycle}.lean` (1227 lines): T spanning tree,
   `treeReach_iff`, cstep is one cycle (doubled map + DLQG1 Euler bound), `contour_nodup`, `mem_contour_iff`, `contour_length`,
   `contour_hend` = reconstruction hypotheses hnd/hmem/hend.
+- PR1 (design P1) — LANDED: `Infrastructure/Mullin/Procedure/{WF,PushWF,PopWF,Lookup,Stacks}.lean` (2867 lines): `WF` invariant,
+  `step_wf`, `ofWalk_wf`, lookup specs (no junk defaults; `nextFrom` within 3 rotations), **Lemma 2.3** (`lemma_2_3`), dictionary
+  parts vidx/c2/dom. Left to PR2: dictionary `baSeg = lst.reverse.map inl`, `halves = rst.map …` (needs the surgery lemma).
