@@ -51,7 +51,7 @@ theorem thm_1_7_4 (X : (ℕ → Step) → ℤ → ℤ) (hX : Measurable X)
     (hB : ∀ᵐ ω ∂walkLaw, IsBusemann ω (X ω)) :
     ∀ᵐ ω ∂walkLaw, ∀ k : ℤ, k ≤ 0 → X ω k - X ω (k - 1) ≤ 1 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.thm_1_7_4 X hX hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

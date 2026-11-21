@@ -17458,7 +17458,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_1_7_4",
         "export": "DirectedUST.Internal.thm_1_7_4"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "6b4e7184cdd602e4179b13489e72f72ddef81ba1ab599f75c1b24777b1037255",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
