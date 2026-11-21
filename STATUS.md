@@ -82,7 +82,10 @@ SEALED_THIS_TURN: 0
 - AU-M1-surface-A DONE (`review/audits/AU-M1-surface-A.md`): 5/7 anchors PASS, 0 BLOCKER, 0 EXCESS; MAJOR A-1 prop_2_7
   lacks iso-invariance of f3 (one conjunct), MAJOR A-2 `geodesicCutMaps` junk on non-geodesic P (lemma_2_19 fails on
   closure); 0 oracle mismatches on 21,887 walks.
-- F0c revision 2 of the surface (A-1, A-2 leftmost-only cut maps, B-1, A-7; AUTO-13 left-limit convention) → `surface3/` — running
+- F0c DONE: revision 2 `surface3/Surface.lean` sha256 6a425024…ab48 (report `review/plans/surface-rev2.md`): A-1, A-2,
+  B-1, A-7 applied; 21 sorry warnings; 0 oracle disagreements (S2 21,847; cut maps 2,593); DEPS regenerated; freeze dry
+  run passes (orchestrator re-verified).
+- AU-M1-surface-C delta audit of revision 2 — running
   AU-M1-surface-B DONE (`review/audits/AU-M1-surface-B.md`): 12/14 anchors PASS, 0 BLOCKER/MAJOR; B-1 MINOR
   `IsCouplingSeq.hLR` independence over all t → restrict to t ≤ n (fails prop_7_2/lemma_7_3 until fixed); B-2 record
   left-limit reversal as AUTO; B-7 non-vacuity of uniform laws (nonempty supports) as companions.
