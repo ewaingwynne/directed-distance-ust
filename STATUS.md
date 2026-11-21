@@ -55,7 +55,10 @@ SEALED_THIS_TURN: 0
   prominent in briefs.
 - K2 DONE (`Brownian/{GaussianLimit,LevyCiesielski}.lean`, 473 lines, verified): `lcProcess_isBrownianRealOn` —
   projective-family laws on [0,1], every path continuous, measurable; `hasLaw_of_ae_tendsto` (Gaussian limits).
-- K3 gluing to ℝ≥0, `exists_wiener`, two-sided planar BM existence — running
+- K3 DONE (`Brownian/{Wiener,Planar}.lean`, 458 lines, verified): `isBrownianReal_wB` on ℝ≥0 (all paths continuous),
+  `exists_wiener` on the subtype `ContPath` (design form false: continuity is not product-measurable),
+  `IsTwoSidedPlanarBM` (shape of statements.md §2.3), `exists_twoSidedPlanarBM(_continuous)` = non-vacuity for Thm 1.12.
+- K47 rotation invariance + oscillation tail — next
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
