@@ -124,4 +124,6 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
 - Setup: `graph/EXTRACTION_SPEC.md` (frozen), `graph/INVENTORY.md` (445 items, `tools/make_inventory.py`), `graph/anchor-table.md`
   (54 graph anchors: 21 roots + 33 source-facing definitions, `tools/make_anchor_table.py`), `graph/EXTRACTOR_BRIEF.md`,
   `graph/DEPGRAPH.header.md`. 7 slices A–G (A §1+§2.1–2.3, B §2.4–2.7, C §3, D §4, E §5, F §6, G §7+GHS20).
-- Extraction A, B — running; then C, D, E, F, G; slice reviews; global review + verifier; linter gate.
+- Extraction DONE for A (75 nodes), B (58), C (49), D (65), E (56), F (77); G running. `tools/graph_refs.py` checks cross-packet
+  references (def:3.3 → def:simultaneousRunningMinTimes normalized in D). Next: merge, slice reviews A–G, global review + verifier.
+- K13 Chatterjee Thm 4.1 (bridge coupling, gluing) — running (Fable fallback if Sonnet fails).
