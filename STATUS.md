@@ -161,6 +161,9 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - HT5 (FCLT packets F5 + F6e + pair form) — LANDED: 9 files `HeavyTail/{DampedRestrict,HalfPathWindow,LocalZero,CutoffGlue,
   HalfLineRealization,HalfPathFdd,HalfPathPartition,LocalContinuity,HalfLinePair}.lean` (1461 lines; `halfLine_local_fclt`,
   `halfLine_local_pair_of_tails` (one ν on CadlagLocal for both halves, partition char. fn at all times), F6e transfer).
+- HT6 (FCLT packets F6a + F6d) — LANDED: `HeavyTail/{JumpClosed,JumpMass,PartitionJumps}.lean` (531 lines; `halfLine_fclt_pair_levy`:
+  one μ for both halves with `LevyFieldsNoMean μ` = all frozen fields except meanZero; `LevyFieldsNoMean.toLaw`). Design's
+  `isClosed_jumpLowerBound` with `t ≤ T` is false (counterexample −1_{[T+1/m,∞)}); proved with `t < T`, conclusion unaffected.
 - M4+ campaign started: ready frontier (no theorem-anchor deps) = lemma_7_3, prop_3_5, prop_2_7.
 - P1 **lemma_7_3 SEALED** (provider `Internal/Anchors/Lemma_7_3.lean` + `Internal/Lemma73/{Extension,Cond1,Cond2,Cond3}.lean`,
   665 lines; c₀ = max(c₃, 1, 10(b₁+p)/b₀); bridge `extB`: IsBrownianRealOn n extended by an independent Wiener path). Full gate
