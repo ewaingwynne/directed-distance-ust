@@ -52,7 +52,7 @@ theorem thm_1_7_3 (X : (ℕ → Step) → ℤ → ℤ) (hX : Measurable X)
     (hB : ∀ᵐ ω ∂walkLaw, IsBusemann ω (X ω)) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, 0 ≤ x → walkLaw.real {ω | ((X ω 1 - X ω 0 : ℤ) : ℝ) ≤ -x} ≤ Real.exp (-(c * x)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.thm_1_7_3 X hX hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
