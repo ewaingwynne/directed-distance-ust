@@ -187,3 +187,7 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   CM2 = C3-A + abstract spike of C3-B (reconstruction).
 - CM1 (C1-A) — LANDED: `Infrastructure/Mullin/Generic/{Orbit,OrbCount}.lean` (731 lines; `PermOn.toPerm`, `orbCount_eq_cycCount`,
   orbit-count delta lemmas for the procedure steps; reuses DLQG1 `PlanarMap.PermutationSplice/SplitCount`, built per AUTO-17(ii)).
+- CM2 (C3-A partial + C3-B abstract spike) — LANDED: `Generic/{WordMatching,ReconstructPairs,ReconstructAbstract}.lean` (1669 lines).
+  **Reconstruction closes**: `iso_of_encodingWalk_eq_of_props` (conditional helper) needs, per map, contour nodup/coverage/end
+  (→ C2-B), the four non-crossing facts (→ C2-C) and two facts not in the design: `ba` and half edges occur along the contour in
+  `ba` / reversed `halves` order (→ C2-C; checked on all walks ≤ 6). Greedy matching existence not built (not needed by C3-B).
