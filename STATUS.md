@@ -217,4 +217,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   `arr_ends`. Appendix-D clause `alp_old` needed `1 ≤ j` (j = 0 false via the junk value `tris[0]!`; harmless).
 - IA2 (INF-A3 + A6) — LANDED: `Internal/Thm15/Hit.lean` (`ae_hit`, `ae_xVertex_isSome`: Lemma 3.4 + second Borel–Cantelli;
   the liminf half of (2.27)) and `Infinite/CutPaths.lean` (845 lines; `reachable_cut`, `xVertex_neg_eq_uVert`, `exists_admissible`).
+- IA3 (INF-A7 part 1) — LANDED: `Infrastructure/Walk/StoppedMeasurable.lean`, `Internal/Thm15/Measurable.lean` (348 lines):
+  `measurable_stopped`, `m1`, `busemannFn`, **`measurable_busemannFn`**, `exists_good_of_infinite`.
 - PR4 (contour prefix, encodingWalk = walk, prop_2_7 provider) running.
