@@ -265,4 +265,6 @@ SEALED_THIS_TURN: 10 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - TP12 (TP1 + TP2) — LANDED: `Orientation/{Cycle,TreeCut,Potential,Fan,Jordan,NoCwCycle}.lean` (1190 lines): combinatorial Jordan lemma
   (`jordan_disjoint`, `jordan_cover`, parity potential on the dual tree, no Euler/genus), **Lemma 2.11** `no_cw_cycle`,
   `isCW_of_left_face_ext`; generic over `MData` (reusable for the Lemma 2.19 cut maps).
+- TP35 (TP3 + TP5) — LANDED: `Orientation/{Characterize,Interface}.lean` (701 lines): **Lemma 2.12** (`orient_isOrientationL212`,
+  `orient_unique`), interface lemma (S) `interface_tail`, `interface_tail_upper` (checked on 222 626 darts first).
 - D6 §4–§5 design (Thm 1.7 (1), (2), Thm 1.8, Thm 1.6 provider) running.
