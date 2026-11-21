@@ -71,7 +71,8 @@ SEALED_THIS_TURN: 0
 - K11 DONE (`KMT/Stationary{Taylor,Moments,Step,Measure}.lean`, 1496 lines, verified): Chatterjee Lemma 2.1 rank-one,
   full C² test class (`exists_stationary_lemma21(_plane)`).
 - K12 DONE (`KMT/{Deviation,SteinCouplingDensity,SteinSmoothing,SteinCoupling}.lean`, 1518 lines, verified): Lemma 2.2
-  (rank one) and **`stein_coupling` = Chatterjee Thm 1.2 verbatim from the design**. Next: K9 (Thms 3.1/3.2), K13–K15.
+  (rank one) and **`stein_coupling` = Chatterjee Thm 1.2 verbatim from the design**.
+- K9 Chatterjee Lemmas 3.3–3.5, Thms 3.1/3.2 (`tusnady_top`, `tusnady_cond`) — running. Then K13–K15.
 - F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
   D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
 - F0b DONE: `.lake/probes/surface2/Surface.lean` (report `review/plans/surface-statements.md`). Orchestrator edit: the
@@ -79,7 +80,9 @@ SEALED_THIS_TURN: 0
   Brownian modules refactored onto the frozen copies after the freeze), Infrastructure imports removed → 192 decls
   (171 defs, 21 anchors), sha256 eb674f2b…ee2f, elaborates with exactly 21 `sorry` warnings.
 - AU-M1-surface-A (combinatorial carriers + Prop 2.7, Lemmas 2.10/2.18/2.19, Prop 3.5, Prop 7.1) — running;
-  AU-M1-surface-B (probability carriers + main theorems) — running
+  AU-M1-surface-B DONE (`review/audits/AU-M1-surface-B.md`): 12/14 anchors PASS, 0 BLOCKER/MAJOR; B-1 MINOR
+  `IsCouplingSeq.hLR` independence over all t → restrict to t ≤ n (fails prop_7_2/lemma_7_3 until fixed); B-2 record
+  left-limit reversal as AUTO; B-7 non-vacuity of uniform laws (nonempty supports) as companions.
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
