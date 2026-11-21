@@ -3188,765 +3188,765 @@ KIND: heading
 SOURCE: source/paper.txt#heading-L3094@L3094-L3094
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.1
 KIND: display
 SOURCE: source/paper.txt#eq-5.1@L3098-L3098
 DISPOSITION: NODE eq:5.1
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.2
 KIND: display
 SOURCE: source/paper.txt#eq-5.2@L3102-L3102
 DISPOSITION: NODE eq:5.2
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3106:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L3106-BG25@L3106-L3106
 DISPOSITION: NODE ext:bg25-tauberian, thm:1.8#apply-tauberian
 REASON: the Tauberian result is used in the proof of Theorem 1.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3108:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L3108-BG25@L3108-L3108
 DISPOSITION: EXCLUDED
 REASON: attribution/context: analogy with [BG25, Theorem 1.8]; not used as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3109:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L3109-BG25@L3109-L3109
 DISPOSITION: EXCLUDED
 REASON: attribution/context: [BG25, Section 6] is the counterpart section; not used as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:figure:24
 KIND: display
 SOURCE: source/paper.txt#figure-24@L3140-L3140
-DISPOSITION: EXCLUDED
-REASON: illustration only; the proof of Lemma 5.1 restates all identifications in text (5.7)-(5.10)
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:5.1#distance-identity
+REASON: illustration of the four cases; the proof restates (5.7)-(5.10) in text, but the caption's remark that x_0^1=x_1^1 is also possible (the loop situation behind the S4-P3 SOURCE_GAP) appears only here, so the item is mapped to the node that carries that gap
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:5.1
 KIND: lemma
 SOURCE: source/paper.txt#lemma-5.1@L3155-L3155
 DISPOSITION: NODE lem:5.1
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.3
 KIND: display
 SOURCE: source/paper.txt#eq-5.3@L3161-L3161
 DISPOSITION: NODE lem:5.1#case-1, lem:5.1
 REASON: display (5.3) is the case-(1) relation of Lemma 5.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.4
 KIND: display
 SOURCE: source/paper.txt#eq-5.4@L3165-L3165
 DISPOSITION: NODE lem:5.1#case-2, lem:5.1
 REASON: display (5.4) is the case-(2) relation of Lemma 5.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.5
 KIND: display
 SOURCE: source/paper.txt#eq-5.5@L3169-L3169
 DISPOSITION: NODE lem:5.1#case-3, lem:5.1
 REASON: display (5.5) is the case-(3) relation of Lemma 5.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.6
 KIND: display
 SOURCE: source/paper.txt#eq-5.6@L3173-L3173
 DISPOSITION: NODE lem:5.1#case-4, lem:5.1
 REASON: display (5.6) is the case-(4) relation of Lemma 5.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3176
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3176@L3176-L3176
 DISPOSITION: NODE lem:5.1#shifted-busemann, lem:5.1#mullin-step, lem:5.1#geodesics-persist, lem:5.1#distance-identity, lem:5.1#case-1, lem:5.1#case-2, lem:5.1#case-3, lem:5.1#case-4
 REASON: proof of Lemma 5.1 split into shifted objects, the Mullin step, geodesic persistence, distance identity and four cases
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.7
 KIND: display
 SOURCE: source/paper.txt#eq-5.7@L3194-L3194
 DISPOSITION: NODE lem:5.1#case-1
 REASON: vertex/edge correspondence of case (1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.8
 KIND: display
 SOURCE: source/paper.txt#eq-5.8@L3207-L3207
 DISPOSITION: NODE lem:5.1#case-2
 REASON: vertex/edge correspondence of case (2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.9
 KIND: display
 SOURCE: source/paper.txt#eq-5.9@L3219-L3219
 DISPOSITION: NODE lem:5.1#case-3
 REASON: vertex/edge correspondence of case (3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.10
 KIND: display
 SOURCE: source/paper.txt#eq-5.10@L3241-L3241
 DISPOSITION: NODE lem:5.1#case-4
 REASON: vertex/edge correspondence of case (4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:5.2
 KIND: lemma
 SOURCE: source/paper.txt#lemma-5.2@L3259-L3259
 DISPOSITION: NODE lem:5.2
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3270
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3270@L3270-L3270
 DISPOSITION: NODE lem:5.2#support, lem:5.2#same-law-identity, lem:5.2#marginals, lem:5.2#third-term, lem:5.2#fourth-term
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.12
 KIND: display
 SOURCE: source/paper.txt#eq-5.12@L3274-L3274
 DISPOSITION: NODE lem:5.2#same-law-identity
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.13
 KIND: display
 SOURCE: source/paper.txt#eq-5.13@L3282-L3282
 DISPOSITION: NODE lem:5.2#same-law-identity
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.15
 KIND: display
 SOURCE: source/paper.txt#eq-5.15@L3304-L3304
 DISPOSITION: NODE lem:5.2#third-term
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.16
 KIND: display
 SOURCE: source/paper.txt#eq-5.16@L3310-L3310
 DISPOSITION: NODE lem:5.2#third-term
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.17
 KIND: display
 SOURCE: source/paper.txt#eq-5.17@L3316-L3316
 DISPOSITION: NODE lem:5.2#fourth-term
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.18
 KIND: display
 SOURCE: source/paper.txt#eq-5.18@L3321-L3321
 DISPOSITION: NODE lem:5.2#fourth-term
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.19
 KIND: display
 SOURCE: source/paper.txt#eq-5.19@L3327-L3327
 DISPOSITION: NODE eq:5.19
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.20
 KIND: display
 SOURCE: source/paper.txt#eq-5.20@L3333-L3333
 DISPOSITION: NODE eq:5.20
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.23
 KIND: display
 SOURCE: source/paper.txt#eq-5.23@L3355-L3355
 DISPOSITION: NODE eq:5.23
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.24
 KIND: display
 SOURCE: source/paper.txt#eq-5.24@L3359-L3359
 DISPOSITION: NODE eq:5.25
 REASON: (5.24) is the t=0 specialization giving (5.25)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.25
 KIND: display
 SOURCE: source/paper.txt#eq-5.25@L3365-L3365
 DISPOSITION: NODE eq:5.25
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.26
 KIND: display
 SOURCE: source/paper.txt#eq-5.26@L3371-L3371
 DISPOSITION: NODE eq:5.26
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.27
 KIND: display
 SOURCE: source/paper.txt#eq-5.27@L3376-L3376
 DISPOSITION: NODE eq:5.27
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.28
 KIND: display
 SOURCE: source/paper.txt#eq-5.28@L3382-L3382
 DISPOSITION: NODE eq:5.28
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.29
 KIND: display
 SOURCE: source/paper.txt#eq-5.29@L3388-L3388
 DISPOSITION: NODE eq:5.29
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:5.3
 KIND: lemma
 SOURCE: source/paper.txt#lemma-5.3@L3401-L3401
 DISPOSITION: NODE lem:5.3
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3402
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3402@L3402-L3402
 DISPOSITION: NODE lem:5.3#left-cut-vertices, lem:5.3#left-nonneg, lem:5.3#left-slln, lem:5.3#special-times, lem:5.3#right-nonpos, lem:5.3#right-slln
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.31
 KIND: display
 SOURCE: source/paper.txt#eq-5.31@L3405-L3405
 DISPOSITION: NODE lem:5.3#left-slln
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.32
 KIND: display
 SOURCE: source/paper.txt#eq-5.32@L3410-L3410
 DISPOSITION: NODE lem:5.3#left-slln
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.33
 KIND: display
 SOURCE: source/paper.txt#eq-5.33@L3422-L3422
 DISPOSITION: NODE lem:5.3#right-slln
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.34
 KIND: display
 SOURCE: source/paper.txt#eq-5.34@L3428-L3428
 DISPOSITION: NODE lem:5.3#right-slln
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.35
 KIND: display
 SOURCE: source/paper.txt#eq-5.35@L3433-L3433
 DISPOSITION: NODE lem:5.3#special-times
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:5.4
 KIND: lemma
 SOURCE: source/paper.txt#lemma-5.4@L3445-L3445
 DISPOSITION: NODE lem:5.4
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3446
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3446@L3446-L3446
 DISPOSITION: NODE lem:5.4#differentiable, lem:5.4#second-order, ext:durrett-chf
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3446:Dur19
 KIND: citation
 SOURCE: source/paper.txt#cite-L3446-Dur19@L3446-L3446
 DISPOSITION: NODE ext:durrett-chf, lem:5.4#differentiable
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.37
 KIND: display
 SOURCE: source/paper.txt#eq-5.37@L3455-L3455
 DISPOSITION: NODE lem:5.4#differentiable
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.38
 KIND: display
 SOURCE: source/paper.txt#eq-5.38@L3459-L3459
 DISPOSITION: NODE lem:5.4#second-order
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:5.5
 KIND: lemma
 SOURCE: source/paper.txt#lemma-5.5@L3464-L3464
 DISPOSITION: NODE lem:5.5
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3465
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3465@L3465-L3465
 DISPOSITION: NODE lem:5.5#taylor-coefficients, lem:5.5#g-vanish, lem:5.5#iterated-case-1, lem:5.5#markov-bound
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.39
 KIND: display
 SOURCE: source/paper.txt#eq-5.39@L3467-L3467
 DISPOSITION: NODE lem:5.5#taylor-coefficients
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.40
 KIND: display
 SOURCE: source/paper.txt#eq-5.40@L3471-L3471
 DISPOSITION: NODE lem:5.5#taylor-coefficients
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.41
 KIND: display
 SOURCE: source/paper.txt#eq-5.41@L3479-L3479
 DISPOSITION: NODE lem:5.5#taylor-coefficients
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.42
 KIND: display
 SOURCE: source/paper.txt#eq-5.42@L3488-L3488
 DISPOSITION: NODE lem:5.5#g-vanish
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.43
 KIND: display
 SOURCE: source/paper.txt#eq-5.43@L3494-L3494
 DISPOSITION: NODE lem:5.5#g-vanish
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.44
 KIND: display
 SOURCE: source/paper.txt#eq-5.44@L3501-L3501
 DISPOSITION: NODE lem:5.5#iterated-case-1
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.45
 KIND: display
 SOURCE: source/paper.txt#eq-5.45@L3507-L3507
 DISPOSITION: NODE lem:5.5#iterated-case-1
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3518
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L3518@L3518-L3518
 DISPOSITION: NODE thm:1.8#proof, thm:1.8#mean-zero, thm:1.8#R-expansion, thm:1.8#branch-selection, thm:1.8#wG-minus, thm:1.8#wG-minus-negative, thm:1.8#rv-expansions, thm:1.8#apply-tauberian, thm:1.8#same-constant, thm:1.8#real-x-transfer
 REASON: proof of Theorem 1.8 split into assembly and steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.47
 KIND: display
 SOURCE: source/paper.txt#eq-5.47@L3522-L3522
 DISPOSITION: NODE thm:1.8#R-expansion
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.49
 KIND: display
 SOURCE: source/paper.txt#eq-5.49@L3536-L3536
 DISPOSITION: NODE thm:1.8#branch-selection
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.50
 KIND: display
 SOURCE: source/paper.txt#eq-5.50@L3540-L3540
 DISPOSITION: NODE thm:1.8#wG-minus
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:5.51
 KIND: display
 SOURCE: source/paper.txt#eq-5.51@L3553-L3553
 DISPOSITION: NODE thm:1.8#wG-minus
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3555:Dur19
 KIND: citation
 SOURCE: source/paper.txt#cite-L3555-Dur19@L3555-L3555
 DISPOSITION: NODE ext:durrett-chf, thm:1.8#wG-minus
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3580:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L3580-BG25@L3580-L3580
 DISPOSITION: NODE ext:bg25-tauberian, thm:1.8#apply-tauberian
 REASON: represented by the listed node(s)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3105:strategy
 KIND: proof-region
 SOURCE: source/paper.txt#L3105-strategy@L3111-L3131
 DISPOSITION: EXCLUDED
 REASON: overview of the strategy of Section 5 (announces Lemmas 5.1-5.5); all substantive claims are proved in the lemmas. The sentence that F,G are power series in t^{1/2},s^{1/2} (L3121) is never proved or used (S4-T1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3132:setting
 KIND: proof-region
 SOURCE: source/paper.txt#L3132-setting@L3132-L3135
 DISPOSITION: EXCLUDED
 REASON: section-wide setting (all maps coupled through one walk Z): recorded as H0 in the SOURCE_HYPOTHESES of consuming nodes; supplied by def:walkLaw, def:shifted-maps, thm:1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3149:mullin-step-infinite
 KIND: proof-region
 SOURCE: source/paper.txt#L3149-mullin-step-infinite@L3149-L3154
 DISPOSITION: NODE lem:5.1#mullin-step
 REASON: one step of the Mullin procedure also works for t_{0,inf}, t_{1,inf} (carrier change finite -> infinite)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3257:law-lead-in
 KIND: proof-region
 SOURCE: source/paper.txt#L3257-law-lead-in@L3257-L3258
 DISPOSITION: NODE lem:5.1#shifted-busemann
 REASON: X^1 has the same law as X by stationarity of Z (used in Lemma 5.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3264:eq-5.11
 KIND: display
 SOURCE: source/paper.txt#L3264-eq-5.11@L3264-L3268
 DISPOSITION: NODE lem:5.2
 REASON: (5.11) is the statement of Lemma 5.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3292:eq-5.14
 KIND: display
 SOURCE: source/paper.txt#L3292-eq-5.14@L3292-L3294
 DISPOSITION: NODE lem:5.2#marginals
 REASON: (5.14) marginals of X^1 increments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3299:term-split
 KIND: proof-region
 SOURCE: source/paper.txt#L3299-term-split@L3299-L3323
 DISPOSITION: NODE lem:5.2#third-term, lem:5.2#fourth-term
 REASON: the case splits on z for the third and fourth terms
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3336:smoothness
 KIND: proof-region
 SOURCE: source/paper.txt#L3336-smoothness@L3335-L3337
 DISPOSITION: NODE eq:5.20#smooth
 REASON: c and G^- smooth near 0 (Theorem 1.7(3))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3342:eq-5.21
 KIND: display
 SOURCE: source/paper.txt#L3342-eq-5.21@L3342-L3345
 DISPOSITION: NODE eq:5.21
 REASON: two-variable functional equation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3351:eq-5.22
 KIND: display
 SOURCE: source/paper.txt#L3351-eq-5.22@L3351-L3353
 DISPOSITION: NODE eq:5.23
 REASON: (5.22) is the s=0 specialization giving (5.23)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3395:eq-5.30
 KIND: display
 SOURCE: source/paper.txt#L3395-eq-5.30@L3395-L3397
 DISPOSITION: NODE eq:5.30
 REASON: (F-1)^2=-R+o(R)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3398:r-preview
 KIND: proof-region
 SOURCE: source/paper.txt#L3398-r-preview@L3398-L3400
 DISPOSITION: EXCLUDED
 REASON: announcement of Lemmas 5.4 and 5.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3451:eq-5.36
 KIND: display
 SOURCE: source/paper.txt#L3451-eq-5.36@L3451-L3452
 DISPOSITION: NODE lem:5.4#differentiable
 REASON: (5.36) derivative formulas
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3513:eq-5.46
 KIND: display
 SOURCE: source/paper.txt#L3513-eq-5.46@L3513-L3515
 DISPOSITION: NODE lem:5.5#markov-bound
 REASON: (5.46) Markov/stationarity chain of inequalities
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3518:mean-zero
 KIND: proof-region
 SOURCE: source/paper.txt#L3518-mean-zero@L3518-L3519
 DISPOSITION: NODE thm:1.8#mean-zero
 REASON: mean zero from Lemma 5.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3524:branch
 KIND: proof-region
 SOURCE: source/paper.txt#L3524-branch@L3524-L3526
 DISPOSITION: NODE thm:1.8#branch-selection
 REASON: continuity, conjugation symmetry and choice of w_F,w_G (S4-P2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3527:eq-5.48
 KIND: display
 SOURCE: source/paper.txt#L3527-eq-5.48@L3527-L3534
 DISPOSITION: NODE thm:1.8#branch-selection
 REASON: (5.48)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3538:p-G-minus
 KIND: proof-region
 SOURCE: source/paper.txt#L3538-p-G-minus@L3538-L3556
 DISPOSITION: NODE thm:1.8#wG-minus
 REASON: p_G^- and G^- as characteristic function (5.50)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3557:wG-negative
 KIND: proof-region
 SOURCE: source/paper.txt#L3557-wG-negative@L3557-L3566
 DISPOSITION: NODE thm:1.8#wG-minus-negative
 REASON: w_G^- strictly negative
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3566:integer-valued
 KIND: proof-region
 SOURCE: source/paper.txt#L3566-integer-valued@L3566-L3576
 DISPOSITION: NODE thm:1.8#rv-expansions
 REASON: characteristic functions of X(-1)+1 and X(1)1{X(1)>=0}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3573:eq-5.52
 KIND: display
 SOURCE: source/paper.txt#L3573-eq-5.52@L3573-L3576
 DISPOSITION: NODE thm:1.8#rv-expansions
 REASON: (5.52)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3582:sign-choice
 KIND: proof-region
 SOURCE: source/paper.txt#L3582-sign-choice@L3582-L3585
 DISPOSITION: NODE thm:1.8#same-constant
 REASON: choice of + in the +-; Im(w_F)=Im(w_G)<0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3586:transfer
 KIND: proof-region
 SOURCE: source/paper.txt#L3586-transfer@L3586-L3587
 DISPOSITION: NODE thm:1.8#real-x-transfer
 REASON: from Tauberian conclusion to (1.8),(1.9); implicit
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:heading:L3588
 KIND: heading

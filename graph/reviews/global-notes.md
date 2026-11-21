@@ -15,3 +15,4 @@
   printed by mark_reviewed for slice C (`lem:3.4#shift-invariance`, `prop:3.5#ballot-*` split, `lem:3.11#m1-witness`).
 - Review D added `lem:4.2#leftmost-in-submap`, `def:4.1#Pj-determined-by-map` (reset to PROPOSED by the orchestrator: the
   reviewer's EXTRACTOR field carried a suffix that defeated the self-review guard; `tools/mark_reviewed.py` hardened).
+- From review E: the explicit Tauberian constant a = −Im(c₂)/√(2π) at ν = 1/2 in `ext:bg25-tauberian` is not printed in the paper; compare with DLQG1/BG25 Prop 6.1 (DLQG1 statement: a = −(ν/Γ(1−ν))/cos(πν/2)·Im c₂).
