@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 4 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 5 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -230,4 +230,6 @@ SEALED_THIS_TURN: 4 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pro
   `arr_prefix_mono`, `arr_restrict_critical` (discharge both hypotheses of the Core helpers). Window inclusion E_{c,d} ⊆ E_{0,d}
   not done (no frozen window-orientation definition; Tier B / §4).
 - LM1 **lemma_2_10 SEALED** (provider `Internal/Anchors/Lemma_2_10.lean` + `Internal/Lemma210/{Marks,Measure}.lean`, 402 lines;
-  imports the sealed prop_2_7). Audit AU-P4 pending.
+  imports the sealed prop_2_7). Audit `review/audits/AU-P4-lemma-2-10.md`: **STATUS: PROVED**.
+- TH15 **thm_1_5 SEALED** (provider `Internal/Anchors/Thm_1_5.lean` + `Internal/Thm15/{Hit,Measurable,Core,Busemann}.lean` on
+  `Infrastructure/Mullin/Infinite/*`; Tier A ≈ 3.9k lines). Full gate passes: EXTERNALS OK (5 sealed theorems). Audit AU-P5 pending.
