@@ -24,6 +24,13 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   lean-orchestrator and build-proof-dependency-graph skills; reuse of DLQG1 allowed; batch approvals
   and auto-approve obvious decisions (policy in CLAUDE.md "Approvals").
 
+- **R4 (2026-11-21, statement surface).** The author approved the statement surface of
+  `review/approvals/M1-M2.md` (candidate `.lake/probes/surface3/Surface.lean`, sha256
+  `6d330d8d8563f79393b09f8175a0b618c0b46da12ca7d70753823f8d4dc4a329`; 171 definitions, 21 theorem anchors) with the
+  default on every question: Q1 Thm 1.6 uses the process-level predicate `IsStrictStableUpwardLevyLaw`; Q2 both
+  `lemma_2_18` and `lemma_2_18_restricted` are frozen; Q3 `lemma_7_3` is a standalone anchor in the strong form
+  (∃ c₀(p, b₀, b₁), ∀ couplings, ∀ c ≥ c₀); Q4 approve. All AUTO rulings listed in the packet §2 stand (no veto).
+
 ## AUTO approvals
 
 - **AUTO-1 (2026-11-20, D1 OQ1).** Prop 2.7 is formalized in full for intrinsic Mullin maps (Def 2.5 on

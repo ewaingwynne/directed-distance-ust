@@ -72,7 +72,9 @@ SEALED_THIS_TURN: 0
   full C² test class (`exists_stationary_lemma21(_plane)`).
 - K12 DONE (`KMT/{Deviation,SteinCouplingDensity,SteinSmoothing,SteinCoupling}.lean`, 1518 lines, verified): Lemma 2.2
   (rank one) and **`stein_coupling` = Chatterjee Thm 1.2 verbatim from the design**.
-- K9 Chatterjee Lemmas 3.3–3.5, Thms 3.1/3.2 (`tusnady_top`, `tusnady_cond`) — running. Then K13–K15.
+- K9 DONE (`KMT/{Rademacher,GaussianTrick,TusnadyTop,PermMoment,TusnadyCond}.lean`, 1961 lines, verified): Lemmas
+  3.3–3.5, `tusnady_top` (Thm 3.1), `tusnady_cond` (Thm 3.2, c = 420, θ₀ = 1/1000), design statements verbatim.
+  Next KMT: K13 (Thm 4.1 bridge coupling), K14 (Lemma 5.1, `kmt_1d`), K15 (planar, `exists_kmt_coupling`).
 - F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
   D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
 - F0b DONE: `.lake/probes/surface2/Surface.lean` (report `review/plans/surface-statements.md`). Orchestrator edit: the
