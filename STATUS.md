@@ -66,7 +66,9 @@ SEALED_THIS_TURN: 0
   statements verbatim; union over n events). **Brownian layer K1–K8 complete (~3.9k lines); full gate incl. joint
   import passes (16 modules).** Next front C: KMT layer K9–K15.
 - Chatterjee arXiv:0711.0501v3 pinned at `source/secondary/chatterjee-arxiv-0711.0501v3/` (SHA256SUMS updated).
-- K10 Chatterjee Lemma 2.3 (Stein kernel) — running
+- K10 DONE (`KMT/SteinKernel.lean`, 760 lines, verified): Chatterjee Lemma 2.3 for positive continuous densities
+  (IBP identity, uniqueness a.e., converse `hasLaw_steinLaw`), non-vacuity via the Gaussian density.
+- Next KMT: K11-rest (e → 0 limit of Lemma 2.1), K12 (Lemma 2.2 + Thm 1.2 assembly), K9 (Thms 3.1/3.2), K13–K15.
 - F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
   D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
 - F0b complete statement-surface probe `.lake/probes/surface2/Surface.lean` (pruned carriers + laws + all anchors) — running
