@@ -177,4 +177,7 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - P2 **prop_3_5 SEALED** (provider `Internal/Anchors/Prop_3_5.lean` + `Internal/Prop35/{Basic,Ballot,Reversal,Renewal1,Renewal2,
   Infinite}.lean` + `Infrastructure/Walk/IIDShift.lean`, ~970 lines; AUTO-5 ballot route, renewal via deterministic-time Markov,
   AUTO-16). Full gate passes (EXTERNALS OK, 2 sealed theorems). Audit `review/audits/AU-P2-prop-3-5.md`: **STATUS: PROVED**.
+- W1 **Lemma 3.4 PROVED** (internal, graph nodes lem:3.4, #stopping-time, #strong-markov-excursions, #shift-invariance,
+  def:3.3#T-k): `Internal/Section3/Lemma34.lean` (`lemma_3_4`, `srmTime`, `exc`, i.i.d. excursions under walkLaw) on the generic
+  `Infrastructure/Walk/StrongMarkov.lean` (`strongMarkov_inter`, `iIndepFun_block`), 766 lines; imports the sealed prop_3_5.
 - C0 (combinatorial design spike for prop_2_7 / lemma_2_10 on the frozen carriers, incl. fuel-adequacy checks) running.
