@@ -26,7 +26,11 @@ SEALED_THIS_TURN: 0
   the restricted law) → author item, impact on §4 checked by S3. S2-F2 time-pair window rule off by one for black
   edges (Lemma 2.21 unaffected). Lemma 2.19 TRUE for the free law (2.18): exhaustive ℓ≤4, r≤2, size ≤ 11.
   `tools/ref/geodesic.py` selftest passes.
-- S3 source audit §§3–4 + `tools/ref/busemann.py` (priority: Lemma 4.5 free vs restricted Boltzmann) — running
+- S3 source audit §§3–4 DONE (`review/source-audit/S3.md`): T6 P7 Q5 F0. Lemma 4.5 gives the FREE Boltzmann law
+  directly (never uses Lemma 2.18) → main line intact; S2-F2 never triggered in §§3–4; Thm 1.7(1) mutual independence
+  needs a 3-line induction (S3-P1); Prop 3.5 via P[n∈S] ≥ 1/(n+2) (no DW15); S3-P3 sub-map vertices identified only
+  through time pairs. `tools/ref/busemann.py` selftest passes.
+- D2 statement design (`briefs/D2-statement-design.md`) — running
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
   structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
   (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
