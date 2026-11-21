@@ -79,7 +79,7 @@ SEALED_THIS_TURN: 0
   Brownian modules refactored onto the frozen copies after the freeze), Infrastructure imports removed → 192 decls
   (171 defs, 21 anchors), sha256 eb674f2b…ee2f, elaborates with exactly 21 `sorry` warnings.
 - AU-M1-surface-A (combinatorial carriers + Prop 2.7, Lemmas 2.10/2.18/2.19, Prop 3.5, Prop 7.1) — running;
-  AU-M1-surface-B (probability carriers + main theorems) — next slot
+  AU-M1-surface-B (probability carriers + main theorems) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
