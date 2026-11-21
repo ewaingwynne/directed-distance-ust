@@ -13,7 +13,7 @@ CONTRACT_ID: ext.Mul67.bijection
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: Mullin construction is a bijection between quadrant excursions of length 2n with steps in (2.1) and ST maps with n edges (Theorem 2.2); generalized form with walks not constrained to the quadrant is Section 2.1
+SOURCE_CONCLUSION: the Mullin construction is a bijection between walks of 2n steps with increments (2.1), started and stopped at (0,0) and staying in the closed first quadrant, and ST maps with n edges (statement of Theorem 2.2)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -22,13 +22,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cited as [Mul67, Ber07, She16] (Theorem 2.2 header, L860; L297, L758, L856). R1: only the walk-to-map direction (injectivity) is formalized; surjectivity onto abstract ST maps is a coverage gap, not a Lean deliverable.
+NOTE: Cited as [Mul67, Ber07, She16] (Theorem 2.2 header, L860; L297, L758, L856). The generalised walks of Sections 2.1-2.2 are treated in the paper itself (Definitions 2.1, 2.4, 2.6, Proposition 2.7), not cited. R1: only the walk-to-map direction (injectivity) is formalized; surjectivity onto abstract ST maps is a coverage gap, not a Lean deliverable.
 
 NODE: ext:local-limit
 KIND: external
@@ -48,9 +48,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -63,9 +63,9 @@ STATEMENT_SOURCE: external:Whi02#thm4.5.1-4.5.3
 PROOF_SOURCE: external:Whi02#proof
 CONTRACT_ID: ext.Whi02.thm4.5.1-4.5.3
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: none
+SOURCE_HYPOTHESES: increments i.i.d. and independent of the index; P[xi >= x] regularly varying of index -alpha with alpha in (1,2) and the opposite tail of smaller order (spectrally positive case), mean zero (centering for alpha > 1)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: Partial-sum processes of i.i.d. increments with regularly varying tail of index alpha in (1,2) and mean zero, rescaled, converge in law in the J1 Skorokhod topology to an alpha-stable Levy process
+SOURCE_CONCLUSION: the rescaled partial-sum processes converge in law in the J1 Skorokhod topology on D[0,inf) to a strictly alpha-stable Levy process with only upward jumps
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -74,13 +74,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cited as [Whi02, Theorems 4.5.1-4.5.3] (L527). Exact hypothesis form (regular variation of one tail and lighter other tail) is discharged at thm:1.6#positive-half and thm:1.6#negative-half.
+NOTE: Cited as [Whi02, Theorems 4.5.1-4.5.3] (L527). The hypotheses are discharged at thm:1.6#positive-half (i.i.d. from 1.7.1 and 1.7.2, upper tail and mean zero from 1.8, lower tail from 1.7.3) and at thm:1.6#negative-half (reversed increments: tails from (1.9) and 1.7.4).
 
 NODE: def:Step
 KIND: definition
@@ -100,9 +100,9 @@ FROZEN_ABI_SHA256: 039b70ade4c5a75b052187ad8aecf3117704ca29531138404cb640fb5cabc
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -126,9 +126,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -153,9 +153,9 @@ DEPS: def:1.1
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:1.1 | source/paper.txt#def1.2@L198-L209 | contour exploration and orientation are defined on an ST map of Definition 1.1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -179,9 +179,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -206,9 +206,9 @@ DEPS: def:1.3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:1.3 | source/paper.txt#def1.3-sdp@L245-L249 | SDP is the minimum length over directed paths of Definition 1.3
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -232,9 +232,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -259,9 +259,9 @@ DEPS: def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:planar-map-boundary | source/paper.txt#half-edge-map@L970-L976 | half edges are added to the corners of the external face of a planar map with boundary
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -287,9 +287,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#def2.1@L792-L795 | the steps of Z are the four increments of (2.2)
 EDGE: def:planar-map-boundary | source/paper.txt#def2.1@L797-L804 | t_j are triangulations with boundary of the stated size
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -314,9 +314,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.1-noloops@L797-L799 | property asserted for the output of the procedure by induction on the cases (1)-(2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -341,9 +341,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L894-L898 | colours are read off the construction cases of Definition 2.1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -369,9 +369,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L899-L904 | each step of Definition 2.1 preserves the arc structure
 EDGE: claim:mullin-prop-1 | source/paper.txt#mullin-properties@L899-L904 | arc colours use the colour classes of property (1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -397,9 +397,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L916-L917 | trees are built step by step in Definition 2.1
 EDGE: claim:mullin-prop-2 | source/paper.txt#mullin-properties@L916-L917 | the new red (blue) vertex attaches along an arc edge
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -424,9 +424,9 @@ DEPS: claim:mullin-prop-2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: claim:mullin-prop-2 | source/paper.txt#mullin-terminology@L921-L940 | names refer to the six arcs of property (2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -453,9 +453,9 @@ ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#lem2.3-proof@L956-L956 | induction over the steps of the Mullin procedure
 EDGE: claim:mullin-prop-2 | source/paper.txt#lem2.3-proof@L956-L956 | arc lengths change by the step rule on the six-arc structure
 EDGE: def:mullin-terminology | source/paper.txt#lem2.3@L940-L942 | statement uses the arc notation #D
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -476,15 +476,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:MullinTriangulation.ofWalk, claim:mullin-prop-1, claim:mullin-prop-3
+DEPS: def:MullinTriangulation.ofWalk, lem:2.3, claim:mullin-prop-1, claim:mullin-prop-3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#thm2.2@L866-L868 | t_2n is the Mullin triangulation of Z
 EDGE: claim:mullin-prop-1 | source/paper.txt#thm2.2@L875-L878 | colour of triangles and the unique red vertex of each blue triangle
 EDGE: claim:mullin-prop-3 | source/paper.txt#thm2.2@L885-L886 | red edges form a spanning tree of the red vertices
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.3 | source/paper.txt#thm2.2@L875-L878 | for a quadrant excursion min L = min R = 0 and L(2n) = R(2n) = 0, so all four boundary arcs are empty and every blue edge lies in two triangles
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -511,9 +512,9 @@ ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#thm2.2@L881-L882 | min L = min R = 0 and L(2n) = R(2n) = 0 make all four boundary arcs empty
 EDGE: claim:mullin-prop-2 | source/paper.txt#thm2.2@L881-L882 | only lambda_0 and lambda_2n remain on the boundary
 EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L881-L883 | the face f is a face of the map M of the construction
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -539,9 +540,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.2#boundary | source/paper.txt#thm2.2@L882-L884 | u, v and f come from the boundary description
 EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L882-L884 | darts of M
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -569,9 +570,9 @@ EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L886-L888 | the ST map (M,e
 EDGE: thm:2.2#boundary | source/paper.txt#thm2.2@L881-L884 | root data
 EDGE: thm:2.2#root-edge | source/paper.txt#thm2.2@L882-L884 | root edge of the ST map
 EDGE: ext:mullin-bijection | source/paper.txt#thm2.2@L860-L861 | bijectivity is cited from [Mul67, Ber07, She16]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -595,12 +596,12 @@ FROZEN_ABI_SHA256: 8258a46ec76df476b25800da1c9010884ce8eaf0459b55e93f0f5f7212f65
 DEPS: def:Step, thm:2.2, def:1.2
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:Step | source/paper.txt#thm2.2@L860-L865 | excursion steps
-EDGE: thm:2.2 | source/paper.txt#thm2.2@L886-L889 | the UST map with n edges is the ST map associated with the excursion by Theorem 2.2
+EDGE: def:Step | source/paper.txt#ust-map@L299-L303 | the walk has increments (1.2), started and stopped at the origin, in the closed first quadrant
+EDGE: thm:2.2 | source/paper.txt#ust-map@L295-L303 | the UST map with n edges is encoded by (and, R1, built from) the walk through the Mullin bijection of Theorem 2.2
 EDGE: def:1.2 | source/paper.txt#ust-map@L234-L236 | the directed UST map carries the orientation of Definition 1.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -625,9 +626,9 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#walk-law@L1821-L1824 | increments in (2.26)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -652,9 +653,9 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#uniform-mullin-map@L1056-L1057 | walks of n steps
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -681,9 +682,9 @@ ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.4@L985-L986 | f2 is applied to the Mullin triangulation of the walk
 EDGE: def:half-edge-map | source/paper.txt#def2.4@L989-L997 | M is a planar map with boundary and half edges
 EDGE: def:mullin-terminology | source/paper.txt#def2.4@L997-L1006 | the arcs lower-left/upper-left/lower-right/upper-right are used to place v and e
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -692,13 +693,13 @@ NOTE: Lean value is the point map for the empty walk. Source audit: S1-Q2.
 NODE: claim:mullin-map-wellposed
 KIND: claim
 TITLE: Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
-STATEMENT_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
-PROOF_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
+STATEMENT_SOURCE: source/paper.txt#def2.4-wellposed@L985-L1006
+PROOF_SOURCE: source/paper.txt#def2.4-wellposed@L985-L1006
 CONTRACT_ID: S1.claim-mullin-map-wellposed
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: a blue/purple triangle has a unique red vertex; T is an ST on M; lower-left and upper-left arcs together form a branch of T on the boundary; C^1, C^2 are well-defined corners (equal iff arcs empty); upper-right/lower-right arcs correspond to black half edges and e is well defined
+SOURCE_CONCLUSION: a blue/purple triangle has a unique red vertex and a unique blue or purple edge; T is an ST on M; the lower-left and upper-left arcs together form a branch of T on the boundary; C^1, C^2 are the corners of the external face containing the starting edge and the active edge; the upper-right and lower-right arcs correspond to the black half edges on the boundary and e is well defined
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -712,9 +713,9 @@ EDGE: claim:mullin-prop-1 | source/paper.txt#def2.4-wellposed@L985-L988 | triang
 EDGE: claim:mullin-prop-2 | source/paper.txt#def2.4-wellposed@L998-L1006 | the six arcs
 EDGE: claim:mullin-prop-3 | source/paper.txt#def2.4-wellposed@L997-L998 | red and yellow edges form a tree
 EDGE: claim:mullin-no-loops | source/paper.txt#def2.4-wellposed@L985-L988 | no self loops: each blue or purple triangle has a unique red vertex and a unique blue or purple edge, so the black half edges are well defined
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -739,9 +740,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.4-vertices@L989-L990 | red vertices of t_n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -766,9 +767,9 @@ DEPS: def:half-edge-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:half-edge-map | source/paper.txt#def2.5@L1014-L1018 | M, T of Definition 2.5(1),(2) live on planar maps with boundary and half edges
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -793,9 +794,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#def2.5-size@L1030-L1031 | the arc is the clockwise arc of Definition 2.5(3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -820,9 +821,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#mmap-iso@L1112-L1118 | iso respects the six-tuple structure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -847,9 +848,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#contour@L1062-L1067 | defined on the six-tuple of Definition 2.5
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -876,9 +877,9 @@ ROUTE_FOR: -
 EDGE: def:contour-exploration | source/paper.txt#contour@L1067-L1070 | counts refer to the contour
 EDGE: def:MMap.size | source/paper.txt#contour@L1069-L1070 | total equals the size formula 2E + H - arc edges
 EDGE: def:MMap.IsMullin | source/paper.txt#contour@L1067-L1070 | requires the arc to be a simple path
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -893,7 +894,7 @@ CONTRACT_ID: S1.def-mullin-map-boundaries
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Mullin map m = (M,T,C^1,C^2,v,e)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: lower-left (resp. upper-left) = arc edges before (resp. after) v from x_1 to x_2; upper-right (resp. lower-right) = half edges after (resp. before) e, not including (resp. including) e, going clockwise from C^2 (all after e if e empty); #D = number of edges or half edges; for m = f2(t) these correspond to the arcs of t
+SOURCE_CONCLUSION: lower-left (resp. upper-left) = edges of the arc from x_1 to x_2 before (resp. after) v when traversing it from x_1 to x_2; lower-right = half edges visited after e (not including e) when started from C^2 and going around the boundary clockwise; upper-right = half edges visited before e (including e) in the same traversal; when e is empty all half edges are after e (all lower-right, upper-right empty); #D = number of edges or half edges of D; for m = f2(t) these correspond to the lower-left, upper-left, lower-right, upper-right arcs (yellow, red, purple, blue) of t
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -904,13 +905,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#mullin-map-boundaries@L1074-L1080 | defined on Mullin maps
 EDGE: def:half-edge-map | source/paper.txt#mullin-map-boundaries@L1076-L1078 | half edges of M
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: The correspondence with the arcs of t (L1080-1081) is the step lem:2.8#boundary-correspondence.
+NOTE: Macro reading from source/arxiv-2609.22514v1/prelim.tex L213: \plr (underlined, lower-right) = after e not including e; \pur (overlined, upper-right) = before e including e. The extractor's text had the two swapped. The correspondence with the arcs of t (L1080-1081) is the step lem:2.8#boundary-correspondence. def:MMap.encodingWalk rules (3),(4) are already correct (upper-right gives (0,1), lower-right gives (0,-1)).
 
 NODE: def:MMap.encodingWalk
 KIND: definition
@@ -933,9 +934,9 @@ ROUTE_FOR: -
 EDGE: def:contour-exploration | source/paper.txt#def2.6@L1089-L1091 | X_1..X_n enumerate the visits/crossings of the contour
 EDGE: claim:contour-visit-counts | source/paper.txt#def2.6@L1089-L1090 | the contour visits or crosses exactly n times
 EDGE: def:mullin-map-boundaries | source/paper.txt#def2.6@L1093-L1103 | rules (1)-(4) distinguish arc and half edges by the boundary pieces
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -964,9 +965,9 @@ EDGE: claim:mullin-map-wellposed | source/paper.txt#prop2.7-proof@L1120-L1121 | 
 EDGE: def:MMap.IsMullin | source/paper.txt#prop2.7-proof@L1120-L1121 | conditions (1)-(5) of Definition 2.5 verified for the image
 EDGE: def:MMap.size | source/paper.txt#prop2.7-proof@L1120-L1121 | size formula equals n
 EDGE: claim:contour-visit-counts | source/paper.txt#prop2.7-proof@L1120-L1121 | size = number of contour moves
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -993,9 +994,9 @@ ROUTE_FOR: -
 EDGE: prop:2.7#image-is-mullin | source/paper.txt#prop2.7-proof@L1120-L1121 | f3 is applied to an intrinsic Mullin map
 EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | f3
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | induction on the Mullin procedure: the contour of m_j extends that of m_{j-1} and the last move reads off the last step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1023,9 +1024,9 @@ EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | the w
 EDGE: claim:contour-visit-counts | source/paper.txt#prop2.7-proof@L1120-L1121 | length of f3(m) equals the size
 EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | comparison of f2 f1 f3(m) with m through the injectivity direction
 EDGE: def:MMap.Iso | source/paper.txt#prop2.7-proof@L1120-L1121 | the identity holds up to isomorphism
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1051,9 +1052,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7@L1112-L1118 | f3 well defined on isomorphism classes
 EDGE: def:MMap.Iso | source/paper.txt#prop2.7@L1112-L1118 | isomorphism preserves contour exploration and corners
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1079,9 +1080,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | one of the three identities
 EDGE: prop:2.7#surjectivity | source/paper.txt#prop2.7-proof@L1120-L1121 | the other two identities (f1 surjective onto Mullin triangulations by the definition of Mullin triangulation)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1094,9 +1095,9 @@ STATEMENT_SOURCE: source/paper.txt#prop2.7@L1112-L1118
 PROOF_SOURCE: source/paper.txt#prop2.7-proof@L1120-L1121
 CONTRACT_ID: paper.prop_2_7
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: n in Z+; f1 walks -> Mullin triangulations; f2 triangulations -> Mullin maps; f3 Mullin maps -> walks
+SOURCE_HYPOTHESES: n in Z+; f1 = Definition 2.1 from walks of n steps from (0,0) with increments (2.1) to Mullin triangulations of size n; f2 = Definition 2.4 from Mullin triangulations of size n to Mullin maps of size n; f3 = Definition 2.6 from Mullin maps of size n to such walks; Mullin maps are the intrinsic maps of Definition 2.5 read with the simple-arc repair (AUTO-3: the clockwise arc of the external boundary from C^1 to C^2 is a simple path) and are taken up to isomorphism (R1, AUTO-1)
 SOURCE_QUANTIFIERS: n
-SOURCE_CONCLUSION: f1, f2, f3 are bijections (Lean: the three conjuncts: encoding of f2 f1 is the walk and f2 f1(walk) is an intrinsic Mullin map of size n; every intrinsic Mullin map is isomorphic to f2 f1 f3; f3 is invariant under isomorphism)
+SOURCE_CONCLUSION: f1, f2, f3 are bijections between walks of n steps, Mullin triangulations of size n and isomorphism classes of intrinsic Mullin maps of size n; in full (AUTO-1): (a) for every walk xs, f2 f1(xs) is an intrinsic Mullin map of size n and f3 f2 f1(xs) = xs; (b) every intrinsic Mullin map m has an encoding walk of length s(m) and is isomorphic to f2 f1 f3(m); (c) f3 is invariant under isomorphism of intrinsic Mullin maps
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Prop_2_7.lean
 FROZEN_DECL: DirectedUST.prop_2_7
@@ -1115,9 +1116,9 @@ EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | f3 f2 f1 = 
 EDGE: prop:2.7#surjectivity | source/paper.txt#prop2.7-proof@L1120-L1121 | second conjunct
 EDGE: prop:2.7#iso-invariance | source/paper.txt#prop2.7@L1112-L1118 | third conjunct
 EDGE: prop:2.7#bijections | source/paper.txt#prop2.7-proof@L1120-L1121 | conclusion that all three maps are bijections
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1145,9 +1146,9 @@ EDGE: def:mullinMap | source/paper.txt#def2.5-bdry@L1079-L1081 | Definition 2.4 
 EDGE: def:mullin-map-boundaries | source/paper.txt#def2.5-bdry@L1079-L1081 | pieces of m
 EDGE: def:mullin-terminology | source/paper.txt#def2.5-bdry@L1079-L1081 | arcs of t
 EDGE: claim:mullin-map-wellposed | source/paper.txt#def2.5-bdry@L1079-L1081 | correspondence of half edges with blue/purple arcs
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1174,9 +1175,9 @@ ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#lem2.8@L1123-L1124 | described as a direct corollary of Lemma 2.3
 EDGE: lem:2.8#boundary-correspondence | source/paper.txt#lem2.8@L1123-L1124 | transport from t_n to m_n by Definition 2.4
 EDGE: def:mullinMap | source/paper.txt#lem2.8@L1137-L1139 | m_n is the Mullin map of the walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1197,16 +1198,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:MMap.IsMullin, def:1.2, def:orientation, thm:2.2
+DEPS: def:MMap.IsMullin, def:MMap.size, def:1.2, def:orientation
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:MMap.IsMullin | source/paper.txt#st-as-mullin@L1048-L1054 | the resulting six-tuple satisfies Definition 2.5
+EDGE: def:MMap.IsMullin | source/paper.txt#st-as-mullin@L1048-L1054 | the resulting six-tuple satisfies Definition 2.5 (no half edges, C^1 = C^2, v = terminal vertex of e, e empty)
 EDGE: def:1.2 | source/paper.txt#st-as-mullin@L1190-L1192 | orientation of Definition 1.2
 EDGE: def:orientation | source/paper.txt#st-as-mullin@L1190-L1192 | orientation of Definition 2.9
-EDGE: thm:2.2 | source/paper.txt#st-as-mullin@L1050-L1054 | the Mullin construction of Theorem 2.2 produces these maps
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:MMap.size | source/paper.txt#st-as-mullin@L1048-L1048 | the size is 2n (2 edges per edge of M, no half edges, degenerate arc)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1234,9 +1235,9 @@ EDGE: def:contour-exploration | source/paper.txt#def2.9@L1167-L1169 | first/seco
 EDGE: def:MMap.IsMullin | source/paper.txt#def2.9@L1157-L1160 | defined for Mullin maps; uses the arc
 EDGE: def:mullinMap | source/paper.txt#def2.9@L1157-L1160 | Lean orientation is that of the map built from the walk
 EDGE: def:half-edge-map | source/paper.txt#def2.9@L1185-L1186 | half edges are not oriented
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1261,9 +1262,9 @@ DEPS: def:orientation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:orientation | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.9 never reads v or e (and the contour only uses C^1 and T)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1290,13 +1291,13 @@ ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.5(4),(5): all such marks are admissible
 EDGE: def:MMap.size | source/paper.txt#lem2.10-proof@L1212-L1212 | size does not depend on the marks
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | uniform Mullin map of size n = image of the uniform walk under the bijection
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Lean: second conjunct (pairs of indices uniform). S1 re-marking check; "follows directly from Definitions 2.5 and 2.9" hides this count.
+NOTE: SOURCE_GAP: (no S1 ID) the proof of Lemma 2.10 is the single sentence "Follows directly from Definitions 2.5 and 2.9" (L1212); the count of Mullin maps with given unmarked data, (arc edges + 1)(half edges + 1), and the passage from this count to conditional uniformity under the bijection of Proposition 2.7 are not written in the source. Lean: second conjunct (pairs of indices uniform). S1 re-marking check.
 
 NODE: lem:2.10
 KIND: lemma
@@ -1305,7 +1306,7 @@ STATEMENT_SOURCE: source/paper.txt#lem2.10@L1204-L1210
 PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212-L1212
 CONTRACT_ID: paper.lemma_2_10
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: n in Z+; m_n = (M,T,C^1,C^2,v,e) a uniform Mullin map of size n
+SOURCE_HYPOTHESES: n in Z+; m_n = (M,T,C^1,C^2,v,e) a uniform Mullin map of size n (R1/AUTO-1: the Mullin map f2 f1 of a uniform walk of n steps; by Proposition 2.7 uniform over isomorphism classes of intrinsic Mullin maps of size n); conditioning is on the isomorphism class of the unmarked data (M,T,C^1,C^2)
 SOURCE_QUANTIFIERS: n; m_n
 SOURCE_CONCLUSION: given (M,T,C^1,C^2), v is uniform on the vertices of the arc, e uniform on {empty} union half edges, and E_{m_n} depends only on (M,T,C^1,C^2) and is independent of (v,e) given it
 CONSTANT_SCOPE: none
@@ -1322,13 +1323,13 @@ EDGE: def:orientation | source/paper.txt#lem2.10@L1208-L1210 | orientation E_m
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | bijection walks <-> Mullin maps
 EDGE: lem:2.10#orientation-unmarked | source/paper.txt#lem2.10-proof@L1212-L1212 | orientation claim
 EDGE: lem:2.10#marking-count | source/paper.txt#lem2.10-proof@L1212-L1212 | uniformity claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Proof paragraph L1212: "Follows directly from Definitions 2.5 and 2.9".
+NOTE: Proof paragraph L1212: "Follows directly from Definitions 2.5 and 2.9". The source states uniformity of v and of e separately; the Lean anchor proves the stronger joint statement (the pair of indices is uniform on the product), which is a modelling choice approved with the anchor and is not a source hypothesis.
 
 NODE: def:uist-map
 KIND: definition
@@ -1350,9 +1351,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:local-limit | source/paper.txt#uist@L335-L342 | existence and identification of the local limit are cited from [She16, Che17]
 EDGE: def:1.2 | source/paper.txt#uist@L353-L358 | orientation assigned verbatim as in Definition 1.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1360,14 +1361,14 @@ NOTE: R1: replaced in Lean by the walk-built FUI Mullin map; the local-limit ide
 
 NODE: def:xk-yk-ek
 KIND: definition
-TITLE: The vertices x_k, y_k and edges e_k
+TITLE: The vertices x_0, y_0, x_{-k}, y_k and the segment lambda_0
 STATEMENT_SOURCE: source/paper.txt#xk-yk-ek@L365-L377
 PROOF_SOURCE: -
 CONTRACT_ID: S1.def-xk-yk-ek
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: UIST map; branches d_L t_{0,inf} from x_0, d_R t_{0,inf} from y_0
-SOURCE_QUANTIFIERS: k
-SOURCE_CONCLUSION: x_{-(k-1)} = k-th vertex on the left branch from x_0; y_{k-1} = k-th vertex on the right branch from y_0; lambda_0 the segment x_0 y_0; for k in Z+, e_k = k-th edge on the right branch from y_0 (endpoints y_{k-1}, y_k) and x_k = the endpoint inside M_{0,inf} of the edge crossing e_k; x_k, k > 0 need not be distinct and may coincide with some x_{-l}
+SOURCE_HYPOTHESES: UIST map; x_0 = terminal vertex of e_0; y_0 = dual vertex of the face of M_{-inf,inf} incident to and on the right of e_0; branches d_L t_{0,inf} (of T, from x_0) and d_R t_{0,inf} (of T*, from y_0) to infinity
+SOURCE_QUANTIFIERS: k in Z+
+SOURCE_CONCLUSION: x_{-(k-1)} = k-th vertex on the left branch from x_0; y_{k-1} = k-th vertex on the right branch from y_0; lambda_0 = the segment joining x_0 and y_0 inside the dual face of y_0 (not an edge of M_{-inf,inf} or its dual, but an edge of the infinite Mullin triangulation)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1377,13 +1378,13 @@ DEPS: def:uist-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:uist-map | source/paper.txt#xk-yk-ek@L365-L370 | x_0, y_0 and the branches live in the UIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Also L414-419. S1: indexing consistent with Lemma 2.20 (x_{-k} = (k+1)-th vertex). Frozen reading via the half-edge enumeration of the FUI Mullin map is in def:xVertex.
+NOTE: S1: indexing consistent with Lemma 2.20 (x_{-k} = (k+1)-th vertex). The edges e_k and the vertices x_k for k >= 1 (L414-L419) are defined from M_{0,inf} of Definition 1.4 and are in def:xVertex; keeping them here made this node and def:FutureVertex mutually dependent. Consumers that use x_k for k >= 1 must cite def:xVertex.
 
 NODE: def:FutureVertex
 KIND: definition
@@ -1406,10 +1407,10 @@ ROUTE_FOR: -
 EDGE: def:uist-map | source/paper.txt#def1.4@L378-L380 | FUIST map is a submap of the UIST map
 EDGE: def:xk-yk-ek | source/paper.txt#def1.4@L378-L380 | x_0, y_0 and branches
 EDGE: def:1.2 | source/paper.txt#def1.4@L400-L405 | orientation inherited from Definition 1.2
-EDGE: def:fui-mullin-map | source/paper.txt#def1.4@L1879-L1905 | walk-built FUI Mullin map of Section 2.7 with half edges deleted (R1), slice B
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:fui-mullin-map | source/paper.txt#def1.4@L407-L409 | R1: the FUIST map is the part explored by the Mullin procedure after time 0, i.e. the walk-built FUI Mullin map of Section 2.7 with half edges deleted (slice B, L1879-L1905)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1424,7 +1425,7 @@ CONTRACT_ID: paper.xVertex
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: one-sided walk Z; k in Z
 SOURCE_QUANTIFIERS: k
-SOURCE_CONCLUSION: x_0 = terminal vertex of e0; x_{-(k-1)} = k-th vertex on the left boundary branch from x_0 (k in Z+); for k in Z+, x_k = the endpoint inside M_{0,inf} of the edge crossing e_k, which is the vertex of the k-th half edge of the FUI Mullin map enumerated in the order away from lambda_0 (L1895-1905)
+SOURCE_CONCLUSION: x_0 = terminal vertex of e_0; x_{-(k-1)} = k-th vertex on the left boundary branch from x_0 (k in Z+); for k in Z+, e_k = k-th edge on the right branch from y_0 (endpoints y_{k-1}, y_k) and x_k = the unique endpoint inside M_{0,inf} of the edge of M_{-inf,inf} that crosses e_k, which is the vertex of the k-th half edge of the FUI Mullin map enumerated in the order away from lambda_0 (L1895-L1905); the x_k with non-positive subscript are distinct, those with positive subscript need not be, and may coincide with some x_{-l}, l >= 0
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Future/XVertex.lean
 FROZEN_DECL: DirectedUST.xVertex
@@ -1433,12 +1434,12 @@ FROZEN_ABI_SHA256: e7085654622f8caeae19a6967d6b5bfd6aa076a5f77e23f1efb0c7647d4e8
 DEPS: def:xk-yk-ek, def:FutureVertex, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:xk-yk-ek | source/paper.txt#xk-yk-ek@L414-L419 | definition of x_k
-EDGE: def:FutureVertex | source/paper.txt#xk-yk-ek@L415-L417 | x_k is a vertex of M_{0,inf}
-EDGE: def:fui-mullin-map | source/paper.txt#xk-yk-ek@L1895-L1905 | identification of x_k with the vertex of the k-th half edge, slice B
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:xk-yk-ek | source/paper.txt#xk-yk-ek@L414-L419 | y_{k-1} and the right branch define e_k; x_0 and the left branch give x_{-k}
+EDGE: def:FutureVertex | source/paper.txt#xk-yk-ek@L414-L417 | x_k is the endpoint of the crossing edge that lies in M_{0,inf}
+EDGE: def:fui-mullin-map | source/paper.txt#xk-yk-ek@L414-L419 | R1 reading of x_k, k >= 1, as the vertex of the k-th half edge of the FUI Mullin map (identification at L1895-L1905, slice B)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1467,9 +1468,9 @@ EDGE: def:FutureVertex | source/paper.txt#thm1.5@L438-L440 | w_j are vertices of
 EDGE: def:sdpE | source/paper.txt#thm1.5@L443-L443 | SDP in (1.5)
 EDGE: def:1.3 | source/paper.txt#thm1.5@L439-L441 | directed paths in the directed FUIST map
 EDGE: def:Step | source/paper.txt#thm1.5@L436-L436 | omega is the encoding walk with steps in Step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1490,15 +1491,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:FutureVertex, def:xk-yk-ek, def:1.3
+DEPS: def:FutureVertex, def:xk-yk-ek, def:xVertex, def:1.3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:FutureVertex | source/paper.txt#thm1.5-fn3@L471-L477 | the left branch is a directed path and tree edges not on it are doubly oriented
-EDGE: def:xk-yk-ek | source/paper.txt#thm1.5-fn3@L478-L479 | w_j = x_{-K-j}
+EDGE: def:xk-yk-ek | source/paper.txt#thm1.5-fn3@L478-L479 | w_j = x_{-K-j}, non-positive subscripts
 EDGE: def:1.3 | source/paper.txt#thm1.5-fn3@L471-L476 | directed paths
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:xVertex | source/paper.txt#thm1.5-fn3@L477-L478 | the branches start from x_k and x_k' for arbitrary k,k' in Z, including positive subscripts
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1513,26 +1515,25 @@ CONTRACT_ID: paper.thm_1_5
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: FUIST map and its orientation (random, from the one-sided walk)
 SOURCE_QUANTIFIERS: omega; then X; then k,k'; then (w_j); then j large (threshold depends on k,k',(w_j))
-SOURCE_CONCLUSION: almost surely there exists a unique X: Z -> Z with X(0) = 0 satisfying the Busemann property (1.5); (AUTO-8) and there is a measurable version omega -> X(omega)
+SOURCE_CONCLUSION: almost surely there exists a unique function X: Z -> Z with X(0) = 0 such that: for all k,k' in Z and every sequence (w_j), j in Z+, of distinct vertices of M_{0,inf} such that for each j both x_k and x_k' can be joined to w_j by a directed path in the directed FUIST map, X(k') - X(k) = SDP(x_k',w_j) - SDP(x_k,w_j) for every sufficiently large j (1.5); (AUTO-8) in addition there is a measurable omega -> X(omega) that is almost surely this function
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_5.lean
 FROZEN_DECL: DirectedUST.thm_1_5
 FROZEN_ANCHOR_ID: thm.thm_1_5.v1
 FROZEN_ABI_SHA256: 6fd2da89ff5cccf4cb22989cae34103c7eb665fc52a8d57bb96f97a632013565
-DEPS: thm:1.5#proof, def:IsBusemann, thm:1.5#admissible-sequence, def:walkLaw
+DEPS: thm:1.5#proof, def:IsBusemann, def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:1.5#proof | source/paper.txt#thm1.5@L445-L451 | proof owned by slice C (Prop 3.5, Lemma 3.2, Cor 3.8)
+EDGE: thm:1.5#proof | source/paper.txt#thm1.5@L445-L451 | proof owned by slice C (Prop 3.5, Lemma 3.2, Cor 3.8); includes thm:1.5#admissible-sequence
 EDGE: def:IsBusemann | source/paper.txt#thm1.5@L436-L443 | the property
-EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm1.5-fn3@L470-L479 | admissible sequences exist, giving uniqueness
 EDGE: def:walkLaw | source/paper.txt#thm1.5@L436-L436 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: S1-Q5: local finiteness of M_{0,inf} is implicit. Eq (1.5). Quantifier: one a.s. event for all (k,k',(w_j)). Measurability of the version is part of the Lean statement (AUTO-8) and is handled in slice C.
+NOTE: S1-Q5: local finiteness of M_{0,inf} is implicit. Eq (1.5). Quantifier: one a.s. event for all (k,k',(w_j)); the threshold in j depends on k,k',(w_j). Measurability of the version is part of the Lean statement (AUTO-8) and is handled in slice C. Footnote 3 (non-vacuity of the quantification) is thm:1.5#admissible-sequence, reached through thm:1.5#proof.
 
 NODE: def:IsStrictStableUpwardLevyLaw
 KIND: definition
@@ -1552,9 +1553,9 @@ FROZEN_ABI_SHA256: f98e9c0338eb9c01ed5045ecb87ec033b7d4abceb72cc6e7a1569d2d52e03
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1578,9 +1579,9 @@ FROZEN_ABI_SHA256: c675d32856e71abc931504a9edc97155c7d4b1cdacc87e56bdc1d90b99652
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1609,9 +1610,9 @@ EDGE: thm:1.7.2 | source/paper.txt#thm1.6-proof@L526-L527 | identical distributi
 EDGE: thm:1.7.3 | source/paper.txt#thm1.6-proof@L526-L527 | lighter exponential lower tail
 EDGE: thm:1.8 | source/paper.txt#thm1.6-proof@L526-L527 | mean zero and upper tail c_2 x^{-3/2} (1.8) give regular variation of index 3/2
 EDGE: ext:whitt-fclt | source/paper.txt#thm1.6-proof@L526-L527 | the FCLT for i.i.d. heavy-tailed increments
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1640,9 +1641,9 @@ EDGE: thm:1.7.2 | source/paper.txt#thm1.6-proof@L526-L527 | identical distributi
 EDGE: thm:1.7.4 | source/paper.txt#thm1.6-proof@L526-L527 | increments X(k) - X(k-1) <= 1, so the reversed increments are bounded below
 EDGE: thm:1.8 | source/paper.txt#thm1.6-proof@L526-L527 | X(0) - X(-1) has mean 0 and lower tail P[X(0) - X(-1) <= -x] = c_2 x^{-3/2} (1.9), same constant as (1.8)
 EDGE: ext:whitt-fclt | source/paper.txt#thm1.6-proof@L526-L527 | the FCLT
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1652,7 +1653,7 @@ NODE: thm:1.6#joint-gluing
 KIND: application
 TITLE: Joint convergence of the two halves and gluing on R
 STATEMENT_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
-PROOF_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
+PROOF_SOURCE: source/paper.txt#thm1.6-proof@L526-L527
 CONTRACT_ID: S1.thm-1.6-joint-gluing
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: positive-half and negative-half limits
@@ -1670,9 +1671,9 @@ EDGE: thm:1.6#positive-half | source/paper.txt#thm1.6-proof@L526-L527 | limit la
 EDGE: thm:1.6#negative-half | source/paper.txt#thm1.6-proof@L526-L527 | limit law of the reversed half
 EDGE: thm:1.7.1 | source/paper.txt#thm1.6-proof@L526-L527 | independence between the increments with k >= 1 and k <= 0
 EDGE: def:scalingPath | source/paper.txt#thm1.6@L454-L456 | rescaled path on R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1697,9 +1698,9 @@ DEPS: thm:1.6#joint-gluing
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.6#joint-gluing | source/paper.txt#thm1.6-proof@L526-L527 | assembly of the two halves into the limit process on R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1714,7 +1715,7 @@ CONTRACT_ID: paper.thm_1_6
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X with X(omega) satisfying the Busemann property almost surely)
 SOURCE_QUANTIFIERS: X; then limit law mu
-SOURCE_CONCLUSION: under the local Skorokhod topology on R, as k -> infinity, k^{-2/3} X(floor(k t)), t in R, converges in law to X with X|[0,inf) and X(-.)|[0,inf) i.i.d. strictly stable mean zero 3/2-stable Levy processes with only upward jumps
+SOURCE_CONCLUSION: under the local Skorokhod topology on R, as k -> infinity, k^{-2/3} X(floor(k t)), t in R, converges in law to a stochastic process X from R to R such that X|[0,inf) and X(-.)|[0,inf) are i.i.d. strictly stable mean zero 3/2-stable Levy processes with only upward jumps; (AUTO-13) X(-.)|[0,inf) is read as the cadlag left-limit version s -> X((-s)-) (glued on R as in wholeLineGlueZero); (R4 Q1) the common law of the two halves is a strictly 3/2-stable mean zero upward Levy law mu, existentially quantified
 CONSTANT_SCOPE: limit law determined up to a deterministic positive multiplicative constant
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_6.lean
 FROZEN_DECL: DirectedUST.thm_1_6
@@ -1728,13 +1729,13 @@ EDGE: def:IsBusemann | source/paper.txt#thm1.6@L454-L456 | X is the Busemann fun
 EDGE: def:IsStrictStableUpwardLevyLaw | source/paper.txt#thm1.6@L456-L457 | limit law
 EDGE: def:scalingPath | source/paper.txt#thm1.6@L454-L456 | rescaled path
 EDGE: def:walkLaw | source/paper.txt#thm1.6@L454-L454 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Does not depend on thm:1.5 in the Lean form (hypothesis hB). S1-Q6. R4 Q1.
+NOTE: Does not depend on thm:1.5 in the Lean form (hypotheses hX, hB; AUTO-8): the source proof (L526-L527) uses only Thms 1.7 and 1.8 and the statement needs only def:IsBusemann. Theorem 1.5 (thm:1.5#measurable-version) discharges hX, hB at every consumer of this root; consumers must record that discharge. S1-Q6. R4 Q1. AUTO-13.
 
 NODE: thm:1.7.1
 KIND: theorem
@@ -1743,8 +1744,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.1@L466-L466
 PROOF_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2700
 CONTRACT_ID: paper.thm_1_7_1
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); the family of increments over k in Z
 SOURCE_CONCLUSION: the increments X(k) - X(k-1), k in Z, are independent (AUTO-6: mutually independent family)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_1.lean
@@ -1756,10 +1757,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1#proof | source/paper.txt#thm1.7.1@L466-L466 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.1@L466-L466 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-1@L466-L466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.1@L466-L466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1772,8 +1773,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.2@L468-L469
 PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2674
 CONTRACT_ID: paper.thm_1_7_2
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); the two classes k >= 1 and k <= 0
 SOURCE_CONCLUSION: the increments X(k) - X(k-1), k >= 1, are identically distributed; the increments for k <= 0 are identically distributed (two classes)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_2.lean
@@ -1785,10 +1786,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.2#proof | source/paper.txt#thm1.7.2@L468-L469 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.2@L468-L469 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-2@L468-L468 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.2@L468-L469 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1801,8 +1802,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.3@L485-L488
 PROOF_SOURCE: source/paper.txt#thm1.7.3-proof@L2313-L2368
 CONTRACT_ID: paper.thm_1_7_3
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then c_1; then x in R+
 SOURCE_CONCLUSION: there is c_1 > 0 with P[X(1) - X(0) <= -x] <= exp(-c_1 x) for all x in R+ (1.6)
 CONSTANT_SCOPE: c_1 is a positive absolute constant
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_3.lean
@@ -1814,10 +1815,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.3#proof | source/paper.txt#thm1.7.3@L485-L488 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.3@L485-L488 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-3@L485-L485 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.3@L485-L485 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1830,8 +1831,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.4@L490-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.4-proof@L2369-L2371
 CONTRACT_ID: paper.thm_1_7_4
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then almost surely for all k in Z<=0
 SOURCE_CONCLUSION: X(k) - X(k-1) <= 1 for all k in Z<=0 (almost surely) (1.7)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_4.lean
@@ -1843,10 +1844,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.4#proof | source/paper.txt#thm1.7.4@L490-L491 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.4@L490-L491 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-4@L490-L490 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.4@L490-L490 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1859,8 +1860,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.8@L495-L499
 PROOF_SOURCE: source/paper.txt#thm1.8-proof@L3518-L3587
 CONTRACT_ID: paper.thm_1_8
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: X; then c_2; then x -> infinity
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then c_2; then x -> infinity
 SOURCE_CONCLUSION: X(1) - X(0) and X(0) - X(-1) have mean 0; there is a single c_2 > 0 with P[X(1)-X(0) >= x] = c_2 x^{-3/2} + o(x^{-3/2}) (1.8) and P[X(0)-X(-1) <= -x] = c_2 x^{-3/2} + o(x^{-3/2}) (1.9)
 CONSTANT_SCOPE: c_2 positive absolute constant, same in (1.8) and (1.9)
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_8.lean
@@ -1873,9 +1874,9 @@ ROUTE_FOR: -
 EDGE: thm:1.8#proof | source/paper.txt#thm1.8@L495-L499 | proof owned by slice E (Section 5, via [BG25, Proposition 6.1])
 EDGE: def:IsBusemann | source/paper.txt#thm1.8@L495-L496 | X is the Busemann function
 EDGE: def:walkLaw | source/paper.txt#thm1.8@L495-L495 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1899,9 +1900,9 @@ FROZEN_ABI_SHA256: 5e56c3e002aaff8a11dac0a36d0a618addcea8afc568c9e01de61893b4b34
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1926,9 +1927,9 @@ DEPS: def:MeandricSystem
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MeandricSystem | source/paper.txt#def1.9@L556-L559 | MS_n is the pair of arc diagrams
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1953,9 +1954,9 @@ DEPS: def:MeandricSystem
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MeandricSystem | source/paper.txt#def1.9@L565-L567 | the finite set of meandric systems of size n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1983,9 +1984,9 @@ EDGE: thm:1.10#proof | source/paper.txt#thm1.10@L571-L588 | proof in Section 7.3
 EDGE: def:1.9 | source/paper.txt#thm1.10@L571-L572 | directed meandric system
 EDGE: def:uniformMeandricSystem | source/paper.txt#thm1.10@L571-L572 | uniform law
 EDGE: def:sdpE | source/paper.txt#thm1.10@L585-L588 | SDP
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2009,9 +2010,9 @@ FROZEN_ABI_SHA256: 59319fc60edc61bdfb9d00944f738144c23f10dd80932da2f93b52ef72d6a
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2035,9 +2036,9 @@ FROZEN_ABI_SHA256: 79b0cdddfeb033db4356d48ee5c48e15e181f1e009e5aff7bcb3e7a233ef5
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2061,9 +2062,9 @@ FROZEN_ABI_SHA256: fbadfb4fe7be26157aa8287e2de83c082d906cfe8d458fe36e3dd51d92bed
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2090,9 +2091,9 @@ ROUTE_FOR: -
 EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#def1.11@L598-L599 | the driving process
 EDGE: def:matedCond | source/paper.txt#def1.11@L601-L607 | edge condition
 EDGE: def:MatedCRTVertex | source/paper.txt#def1.11@L621-L631 | vertex set of the induced map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2105,7 +2106,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.12@L637-L641
 PROOF_SOURCE: source/paper.txt#thm1.12-proof@L4697-L4822
 CONTRACT_ID: paper.thm_1_12
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: (G_{0,n}, E) the induced 2-mated-CRT map on the points 1,...,n
+SOURCE_HYPOTHESES: Z = (L,R) a two-sided planar Brownian motion as in Definition 1.11 (L, R independent bi-infinite one-dimensional Brownian motions, L(0) = R(0) = 0); (G_{0,n}, E_{G_{0,n}}) the induced 2-mated-CRT map of Z on the points 1,...,n
 SOURCE_QUANTIFIERS: p > 0; n -> infinity
 SOURCE_CONCLUSION: P[n^{1/3} (log n)^{-5} <= max_{1<=i<=j<=n} SDP_{G_{0,n}}(i,j) <= n^{1/3} (log n)^8] = 1 - O_n(n^{-p}) for every p > 0 (1.12)
 CONSTANT_SCOPE: O_n constant may depend on p
@@ -2122,9 +2123,9 @@ EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#thm1.12@L637-L638 | driving Brow
 EDGE: def:MatedCRTVertex | source/paper.txt#thm1.12@L637-L641 | vertices
 EDGE: def:matedCond | source/paper.txt#thm1.12@L637-L638 | edges
 EDGE: def:sdpE | source/paper.txt#thm1.12@L640-L641 | SDP
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2137,1539 +2138,1539 @@ KIND: heading
 SOURCE: source/paper.txt#inv:heading:L88@L88-L88
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L89
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L89@L89-L89
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L97:BP26
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L97:BP26@L97-L97
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L112:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L112:KMSW19@L112-L112
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L113:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L113:She16@L113-L113
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L114:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L114:She16@L114-L114
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L115:GHS23
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L115:GHS23@L115-L115
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L118:DDDF20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L118:DDDF20@L118-L118
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L120:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L120:DG20@L120-L120
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L123:LG13
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L123:LG13@L123-L123
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L126:MS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L126:MS20@L126-L126
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L129:LG19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L129:LG19@L129-L129
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L131:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L131:DG20@L131-L131
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L132:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L132:DG20@L132-L132
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L136:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L136:BG25@L136-L136
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L144:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L144:BG25@L144-L144
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:1
 KIND: display
 SOURCE: source/paper.txt#inv:figure:1@L159-L159
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.1
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.1@L169-L169
 DISPOSITION: NODE def:1.1
 REASON: Definition 1.1 and the planar map conventions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.2
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.2@L211-L211
 DISPOSITION: NODE def:1.2
 REASON: orientation by contour exploration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.1
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.1@L225-L225
 DISPOSITION: NODE def:1.2
 REASON: display (1.1) E = E(T) union E(T^c)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.3
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.3@L239-L239
 DISPOSITION: NODE def:1.3, def:sdpE
 REASON: directed path and SDP (split into path and length)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L260:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L260:She16@L260-L260
 DISPOSITION: NODE ext:local-limit, def:uist-map
 REASON: local limit of UST maps [She16, Che17]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L268:GP21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L268:GP21@L268-L268
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L288:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L288:BG25@L288-L288
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L295:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L295:BG25@L295-L295
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L297:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L297:Mul67@L297-L297
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L297:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L297:Ber07@L297-L297
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L298:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L298:She16@L298-L298
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.2@L301-L301
 DISPOSITION: NODE def:Step
 REASON: increment set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L310:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L310:BG25@L310-L310
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L311:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L311:BG25@L311-L311
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L325:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L325:GHS20@L325-L325
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L326:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L326:KMT76@L326-L326
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L328:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L328:BG25@L328-L328
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L330
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L330@L330-L330
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L335:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L335:She16@L335-L335
 DISPOSITION: NODE ext:local-limit, def:uist-map
 REASON: local limit of UST maps [She16, Che17]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.4
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.4@L378-L378
 DISPOSITION: NODE def:FutureVertex, def:xk-yk-ek
 REASON: FUIST map (R1 walk-built) and the vertices x_k,y_k,e_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:2
 KIND: display
 SOURCE: source/paper.txt#inv:figure:2@L384-L384
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.3@L427-L427
 DISPOSITION: EXCLUDED
 REASON: heuristic definition of X(k) that the source itself says does not make literal sense (infinity minus infinity); the rigorous content is (1.5) in Theorem 1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.4@L432-L432
 DISPOSITION: EXCLUDED
 REASON: heuristic limit expression motivating (1.5); rigorous content is in Theorem 1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.5
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.5@L436-L436
 DISPOSITION: NODE thm:1.5, thm:1.5#admissible-sequence, def:IsBusemann
 REASON: Theorem 1.5 statement; Busemann predicate; footnote 3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.5@L443-L443
 DISPOSITION: NODE def:IsBusemann, thm:1.5
 REASON: display (1.5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L445:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L445:BG25@L445-L445
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.6
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.6@L454-L454
 DISPOSITION: NODE thm:1.6, def:IsStrictStableUpwardLevyLaw, def:scalingPath
 REASON: Theorem 1.6 and its limit/scaling definitions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L461:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L461:BG25@L461-L461
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.7
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.7@L464-L464
 DISPOSITION: NODE thm:1.7.1, thm:1.7.2, thm:1.7.3, thm:1.7.4
 REASON: Theorem 1.7 split into the four frozen parts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.6@L488-L488
 DISPOSITION: NODE thm:1.7.3
 REASON: display (1.6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.7@L491-L491
 DISPOSITION: NODE thm:1.7.4
 REASON: display (1.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.8
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.8@L495-L495
 DISPOSITION: NODE thm:1.8
 REASON: Theorem 1.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.8
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.8@L497-L497
 DISPOSITION: NODE thm:1.8
 REASON: display (1.8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.9
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.9@L499-L499
 DISPOSITION: NODE thm:1.8
 REASON: display (1.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L500:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L500:BG25@L500-L500
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L501:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L501:BG25@L501-L501
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L518:Che17
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L518:Che17@L518-L518
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L526
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L526@L526-L526
 DISPOSITION: NODE thm:1.6#proof, thm:1.6#positive-half, thm:1.6#negative-half, thm:1.6#joint-gluing, ext:whitt-fclt
 REASON: Proof of Theorem 1.6 from 1.7 and 1.8 via the heavy-tailed CLT; expanded into hypothesis verification for both halves and gluing
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L527:Whi02
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L527:Whi02@L527-L527
 DISPOSITION: NODE ext:whitt-fclt
 REASON: [Whi02, Theorems 4.5.1-4.5.3] invoked by the proof of Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:3
 KIND: display
 SOURCE: source/paper.txt#inv:figure:3@L530-L530
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L533
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L533@L533-L533
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L543:Bia21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L543:Bia21@L543-L543
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L548:CKST19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L548:CKST19@L548-L548
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.9
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.9@L556-L556
 DISPOSITION: NODE def:MeandricSystem, def:1.9, def:uniformMeandricSystem
 REASON: meandric system, planar map and orientation, uniform law
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.10
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.10@L571-L571
 DISPOSITION: NODE thm:1.10
 REASON: Theorem 1.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:4
 KIND: display
 SOURCE: source/paper.txt#inv:figure:4@L578-L578
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.10@L585-L585
 DISPOSITION: NODE thm:1.10
 REASON: display (1.10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L592:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L592:DMS21@L592-L592
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L593:GMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L593:GMS21@L593-L593
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L594:GHS19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L594:GHS19@L594-L594
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.11
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.11@L596-L596
 DISPOSITION: NODE def:1.11, def:IsTwoSidedPlanarBM, def:matedCond, def:MatedCRTVertex
 REASON: infinite and induced mated-CRT map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.11@L605-L605
 DISPOSITION: NODE def:matedCond
 REASON: edge condition (1.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L612:GMS19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L612:GMS19@L612-L612
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L632:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L632:DMS21@L632-L632
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.12
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.12@L637-L637
 DISPOSITION: NODE thm:1.12
 REASON: Theorem 1.12
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.12
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.12@L640-L640
 DISPOSITION: NODE thm:1.12
 REASON: display (1.12)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L655:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L655:GHS20@L655-L655
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L656:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L656:KMT76@L656-L656
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L661:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L661:BG25@L661-L661
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L663
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L663@L663-L663
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L666:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L666:BG25@L666-L666
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L672:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L672:DMS21@L672-L672
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L681:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L681:BG25@L681-L681
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L693:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L693:BG25@L693-L693
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.13@L701-L701
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:conjecture:1.13
 KIND: claim
 SOURCE: source/paper.txt#inv:conjecture:1.13@L707-L707
 DISPOSITION: EXCLUDED
 REASON: Conjecture 1.13 is exposition (spec section 7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L716:DS11
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L716:DS11@L716-L716
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L720
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L720@L720-L720
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L757
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L757@L757-L757
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L758:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L758:Mul67@L758-L758
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.1
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.1@L761-L761
 DISPOSITION: NODE def:Step
 REASON: increment set (2.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L767:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L767:She16@L767-L767
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L767:Che17
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L767:Che17@L767-L767
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L769:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L769:She16@L769-L769
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L769:BP26
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L769:BP26@L769-L769
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L770:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L770:Ber07@L770-L770
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:5
 KIND: display
 SOURCE: source/paper.txt#inv:figure:5@L784-L784
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.1
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.1@L792-L792
 DISPOSITION: NODE def:MullinTriangulation.ofWalk, claim:mullin-no-loops, def:planar-map-boundary
 REASON: Mullin procedure; loop-freeness claim; planar-map-with-boundary preliminaries
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.2@L795-L795
 DISPOSITION: NODE def:Step
 REASON: display (2.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.3@L806-L806
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.4@L812-L812
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.5@L821-L821
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.6@L838-L838
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L856:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L856:Mul67@L856-L856
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:2.2
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:2.2@L860-L860
 DISPOSITION: NODE thm:2.2, thm:2.2#construction, thm:2.2#boundary, thm:2.2#root-edge, ext:mullin-bijection
 REASON: Mullin bijection statement, construction steps, root edge (AUTO-2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L860:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L860:Mul67@L860-L860
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.7@L863-L863
 DISPOSITION: NODE thm:2.2
 REASON: display (2.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:6
 KIND: display
 SOURCE: source/paper.txt#inv:figure:6@L871-L871
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:7
 KIND: display
 SOURCE: source/paper.txt#inv:figure:7@L907-L907
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.3
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.3@L943-L943
 DISPOSITION: NODE lem:2.3
 REASON: Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.8
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.8@L945-L945
 DISPOSITION: NODE lem:2.3
 REASON: display (2.8) walk Z
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L956
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L956@L956-L956
 DISPOSITION: NODE lem:2.3
 REASON: one-line inductive proof of Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L958
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L958@L958-L958
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L962:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L962:Ber07@L962-L962
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.4
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.4@L985-L985
 DISPOSITION: NODE def:mullinMap, claim:mullin-map-wellposed, def:MullinVertex
 REASON: Definition 2.4, well-posedness claims, vertex set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:8
 KIND: display
 SOURCE: source/paper.txt#inv:figure:8@L993-L993
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.5
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.5@L1014-L1014
 DISPOSITION: NODE def:MMap.IsMullin, def:MMap.size
 REASON: intrinsic Mullin map (AUTO-3) and size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:9
 KIND: display
 SOURCE: source/paper.txt#inv:figure:9@L1034-L1034
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.6
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.6@L1083-L1083
 DISPOSITION: NODE def:MMap.encodingWalk
 REASON: encoding walk
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.10@L1087-L1087
 DISPOSITION: NODE def:MMap.encodingWalk
 REASON: display (2.10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proposition:2.7
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:2.7@L1112-L1112
 DISPOSITION: NODE prop:2.7, def:MMap.Iso, prop:2.7#image-is-mullin, prop:2.7#f3f2f1, prop:2.7#surjectivity, prop:2.7#iso-invariance, prop:2.7#bijections
 REASON: Proposition 2.7 with its hidden proof steps (AUTO-1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L1120
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L1120@L1120-L1120
 DISPOSITION: NODE prop:2.7#image-is-mullin, prop:2.7#f3f2f1, prop:2.7#surjectivity, prop:2.7#bijections
 REASON: one-line proof expanded into steps (S1-P2 SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:10
 KIND: display
 SOURCE: source/paper.txt#inv:figure:10@L1129-L1129
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.8
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.8@L1134-L1134
 DISPOSITION: NODE lem:2.8, lem:2.8#boundary-correspondence
 REASON: Lemma 2.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.11@L1136-L1136
 DISPOSITION: NODE lem:2.8
 REASON: display (2.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L1148
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L1148@L1148-L1148
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.9
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.9@L1157-L1157
 DISPOSITION: NODE def:orientation
 REASON: orientation of a Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.13@L1172-L1172
 DISPOSITION: NODE def:orientation
 REASON: display (2.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:11
 KIND: display
 SOURCE: source/paper.txt#inv:figure:11@L1176-L1176
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.10
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.10@L1204-L1204
 DISPOSITION: NODE lem:2.10
 REASON: Lemma 2.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L1212
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L1212@L1212-L1212
 DISPOSITION: NODE lem:2.10#orientation-unmarked, lem:2.10#marking-count
 REASON: one-line proof expanded into two steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L149:planar-map-conventions
 KIND: definition
 SOURCE: source/paper.txt#inv:L149:planar-map-conventions@L149-L157
 DISPOSITION: NODE def:1.1
 REASON: planar map conventions, directed edges, dual map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L184:ust-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L184:ust-map@L184-L184
 DISPOSITION: NODE def:ustWalkLaw
 REASON: UST map abbreviation; walk-built (R1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L185:directed-planar-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L185:directed-planar-map@L185-L197
 DISPOSITION: NODE def:1.2
 REASON: orientation, directed planar map, doubly/singly oriented edges
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L198:contour-exploration
 KIND: definition
 SOURCE: source/paper.txt#inv:L198:contour-exploration@L198-L209
 DISPOSITION: NODE def:1.2
 REASON: corner and contour exploration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L234:directed-ust-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L234:directed-ust-map@L234-L237
 DISPOSITION: NODE def:ustWalkLaw, def:1.2
 REASON: directed UST map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L251:directed-cycle
 KIND: definition
 SOURCE: source/paper.txt#inv:L251:directed-cycle@L251-L253
 DISPOSITION: NODE def:1.3
 REASON: directed cycle
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L255:main-results-list
 KIND: claim
 SOURCE: source/paper.txt#inv:L255:main-results-list@L255-L293
 DISPOSITION: EXCLUDED
 REASON: announcement of the main results (spec section 7: overview bullet list)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L295:mating-of-trees-overview
 KIND: claim
 SOURCE: source/paper.txt#inv:L295:mating-of-trees-overview@L295-L328
 DISPOSITION: EXCLUDED
 REASON: overview of the proof strategy and tools (spec section 7); the Mullin walk definition is in Section 2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L335:uist-limit
 KIND: definition
 SOURCE: source/paper.txt#inv:L335:uist-limit@L335-L364
 DISPOSITION: NODE def:uist-map, ext:local-limit
 REASON: UIST map as local limit (R1: not formalized)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L365:xk-yk-setup
 KIND: definition
 SOURCE: source/paper.txt#inv:L365:xk-yk-setup@L365-L377
 DISPOSITION: NODE def:xk-yk-ek
 REASON: x_0, y_0, branches, lambda_0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L396:fuist-orientation
 KIND: definition
 SOURCE: source/paper.txt#inv:L396:fuist-orientation@L396-L405
 DISPOSITION: NODE def:FutureVertex
 REASON: directed FUIST map orientation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L407:fuist-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L407:fuist-remark@L407-L412
 DISPOSITION: EXCLUDED
 REASON: remark: reason for the name and why the left branch is singly oriented (commentary; the orientation rule is in L401-405)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L414:xk-def
 KIND: definition
 SOURCE: source/paper.txt#inv:L414:xk-def@L414-L419
-DISPOSITION: NODE def:xk-yk-ek, def:xVertex
-REASON: e_k and x_k
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE def:xVertex
+REASON: e_k and x_k for k >= 1 (defined from M_{0,inf}; moved out of def:xk-yk-ek by F13/F14)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L420:busemann-heuristic
 KIND: claim
 SOURCE: source/paper.txt#inv:L420:busemann-heuristic@L420-L434
 DISPOSITION: EXCLUDED
 REASON: heuristic motivation of the Busemann function (see eq 1.3, 1.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L445:thm1.5-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L445:thm1.5-strategy@L445-L451
 DISPOSITION: EXCLUDED
 REASON: announcement of the proof of Theorem 1.5 (Prop 3.5, Lemma 3.2, Cor 3.8, Cor 3.10); the proof topology lives in slice C
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L459:thm1.6-constant
 KIND: claim
 SOURCE: source/paper.txt#inv:L459:thm1.6-constant@L459-L462
 DISPOSITION: NODE thm:1.6
 REASON: remark that the limit law is determined up to a multiplicative constant (recorded in CONSTANT_SCOPE)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L470:footnote3
 KIND: claim
 SOURCE: source/paper.txt#inv:L470:footnote3@L470-L479
 DISPOSITION: NODE thm:1.5#admissible-sequence
 REASON: footnote 3: existence of admissible sequences x_{-K-j}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L493:thm1.7-1.8-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L493:thm1.7-1.8-strategy@L493-L525
 DISPOSITION: EXCLUDED
 REASON: overview paragraph announcing the proofs of Theorems 1.7 and 1.8 (spec section 7); proofs are in slices D and E (L518 cites [Che17, Prop 6] only as announcement)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L533:models-overview
 KIND: claim
 SOURCE: source/paper.txt#inv:L533:models-overview@L533-L555
 DISPOSITION: EXCLUDED
 REASON: introductory text for Section 1.3 and the definition of arc diagrams is covered by Definition 1.9; the rest is context and attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L568:On-notation
 KIND: claim
 SOURCE: source/paper.txt#inv:L568:On-notation@L568-L569
 DISPOSITION: EXCLUDED
 REASON: O_n notation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L632:dms-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L632:dms-remark@L632-L635
 DISPOSITION: EXCLUDED
 REASON: remark "not needed for this paper" (relation to SLE and LQG)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L644:finite-map-remarks
 KIND: claim
 SOURCE: source/paper.txt#inv:L644:finite-map-remarks@L644-L650
 DISPOSITION: EXCLUDED
 REASON: remarks about infinite SDP for i > j and the counterpart of Theorems 6.1 and 6.4; not used
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L651:thm1.10-1.12-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L651:thm1.10-1.12-strategy@L651-L661
 DISPOSITION: EXCLUDED
 REASON: overview of the comparison argument for Theorems 1.10 and 1.12 (spec section 7); proof topology in slice G
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L720:section2-roadmap
 KIND: claim
 SOURCE: source/paper.txt#inv:L720:section2-roadmap@L720-L755
 DISPOSITION: EXCLUDED
 REASON: roadmap of Section 2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L775:planar-map-boundary
 KIND: definition
 SOURCE: source/paper.txt#inv:L775:planar-map-boundary@L775-L789
 DISPOSITION: NODE def:planar-map-boundary
 REASON: planar map with boundary, triangulation, size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L892:loop-orientation
 KIND: definition
 SOURCE: source/paper.txt#inv:L892:loop-orientation@L892-L894
 DISPOSITION: NODE def:planar-map-boundary
 REASON: clockwise/counterclockwise convention
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L894:properties-1-3
 KIND: claim
 SOURCE: source/paper.txt#inv:L894:properties-1-3@L894-L917
 DISPOSITION: NODE claim:mullin-prop-1, claim:mullin-prop-2, claim:mullin-prop-3
 REASON: Properties (1)-(3) of Mullin triangulations (SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L919:characterization-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L919:characterization-remark@L919-L920
 DISPOSITION: EXCLUDED
 REASON: remark that properties (1)-(3) characterize Mullin triangulations; "not needed in this work"
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L921:triangle-terminology
 KIND: definition
 SOURCE: source/paper.txt#inv:L921:triangle-terminology@L921-L940
 DISPOSITION: NODE def:mullin-terminology
 REASON: triangle names and arc notation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L967:section22-recall
 KIND: claim
 SOURCE: source/paper.txt#inv:L967:section22-recall@L958-L969
 DISPOSITION: EXCLUDED
 REASON: introductory text of Section 2.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L970:half-edge-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L970:half-edge-map@L970-L983
 DISPOSITION: NODE def:half-edge-map
 REASON: planar map with boundary and half edges, spanning tree on it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1007:mullin-map-term
 KIND: definition
 SOURCE: source/paper.txt#inv:L1007:mullin-map-term@L1007-L1013
 DISPOSITION: NODE def:mullinMap
 REASON: a map obtained by f2 is called a Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1042:arc-determines-corners
 KIND: claim
 SOURCE: source/paper.txt#inv:L1042:arc-determines-corners@L1042-L1046
 DISPOSITION: EXCLUDED
 REASON: remark about when the arc determines C^1, C^2 (not used)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1047:uniform-mullin-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L1047:uniform-mullin-map@L1047-L1047
 DISPOSITION: NODE def:uniformWalk
 REASON: uniform Mullin map of fixed size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1048:st-map-as-mullin-map
 KIND: claim
 SOURCE: source/paper.txt#inv:L1048:st-map-as-mullin-map@L1048-L1054
 DISPOSITION: NODE claim:st-map-mullin-map
 REASON: an ST map is a Mullin map of size 2n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1056:bijection-claim
 KIND: claim
 SOURCE: source/paper.txt#inv:L1056:bijection-claim@L1056-L1061
 DISPOSITION: NODE prop:2.7
 REASON: Mullin maps of size n are in bijection with walks (restated as Proposition 2.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1062:contour-exploration-mullin
 KIND: definition
 SOURCE: source/paper.txt#inv:L1062:contour-exploration-mullin@L1062-L1070
 DISPOSITION: NODE def:contour-exploration, claim:contour-visit-counts
 REASON: contour exploration of a Mullin map and its visit counts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1074:mullin-map-boundaries
 KIND: definition
 SOURCE: source/paper.txt#inv:L1074:mullin-map-boundaries@L1074-L1081
 DISPOSITION: NODE def:mullin-map-boundaries, lem:2.8#boundary-correspondence
 REASON: boundary pieces of a Mullin map and correspondence with t
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1105:def26-examples
 KIND: claim
 SOURCE: source/paper.txt#inv:L1105:def26-examples@L1105-L1110
 DISPOSITION: EXCLUDED
 REASON: examples of the encoding walk for Figure 9 (illustration)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1123:size-notation
 KIND: definition
 SOURCE: source/paper.txt#inv:L1123:size-notation@L1123-L1124
 DISPOSITION: NODE lem:2.8
 REASON: notation #D for Mullin maps and the sentence that Lemma 2.8 is a corollary of Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1185:half-edges-unoriented
 KIND: definition
 SOURCE: source/paper.txt#inv:L1185:half-edges-unoriented@L1185-L1186
 DISPOSITION: NODE def:orientation
 REASON: half edges are unoriented and unusable by directed paths
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1188:orientation-remarks
 KIND: claim
 SOURCE: source/paper.txt#inv:L1188:orientation-remarks@L1188-L1198
 DISPOSITION: NODE claim:st-map-mullin-map
 REASON: alignment of Definitions 1.2 and 2.9 for ST maps; the remark on directed cycles and out-of-order simple paths is commentary leading to Section 2.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1200:uniform-directed-mullin-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L1200:uniform-directed-mullin-map@L1200-L1202
 DISPOSITION: NODE def:uniformWalk
 REASON: uniform directed Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ## Report
 

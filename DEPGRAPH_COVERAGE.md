@@ -11,1539 +11,1539 @@ KIND: heading
 SOURCE: source/paper.txt#inv:heading:L88@L88-L88
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L89
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L89@L89-L89
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L97:BP26
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L97:BP26@L97-L97
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L112:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L112:KMSW19@L112-L112
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L113:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L113:She16@L113-L113
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L114:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L114:She16@L114-L114
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L115:GHS23
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L115:GHS23@L115-L115
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L118:DDDF20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L118:DDDF20@L118-L118
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L120:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L120:DG20@L120-L120
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L123:LG13
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L123:LG13@L123-L123
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L126:MS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L126:MS20@L126-L126
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L129:LG19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L129:LG19@L129-L129
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L131:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L131:DG20@L131-L131
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L132:DG20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L132:DG20@L132-L132
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L136:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L136:BG25@L136-L136
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L144:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L144:BG25@L144-L144
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:1
 KIND: display
 SOURCE: source/paper.txt#inv:figure:1@L159-L159
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.1
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.1@L169-L169
 DISPOSITION: NODE def:1.1
 REASON: Definition 1.1 and the planar map conventions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.2
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.2@L211-L211
 DISPOSITION: NODE def:1.2
 REASON: orientation by contour exploration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.1
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.1@L225-L225
 DISPOSITION: NODE def:1.2
 REASON: display (1.1) E = E(T) union E(T^c)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.3
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.3@L239-L239
 DISPOSITION: NODE def:1.3, def:sdpE
 REASON: directed path and SDP (split into path and length)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L260:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L260:She16@L260-L260
 DISPOSITION: NODE ext:local-limit, def:uist-map
 REASON: local limit of UST maps [She16, Che17]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L268:GP21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L268:GP21@L268-L268
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L288:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L288:BG25@L288-L288
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L295:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L295:BG25@L295-L295
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L297:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L297:Mul67@L297-L297
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L297:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L297:Ber07@L297-L297
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L298:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L298:She16@L298-L298
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.2@L301-L301
 DISPOSITION: NODE def:Step
 REASON: increment set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L310:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L310:BG25@L310-L310
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L311:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L311:BG25@L311-L311
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L325:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L325:GHS20@L325-L325
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L326:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L326:KMT76@L326-L326
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L328:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L328:BG25@L328-L328
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L330
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L330@L330-L330
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L335:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L335:She16@L335-L335
 DISPOSITION: NODE ext:local-limit, def:uist-map
 REASON: local limit of UST maps [She16, Che17]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.4
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.4@L378-L378
 DISPOSITION: NODE def:FutureVertex, def:xk-yk-ek
 REASON: FUIST map (R1 walk-built) and the vertices x_k,y_k,e_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:2
 KIND: display
 SOURCE: source/paper.txt#inv:figure:2@L384-L384
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.3@L427-L427
 DISPOSITION: EXCLUDED
 REASON: heuristic definition of X(k) that the source itself says does not make literal sense (infinity minus infinity); the rigorous content is (1.5) in Theorem 1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.4@L432-L432
 DISPOSITION: EXCLUDED
 REASON: heuristic limit expression motivating (1.5); rigorous content is in Theorem 1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.5
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.5@L436-L436
 DISPOSITION: NODE thm:1.5, thm:1.5#admissible-sequence, def:IsBusemann
 REASON: Theorem 1.5 statement; Busemann predicate; footnote 3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.5@L443-L443
 DISPOSITION: NODE def:IsBusemann, thm:1.5
 REASON: display (1.5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L445:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L445:BG25@L445-L445
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.6
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.6@L454-L454
 DISPOSITION: NODE thm:1.6, def:IsStrictStableUpwardLevyLaw, def:scalingPath
 REASON: Theorem 1.6 and its limit/scaling definitions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L461:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L461:BG25@L461-L461
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.7
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.7@L464-L464
 DISPOSITION: NODE thm:1.7.1, thm:1.7.2, thm:1.7.3, thm:1.7.4
 REASON: Theorem 1.7 split into the four frozen parts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.6@L488-L488
 DISPOSITION: NODE thm:1.7.3
 REASON: display (1.6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.7@L491-L491
 DISPOSITION: NODE thm:1.7.4
 REASON: display (1.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.8
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.8@L495-L495
 DISPOSITION: NODE thm:1.8
 REASON: Theorem 1.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.8
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.8@L497-L497
 DISPOSITION: NODE thm:1.8
 REASON: display (1.8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.9
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.9@L499-L499
 DISPOSITION: NODE thm:1.8
 REASON: display (1.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L500:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L500:BG25@L500-L500
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L501:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L501:BG25@L501-L501
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L518:Che17
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L518:Che17@L518-L518
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L526
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L526@L526-L526
 DISPOSITION: NODE thm:1.6#proof, thm:1.6#positive-half, thm:1.6#negative-half, thm:1.6#joint-gluing, ext:whitt-fclt
 REASON: Proof of Theorem 1.6 from 1.7 and 1.8 via the heavy-tailed CLT; expanded into hypothesis verification for both halves and gluing
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L527:Whi02
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L527:Whi02@L527-L527
 DISPOSITION: NODE ext:whitt-fclt
 REASON: [Whi02, Theorems 4.5.1-4.5.3] invoked by the proof of Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:3
 KIND: display
 SOURCE: source/paper.txt#inv:figure:3@L530-L530
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L533
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L533@L533-L533
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L543:Bia21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L543:Bia21@L543-L543
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L548:CKST19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L548:CKST19@L548-L548
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.9
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.9@L556-L556
 DISPOSITION: NODE def:MeandricSystem, def:1.9, def:uniformMeandricSystem
 REASON: meandric system, planar map and orientation, uniform law
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.10
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.10@L571-L571
 DISPOSITION: NODE thm:1.10
 REASON: Theorem 1.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:4
 KIND: display
 SOURCE: source/paper.txt#inv:figure:4@L578-L578
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.10@L585-L585
 DISPOSITION: NODE thm:1.10
 REASON: display (1.10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L592:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L592:DMS21@L592-L592
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L593:GMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L593:GMS21@L593-L593
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L594:GHS19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L594:GHS19@L594-L594
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.11
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:1.11@L596-L596
 DISPOSITION: NODE def:1.11, def:IsTwoSidedPlanarBM, def:matedCond, def:MatedCRTVertex
 REASON: infinite and induced mated-CRT map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.11@L605-L605
 DISPOSITION: NODE def:matedCond
 REASON: edge condition (1.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L612:GMS19
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L612:GMS19@L612-L612
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L632:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L632:DMS21@L632-L632
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.12
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:1.12@L637-L637
 DISPOSITION: NODE thm:1.12
 REASON: Theorem 1.12
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.12
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.12@L640-L640
 DISPOSITION: NODE thm:1.12
 REASON: display (1.12)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L655:GHS20
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L655:GHS20@L655-L655
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L656:KMT76
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L656:KMT76@L656-L656
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L661:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L661:BG25@L661-L661
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L663
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L663@L663-L663
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L666:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L666:BG25@L666-L666
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L672:DMS21
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L672:DMS21@L672-L672
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L681:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L681:BG25@L681-L681
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L693:BG25
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L693:BG25@L693-L693
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:1.13@L701-L701
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:conjecture:1.13
 KIND: claim
 SOURCE: source/paper.txt#inv:conjecture:1.13@L707-L707
 DISPOSITION: EXCLUDED
 REASON: Conjecture 1.13 is exposition (spec section 7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L716:DS11
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L716:DS11@L716-L716
 DISPOSITION: EXCLUDED
 REASON: §1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L720
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L720@L720-L720
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L757
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L757@L757-L757
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L758:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L758:Mul67@L758-L758
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.1
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.1@L761-L761
 DISPOSITION: NODE def:Step
 REASON: increment set (2.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L767:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L767:She16@L767-L767
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L767:Che17
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L767:Che17@L767-L767
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L769:She16
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L769:She16@L769-L769
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L769:BP26
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L769:BP26@L769-L769
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L770:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L770:Ber07@L770-L770
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:5
 KIND: display
 SOURCE: source/paper.txt#inv:figure:5@L784-L784
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.1
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.1@L792-L792
 DISPOSITION: NODE def:MullinTriangulation.ofWalk, claim:mullin-no-loops, def:planar-map-boundary
 REASON: Mullin procedure; loop-freeness claim; planar-map-with-boundary preliminaries
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.2
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.2@L795-L795
 DISPOSITION: NODE def:Step
 REASON: display (2.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.3
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.3@L806-L806
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.4
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.4@L812-L812
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.5
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.5@L821-L821
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.6
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.6@L838-L838
 DISPOSITION: NODE def:MullinTriangulation.ofWalk
 REASON: step case display of Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L856:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L856:Mul67@L856-L856
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:2.2
 KIND: theorem
 SOURCE: source/paper.txt#inv:theorem:2.2@L860-L860
 DISPOSITION: NODE thm:2.2, thm:2.2#construction, thm:2.2#boundary, thm:2.2#root-edge, ext:mullin-bijection
 REASON: Mullin bijection statement, construction steps, root edge (AUTO-2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L860:Mul67
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L860:Mul67@L860-L860
 DISPOSITION: NODE ext:mullin-bijection
 REASON: Mullin bijection cited; Theorem 2.2 is stated by citation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.7
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.7@L863-L863
 DISPOSITION: NODE thm:2.2
 REASON: display (2.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:6
 KIND: display
 SOURCE: source/paper.txt#inv:figure:6@L871-L871
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:7
 KIND: display
 SOURCE: source/paper.txt#inv:figure:7@L907-L907
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.3
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.3@L943-L943
 DISPOSITION: NODE lem:2.3
 REASON: Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.8
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.8@L945-L945
 DISPOSITION: NODE lem:2.3
 REASON: display (2.8) walk Z
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L956
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L956@L956-L956
 DISPOSITION: NODE lem:2.3
 REASON: one-line inductive proof of Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L958
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L958@L958-L958
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L962:Ber07
 KIND: citation
 SOURCE: source/paper.txt#inv:cite:L962:Ber07@L962-L962
 DISPOSITION: EXCLUDED
 REASON: citation for attribution, context or announcement of a strategy; no proof of this slice invokes it as an input
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.4
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.4@L985-L985
 DISPOSITION: NODE def:mullinMap, claim:mullin-map-wellposed, def:MullinVertex
 REASON: Definition 2.4, well-posedness claims, vertex set
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:8
 KIND: display
 SOURCE: source/paper.txt#inv:figure:8@L993-L993
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.5
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.5@L1014-L1014
 DISPOSITION: NODE def:MMap.IsMullin, def:MMap.size
 REASON: intrinsic Mullin map (AUTO-3) and size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:9
 KIND: display
 SOURCE: source/paper.txt#inv:figure:9@L1034-L1034
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.6
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.6@L1083-L1083
 DISPOSITION: NODE def:MMap.encodingWalk
 REASON: encoding walk
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.10
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.10@L1087-L1087
 DISPOSITION: NODE def:MMap.encodingWalk
 REASON: display (2.10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proposition:2.7
 KIND: proposition
 SOURCE: source/paper.txt#inv:proposition:2.7@L1112-L1112
 DISPOSITION: NODE prop:2.7, def:MMap.Iso, prop:2.7#image-is-mullin, prop:2.7#f3f2f1, prop:2.7#surjectivity, prop:2.7#iso-invariance, prop:2.7#bijections
 REASON: Proposition 2.7 with its hidden proof steps (AUTO-1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L1120
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L1120@L1120-L1120
 DISPOSITION: NODE prop:2.7#image-is-mullin, prop:2.7#f3f2f1, prop:2.7#surjectivity, prop:2.7#bijections
 REASON: one-line proof expanded into steps (S1-P2 SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:10
 KIND: display
 SOURCE: source/paper.txt#inv:figure:10@L1129-L1129
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.8
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.8@L1134-L1134
 DISPOSITION: NODE lem:2.8, lem:2.8#boundary-correspondence
 REASON: Lemma 2.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.11
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.11@L1136-L1136
 DISPOSITION: NODE lem:2.8
 REASON: display (2.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L1148
 KIND: heading
 SOURCE: source/paper.txt#inv:heading:L1148@L1148-L1148
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.9
 KIND: definition
 SOURCE: source/paper.txt#inv:definition:2.9@L1157-L1157
 DISPOSITION: NODE def:orientation
 REASON: orientation of a Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.13
 KIND: display
 SOURCE: source/paper.txt#inv:eq:2.13@L1172-L1172
 DISPOSITION: NODE def:orientation
 REASON: display (2.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:11
 KIND: display
 SOURCE: source/paper.txt#inv:figure:11@L1176-L1176
 DISPOSITION: EXCLUDED
 REASON: figure/caption: illustration only; its content is in the text and no proof relies on content shown only in the figure
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.10
 KIND: lemma
 SOURCE: source/paper.txt#inv:lemma:2.10@L1204-L1204
 DISPOSITION: NODE lem:2.10
 REASON: Lemma 2.10
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L1212
 KIND: proof-region
 SOURCE: source/paper.txt#inv:proof:L1212@L1212-L1212
 DISPOSITION: NODE lem:2.10#orientation-unmarked, lem:2.10#marking-count
 REASON: one-line proof expanded into two steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L149:planar-map-conventions
 KIND: definition
 SOURCE: source/paper.txt#inv:L149:planar-map-conventions@L149-L157
 DISPOSITION: NODE def:1.1
 REASON: planar map conventions, directed edges, dual map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L184:ust-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L184:ust-map@L184-L184
 DISPOSITION: NODE def:ustWalkLaw
 REASON: UST map abbreviation; walk-built (R1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L185:directed-planar-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L185:directed-planar-map@L185-L197
 DISPOSITION: NODE def:1.2
 REASON: orientation, directed planar map, doubly/singly oriented edges
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L198:contour-exploration
 KIND: definition
 SOURCE: source/paper.txt#inv:L198:contour-exploration@L198-L209
 DISPOSITION: NODE def:1.2
 REASON: corner and contour exploration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L234:directed-ust-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L234:directed-ust-map@L234-L237
 DISPOSITION: NODE def:ustWalkLaw, def:1.2
 REASON: directed UST map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L251:directed-cycle
 KIND: definition
 SOURCE: source/paper.txt#inv:L251:directed-cycle@L251-L253
 DISPOSITION: NODE def:1.3
 REASON: directed cycle
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L255:main-results-list
 KIND: claim
 SOURCE: source/paper.txt#inv:L255:main-results-list@L255-L293
 DISPOSITION: EXCLUDED
 REASON: announcement of the main results (spec section 7: overview bullet list)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L295:mating-of-trees-overview
 KIND: claim
 SOURCE: source/paper.txt#inv:L295:mating-of-trees-overview@L295-L328
 DISPOSITION: EXCLUDED
 REASON: overview of the proof strategy and tools (spec section 7); the Mullin walk definition is in Section 2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L335:uist-limit
 KIND: definition
 SOURCE: source/paper.txt#inv:L335:uist-limit@L335-L364
 DISPOSITION: NODE def:uist-map, ext:local-limit
 REASON: UIST map as local limit (R1: not formalized)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L365:xk-yk-setup
 KIND: definition
 SOURCE: source/paper.txt#inv:L365:xk-yk-setup@L365-L377
 DISPOSITION: NODE def:xk-yk-ek
 REASON: x_0, y_0, branches, lambda_0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L396:fuist-orientation
 KIND: definition
 SOURCE: source/paper.txt#inv:L396:fuist-orientation@L396-L405
 DISPOSITION: NODE def:FutureVertex
 REASON: directed FUIST map orientation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L407:fuist-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L407:fuist-remark@L407-L412
 DISPOSITION: EXCLUDED
 REASON: remark: reason for the name and why the left branch is singly oriented (commentary; the orientation rule is in L401-405)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L414:xk-def
 KIND: definition
 SOURCE: source/paper.txt#inv:L414:xk-def@L414-L419
-DISPOSITION: NODE def:xk-yk-ek, def:xVertex
-REASON: e_k and x_k
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE def:xVertex
+REASON: e_k and x_k for k >= 1 (defined from M_{0,inf}; moved out of def:xk-yk-ek by F13/F14)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L420:busemann-heuristic
 KIND: claim
 SOURCE: source/paper.txt#inv:L420:busemann-heuristic@L420-L434
 DISPOSITION: EXCLUDED
 REASON: heuristic motivation of the Busemann function (see eq 1.3, 1.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L445:thm1.5-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L445:thm1.5-strategy@L445-L451
 DISPOSITION: EXCLUDED
 REASON: announcement of the proof of Theorem 1.5 (Prop 3.5, Lemma 3.2, Cor 3.8, Cor 3.10); the proof topology lives in slice C
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L459:thm1.6-constant
 KIND: claim
 SOURCE: source/paper.txt#inv:L459:thm1.6-constant@L459-L462
 DISPOSITION: NODE thm:1.6
 REASON: remark that the limit law is determined up to a multiplicative constant (recorded in CONSTANT_SCOPE)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L470:footnote3
 KIND: claim
 SOURCE: source/paper.txt#inv:L470:footnote3@L470-L479
 DISPOSITION: NODE thm:1.5#admissible-sequence
 REASON: footnote 3: existence of admissible sequences x_{-K-j}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L493:thm1.7-1.8-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L493:thm1.7-1.8-strategy@L493-L525
 DISPOSITION: EXCLUDED
 REASON: overview paragraph announcing the proofs of Theorems 1.7 and 1.8 (spec section 7); proofs are in slices D and E (L518 cites [Che17, Prop 6] only as announcement)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L533:models-overview
 KIND: claim
 SOURCE: source/paper.txt#inv:L533:models-overview@L533-L555
 DISPOSITION: EXCLUDED
 REASON: introductory text for Section 1.3 and the definition of arc diagrams is covered by Definition 1.9; the rest is context and attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L568:On-notation
 KIND: claim
 SOURCE: source/paper.txt#inv:L568:On-notation@L568-L569
 DISPOSITION: EXCLUDED
 REASON: O_n notation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L632:dms-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L632:dms-remark@L632-L635
 DISPOSITION: EXCLUDED
 REASON: remark "not needed for this paper" (relation to SLE and LQG)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L644:finite-map-remarks
 KIND: claim
 SOURCE: source/paper.txt#inv:L644:finite-map-remarks@L644-L650
 DISPOSITION: EXCLUDED
 REASON: remarks about infinite SDP for i > j and the counterpart of Theorems 6.1 and 6.4; not used
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L651:thm1.10-1.12-strategy
 KIND: proof-region
 SOURCE: source/paper.txt#inv:L651:thm1.10-1.12-strategy@L651-L661
 DISPOSITION: EXCLUDED
 REASON: overview of the comparison argument for Theorems 1.10 and 1.12 (spec section 7); proof topology in slice G
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L720:section2-roadmap
 KIND: claim
 SOURCE: source/paper.txt#inv:L720:section2-roadmap@L720-L755
 DISPOSITION: EXCLUDED
 REASON: roadmap of Section 2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L775:planar-map-boundary
 KIND: definition
 SOURCE: source/paper.txt#inv:L775:planar-map-boundary@L775-L789
 DISPOSITION: NODE def:planar-map-boundary
 REASON: planar map with boundary, triangulation, size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L892:loop-orientation
 KIND: definition
 SOURCE: source/paper.txt#inv:L892:loop-orientation@L892-L894
 DISPOSITION: NODE def:planar-map-boundary
 REASON: clockwise/counterclockwise convention
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L894:properties-1-3
 KIND: claim
 SOURCE: source/paper.txt#inv:L894:properties-1-3@L894-L917
 DISPOSITION: NODE claim:mullin-prop-1, claim:mullin-prop-2, claim:mullin-prop-3
 REASON: Properties (1)-(3) of Mullin triangulations (SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L919:characterization-remark
 KIND: claim
 SOURCE: source/paper.txt#inv:L919:characterization-remark@L919-L920
 DISPOSITION: EXCLUDED
 REASON: remark that properties (1)-(3) characterize Mullin triangulations; "not needed in this work"
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L921:triangle-terminology
 KIND: definition
 SOURCE: source/paper.txt#inv:L921:triangle-terminology@L921-L940
 DISPOSITION: NODE def:mullin-terminology
 REASON: triangle names and arc notation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L967:section22-recall
 KIND: claim
 SOURCE: source/paper.txt#inv:L967:section22-recall@L958-L969
 DISPOSITION: EXCLUDED
 REASON: introductory text of Section 2.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L970:half-edge-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L970:half-edge-map@L970-L983
 DISPOSITION: NODE def:half-edge-map
 REASON: planar map with boundary and half edges, spanning tree on it
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1007:mullin-map-term
 KIND: definition
 SOURCE: source/paper.txt#inv:L1007:mullin-map-term@L1007-L1013
 DISPOSITION: NODE def:mullinMap
 REASON: a map obtained by f2 is called a Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1042:arc-determines-corners
 KIND: claim
 SOURCE: source/paper.txt#inv:L1042:arc-determines-corners@L1042-L1046
 DISPOSITION: EXCLUDED
 REASON: remark about when the arc determines C^1, C^2 (not used)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1047:uniform-mullin-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L1047:uniform-mullin-map@L1047-L1047
 DISPOSITION: NODE def:uniformWalk
 REASON: uniform Mullin map of fixed size
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1048:st-map-as-mullin-map
 KIND: claim
 SOURCE: source/paper.txt#inv:L1048:st-map-as-mullin-map@L1048-L1054
 DISPOSITION: NODE claim:st-map-mullin-map
 REASON: an ST map is a Mullin map of size 2n
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1056:bijection-claim
 KIND: claim
 SOURCE: source/paper.txt#inv:L1056:bijection-claim@L1056-L1061
 DISPOSITION: NODE prop:2.7
 REASON: Mullin maps of size n are in bijection with walks (restated as Proposition 2.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1062:contour-exploration-mullin
 KIND: definition
 SOURCE: source/paper.txt#inv:L1062:contour-exploration-mullin@L1062-L1070
 DISPOSITION: NODE def:contour-exploration, claim:contour-visit-counts
 REASON: contour exploration of a Mullin map and its visit counts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1074:mullin-map-boundaries
 KIND: definition
 SOURCE: source/paper.txt#inv:L1074:mullin-map-boundaries@L1074-L1081
 DISPOSITION: NODE def:mullin-map-boundaries, lem:2.8#boundary-correspondence
 REASON: boundary pieces of a Mullin map and correspondence with t
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1105:def26-examples
 KIND: claim
 SOURCE: source/paper.txt#inv:L1105:def26-examples@L1105-L1110
 DISPOSITION: EXCLUDED
 REASON: examples of the encoding walk for Figure 9 (illustration)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1123:size-notation
 KIND: definition
 SOURCE: source/paper.txt#inv:L1123:size-notation@L1123-L1124
 DISPOSITION: NODE lem:2.8
 REASON: notation #D for Mullin maps and the sentence that Lemma 2.8 is a corollary of Lemma 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1185:half-edges-unoriented
 KIND: definition
 SOURCE: source/paper.txt#inv:L1185:half-edges-unoriented@L1185-L1186
 DISPOSITION: NODE def:orientation
 REASON: half edges are unoriented and unusable by directed paths
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1188:orientation-remarks
 KIND: claim
 SOURCE: source/paper.txt#inv:L1188:orientation-remarks@L1188-L1198
 DISPOSITION: NODE claim:st-map-mullin-map
 REASON: alignment of Definitions 1.2 and 2.9 for ST maps; the remark on directed cycles and out-of-order simple paths is commentary leading to Section 2.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L1200:uniform-directed-mullin-map
 KIND: definition
 SOURCE: source/paper.txt#inv:L1200:uniform-directed-mullin-map@L1200-L1202
 DISPOSITION: NODE def:uniformWalk
 REASON: uniform directed Mullin map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L1216
 KIND: heading

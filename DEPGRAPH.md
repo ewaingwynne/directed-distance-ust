@@ -24,7 +24,7 @@ CONTRACT_ID: ext.Mul67.bijection
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: Mullin construction is a bijection between quadrant excursions of length 2n with steps in (2.1) and ST maps with n edges (Theorem 2.2); generalized form with walks not constrained to the quadrant is Section 2.1
+SOURCE_CONCLUSION: the Mullin construction is a bijection between walks of 2n steps with increments (2.1), started and stopped at (0,0) and staying in the closed first quadrant, and ST maps with n edges (statement of Theorem 2.2)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -33,13 +33,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cited as [Mul67, Ber07, She16] (Theorem 2.2 header, L860; L297, L758, L856). R1: only the walk-to-map direction (injectivity) is formalized; surjectivity onto abstract ST maps is a coverage gap, not a Lean deliverable.
+NOTE: Cited as [Mul67, Ber07, She16] (Theorem 2.2 header, L860; L297, L758, L856). The generalised walks of Sections 2.1-2.2 are treated in the paper itself (Definitions 2.1, 2.4, 2.6, Proposition 2.7), not cited. R1: only the walk-to-map direction (injectivity) is formalized; surjectivity onto abstract ST maps is a coverage gap, not a Lean deliverable.
 
 NODE: ext:local-limit
 KIND: external
@@ -59,9 +59,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -74,9 +74,9 @@ STATEMENT_SOURCE: external:Whi02#thm4.5.1-4.5.3
 PROOF_SOURCE: external:Whi02#proof
 CONTRACT_ID: ext.Whi02.thm4.5.1-4.5.3
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: none
+SOURCE_HYPOTHESES: increments i.i.d. and independent of the index; P[xi >= x] regularly varying of index -alpha with alpha in (1,2) and the opposite tail of smaller order (spectrally positive case), mean zero (centering for alpha > 1)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: Partial-sum processes of i.i.d. increments with regularly varying tail of index alpha in (1,2) and mean zero, rescaled, converge in law in the J1 Skorokhod topology to an alpha-stable Levy process
+SOURCE_CONCLUSION: the rescaled partial-sum processes converge in law in the J1 Skorokhod topology on D[0,inf) to a strictly alpha-stable Levy process with only upward jumps
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -85,13 +85,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cited as [Whi02, Theorems 4.5.1-4.5.3] (L527). Exact hypothesis form (regular variation of one tail and lighter other tail) is discharged at thm:1.6#positive-half and thm:1.6#negative-half.
+NOTE: Cited as [Whi02, Theorems 4.5.1-4.5.3] (L527). The hypotheses are discharged at thm:1.6#positive-half (i.i.d. from 1.7.1 and 1.7.2, upper tail and mean zero from 1.8, lower tail from 1.7.3) and at thm:1.6#negative-half (reversed increments: tails from (1.9) and 1.7.4).
 
 NODE: def:Step
 KIND: definition
@@ -111,9 +111,9 @@ FROZEN_ABI_SHA256: 039b70ade4c5a75b052187ad8aecf3117704ca29531138404cb640fb5cabc
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -137,9 +137,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -164,9 +164,9 @@ DEPS: def:1.1
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:1.1 | source/paper.txt#def1.2@L198-L209 | contour exploration and orientation are defined on an ST map of Definition 1.1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -190,9 +190,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -217,9 +217,9 @@ DEPS: def:1.3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:1.3 | source/paper.txt#def1.3-sdp@L245-L249 | SDP is the minimum length over directed paths of Definition 1.3
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -243,9 +243,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -270,9 +270,9 @@ DEPS: def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:planar-map-boundary | source/paper.txt#half-edge-map@L970-L976 | half edges are added to the corners of the external face of a planar map with boundary
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -298,9 +298,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#def2.1@L792-L795 | the steps of Z are the four increments of (2.2)
 EDGE: def:planar-map-boundary | source/paper.txt#def2.1@L797-L804 | t_j are triangulations with boundary of the stated size
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -325,9 +325,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.1-noloops@L797-L799 | property asserted for the output of the procedure by induction on the cases (1)-(2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -352,9 +352,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L894-L898 | colours are read off the construction cases of Definition 2.1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -380,9 +380,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L899-L904 | each step of Definition 2.1 preserves the arc structure
 EDGE: claim:mullin-prop-1 | source/paper.txt#mullin-properties@L899-L904 | arc colours use the colour classes of property (1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -408,9 +408,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#mullin-properties@L916-L917 | trees are built step by step in Definition 2.1
 EDGE: claim:mullin-prop-2 | source/paper.txt#mullin-properties@L916-L917 | the new red (blue) vertex attaches along an arc edge
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -435,9 +435,9 @@ DEPS: claim:mullin-prop-2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: claim:mullin-prop-2 | source/paper.txt#mullin-terminology@L921-L940 | names refer to the six arcs of property (2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -464,9 +464,9 @@ ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#lem2.3-proof@L956-L956 | induction over the steps of the Mullin procedure
 EDGE: claim:mullin-prop-2 | source/paper.txt#lem2.3-proof@L956-L956 | arc lengths change by the step rule on the six-arc structure
 EDGE: def:mullin-terminology | source/paper.txt#lem2.3@L940-L942 | statement uses the arc notation #D
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -487,15 +487,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:MullinTriangulation.ofWalk, claim:mullin-prop-1, claim:mullin-prop-3
+DEPS: def:MullinTriangulation.ofWalk, lem:2.3, claim:mullin-prop-1, claim:mullin-prop-3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#thm2.2@L866-L868 | t_2n is the Mullin triangulation of Z
 EDGE: claim:mullin-prop-1 | source/paper.txt#thm2.2@L875-L878 | colour of triangles and the unique red vertex of each blue triangle
 EDGE: claim:mullin-prop-3 | source/paper.txt#thm2.2@L885-L886 | red edges form a spanning tree of the red vertices
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.3 | source/paper.txt#thm2.2@L875-L878 | for a quadrant excursion min L = min R = 0 and L(2n) = R(2n) = 0, so all four boundary arcs are empty and every blue edge lies in two triangles
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -522,9 +523,9 @@ ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#thm2.2@L881-L882 | min L = min R = 0 and L(2n) = R(2n) = 0 make all four boundary arcs empty
 EDGE: claim:mullin-prop-2 | source/paper.txt#thm2.2@L881-L882 | only lambda_0 and lambda_2n remain on the boundary
 EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L881-L883 | the face f is a face of the map M of the construction
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -550,9 +551,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.2#boundary | source/paper.txt#thm2.2@L882-L884 | u, v and f come from the boundary description
 EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L882-L884 | darts of M
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -580,9 +581,9 @@ EDGE: thm:2.2#construction | source/paper.txt#thm2.2@L886-L888 | the ST map (M,e
 EDGE: thm:2.2#boundary | source/paper.txt#thm2.2@L881-L884 | root data
 EDGE: thm:2.2#root-edge | source/paper.txt#thm2.2@L882-L884 | root edge of the ST map
 EDGE: ext:mullin-bijection | source/paper.txt#thm2.2@L860-L861 | bijectivity is cited from [Mul67, Ber07, She16]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -606,12 +607,12 @@ FROZEN_ABI_SHA256: 8258a46ec76df476b25800da1c9010884ce8eaf0459b55e93f0f5f7212f65
 DEPS: def:Step, thm:2.2, def:1.2
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:Step | source/paper.txt#thm2.2@L860-L865 | excursion steps
-EDGE: thm:2.2 | source/paper.txt#thm2.2@L886-L889 | the UST map with n edges is the ST map associated with the excursion by Theorem 2.2
+EDGE: def:Step | source/paper.txt#ust-map@L299-L303 | the walk has increments (1.2), started and stopped at the origin, in the closed first quadrant
+EDGE: thm:2.2 | source/paper.txt#ust-map@L295-L303 | the UST map with n edges is encoded by (and, R1, built from) the walk through the Mullin bijection of Theorem 2.2
 EDGE: def:1.2 | source/paper.txt#ust-map@L234-L236 | the directed UST map carries the orientation of Definition 1.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -636,9 +637,9 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#walk-law@L1821-L1824 | increments in (2.26)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -663,9 +664,9 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#uniform-mullin-map@L1056-L1057 | walks of n steps
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -692,9 +693,9 @@ ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.4@L985-L986 | f2 is applied to the Mullin triangulation of the walk
 EDGE: def:half-edge-map | source/paper.txt#def2.4@L989-L997 | M is a planar map with boundary and half edges
 EDGE: def:mullin-terminology | source/paper.txt#def2.4@L997-L1006 | the arcs lower-left/upper-left/lower-right/upper-right are used to place v and e
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -703,13 +704,13 @@ NOTE: Lean value is the point map for the empty walk. Source audit: S1-Q2.
 NODE: claim:mullin-map-wellposed
 KIND: claim
 TITLE: Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
-STATEMENT_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
-PROOF_SOURCE: source/paper.txt#def2.4-wellposed@L997-L1006
+STATEMENT_SOURCE: source/paper.txt#def2.4-wellposed@L985-L1006
+PROOF_SOURCE: source/paper.txt#def2.4-wellposed@L985-L1006
 CONTRACT_ID: S1.claim-mullin-map-wellposed
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: t finite Mullin triangulation
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: a blue/purple triangle has a unique red vertex; T is an ST on M; lower-left and upper-left arcs together form a branch of T on the boundary; C^1, C^2 are well-defined corners (equal iff arcs empty); upper-right/lower-right arcs correspond to black half edges and e is well defined
+SOURCE_CONCLUSION: a blue/purple triangle has a unique red vertex and a unique blue or purple edge; T is an ST on M; the lower-left and upper-left arcs together form a branch of T on the boundary; C^1, C^2 are the corners of the external face containing the starting edge and the active edge; the upper-right and lower-right arcs correspond to the black half edges on the boundary and e is well defined
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -723,9 +724,9 @@ EDGE: claim:mullin-prop-1 | source/paper.txt#def2.4-wellposed@L985-L988 | triang
 EDGE: claim:mullin-prop-2 | source/paper.txt#def2.4-wellposed@L998-L1006 | the six arcs
 EDGE: claim:mullin-prop-3 | source/paper.txt#def2.4-wellposed@L997-L998 | red and yellow edges form a tree
 EDGE: claim:mullin-no-loops | source/paper.txt#def2.4-wellposed@L985-L988 | no self loops: each blue or purple triangle has a unique red vertex and a unique blue or purple edge, so the black half edges are well defined
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -750,9 +751,9 @@ DEPS: def:MullinTriangulation.ofWalk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#def2.4-vertices@L989-L990 | red vertices of t_n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -777,9 +778,9 @@ DEPS: def:half-edge-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:half-edge-map | source/paper.txt#def2.5@L1014-L1018 | M, T of Definition 2.5(1),(2) live on planar maps with boundary and half edges
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -804,9 +805,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#def2.5-size@L1030-L1031 | the arc is the clockwise arc of Definition 2.5(3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -831,9 +832,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#mmap-iso@L1112-L1118 | iso respects the six-tuple structure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -858,9 +859,9 @@ DEPS: def:MMap.IsMullin
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#contour@L1062-L1067 | defined on the six-tuple of Definition 2.5
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -887,9 +888,9 @@ ROUTE_FOR: -
 EDGE: def:contour-exploration | source/paper.txt#contour@L1067-L1070 | counts refer to the contour
 EDGE: def:MMap.size | source/paper.txt#contour@L1069-L1070 | total equals the size formula 2E + H - arc edges
 EDGE: def:MMap.IsMullin | source/paper.txt#contour@L1067-L1070 | requires the arc to be a simple path
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -904,7 +905,7 @@ CONTRACT_ID: S1.def-mullin-map-boundaries
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Mullin map m = (M,T,C^1,C^2,v,e)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: lower-left (resp. upper-left) = arc edges before (resp. after) v from x_1 to x_2; upper-right (resp. lower-right) = half edges after (resp. before) e, not including (resp. including) e, going clockwise from C^2 (all after e if e empty); #D = number of edges or half edges; for m = f2(t) these correspond to the arcs of t
+SOURCE_CONCLUSION: lower-left (resp. upper-left) = edges of the arc from x_1 to x_2 before (resp. after) v when traversing it from x_1 to x_2; lower-right = half edges visited after e (not including e) when started from C^2 and going around the boundary clockwise; upper-right = half edges visited before e (including e) in the same traversal; when e is empty all half edges are after e (all lower-right, upper-right empty); #D = number of edges or half edges of D; for m = f2(t) these correspond to the lower-left, upper-left, lower-right, upper-right arcs (yellow, red, purple, blue) of t
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -915,13 +916,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#mullin-map-boundaries@L1074-L1080 | defined on Mullin maps
 EDGE: def:half-edge-map | source/paper.txt#mullin-map-boundaries@L1076-L1078 | half edges of M
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: The correspondence with the arcs of t (L1080-1081) is the step lem:2.8#boundary-correspondence.
+NOTE: Macro reading from source/arxiv-2609.22514v1/prelim.tex L213: \plr (underlined, lower-right) = after e not including e; \pur (overlined, upper-right) = before e including e. The extractor's text had the two swapped. The correspondence with the arcs of t (L1080-1081) is the step lem:2.8#boundary-correspondence. def:MMap.encodingWalk rules (3),(4) are already correct (upper-right gives (0,1), lower-right gives (0,-1)).
 
 NODE: def:MMap.encodingWalk
 KIND: definition
@@ -944,9 +945,9 @@ ROUTE_FOR: -
 EDGE: def:contour-exploration | source/paper.txt#def2.6@L1089-L1091 | X_1..X_n enumerate the visits/crossings of the contour
 EDGE: claim:contour-visit-counts | source/paper.txt#def2.6@L1089-L1090 | the contour visits or crosses exactly n times
 EDGE: def:mullin-map-boundaries | source/paper.txt#def2.6@L1093-L1103 | rules (1)-(4) distinguish arc and half edges by the boundary pieces
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -975,9 +976,9 @@ EDGE: claim:mullin-map-wellposed | source/paper.txt#prop2.7-proof@L1120-L1121 | 
 EDGE: def:MMap.IsMullin | source/paper.txt#prop2.7-proof@L1120-L1121 | conditions (1)-(5) of Definition 2.5 verified for the image
 EDGE: def:MMap.size | source/paper.txt#prop2.7-proof@L1120-L1121 | size formula equals n
 EDGE: claim:contour-visit-counts | source/paper.txt#prop2.7-proof@L1120-L1121 | size = number of contour moves
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1004,9 +1005,9 @@ ROUTE_FOR: -
 EDGE: prop:2.7#image-is-mullin | source/paper.txt#prop2.7-proof@L1120-L1121 | f3 is applied to an intrinsic Mullin map
 EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | f3
 EDGE: def:MullinTriangulation.ofWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | induction on the Mullin procedure: the contour of m_j extends that of m_{j-1} and the last move reads off the last step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1034,9 +1035,9 @@ EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7-proof@L1120-L1121 | the w
 EDGE: claim:contour-visit-counts | source/paper.txt#prop2.7-proof@L1120-L1121 | length of f3(m) equals the size
 EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | comparison of f2 f1 f3(m) with m through the injectivity direction
 EDGE: def:MMap.Iso | source/paper.txt#prop2.7-proof@L1120-L1121 | the identity holds up to isomorphism
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1062,9 +1063,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MMap.encodingWalk | source/paper.txt#prop2.7@L1112-L1118 | f3 well defined on isomorphism classes
 EDGE: def:MMap.Iso | source/paper.txt#prop2.7@L1112-L1118 | isomorphism preserves contour exploration and corners
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1090,9 +1091,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | one of the three identities
 EDGE: prop:2.7#surjectivity | source/paper.txt#prop2.7-proof@L1120-L1121 | the other two identities (f1 surjective onto Mullin triangulations by the definition of Mullin triangulation)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1105,9 +1106,9 @@ STATEMENT_SOURCE: source/paper.txt#prop2.7@L1112-L1118
 PROOF_SOURCE: source/paper.txt#prop2.7-proof@L1120-L1121
 CONTRACT_ID: paper.prop_2_7
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: n in Z+; f1 walks -> Mullin triangulations; f2 triangulations -> Mullin maps; f3 Mullin maps -> walks
+SOURCE_HYPOTHESES: n in Z+; f1 = Definition 2.1 from walks of n steps from (0,0) with increments (2.1) to Mullin triangulations of size n; f2 = Definition 2.4 from Mullin triangulations of size n to Mullin maps of size n; f3 = Definition 2.6 from Mullin maps of size n to such walks; Mullin maps are the intrinsic maps of Definition 2.5 read with the simple-arc repair (AUTO-3: the clockwise arc of the external boundary from C^1 to C^2 is a simple path) and are taken up to isomorphism (R1, AUTO-1)
 SOURCE_QUANTIFIERS: n
-SOURCE_CONCLUSION: f1, f2, f3 are bijections (Lean: the three conjuncts: encoding of f2 f1 is the walk and f2 f1(walk) is an intrinsic Mullin map of size n; every intrinsic Mullin map is isomorphic to f2 f1 f3; f3 is invariant under isomorphism)
+SOURCE_CONCLUSION: f1, f2, f3 are bijections between walks of n steps, Mullin triangulations of size n and isomorphism classes of intrinsic Mullin maps of size n; in full (AUTO-1): (a) for every walk xs, f2 f1(xs) is an intrinsic Mullin map of size n and f3 f2 f1(xs) = xs; (b) every intrinsic Mullin map m has an encoding walk of length s(m) and is isomorphic to f2 f1 f3(m); (c) f3 is invariant under isomorphism of intrinsic Mullin maps
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Prop_2_7.lean
 FROZEN_DECL: DirectedUST.prop_2_7
@@ -1126,9 +1127,9 @@ EDGE: prop:2.7#f3f2f1 | source/paper.txt#prop2.7-proof@L1120-L1121 | f3 f2 f1 = 
 EDGE: prop:2.7#surjectivity | source/paper.txt#prop2.7-proof@L1120-L1121 | second conjunct
 EDGE: prop:2.7#iso-invariance | source/paper.txt#prop2.7@L1112-L1118 | third conjunct
 EDGE: prop:2.7#bijections | source/paper.txt#prop2.7-proof@L1120-L1121 | conclusion that all three maps are bijections
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1156,9 +1157,9 @@ EDGE: def:mullinMap | source/paper.txt#def2.5-bdry@L1079-L1081 | Definition 2.4 
 EDGE: def:mullin-map-boundaries | source/paper.txt#def2.5-bdry@L1079-L1081 | pieces of m
 EDGE: def:mullin-terminology | source/paper.txt#def2.5-bdry@L1079-L1081 | arcs of t
 EDGE: claim:mullin-map-wellposed | source/paper.txt#def2.5-bdry@L1079-L1081 | correspondence of half edges with blue/purple arcs
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1185,9 +1186,9 @@ ROUTE_FOR: -
 EDGE: lem:2.3 | source/paper.txt#lem2.8@L1123-L1124 | described as a direct corollary of Lemma 2.3
 EDGE: lem:2.8#boundary-correspondence | source/paper.txt#lem2.8@L1123-L1124 | transport from t_n to m_n by Definition 2.4
 EDGE: def:mullinMap | source/paper.txt#lem2.8@L1137-L1139 | m_n is the Mullin map of the walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1208,16 +1209,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:MMap.IsMullin, def:1.2, def:orientation, thm:2.2
+DEPS: def:MMap.IsMullin, def:MMap.size, def:1.2, def:orientation
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:MMap.IsMullin | source/paper.txt#st-as-mullin@L1048-L1054 | the resulting six-tuple satisfies Definition 2.5
+EDGE: def:MMap.IsMullin | source/paper.txt#st-as-mullin@L1048-L1054 | the resulting six-tuple satisfies Definition 2.5 (no half edges, C^1 = C^2, v = terminal vertex of e, e empty)
 EDGE: def:1.2 | source/paper.txt#st-as-mullin@L1190-L1192 | orientation of Definition 1.2
 EDGE: def:orientation | source/paper.txt#st-as-mullin@L1190-L1192 | orientation of Definition 2.9
-EDGE: thm:2.2 | source/paper.txt#st-as-mullin@L1050-L1054 | the Mullin construction of Theorem 2.2 produces these maps
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:MMap.size | source/paper.txt#st-as-mullin@L1048-L1048 | the size is 2n (2 edges per edge of M, no half edges, degenerate arc)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1245,9 +1246,9 @@ EDGE: def:contour-exploration | source/paper.txt#def2.9@L1167-L1169 | first/seco
 EDGE: def:MMap.IsMullin | source/paper.txt#def2.9@L1157-L1160 | defined for Mullin maps; uses the arc
 EDGE: def:mullinMap | source/paper.txt#def2.9@L1157-L1160 | Lean orientation is that of the map built from the walk
 EDGE: def:half-edge-map | source/paper.txt#def2.9@L1185-L1186 | half edges are not oriented
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1272,9 +1273,9 @@ DEPS: def:orientation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:orientation | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.9 never reads v or e (and the contour only uses C^1 and T)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1301,13 +1302,13 @@ ROUTE_FOR: -
 EDGE: def:MMap.IsMullin | source/paper.txt#lem2.10-proof@L1212-L1212 | Definition 2.5(4),(5): all such marks are admissible
 EDGE: def:MMap.size | source/paper.txt#lem2.10-proof@L1212-L1212 | size does not depend on the marks
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | uniform Mullin map of size n = image of the uniform walk under the bijection
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Lean: second conjunct (pairs of indices uniform). S1 re-marking check; "follows directly from Definitions 2.5 and 2.9" hides this count.
+NOTE: SOURCE_GAP: (no S1 ID) the proof of Lemma 2.10 is the single sentence "Follows directly from Definitions 2.5 and 2.9" (L1212); the count of Mullin maps with given unmarked data, (arc edges + 1)(half edges + 1), and the passage from this count to conditional uniformity under the bijection of Proposition 2.7 are not written in the source. Lean: second conjunct (pairs of indices uniform). S1 re-marking check.
 
 NODE: lem:2.10
 KIND: lemma
@@ -1316,7 +1317,7 @@ STATEMENT_SOURCE: source/paper.txt#lem2.10@L1204-L1210
 PROOF_SOURCE: source/paper.txt#lem2.10-proof@L1212-L1212
 CONTRACT_ID: paper.lemma_2_10
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: n in Z+; m_n = (M,T,C^1,C^2,v,e) a uniform Mullin map of size n
+SOURCE_HYPOTHESES: n in Z+; m_n = (M,T,C^1,C^2,v,e) a uniform Mullin map of size n (R1/AUTO-1: the Mullin map f2 f1 of a uniform walk of n steps; by Proposition 2.7 uniform over isomorphism classes of intrinsic Mullin maps of size n); conditioning is on the isomorphism class of the unmarked data (M,T,C^1,C^2)
 SOURCE_QUANTIFIERS: n; m_n
 SOURCE_CONCLUSION: given (M,T,C^1,C^2), v is uniform on the vertices of the arc, e uniform on {empty} union half edges, and E_{m_n} depends only on (M,T,C^1,C^2) and is independent of (v,e) given it
 CONSTANT_SCOPE: none
@@ -1333,13 +1334,13 @@ EDGE: def:orientation | source/paper.txt#lem2.10@L1208-L1210 | orientation E_m
 EDGE: prop:2.7 | source/paper.txt#lem2.10@L1204-L1206 | bijection walks <-> Mullin maps
 EDGE: lem:2.10#orientation-unmarked | source/paper.txt#lem2.10-proof@L1212-L1212 | orientation claim
 EDGE: lem:2.10#marking-count | source/paper.txt#lem2.10-proof@L1212-L1212 | uniformity claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Proof paragraph L1212: "Follows directly from Definitions 2.5 and 2.9".
+NOTE: Proof paragraph L1212: "Follows directly from Definitions 2.5 and 2.9". The source states uniformity of v and of e separately; the Lean anchor proves the stronger joint statement (the pair of indices is uniform on the product), which is a modelling choice approved with the anchor and is not a source hypothesis.
 
 NODE: def:uist-map
 KIND: definition
@@ -1361,9 +1362,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:local-limit | source/paper.txt#uist@L335-L342 | existence and identification of the local limit are cited from [She16, Che17]
 EDGE: def:1.2 | source/paper.txt#uist@L353-L358 | orientation assigned verbatim as in Definition 1.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1371,14 +1372,14 @@ NOTE: R1: replaced in Lean by the walk-built FUI Mullin map; the local-limit ide
 
 NODE: def:xk-yk-ek
 KIND: definition
-TITLE: The vertices x_k, y_k and edges e_k
+TITLE: The vertices x_0, y_0, x_{-k}, y_k and the segment lambda_0
 STATEMENT_SOURCE: source/paper.txt#xk-yk-ek@L365-L377
 PROOF_SOURCE: -
 CONTRACT_ID: S1.def-xk-yk-ek
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: UIST map; branches d_L t_{0,inf} from x_0, d_R t_{0,inf} from y_0
-SOURCE_QUANTIFIERS: k
-SOURCE_CONCLUSION: x_{-(k-1)} = k-th vertex on the left branch from x_0; y_{k-1} = k-th vertex on the right branch from y_0; lambda_0 the segment x_0 y_0; for k in Z+, e_k = k-th edge on the right branch from y_0 (endpoints y_{k-1}, y_k) and x_k = the endpoint inside M_{0,inf} of the edge crossing e_k; x_k, k > 0 need not be distinct and may coincide with some x_{-l}
+SOURCE_HYPOTHESES: UIST map; x_0 = terminal vertex of e_0; y_0 = dual vertex of the face of M_{-inf,inf} incident to and on the right of e_0; branches d_L t_{0,inf} (of T, from x_0) and d_R t_{0,inf} (of T*, from y_0) to infinity
+SOURCE_QUANTIFIERS: k in Z+
+SOURCE_CONCLUSION: x_{-(k-1)} = k-th vertex on the left branch from x_0; y_{k-1} = k-th vertex on the right branch from y_0; lambda_0 = the segment joining x_0 and y_0 inside the dual face of y_0 (not an edge of M_{-inf,inf} or its dual, but an edge of the infinite Mullin triangulation)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1388,13 +1389,13 @@ DEPS: def:uist-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:uist-map | source/paper.txt#xk-yk-ek@L365-L370 | x_0, y_0 and the branches live in the UIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Also L414-419. S1: indexing consistent with Lemma 2.20 (x_{-k} = (k+1)-th vertex). Frozen reading via the half-edge enumeration of the FUI Mullin map is in def:xVertex.
+NOTE: S1: indexing consistent with Lemma 2.20 (x_{-k} = (k+1)-th vertex). The edges e_k and the vertices x_k for k >= 1 (L414-L419) are defined from M_{0,inf} of Definition 1.4 and are in def:xVertex; keeping them here made this node and def:FutureVertex mutually dependent. Consumers that use x_k for k >= 1 must cite def:xVertex.
 
 NODE: def:FutureVertex
 KIND: definition
@@ -1417,10 +1418,10 @@ ROUTE_FOR: -
 EDGE: def:uist-map | source/paper.txt#def1.4@L378-L380 | FUIST map is a submap of the UIST map
 EDGE: def:xk-yk-ek | source/paper.txt#def1.4@L378-L380 | x_0, y_0 and branches
 EDGE: def:1.2 | source/paper.txt#def1.4@L400-L405 | orientation inherited from Definition 1.2
-EDGE: def:fui-mullin-map | source/paper.txt#def1.4@L1879-L1905 | walk-built FUI Mullin map of Section 2.7 with half edges deleted (R1), slice B
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:fui-mullin-map | source/paper.txt#def1.4@L407-L409 | R1: the FUIST map is the part explored by the Mullin procedure after time 0, i.e. the walk-built FUI Mullin map of Section 2.7 with half edges deleted (slice B, L1879-L1905)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1435,7 +1436,7 @@ CONTRACT_ID: paper.xVertex
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: one-sided walk Z; k in Z
 SOURCE_QUANTIFIERS: k
-SOURCE_CONCLUSION: x_0 = terminal vertex of e0; x_{-(k-1)} = k-th vertex on the left boundary branch from x_0 (k in Z+); for k in Z+, x_k = the endpoint inside M_{0,inf} of the edge crossing e_k, which is the vertex of the k-th half edge of the FUI Mullin map enumerated in the order away from lambda_0 (L1895-1905)
+SOURCE_CONCLUSION: x_0 = terminal vertex of e_0; x_{-(k-1)} = k-th vertex on the left boundary branch from x_0 (k in Z+); for k in Z+, e_k = k-th edge on the right branch from y_0 (endpoints y_{k-1}, y_k) and x_k = the unique endpoint inside M_{0,inf} of the edge of M_{-inf,inf} that crosses e_k, which is the vertex of the k-th half edge of the FUI Mullin map enumerated in the order away from lambda_0 (L1895-L1905); the x_k with non-positive subscript are distinct, those with positive subscript need not be, and may coincide with some x_{-l}, l >= 0
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Future/XVertex.lean
 FROZEN_DECL: DirectedUST.xVertex
@@ -1444,12 +1445,12 @@ FROZEN_ABI_SHA256: e7085654622f8caeae19a6967d6b5bfd6aa076a5f77e23f1efb0c7647d4e8
 DEPS: def:xk-yk-ek, def:FutureVertex, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:xk-yk-ek | source/paper.txt#xk-yk-ek@L414-L419 | definition of x_k
-EDGE: def:FutureVertex | source/paper.txt#xk-yk-ek@L415-L417 | x_k is a vertex of M_{0,inf}
-EDGE: def:fui-mullin-map | source/paper.txt#xk-yk-ek@L1895-L1905 | identification of x_k with the vertex of the k-th half edge, slice B
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:xk-yk-ek | source/paper.txt#xk-yk-ek@L414-L419 | y_{k-1} and the right branch define e_k; x_0 and the left branch give x_{-k}
+EDGE: def:FutureVertex | source/paper.txt#xk-yk-ek@L414-L417 | x_k is the endpoint of the crossing edge that lies in M_{0,inf}
+EDGE: def:fui-mullin-map | source/paper.txt#xk-yk-ek@L414-L419 | R1 reading of x_k, k >= 1, as the vertex of the k-th half edge of the FUI Mullin map (identification at L1895-L1905, slice B)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1478,9 +1479,9 @@ EDGE: def:FutureVertex | source/paper.txt#thm1.5@L438-L440 | w_j are vertices of
 EDGE: def:sdpE | source/paper.txt#thm1.5@L443-L443 | SDP in (1.5)
 EDGE: def:1.3 | source/paper.txt#thm1.5@L439-L441 | directed paths in the directed FUIST map
 EDGE: def:Step | source/paper.txt#thm1.5@L436-L436 | omega is the encoding walk with steps in Step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1501,15 +1502,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:FutureVertex, def:xk-yk-ek, def:1.3
+DEPS: def:FutureVertex, def:xk-yk-ek, def:xVertex, def:1.3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:FutureVertex | source/paper.txt#thm1.5-fn3@L471-L477 | the left branch is a directed path and tree edges not on it are doubly oriented
-EDGE: def:xk-yk-ek | source/paper.txt#thm1.5-fn3@L478-L479 | w_j = x_{-K-j}
+EDGE: def:xk-yk-ek | source/paper.txt#thm1.5-fn3@L478-L479 | w_j = x_{-K-j}, non-positive subscripts
 EDGE: def:1.3 | source/paper.txt#thm1.5-fn3@L471-L476 | directed paths
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:xVertex | source/paper.txt#thm1.5-fn3@L477-L478 | the branches start from x_k and x_k' for arbitrary k,k' in Z, including positive subscripts
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1524,26 +1526,25 @@ CONTRACT_ID: paper.thm_1_5
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: FUIST map and its orientation (random, from the one-sided walk)
 SOURCE_QUANTIFIERS: omega; then X; then k,k'; then (w_j); then j large (threshold depends on k,k',(w_j))
-SOURCE_CONCLUSION: almost surely there exists a unique X: Z -> Z with X(0) = 0 satisfying the Busemann property (1.5); (AUTO-8) and there is a measurable version omega -> X(omega)
+SOURCE_CONCLUSION: almost surely there exists a unique function X: Z -> Z with X(0) = 0 such that: for all k,k' in Z and every sequence (w_j), j in Z+, of distinct vertices of M_{0,inf} such that for each j both x_k and x_k' can be joined to w_j by a directed path in the directed FUIST map, X(k') - X(k) = SDP(x_k',w_j) - SDP(x_k,w_j) for every sufficiently large j (1.5); (AUTO-8) in addition there is a measurable omega -> X(omega) that is almost surely this function
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_5.lean
 FROZEN_DECL: DirectedUST.thm_1_5
 FROZEN_ANCHOR_ID: thm.thm_1_5.v1
 FROZEN_ABI_SHA256: 6fd2da89ff5cccf4cb22989cae34103c7eb665fc52a8d57bb96f97a632013565
-DEPS: thm:1.5#proof, def:IsBusemann, thm:1.5#admissible-sequence, def:walkLaw
+DEPS: thm:1.5#proof, def:IsBusemann, def:walkLaw
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:1.5#proof | source/paper.txt#thm1.5@L445-L451 | proof owned by slice C (Prop 3.5, Lemma 3.2, Cor 3.8)
+EDGE: thm:1.5#proof | source/paper.txt#thm1.5@L445-L451 | proof owned by slice C (Prop 3.5, Lemma 3.2, Cor 3.8); includes thm:1.5#admissible-sequence
 EDGE: def:IsBusemann | source/paper.txt#thm1.5@L436-L443 | the property
-EDGE: thm:1.5#admissible-sequence | source/paper.txt#thm1.5-fn3@L470-L479 | admissible sequences exist, giving uniqueness
 EDGE: def:walkLaw | source/paper.txt#thm1.5@L436-L436 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: S1-Q5: local finiteness of M_{0,inf} is implicit. Eq (1.5). Quantifier: one a.s. event for all (k,k',(w_j)). Measurability of the version is part of the Lean statement (AUTO-8) and is handled in slice C.
+NOTE: S1-Q5: local finiteness of M_{0,inf} is implicit. Eq (1.5). Quantifier: one a.s. event for all (k,k',(w_j)); the threshold in j depends on k,k',(w_j). Measurability of the version is part of the Lean statement (AUTO-8) and is handled in slice C. Footnote 3 (non-vacuity of the quantification) is thm:1.5#admissible-sequence, reached through thm:1.5#proof.
 
 NODE: def:IsStrictStableUpwardLevyLaw
 KIND: definition
@@ -1563,9 +1564,9 @@ FROZEN_ABI_SHA256: f98e9c0338eb9c01ed5045ecb87ec033b7d4abceb72cc6e7a1569d2d52e03
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1589,9 +1590,9 @@ FROZEN_ABI_SHA256: c675d32856e71abc931504a9edc97155c7d4b1cdacc87e56bdc1d90b99652
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1620,9 +1621,9 @@ EDGE: thm:1.7.2 | source/paper.txt#thm1.6-proof@L526-L527 | identical distributi
 EDGE: thm:1.7.3 | source/paper.txt#thm1.6-proof@L526-L527 | lighter exponential lower tail
 EDGE: thm:1.8 | source/paper.txt#thm1.6-proof@L526-L527 | mean zero and upper tail c_2 x^{-3/2} (1.8) give regular variation of index 3/2
 EDGE: ext:whitt-fclt | source/paper.txt#thm1.6-proof@L526-L527 | the FCLT for i.i.d. heavy-tailed increments
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1651,9 +1652,9 @@ EDGE: thm:1.7.2 | source/paper.txt#thm1.6-proof@L526-L527 | identical distributi
 EDGE: thm:1.7.4 | source/paper.txt#thm1.6-proof@L526-L527 | increments X(k) - X(k-1) <= 1, so the reversed increments are bounded below
 EDGE: thm:1.8 | source/paper.txt#thm1.6-proof@L526-L527 | X(0) - X(-1) has mean 0 and lower tail P[X(0) - X(-1) <= -x] = c_2 x^{-3/2} (1.9), same constant as (1.8)
 EDGE: ext:whitt-fclt | source/paper.txt#thm1.6-proof@L526-L527 | the FCLT
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1663,7 +1664,7 @@ NODE: thm:1.6#joint-gluing
 KIND: application
 TITLE: Joint convergence of the two halves and gluing on R
 STATEMENT_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
-PROOF_SOURCE: source/paper.txt#thm1.6-proof@L454-L457
+PROOF_SOURCE: source/paper.txt#thm1.6-proof@L526-L527
 CONTRACT_ID: S1.thm-1.6-joint-gluing
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: positive-half and negative-half limits
@@ -1681,9 +1682,9 @@ EDGE: thm:1.6#positive-half | source/paper.txt#thm1.6-proof@L526-L527 | limit la
 EDGE: thm:1.6#negative-half | source/paper.txt#thm1.6-proof@L526-L527 | limit law of the reversed half
 EDGE: thm:1.7.1 | source/paper.txt#thm1.6-proof@L526-L527 | independence between the increments with k >= 1 and k <= 0
 EDGE: def:scalingPath | source/paper.txt#thm1.6@L454-L456 | rescaled path on R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1708,9 +1709,9 @@ DEPS: thm:1.6#joint-gluing
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.6#joint-gluing | source/paper.txt#thm1.6-proof@L526-L527 | assembly of the two halves into the limit process on R
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1725,7 +1726,7 @@ CONTRACT_ID: paper.thm_1_6
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X with X(omega) satisfying the Busemann property almost surely)
 SOURCE_QUANTIFIERS: X; then limit law mu
-SOURCE_CONCLUSION: under the local Skorokhod topology on R, as k -> infinity, k^{-2/3} X(floor(k t)), t in R, converges in law to X with X|[0,inf) and X(-.)|[0,inf) i.i.d. strictly stable mean zero 3/2-stable Levy processes with only upward jumps
+SOURCE_CONCLUSION: under the local Skorokhod topology on R, as k -> infinity, k^{-2/3} X(floor(k t)), t in R, converges in law to a stochastic process X from R to R such that X|[0,inf) and X(-.)|[0,inf) are i.i.d. strictly stable mean zero 3/2-stable Levy processes with only upward jumps; (AUTO-13) X(-.)|[0,inf) is read as the cadlag left-limit version s -> X((-s)-) (glued on R as in wholeLineGlueZero); (R4 Q1) the common law of the two halves is a strictly 3/2-stable mean zero upward Levy law mu, existentially quantified
 CONSTANT_SCOPE: limit law determined up to a deterministic positive multiplicative constant
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_6.lean
 FROZEN_DECL: DirectedUST.thm_1_6
@@ -1739,13 +1740,13 @@ EDGE: def:IsBusemann | source/paper.txt#thm1.6@L454-L456 | X is the Busemann fun
 EDGE: def:IsStrictStableUpwardLevyLaw | source/paper.txt#thm1.6@L456-L457 | limit law
 EDGE: def:scalingPath | source/paper.txt#thm1.6@L454-L456 | rescaled path
 EDGE: def:walkLaw | source/paper.txt#thm1.6@L454-L454 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Does not depend on thm:1.5 in the Lean form (hypothesis hB). S1-Q6. R4 Q1.
+NOTE: Does not depend on thm:1.5 in the Lean form (hypotheses hX, hB; AUTO-8): the source proof (L526-L527) uses only Thms 1.7 and 1.8 and the statement needs only def:IsBusemann. Theorem 1.5 (thm:1.5#measurable-version) discharges hX, hB at every consumer of this root; consumers must record that discharge. S1-Q6. R4 Q1. AUTO-13.
 
 NODE: thm:1.7.1
 KIND: theorem
@@ -1754,8 +1755,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.1@L466-L466
 PROOF_SOURCE: source/paper.txt#thm1.7.1-proof@L2675-L2700
 CONTRACT_ID: paper.thm_1_7_1
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); the family of increments over k in Z
 SOURCE_CONCLUSION: the increments X(k) - X(k-1), k in Z, are independent (AUTO-6: mutually independent family)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_1.lean
@@ -1767,10 +1768,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.1#proof | source/paper.txt#thm1.7.1@L466-L466 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.1@L466-L466 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-1@L466-L466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.1@L466-L466 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1783,8 +1784,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.2@L468-L469
 PROOF_SOURCE: source/paper.txt#thm1.7.2-proof@L2648-L2674
 CONTRACT_ID: paper.thm_1_7_2
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); the two classes k >= 1 and k <= 0
 SOURCE_CONCLUSION: the increments X(k) - X(k-1), k >= 1, are identically distributed; the increments for k <= 0 are identically distributed (two classes)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_2.lean
@@ -1796,10 +1797,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.2#proof | source/paper.txt#thm1.7.2@L468-L469 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.2@L468-L469 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-2@L468-L468 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.2@L468-L469 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1812,8 +1813,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.3@L485-L488
 PROOF_SOURCE: source/paper.txt#thm1.7.3-proof@L2313-L2368
 CONTRACT_ID: paper.thm_1_7_3
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then c_1; then x in R+
 SOURCE_CONCLUSION: there is c_1 > 0 with P[X(1) - X(0) <= -x] <= exp(-c_1 x) for all x in R+ (1.6)
 CONSTANT_SCOPE: c_1 is a positive absolute constant
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_3.lean
@@ -1825,10 +1826,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.3#proof | source/paper.txt#thm1.7.3@L485-L488 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.3@L485-L488 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-3@L485-L485 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.3@L485-L485 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1841,8 +1842,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.7.4@L490-L491
 PROOF_SOURCE: source/paper.txt#thm1.7.4-proof@L2369-L2371
 CONTRACT_ID: paper.thm_1_7_4
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: omega; X; (then x)
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then almost surely for all k in Z<=0
 SOURCE_CONCLUSION: X(k) - X(k-1) <= 1 for all k in Z<=0 (almost surely) (1.7)
 CONSTANT_SCOPE: none
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_7_4.lean
@@ -1854,10 +1855,10 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.7.4#proof | source/paper.txt#thm1.7.4@L490-L491 | proof owned by slice D (Section 4)
 EDGE: def:IsBusemann | source/paper.txt#thm1.7.4@L490-L491 | X is the Busemann function of Theorem 1.5
-EDGE: def:walkLaw | source/paper.txt#thm1.7-4@L490-L490 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:walkLaw | source/paper.txt#thm1.7.4@L490-L490 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1870,8 +1871,8 @@ STATEMENT_SOURCE: source/paper.txt#thm1.8@L495-L499
 PROOF_SOURCE: source/paper.txt#thm1.8-proof@L3518-L3587
 CONTRACT_ID: paper.thm_1_8
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: X the Busemann function
-SOURCE_QUANTIFIERS: X; then c_2; then x -> infinity
+SOURCE_HYPOTHESES: X the Busemann function (AUTO-8: any measurable X: (N -> Step) -> Z -> Z whose value X(omega) satisfies the Busemann property of Theorem 1.5 for almost every omega)
+SOURCE_QUANTIFIERS: X (measurable, almost surely Busemann); then c_2; then x -> infinity
 SOURCE_CONCLUSION: X(1) - X(0) and X(0) - X(-1) have mean 0; there is a single c_2 > 0 with P[X(1)-X(0) >= x] = c_2 x^{-3/2} + o(x^{-3/2}) (1.8) and P[X(0)-X(-1) <= -x] = c_2 x^{-3/2} + o(x^{-3/2}) (1.9)
 CONSTANT_SCOPE: c_2 positive absolute constant, same in (1.8) and (1.9)
 FROZEN_FILE: DirectedUST/Frozen/Anchors/Thm_1_8.lean
@@ -1884,9 +1885,9 @@ ROUTE_FOR: -
 EDGE: thm:1.8#proof | source/paper.txt#thm1.8@L495-L499 | proof owned by slice E (Section 5, via [BG25, Proposition 6.1])
 EDGE: def:IsBusemann | source/paper.txt#thm1.8@L495-L496 | X is the Busemann function
 EDGE: def:walkLaw | source/paper.txt#thm1.8@L495-L495 | the almost sure statement and the laws refer to the one-sided simple random walk that encodes the FUIST map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1910,9 +1911,9 @@ FROZEN_ABI_SHA256: 5e56c3e002aaff8a11dac0a36d0a618addcea8afc568c9e01de61893b4b34
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1937,9 +1938,9 @@ DEPS: def:MeandricSystem
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MeandricSystem | source/paper.txt#def1.9@L556-L559 | MS_n is the pair of arc diagrams
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1964,9 +1965,9 @@ DEPS: def:MeandricSystem
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:MeandricSystem | source/paper.txt#def1.9@L565-L567 | the finite set of meandric systems of size n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1994,9 +1995,9 @@ EDGE: thm:1.10#proof | source/paper.txt#thm1.10@L571-L588 | proof in Section 7.3
 EDGE: def:1.9 | source/paper.txt#thm1.10@L571-L572 | directed meandric system
 EDGE: def:uniformMeandricSystem | source/paper.txt#thm1.10@L571-L572 | uniform law
 EDGE: def:sdpE | source/paper.txt#thm1.10@L585-L588 | SDP
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2020,9 +2021,9 @@ FROZEN_ABI_SHA256: 59319fc60edc61bdfb9d00944f738144c23f10dd80932da2f93b52ef72d6a
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2046,9 +2047,9 @@ FROZEN_ABI_SHA256: 79b0cdddfeb033db4356d48ee5c48e15e181f1e009e5aff7bcb3e7a233ef5
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2072,9 +2073,9 @@ FROZEN_ABI_SHA256: fbadfb4fe7be26157aa8287e2de83c082d906cfe8d458fe36e3dd51d92bed
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2101,9 +2102,9 @@ ROUTE_FOR: -
 EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#def1.11@L598-L599 | the driving process
 EDGE: def:matedCond | source/paper.txt#def1.11@L601-L607 | edge condition
 EDGE: def:MatedCRTVertex | source/paper.txt#def1.11@L621-L631 | vertex set of the induced map
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2116,7 +2117,7 @@ STATEMENT_SOURCE: source/paper.txt#thm1.12@L637-L641
 PROOF_SOURCE: source/paper.txt#thm1.12-proof@L4697-L4822
 CONTRACT_ID: paper.thm_1_12
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: (G_{0,n}, E) the induced 2-mated-CRT map on the points 1,...,n
+SOURCE_HYPOTHESES: Z = (L,R) a two-sided planar Brownian motion as in Definition 1.11 (L, R independent bi-infinite one-dimensional Brownian motions, L(0) = R(0) = 0); (G_{0,n}, E_{G_{0,n}}) the induced 2-mated-CRT map of Z on the points 1,...,n
 SOURCE_QUANTIFIERS: p > 0; n -> infinity
 SOURCE_CONCLUSION: P[n^{1/3} (log n)^{-5} <= max_{1<=i<=j<=n} SDP_{G_{0,n}}(i,j) <= n^{1/3} (log n)^8] = 1 - O_n(n^{-p}) for every p > 0 (1.12)
 CONSTANT_SCOPE: O_n constant may depend on p
@@ -2133,9 +2134,9 @@ EDGE: def:IsTwoSidedPlanarBM | source/paper.txt#thm1.12@L637-L638 | driving Brow
 EDGE: def:MatedCRTVertex | source/paper.txt#thm1.12@L637-L641 | vertices
 EDGE: def:matedCond | source/paper.txt#thm1.12@L637-L638 | edges
 EDGE: def:sdpE | source/paper.txt#thm1.12@L640-L641 | SDP
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -13413,33 +13414,33 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * Total nodes: **466**
 * Frozen anchors: **54**
 * Versioned statement contracts: **466**
-* Total edges: **1272**
+* Total edges: **1273**
 * Root-closure nodes: **466**
 * Dependency leaves in root closure: **41**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **19**
 * Alternative routes: **8**
-* Topology review queue: **466**
-* Explicit source gaps: **76**
+* Topology review queue: **391**
+* Explicit source gaps: **77**
 * Coverage items: **616**; excluded: **157**
 
 ### Roots
 
-* `prop:2.7` [PROPOSED; frozen] — contract `paper.prop_2_7@1`
-* `lem:2.10` [PROPOSED; frozen] — contract `paper.lemma_2_10@1`
+* `prop:2.7` [REVIEWED; frozen] — contract `paper.prop_2_7@1`
+* `lem:2.10` [REVIEWED; frozen] — contract `paper.lemma_2_10@1`
 * `lem:2.18` [PROPOSED; frozen] — contract `paper.lemma_2_18@1`
 * `lem:2.18.restricted` [PROPOSED; frozen] — contract `paper.lemma_2_18_restricted@1`
 * `lem:2.19` [PROPOSED; frozen] — contract `paper.lemma_2_19@1`
 * `prop:3.5` [PROPOSED; frozen] — contract `paper.prop_3_5@1`
-* `thm:1.5` [PROPOSED; frozen] — contract `paper.thm_1_5@1`
-* `thm:1.6` [PROPOSED; frozen] — contract `paper.thm_1_6@1`
-* `thm:1.7.1` [PROPOSED; frozen] — contract `paper.thm_1_7_1@1`
-* `thm:1.7.2` [PROPOSED; frozen] — contract `paper.thm_1_7_2@1`
-* `thm:1.7.3` [PROPOSED; frozen] — contract `paper.thm_1_7_3@1`
-* `thm:1.7.4` [PROPOSED; frozen] — contract `paper.thm_1_7_4@1`
-* `thm:1.8` [PROPOSED; frozen] — contract `paper.thm_1_8@1`
-* `thm:1.10` [PROPOSED; frozen] — contract `paper.thm_1_10@1`
-* `thm:1.12` [PROPOSED; frozen] — contract `paper.thm_1_12@1`
+* `thm:1.5` [REVIEWED; frozen] — contract `paper.thm_1_5@1`
+* `thm:1.6` [REVIEWED; frozen] — contract `paper.thm_1_6@1`
+* `thm:1.7.1` [REVIEWED; frozen] — contract `paper.thm_1_7_1@1`
+* `thm:1.7.2` [REVIEWED; frozen] — contract `paper.thm_1_7_2@1`
+* `thm:1.7.3` [REVIEWED; frozen] — contract `paper.thm_1_7_3@1`
+* `thm:1.7.4` [REVIEWED; frozen] — contract `paper.thm_1_7_4@1`
+* `thm:1.8` [REVIEWED; frozen] — contract `paper.thm_1_8@1`
+* `thm:1.10` [REVIEWED; frozen] — contract `paper.thm_1_10@1`
+* `thm:1.12` [REVIEWED; frozen] — contract `paper.thm_1_12@1`
 * `thm:6.1` [PROPOSED; frozen] — contract `paper.thm_6_1@1`
 * `thm:6.2` [PROPOSED; frozen] — contract `paper.thm_6_2@1`
 * `thm:6.4` [PROPOSED; frozen] — contract `paper.thm_6_4@1`
@@ -13450,13 +13451,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 ### Topology review queue
 
 * `claim:7.2#arc-dyck-bijection` [PROPOSED] — Arc diagrams of size n correspond to Dyck paths of length 2n via the rule (7.7)
-* `claim:contour-visit-counts` [PROPOSED] — Contour exploration visit counts
-* `claim:mullin-map-wellposed` [PROPOSED] — Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
-* `claim:mullin-no-loops` [PROPOSED] — Mullin triangulations have no self loops
-* `claim:mullin-prop-1` [PROPOSED] — Mullin triangulation property (1): vertex and edge colours
-* `claim:mullin-prop-2` [PROPOSED] — Mullin triangulation property (2): six boundary arcs in clockwise order
-* `claim:mullin-prop-3` [PROPOSED] — Mullin triangulation property (3): red/yellow and blue/purple spanning trees
-* `claim:st-map-mullin-map` [PROPOSED] — An ST map is a Mullin map of size 2n; Definitions 1.2 and 2.9 agree
 * `cor:3.10` [PROPOSED] — Coalescence of the infinite geodesics P_k and the Busemann increments as length differences
 * `cor:3.10#busemann-length-difference` [PROPOSED] — X(k)-X(k') equals the difference of the lengths of the parts of P_k and P_{k'} before coalescence
 * `cor:3.10#coalescence` [PROPOSED] — P_k and P_{k'} share the tail from u_{T_{m_2(k,k')}}
@@ -13467,11 +13461,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:3.9#containment` [PROPOSED] — P_k(x_k,u_{T_m}) lies in (m_{0,T_m},E_{0,T_m}) and P_k(u_{T_m},inf) lies in (m_{T_m,inf},E_{T_m,inf})
 * `cor:3.9#leftmost-identification` [PROPOSED] — Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
 * `cor:3.9#visits-once` [PROPOSED] — P_k visits u_{T_m} exactly once
-* `def:1.1` [PROPOSED] — ST map, dual ST map (Definition 1.1)
-* `def:1.11` [PROPOSED] — Infinite and induced 2-mated-CRT maps, orientation (Definition 1.11)
-* `def:1.2` [PROPOSED] — Orientation of an ST map by contour exploration (Definition 1.2, directed planar map)
-* `def:1.3` [PROPOSED] — Directed path, directed cycle (Definition 1.3)
-* `def:1.9` [PROPOSED] — Planar map and orientation of a meandric system (Definition 1.9)
 * `def:2.14` [PROPOSED] — Directed geodesic
 * `def:2.14#boundary-arc-directed` [PROPOSED] — The clockwise boundary arc of the union of geodesics is a directed simple path
 * `def:2.15#left-right-sets` [PROPOSED] — Left set and right set of I = dM(C1,C2) union P
@@ -13487,27 +13476,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `def:4.1#noncrossing-geodesics` [PROPOSED] — The leftmost infinite geodesics P_j (j<=k) lie in (M^{k,L},E^{k,L}) and P_j (j>=k) lie in (M^{k,R},E^{k,R})
 * `def:4.1#remarks` [PROPOSED] — Remarks (1)-(3) after Definition 4.1: coincident x_k, half edges at x_k, interface visibility of T
 * `def:Cond3` [PROPOSED] — Condition (3) of the event E^n for one coordinate: ((7.12), (7.13))
-* `def:FutureVertex` [PROPOSED] — FUIST map and directed FUIST map (Definition 1.4, R1)
 * `def:GoodEvent` [PROPOSED] — The good event E^n(c): conditions (1)-(3) of (7.10)-(7.13)
-* `def:IsBusemann` [PROPOSED] — Busemann predicate of Theorem 1.5
 * `def:IsCouplingSeq` [PROPOSED] — A sequence of couplings of Z|[0,n], Z~|[0,n], B|[0,n]
-* `def:IsStrictStableUpwardLevyLaw` [PROPOSED] — Law of a strictly 3/2-stable mean-zero Levy process with upward jumps
-* `def:IsTwoSidedPlanarBM` [PROPOSED] — Two-sided planar Brownian motion
 * `def:KMTMoment` [PROPOSED] — Exponential-moment property (7.9) of a coupling sequence
-* `def:MMap.IsMullin` [PROPOSED] — Intrinsic Mullin map (Definition 2.5)
-* `def:MMap.Iso` [PROPOSED] — Isomorphism of Mullin maps (Prop 2.7)
-* `def:MMap.encodingWalk` [PROPOSED] — Encoding walk f3 (Definition 2.6)
-* `def:MMap.size` [PROPOSED] — Size of a Mullin map (Definition 2.5)
-* `def:MatedCRTVertex` [PROPOSED] — Vertices of the induced mated-CRT map G_{i,j}
 * `def:MatedVertex` [PROPOSED] — Vertices i* (lo<i<=hi) of the induced discrete mated map t*_{lo,hi}
-* `def:MeandricSystem` [PROPOSED] — Meandric system of size n (Definition 1.9)
-* `def:MullinTriangulation.ofWalk` [PROPOSED] — Mullin procedure f1 (Definition 2.1)
-* `def:MullinVertex` [PROPOSED] — Vertices of the Mullin map (red vertices of t_n)
-* `def:Step` [PROPOSED] — Walk increments (2.2)
 * `def:boltzC` [PROPOSED] — Normalizing constant C_{l,r} of the Boltzmann Mullin law (Def 2.17)
 * `def:boltzmannLaw` [PROPOSED] — Boltzmann Mullin map with parameter (l,r) and its orientation (Def 2.17)
 * `def:boundary-sets` [PROPOSED] — Boundary vertex sets V(m) and Vbar(m) of a finite Mullin map
-* `def:contour-exploration` [PROPOSED] — Contour exploration of a Mullin map
 * `def:fui-discrete-mated-map` [PROPOSED] — FUI discrete mated map t*_{0,infty}, its orientation, and the (directed) induced discrete mated maps t*_{i,j}
 * `def:fui-mullin-map` [PROPOSED] — FUI Mullin map m_{0,infinity} and its orientation E_{0,infinity}
 * `def:fui-mullin-map#V-exhaustion` [PROPOSED] — V(m_{0,n}) increases to {x_k}_{k in Z}
@@ -13516,30 +13491,14 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `def:fui-mullin-triangulation` [PROPOSED] — FUI Mullin triangulation t_{0,infinity}, active edges lambda_n and endpoints u_n, v_n
 * `def:fui-mullin-triangulation#properties` [PROPOSED] — Properties (1)-(3) of t_{0,infinity}
 * `def:geodesicCutMaps` [PROPOSED] — Left and right geodesic maps cut by a directed geodesic (Def 2.15)
-* `def:half-edge-map` [PROPOSED] — Planar map with boundary and half edges; corners; spanning tree on it
 * `def:infinite-meandric-system` [PROPOSED] — (Directed) infinite meandric system, uniform infinite meandric system and induced open meandric systems MS~_{i,j}
 * `def:leftmostGeodesic` [PROPOSED] — Leftmost directed geodesic (Def 2.14, literal boundary-arc reading)
-* `def:matedCond` [PROPOSED] — Edge condition (1.11)
-* `def:mullin-map-boundaries` [PROPOSED] — Boundary pieces of a Mullin map
-* `def:mullin-terminology` [PROPOSED] — Red/blue/yellow/purple triangles and boundary arc notation
-* `def:mullinMap` [PROPOSED] — Mullin map f2 (Definition 2.4)
-* `def:orientation` [PROPOSED] — Orientation of a Mullin map (Definition 2.9)
-* `def:planar-map-boundary` [PROPOSED] — Planar map with boundary, triangulation, size, cw/ccw convention
-* `def:scalingPath` [PROPOSED] — Rescaled path k^{-2/3} X(floor(k t))
-* `def:sdpE` [PROPOSED] — Shortest directed path length SDP (Definition 1.3)
 * `def:shifted-maps` [PROPOSED] — Finite and infinite shifted maps t_{a,b}, m_{a,b}, E_{a,b}, m_{a,infinity}
 * `def:simultaneousRunningMinTimes` [PROPOSED] — Set S of simultaneous running minimum times of Z
 * `def:time-pair` [PROPOSED] — Time pair (a,b) of a dart of a directed Mullin map
 * `def:time-pair#infinite` [PROPOSED] — Time pair of a dart of E_{0,infinity}
 * `def:time-pair#well-defined` [PROPOSED] — Time pairs are well defined with e from u_a to u_b and e in E_{m_b}
 * `def:time-pair#window-rule` [PROPOSED] — Window rule: e_(a,b) in E_{c,d} iff c<=a<b<=d
-* `def:uist-map` [PROPOSED] — Directed UIST map (local limit, Section 1.2)
-* `def:uniformMeandricSystem` [PROPOSED] — Uniform meandric system (Definition 1.9)
-* `def:uniformWalk` [PROPOSED] — Law of the uniform walk, hence uniform Mullin map (via Prop 2.7)
-* `def:ustWalkLaw` [PROPOSED] — Law of the UST map walk (Definitions 1.1-1.2, R1)
-* `def:walkLaw` [PROPOSED] — Law of the one-sided infinite simple random walk (Section 2.7)
-* `def:xVertex` [PROPOSED] — The vertices x_k as elements of the FUI Mullin map
-* `def:xk-yk-ek` [PROPOSED] — The vertices x_k, y_k and edges e_k
 * `eq:2.27` [PROPOSED] — (2.27) oscillation of the walk
 * `eq:2.27#almost-sure` [PROPOSED] — a.s. liminf/limsup of the coordinate walks
 * `eq:3.1` [PROPOSED] — Critical edge criterion (3.1): lambda_n critical iff L(n)=min L and R(n)=min R
@@ -13632,16 +13591,10 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
-* `ext:local-limit` [PROPOSED] — Benjamini-Schramm local limit of UST maps (cited)
-* `ext:mullin-bijection` [PROPOSED] — Mullin bijection (cited)
 * `ext:mullin-count` [PROPOSED] — Number of ST maps with n edges [Mul67, Eq. (4.7)]
 * `ext:slln` [PROPOSED] — Strong law of large numbers including infinite mean (standard)
 * `ext:stirling` [PROPOSED] — Stirling's formula
 * `ext:strong-markov-walk` [PROPOSED] — Strong Markov property of the simple random walk
-* `ext:whitt-fclt` [PROPOSED] — Heavy-tailed functional CLT (cited)
-* `lem:2.10` [PROPOSED] — Conditional uniformity of marks in a uniform Mullin map (Lemma 2.10)
-* `lem:2.10#marking-count` [PROPOSED] — Given unmarked data, (v,e) is uniform on arc-vertices x (empty + half edges)
-* `lem:2.10#orientation-unmarked` [PROPOSED] — E_m depends only on (M,T,C^1,C^2)
 * `lem:2.11` [PROPOSED] — No clockwise directed simple cycle
 * `lem:2.11#first-crossing` [PROPOSED] — First crossing of the contour exploration with a cycle is right-to-left
 * `lem:2.12` [PROPOSED] — Orientation characterized by (1)-(4); ccw boundary arc is a directed path
@@ -13677,9 +13630,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.20` [PROPOSED] — Times when x_{-k} (resp. y_k) is the red (resp. blue) endpoint of lambda_n
 * `lem:2.20#boundary-count` [PROPOSED] — Boundary lengths at time n: dL t_n has k edges and the complementary arc is empty
 * `lem:2.21` [PROPOSED] — E_{0,a} and E_{a,infinity} are disjoint
-* `lem:2.3` [PROPOSED] — Boundary lengths of t_n (Lemma 2.3)
-* `lem:2.8` [PROPOSED] — Boundary lengths of the Mullin map (Lemma 2.8)
-* `lem:2.8#boundary-correspondence` [PROPOSED] — Boundary pieces of m correspond to those of t under f2
 * `lem:3.11` [PROPOSED] — After its first dart outside E_{0,n}, P_k is an infinite directed path in (m_{n,inf},E_{n,inf})
 * `lem:3.11#apply-2.13` [PROPOSED] — Apply Lemma 2.13 to the part of P_k from x_k to u_{T_m}: time-pair chain (3.9)
 * `lem:3.11#chain-limit` [PROPOSED] — Passing m -> infinity: the time-pair chain (3.10) for all j
@@ -13761,12 +13711,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:7.3#cond3-reduction` [PROPOSED] — Condition (3): reduction of the hypothesis (7.12) to {T_r>=i2-i1} for B(i1+.)-B(i1), with cells j>=1
 * `lem:7.3#ghs20-reading` [PROPOSED] — Reading of [GHS20, Lemma 2.2] for E^n(C0): constants, window [0,n], two couplings, item (iv) dropped
 * `lem:7.3#union-assembly` [PROPOSED] — Union bound over the failure events of conditions (1),(2),(3) with C0=C0(p)
-* `prop:2.7` [PROPOSED] — f1, f2, f3 are bijections (Proposition 2.7)
-* `prop:2.7#bijections` [PROPOSED] — f1, f2, f3 are bijections
-* `prop:2.7#f3f2f1` [PROPOSED] — f3 f2 f1 = identity on walks
-* `prop:2.7#image-is-mullin` [PROPOSED] — f2 f1 of a walk is an intrinsic Mullin map of the same size
-* `prop:2.7#iso-invariance` [PROPOSED] — Encoding walk is invariant under isomorphism
-* `prop:2.7#surjectivity` [PROPOSED] — f2 f1 f3 = identity up to isomorphism on intrinsic Mullin maps
 * `prop:3.5` [PROPOSED] — Almost surely there are infinitely many simultaneous running minimum times
 * `prop:3.5#amgm-bound` [PROPOSED] — P[n in S] >= 1/(n+2) for all n, deterministically in K (AM-GM)
 * `prop:3.5#ballot-bound` [PROPOSED] — Ballot bound p(k)=C(k,floor(k/2))2^{-k} >= 1/sqrt(2(k+1))
@@ -13822,52 +13766,38 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `sec3#m1-witness` [PROPOSED] — Choice of m_1(k): x_k (finitely many k) are vertices of m_{0,T_m} for m large
 * `sec4#boundary-arcs-directed` [PROPOSED] — The left boundary arc dL t_{0,infinity} and the right boundary arc of m_{0,infinity} (half edges excluded) are infinite directed paths from x_0 in E_{0,infinity}
 * `sec4#fuist-vs-fui-mullin-map` [PROPOSED] — Section 4 setup: FUIST map = FUI Mullin map without half edges; same orientation and directed distances; red/blue triangle structure
-* `thm:1.10` [PROPOSED] — Directed distances in the uniform meandric system (Theorem 1.10)
 * `thm:1.10#conditional-transfer` [PROPOSED] — Transfer of (7.32),(7.33) to the uniform meandric system: P[fail|D_n]<=P[fail]/P[D_n]=O_n(n^{3-p})
 * `thm:1.10#dyck-conditioning` [PROPOSED] — Conditioned on both L~|[0,2n], R~|[0,2n] being Dyck paths, (MS~_{0,2n},E~) has the law of the directed uniform meandric system of size n
 * `thm:1.10#dyck-probability` [PROPOSED] — P[D_n]=(C_n/4^n)^2>=c n^{-3} by the Catalan count and Stirling's formula
 * `thm:1.10#ims-window-law` [PROPOSED] — MS~_{i,j} is determined by Z~|[i,j]; law, independence over disjoint blocks, monotone paths
 * `thm:1.10#proof` [PROPOSED] — Proof of Theorem 1.10 (§7.3 (3)): assembly
-* `thm:1.12` [PROPOSED] — Directed distances in the 2-mated-CRT map (Theorem 1.12)
 * `thm:1.12#lower-bound` [PROPOSED] — Lower bound in (1.12): P[max_{1<=i<=j<=n}SDP_{G_{0,n}}(i,j)<=n^{1/3}(log n)^{-5}]=O_n(n^{-p})
 * `thm:1.12#marginal-transfer` [PROPOSED] — Probabilities of events about Z or B alone are the same under the coupling of Prop 7.2
 * `thm:1.12#proof` [PROPOSED] — Proof of Theorem 1.12 (§7.3 (1) and (2)): assembly
 * `thm:1.12#upper-bound` [PROPOSED] — Upper bound in (1.12): P[max_{1<=i<=j<=n} SDP_{G_{0,n}}(i,j)>n^{1/3}(log n)^8]=O_n(n^{-p})
 * `thm:1.12#window-law` [PROPOSED] — G_{i,j} is determined by B(t)-B(i), i<=t<=j; law of G_{i,j} equals that of G_{0,j-i}
-* `thm:1.5` [PROPOSED] — Existence and uniqueness of the Busemann function (Theorem 1.5)
-* `thm:1.5#admissible-sequence` [PROPOSED] — Existence of admissible sequences (footnote 3)
 * `thm:1.5#define-X` [PROPOSED] — Definition of X(k) by (3.6) via the cut vertex u_{T_{m_1(k)}}
 * `thm:1.5#measurable-version` [PROPOSED] — Measurable version omega -> X(omega) of the Busemann function (AUTO-8)
 * `thm:1.5#proof` [PROPOSED] — Proof of Theorem 1.5: existence and uniqueness of the Busemann function from Prop 3.5 and Lemma 3.2
 * `thm:1.5#reduction` [PROPOSED] — Reduction from M_{0,inf} to m_{0,inf}: deleting half edges does not change the orientation; uniqueness from X(0)=0
 * `thm:1.5#splitting` [PROPOSED] — Relation (1.5): splitting directed paths at the cut vertex gives (3.7), (3.8) and the subtraction
 * `thm:1.5#uniqueness` [PROPOSED] — Uniqueness of X from X(0)=0 and the relation (1.5)
-* `thm:1.6` [PROPOSED] — Scaling limit of the Busemann function (Theorem 1.6)
-* `thm:1.6#joint-gluing` [PROPOSED] — Joint convergence of the two halves and gluing on R
-* `thm:1.6#negative-half` [PROPOSED] — Heavy-tailed FCLT for the reversed increments on k <= 0
-* `thm:1.6#positive-half` [PROPOSED] — Heavy-tailed FCLT for the increments on k >= 1
-* `thm:1.6#proof` [PROPOSED] — Proof of Theorem 1.6 given Theorems 1.7 and 1.8
-* `thm:1.7.1` [PROPOSED] — Independent increments (Theorem 1.7(1))
 * `thm:1.7.1#cut-independence` [PROPOSED] — For every k in Z, (M^{k,L},E^{k,L}) and (M^{k,R},E^{k,R}) are independent
 * `thm:1.7.1#induction-mutual` [PROPOSED] — AUTO-6 induction: from cut independence (sigma(D_j, j<=k) independent of sigma(D_j, j>k) for all k) to mutual independence of (D_j)_{j in Z}, D_j=X(j)-X(j-1)
 * `thm:1.7.1#joint-independence-at-stopping-times` [PROPOSED] — For k>=0: (m_{0,tau_k},E_{0,tau_k}), (M^L_{tau_k},E^L_{tau_k}), (M^R_{tau_k},E^R_{tau_k}) are jointly independent; likewise at eta_k
 * `thm:1.7.1#measurability` [PROPOSED] — Increments X(j)-X(j-1), j<=k, are (M^{k,L},E^{k,L})-measurable; increments j>=k+1 are (M^{k,R},E^{k,R})-measurable
 * `thm:1.7.1#proof` [PROPOSED] — Proof of Theorem 1.7(1) given Proposition 4.4: independent increments
 * `thm:1.7.1#strong-markov-split` [PROPOSED] — Strong Markov at tau_k, eta_k, k>=0: (1) prefix indep. of shifted map, (2) same for eta_k, (3) shifted maps have the law of (m_{0,infinity},E_{0,infinity})
-* `thm:1.7.2` [PROPOSED] — Stationary increments (Theorem 1.7(2))
 * `thm:1.7.2#equal-laws` [PROPOSED] — (M^{k,L},E^{k,L}), k<=0, have the same law; (M^{k,R},E^{k,R}), k>=0, have the same law
 * `thm:1.7.2#increment-determined` [PROPOSED] — X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0
 * `thm:1.7.2#proof` [PROPOSED] — Proof of Theorem 1.7(2): stationary increments
-* `thm:1.7.3` [PROPOSED] — Exponential negative tail (Theorem 1.7(3))
 * `thm:1.7.3#d-count` [PROPOSED] — d+1 equals the number of times n with R(n)=min_{j<=n} R(j)=-k (4.2)
 * `thm:1.7.3#directed-path-bound` [PROPOSED] — Deterministic bound X(k+1)-X(k) >= -d (4.1)
 * `thm:1.7.3#edges-oriented` [PROPOSED] — Each directed edge e_j (from u_{k,j-1} to u_{k,j}) lies in E_{0,infinity}
 * `thm:1.7.3#geometric-tail` [PROPOSED] — d is stochastically dominated by a Geometric(1/4) variable; exponential tail
 * `thm:1.7.3#green-edge-chain` [PROPOSED] — Green edges at y_k and the connecting edges e_j between consecutive red endpoints u_{k,j-1}, u_{k,j}
 * `thm:1.7.3#proof` [PROPOSED] — Proof of Theorem 1.7(3): exponential negative tail for k>=1
-* `thm:1.7.4` [PROPOSED] — Deterministic upper bound for k <= 0 (Theorem 1.7(4))
 * `thm:1.7.4#proof` [PROPOSED] — Proof of Theorem 1.7(4): X(k)-X(k-1) <= 1 for k<=0
-* `thm:1.8` [PROPOSED] — Mean zero and tail asymptotics of the increments (Theorem 1.8)
 * `thm:1.8#R-expansion` [PROPOSED] — R(t)=i r_3 t^3+o(t^3), r_3 real and non-zero (5.47)
 * `thm:1.8#apply-tauberian` [PROPOSED] — Apply [BG25, Prop 6.1 Case 2] to X(-1)+1 and X(1)1{X(1)>=0}
 * `thm:1.8#branch-selection` [PROPOSED] — Leading term of F-1 and G-1 near 0 with constants w_F,w_G (5.48)-(5.49)
@@ -13878,10 +13808,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:1.8#same-constant` [PROPOSED] — Sign selection in (5.49) and equality of the two Tauberian constants
 * `thm:1.8#wG-minus` [PROPOSED] — w_G^- := E[X(1)1{X(1)<=-1}] and expansion of G^- with coefficient i w_G^- (5.50)-(5.51)
 * `thm:1.8#wG-minus-negative` [PROPOSED] — w_G^- is strictly negative
-* `thm:2.2` [PROPOSED] — Mullin bijection (Theorem 2.2)
-* `thm:2.2#boundary` [PROPOSED] — Theorem 2.2 (3): boundary of t_2n is {u,v}
-* `thm:2.2#construction` [PROPOSED] — Theorem 2.2 (1),(2),(4): the black edges, map M and tree T from t_2n
-* `thm:2.2#root-edge` [PROPOSED] — Theorem 2.2 (3): root dart (local erratum AUTO-2)
 * `thm:6.1` [PROPOSED] — Uniform upper bound for directed distances in the uniform Mullin map (Theorem 6.1)
 * `thm:6.1#concentration-lemma` [PROPOSED] — Concentration of maximal partial sums of i.i.d. variables bounded above with x^{-3/2} left tail
 * `thm:6.1#constants-all-n` [PROPOSED] — Passing from (6.17) to c_3 exp(-c_4 C^{3/4}) for all n>=2 and C>0
@@ -13918,19 +13844,19 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dependency leaves in root closure
 
-* `def:1.1` [PROPOSED] — ST map, dual ST map (Definition 1.1)
-* `def:1.3` [PROPOSED] — Directed path, directed cycle (Definition 1.3)
+* `def:1.1` [REVIEWED] — ST map, dual ST map (Definition 1.1)
+* `def:1.3` [REVIEWED] — Directed path, directed cycle (Definition 1.3)
 * `def:2.14` [PROPOSED] — Directed geodesic
 * `def:Cond3` [PROPOSED] — Condition (3) of the event E^n for one coordinate: ((7.12), (7.13))
-* `def:IsStrictStableUpwardLevyLaw` [PROPOSED] — Law of a strictly 3/2-stable mean-zero Levy process with upward jumps
-* `def:IsTwoSidedPlanarBM` [PROPOSED] — Two-sided planar Brownian motion
+* `def:IsStrictStableUpwardLevyLaw` [REVIEWED] — Law of a strictly 3/2-stable mean-zero Levy process with upward jumps
+* `def:IsTwoSidedPlanarBM` [REVIEWED] — Two-sided planar Brownian motion
 * `def:KMTMoment` [PROPOSED] — Exponential-moment property (7.9) of a coupling sequence
-* `def:MatedCRTVertex` [PROPOSED] — Vertices of the induced mated-CRT map G_{i,j}
-* `def:MeandricSystem` [PROPOSED] — Meandric system of size n (Definition 1.9)
-* `def:Step` [PROPOSED] — Walk increments (2.2)
-* `def:matedCond` [PROPOSED] — Edge condition (1.11)
-* `def:planar-map-boundary` [PROPOSED] — Planar map with boundary, triangulation, size, cw/ccw convention
-* `def:scalingPath` [PROPOSED] — Rescaled path k^{-2/3} X(floor(k t))
+* `def:MatedCRTVertex` [REVIEWED] — Vertices of the induced mated-CRT map G_{i,j}
+* `def:MeandricSystem` [REVIEWED] — Meandric system of size n (Definition 1.9)
+* `def:Step` [REVIEWED] — Walk increments (2.2)
+* `def:matedCond` [REVIEWED] — Edge condition (1.11)
+* `def:planar-map-boundary` [REVIEWED] — Planar map with boundary, triangulation, size, cw/ccw convention
+* `def:scalingPath` [REVIEWED] — Rescaled path k^{-2/3} X(floor(k t))
 * `eq:2.27#almost-sure` [PROPOSED] — a.s. liminf/limsup of the coordinate walks
 * `eq:6.27` [PROPOSED] — Stochastic boundedness X_n = O_P(f(n))
 * `eq:6.39` [PROPOSED] — With high probability stochastically bounded away: X_n = Omega_P(g(n))
@@ -13947,13 +13873,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
-* `ext:local-limit` [PROPOSED] — Benjamini-Schramm local limit of UST maps (cited)
-* `ext:mullin-bijection` [PROPOSED] — Mullin bijection (cited)
+* `ext:local-limit` [REVIEWED] — Benjamini-Schramm local limit of UST maps (cited)
+* `ext:mullin-bijection` [REVIEWED] — Mullin bijection (cited)
 * `ext:mullin-count` [PROPOSED] — Number of ST maps with n edges [Mul67, Eq. (4.7)]
 * `ext:slln` [PROPOSED] — Strong law of large numbers including infinite mean (standard)
 * `ext:stirling` [PROPOSED] — Stirling's formula
 * `ext:strong-markov-walk` [PROPOSED] — Strong Markov property of the simple random walk
-* `ext:whitt-fclt` [PROPOSED] — Heavy-tailed functional CLT (cited)
+* `ext:whitt-fclt` [REVIEWED] — Heavy-tailed functional CLT (cited)
 * `lem:7.3#bad-cell-counting` [PROPOSED] — Bad-cell counting: #cells <= K(r^2+2)<=3K r^2 with tau_k,K as in GHS20 Lemma 2.3
 * `lem:7.3#ghs20-reading` [PROPOSED] — Reading of [GHS20, Lemma 2.2] for E^n(C0): constants, window [0,n], two couplings, item (iv) dropped
 * `prop:3.5#ballot-bound` [PROPOSED] — Ballot bound p(k)=C(k,floor(k/2))2^{-k} >= 1/sqrt(2(k+1))
@@ -13978,13 +13904,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:hewitt-savage` [PROPOSED] — Hewitt-Savage 0-1 law (cited)
 * `ext:hoeffding` [PROPOSED] — Hoeffding's inequality
 * `ext:kmt` [PROPOSED] — KMT / Zaitsev strong coupling of random walks with Brownian motion
-* `ext:local-limit` [PROPOSED] — Benjamini-Schramm local limit of UST maps (cited)
-* `ext:mullin-bijection` [PROPOSED] — Mullin bijection (cited)
+* `ext:local-limit` [REVIEWED] — Benjamini-Schramm local limit of UST maps (cited)
+* `ext:mullin-bijection` [REVIEWED] — Mullin bijection (cited)
 * `ext:mullin-count` [PROPOSED] — Number of ST maps with n edges [Mul67, Eq. (4.7)]
 * `ext:slln` [PROPOSED] — Strong law of large numbers including infinite mean (standard)
 * `ext:stirling` [PROPOSED] — Stirling's formula
 * `ext:strong-markov-walk` [PROPOSED] — Strong Markov property of the simple random walk
-* `ext:whitt-fclt` [PROPOSED] — Heavy-tailed functional CLT (cited)
+* `ext:whitt-fclt` [REVIEWED] — Heavy-tailed functional CLT (cited)
 
 ### Uncovered graph nodes
 
@@ -13997,13 +13923,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 ### Explicit source gaps
 
 * `claim:7.2#arc-dyck-bijection` [PROPOSED] — Arc diagrams of size n correspond to Dyck paths of length 2n via the rule (7.7)
-* `claim:contour-visit-counts` [PROPOSED] — Contour exploration visit counts
-* `claim:mullin-map-wellposed` [PROPOSED] — Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
-* `claim:mullin-no-loops` [PROPOSED] — Mullin triangulations have no self loops
-* `claim:mullin-prop-1` [PROPOSED] — Mullin triangulation property (1): vertex and edge colours
-* `claim:mullin-prop-2` [PROPOSED] — Mullin triangulation property (2): six boundary arcs in clockwise order
-* `claim:mullin-prop-3` [PROPOSED] — Mullin triangulation property (3): red/yellow and blue/purple spanning trees
-* `claim:st-map-mullin-map` [PROPOSED] — An ST map is a Mullin map of size 2n; Definitions 1.2 and 2.9 agree
+* `claim:contour-visit-counts` [REVIEWED] — Contour exploration visit counts
+* `claim:mullin-map-wellposed` [REVIEWED] — Definition 2.4 is well posed: T is an ST, arcs form a branch, corners and marks
+* `claim:mullin-no-loops` [REVIEWED] — Mullin triangulations have no self loops
+* `claim:mullin-prop-1` [REVIEWED] — Mullin triangulation property (1): vertex and edge colours
+* `claim:mullin-prop-2` [REVIEWED] — Mullin triangulation property (2): six boundary arcs in clockwise order
+* `claim:mullin-prop-3` [REVIEWED] — Mullin triangulation property (3): red/yellow and blue/purple spanning trees
+* `claim:st-map-mullin-map` [REVIEWED] — An ST map is a Mullin map of size 2n; Definitions 1.2 and 2.9 agree
 * `cor:3.8#geodesics-nested` [PROPOSED] — Leftmost finite geodesics P_{k,m'} pass through u_{T_m} and restrict to P_{k,m}
 * `cor:3.9#containment` [PROPOSED] — P_k(x_k,u_{T_m}) lies in (m_{0,T_m},E_{0,T_m}) and P_k(u_{T_m},inf) lies in (m_{T_m,inf},E_{T_m,inf})
 * `cor:3.9#leftmost-identification` [PROPOSED] — Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
@@ -14016,6 +13942,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `eq:2.27#almost-sure` [PROPOSED] — a.s. liminf/limsup of the coordinate walks
 * `eq:6.42` [PROPOSED] — #pll m_{0,n} = Omega_P(sqrt n)
 * `eq:7.25#uniform-in-block-length` [PROPOSED] — Union bound over blocks needs (7.24) uniformly in the block length m, plus the trivial bound sdp<=m-1
+* `lem:2.10#marking-count` [REVIEWED] — Given unmarked data, (v,e) is uniform on arc-vertices x (empty + half edges)
 * `lem:2.13#exclude-crossing` [PROPOSED] — Exclusion of a_{j+1}<b_j<b_{j+1} via crossing of non-crossing edges
 * `lem:2.13#exclude-inside` [PROPOSED] — Exclusion of a_{j+1}<b_{j+1}<=b_j via a clockwise cycle
 * `lem:2.13#point-set-I` [PROPOSED] — Construction of the point set I in the closed bounded region of dt_{b_j}
@@ -14026,7 +13953,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.19#Phi-image-in-product` [PROPOSED] — Phi(m) lies in M^L_{l,s} x M^R_{s,r}
 * `lem:2.19#gluing` [PROPOSED] — Construction of Phi^{-1}: gluing m^L and m^R along the length-s arcs
 * `lem:2.19#inverse-membership` [PROPOSED] — The glued map lies in M_{l,r,s} with leftmost geodesic P
-* `lem:2.8#boundary-correspondence` [PROPOSED] — Boundary pieces of m correspond to those of t under f2
+* `lem:2.8#boundary-correspondence` [REVIEWED] — Boundary pieces of m correspond to those of t under f2
 * `lem:3.11#apply-2.13` [PROPOSED] — Apply Lemma 2.13 to the part of P_k from x_k to u_{T_m}: time-pair chain (3.9)
 * `lem:4.3#cross-edges` [PROPOSED] — Edges of E_{0,infinity} crossing dR t_{0,tau_k} are black with one half edge in m_{0,tau_k} and one in m_{tau_k,infinity}
 * `lem:4.3#map-decomposition` [PROPOSED] — Gluing identities (4.5): M^{-k,L}=M^L_{tau_k}, M^{-k,R}=M^R_{tau_k} union m_{0,tau_k}, M^{k,L}=M^L_{eta_k} union m_{0,eta_k}, M^{k,R}=M^R_{eta_k}, with matching tree and orientation parts
@@ -14040,9 +13967,9 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:7.3#bad-cell-counting` [PROPOSED] — Bad-cell counting: #cells <= K(r^2+2)<=3K r^2 with tau_k,K as in GHS20 Lemma 2.3
 * `lem:7.3#cond3-reduction` [PROPOSED] — Condition (3): reduction of the hypothesis (7.12) to {T_r>=i2-i1} for B(i1+.)-B(i1), with cells j>=1
 * `lem:7.3#ghs20-reading` [PROPOSED] — Reading of [GHS20, Lemma 2.2] for E^n(C0): constants, window [0,n], two couplings, item (iv) dropped
-* `prop:2.7#f3f2f1` [PROPOSED] — f3 f2 f1 = identity on walks
-* `prop:2.7#image-is-mullin` [PROPOSED] — f2 f1 of a walk is an intrinsic Mullin map of the same size
-* `prop:2.7#surjectivity` [PROPOSED] — f2 f1 f3 = identity up to isomorphism on intrinsic Mullin maps
+* `prop:2.7#f3f2f1` [REVIEWED] — f3 f2 f1 = identity on walks
+* `prop:2.7#image-is-mullin` [REVIEWED] — f2 f1 of a walk is an intrinsic Mullin map of the same size
+* `prop:2.7#surjectivity` [REVIEWED] — f2 f1 f3 = identity up to isomorphism on intrinsic Mullin maps
 * `prop:3.5#dw15-bound` [PROPOSED] — Cone-survival lower bound P[min L = min R = 0 on [0,n]] >= c/n via [DW15] (footnote 4)
 * `prop:4.4#exhaustion-s` [PROPOSED] — Exhaustion s to infinity: (M^L_s,E^L_s) and (M^R_s,E^R_s) increase to the full left and right geodesic maps, so independence passes to the limit
 * `prop:4.4#limit-m` [PROPOSED] — Passage m to infinity: E[X^L X^R]=E[X^L]E[X^R] (4.31)
@@ -14054,15 +13981,15 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:1.10#dyck-conditioning` [PROPOSED] — Conditioned on both L~|[0,2n], R~|[0,2n] being Dyck paths, (MS~_{0,2n},E~) has the law of the directed uniform meandric system of size n
 * `thm:1.5#measurable-version` [PROPOSED] — Measurable version omega -> X(omega) of the Busemann function (AUTO-8)
 * `thm:1.5#splitting` [PROPOSED] — Relation (1.5): splitting directed paths at the cut vertex gives (3.7), (3.8) and the subtraction
-* `thm:1.6#joint-gluing` [PROPOSED] — Joint convergence of the two halves and gluing on R
-* `thm:1.6#negative-half` [PROPOSED] — Heavy-tailed FCLT for the reversed increments on k <= 0
-* `thm:1.6#positive-half` [PROPOSED] — Heavy-tailed FCLT for the increments on k >= 1
+* `thm:1.6#joint-gluing` [REVIEWED] — Joint convergence of the two halves and gluing on R
+* `thm:1.6#negative-half` [REVIEWED] — Heavy-tailed FCLT for the reversed increments on k <= 0
+* `thm:1.6#positive-half` [REVIEWED] — Heavy-tailed FCLT for the increments on k >= 1
 * `thm:1.7.1#cut-independence` [PROPOSED] — For every k in Z, (M^{k,L},E^{k,L}) and (M^{k,R},E^{k,R}) are independent
 * `thm:1.7.2#increment-determined` [PROPOSED] — X(k)-X(k-1) is a k-independent function of (M^{k,L},E^{k,L}) for k<=0 and of (M^{k-1,R},E^{k-1,R}) for k>0
 * `thm:1.8#branch-selection` [PROPOSED] — Leading term of F-1 and G-1 near 0 with constants w_F,w_G (5.48)-(5.49)
 * `thm:1.8#real-x-transfer` [PROPOSED] — From tails along integers R to real x (1.8) and (1.9)
-* `thm:2.2#construction` [PROPOSED] — Theorem 2.2 (1),(2),(4): the black edges, map M and tree T from t_2n
-* `thm:2.2#root-edge` [PROPOSED] — Theorem 2.2 (3): root dart (local erratum AUTO-2)
+* `thm:2.2#construction` [REVIEWED] — Theorem 2.2 (1),(2),(4): the black edges, map M and tree T from t_2n
+* `thm:2.2#root-edge` [REVIEWED] — Theorem 2.2 (3): root dart (local erratum AUTO-2)
 * `thm:6.1#concentration-lemma` [PROPOSED] — Concentration of maximal partial sums of i.i.d. variables bounded above with x^{-3/2} left tail
 * `thm:6.1#doob-optimise` [PROPOSED] — Doob maximal inequality for exp(theta S_j) and choice theta ~ (x/m)^2
 * `thm:6.1#mgf-bound` [PROPOSED] — Exponential-moment bound E exp(theta D) <= exp(K' theta^{3/2}) for theta in (0,1]
