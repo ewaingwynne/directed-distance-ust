@@ -182,4 +182,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
   `Infrastructure/Walk/StrongMarkov.lean` (`strongMarkov_inter`, `iIndepFun_block`), 766 lines; imports the sealed prop_3_5.
 - W2 Thm 6.1 concentration lemma PROVED (S5-P1 repair of [GM21a, Lemma 5.4]; nodes thm:6.1#mgf-bound, #doob-optimise,
   #concentration-lemma): `Infrastructure/LimitTheory/Concentration.lean` (526 lines; c_a = e^{2+6K}, c_b = 1, θ = m^{-2/3}).
-- C0 (combinatorial design spike for prop_2_7 / lemma_2_10 on the frozen carriers, incl. fuel-adequacy checks) running.
+- C0 combinatorial design — DONE (`review/plans/COMB-design.md`, AUTO-17): no frozen-definition defect; 14 packets ~24k lines
+  (generic layer C1-A..C3-B ≈ 13.6k, procedure PR1–PR4 ≈ 8.8k, providers A1, L1, L2 ≈ 2k). Started: CM1 = C1-A (orbit adequacy),
+  CM2 = C3-A + abstract spike of C3-B (reconstruction).

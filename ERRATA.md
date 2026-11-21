@@ -122,6 +122,14 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   Markov property at deterministic times (`prob_inter_shiftN`) and the renewal equation u_n = Σ_m f_m w(n−m) with F = P[T₁ < ∞];
   the ballot route (AUTO-5) is kept. Lemma 3.4 itself (T_k stopping times, i.i.d. excursions) is still needed by later
   results and is proved when its consumers are scheduled.
+- **AUTO-17 (2026-11-21, C0 combinatorial design `review/plans/COMB-design.md`).** Route for Prop 2.7 / Lemma 2.10 (no frozen
+  change; C0 found no defect in the frozen Mullin definitions: all walks of length ≤ 7 and every abstract rotation system with ≤ 5
+  darts checked): (i) conjunct 2 of Prop 2.7 by **reconstruction from the contour** (dual tree ⇒ nested matching ⇒ the encoding
+  walk determines the map) instead of peeling; (ii) OQ1: packets may build the three DLQG1 modules
+  `PlanarMap.CombinatorialMapEulerBound` and its imports (1 483 lines; same practice as M0/H0 dependency builds); (iii) OQ2:
+  `Infrastructure/Mullin/` files import frozen *definition* modules (sealed by definition) — allowed; (iv) OQ3: the transport API
+  is shaped for reuse by the Lemma 2.19 cut maps. Packets C1-A … L2 (design §5, ~24k lines); the design's procedure packets
+  P1–P4 are called PR1–PR4 in briefs.
 
 ## Source errata
 
