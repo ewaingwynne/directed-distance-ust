@@ -67,7 +67,9 @@ SEALED_THIS_TURN: 0
   import passes (16 modules).** Next front C: KMT layer K9–K15.
 - Chatterjee arXiv:0711.0501v3 pinned at `source/secondary/chatterjee-arxiv-0711.0501v3/` (SHA256SUMS updated).
 - K10 Chatterjee Lemma 2.3 (Stein kernel) — running
-- F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
+- F0a DONE: `.lake/probes/surface/Carriers.lean` (176 decls, 1334 lines, sorry-free; 0 oracle disagreements on S1–S10 +
+  D1 batteries; report `review/plans/surface-carriers.md`). Unvalidated Def 3.7/4.1/Prop 4.4 objects → AUTO-12 (graph nodes).
+- F0b complete statement-surface probe `.lake/probes/surface2/Surface.lean` (pruned carriers + laws + all anchors) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
