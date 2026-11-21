@@ -1,0 +1,214 @@
+\begin{thebibliography}{KMSW19}
+
+\bibitem[Ber07]{Ber07}
+O.~Bernardi.
+\newblock Bijective counting of tree-rooted maps and shuffles of parenthesis systems.
+\newblock {\em Electron. J. Combin.}, 14(1):Research Paper 9, 36, 2007, \arxiv{math/0601684}. \mrnumber{2285813}
+
+\bibitem[BG25]{BG25}
+J.~Borga and E.~Gwynne.
+\newblock Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits, 2025, \arxiv{2510.26123}.
+
+\bibitem[BGP23]{BGP23}
+J.~Borga, E.~Gwynne, and M.~Park.
+\newblock On the geometry of uniform meandric systems.
+\newblock {\em Comm. Math. Phys.}, 404(1):439--494, 2023, \arxiv{2212.00534}. \mrnumber{4655804}
+
+\bibitem[Bia21]{Bia21}
+P.~Biane.
+\newblock Mating of discrete trees and walks in the quarter-plane.
+\newblock {\em Electron. J. Combin.}, 28(3):Paper No. 3.56, 29, 2021. \mrnumber{4328892}
+
+\bibitem[BP26]{BP26}
+N.~Berestycki and E.~Powell.
+\newblock {\em Gaussian free field and {L}iouville quantum gravity}, volume 220 of {\em Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2026, \arxiv{2404.16642}. \mrnumber{5088010}
+
+\bibitem[Che17]{Che17}
+L.~Chen.
+\newblock Basic properties of the infinite critical-{FK} random map.
+\newblock {\em Ann. Inst. Henri Poincar\'{e} D}, 4(3):245--271, 2017, \arxiv{1502.01013}. \mrnumber{3713017}
+
+\bibitem[CKST19]{CKST19}
+N.~Curien, G.~Kozma, V.~Sidoravicius, and L.~Tournier.
+\newblock Uniqueness of the infinite noodle.
+\newblock {\em Ann. Inst. Henri Poincar\'e{} D}, 6(2):221--238, 2019, \arxiv{1701.01083}. \mrnumber{3950654}
+
+\bibitem[DDDF20]{DDDF20}
+J.~Ding, J.~Dub\'{e}dat, A.~Dunlap, and H.~Falconet.
+\newblock Tightness of {L}iouville first passage percolation for {$\gamma \in (0,2)$}.
+\newblock {\em Publ. Math. Inst. Hautes \'{E}tudes Sci.}, 132:353--403, 2020, \arxiv{1904.08021}. \mrnumber{4179836}
+
+\bibitem[DG20]{DG20}
+J.~Ding and E.~Gwynne.
+\newblock The fractal dimension of {L}iouville quantum gravity: universality, monotonicity, and bounds.
+\newblock {\em Comm. Math. Phys.}, 374(3):1877--1934, 2020, \arxiv{1807.01072}. \mrnumber{4076090}
+
+\bibitem[DMS21]{DMS21}
+B.~Duplantier, J.~Miller, and S.~Sheffield.
+\newblock Liouville quantum gravity as a mating of trees.
+\newblock {\em Ast\'{e}risque}, (427):viii+257, 2021, \arxiv{1409.7055}. \mrnumber{4340069}
+
+\bibitem[DS11]{DS11}
+B.~Duplantier and S.~Sheffield.
+\newblock Liouville quantum gravity and {KPZ}.
+\newblock {\em Invent. Math.}, 185(2):333--393, 2011, \arxiv{0808.1560}. \mrnumber{2819163}
+
+\bibitem[Dur19]{Dur19}
+R.~Durrett.
+\newblock {\em Probability---theory and examples}, volume~49 of {\em Cambridge Series in Statistical and Probabilistic Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2019.
+\newblock Fifth edition of [MR1068527]. \mrnumber{3930614}
+
+\bibitem[DW15]{DW15}
+D.~Denisov and V.~Wachtel.
+\newblock Random walks in cones.
+\newblock {\em Ann. Probab.}, 43(3):992--1044, 2015. \mrnumber{3342657}
+
+\bibitem[FN19]{FN19}
+M.~Fukuda and I.~Nechita.
+\newblock Enumerating meandric systems with large number of loops.
+\newblock {\em Ann. Inst. Henri Poincar\'e{} D}, 6(4):607--640, 2019, \arxiv{1609.02756}. \mrnumber{4033682}
+
+\bibitem[FT23]{FT23}
+V.~F\'eray and P.~Th\'evenin.
+\newblock Components in meandric systems and the infinite noodle.
+\newblock {\em Int. Math. Res. Not. IMRN}, (14):12538--12560, 2023, \arxiv{2201.11572}. \mrnumber{4615238}
+
+\bibitem[GHS19]{GhS19}
+E.~Gwynne, N.~Holden, and X.~Sun.
+\newblock A distance exponent for {L}iouville quantum gravity.
+\newblock {\em Probab. Theory Related Fields}, 173(3-4):931--997, 2019, \arxiv{1606.01214}. \mrnumber{3936149}
+
+\bibitem[GHS20]{GHS20}
+E.~Gwynne, N.~Holden, and X.~Sun.
+\newblock A mating-of-trees approach for graph distances in random planar maps.
+\newblock {\em Probab. Theory Related Fields}, 177(3-4):1043--1102, 2020, \arxiv{1711.00723}. \mrnumber{4126936}
+
+\bibitem[GHS23]{GHS23}
+E.~Gwynne, N.~Holden, and X.~Sun.
+\newblock Mating of trees for random planar maps and {L}iouville quantum gravity: a survey.
+\newblock In {\em Topics in statistical mechanics}, volume~59 of {\em Panor. Synth\`eses}, pages 41--120. Soc. Math. France, Paris, 2023, \arxiv{1910.04713}. \mrnumber{4619311}
+
+\bibitem[GM21a]{GM21b}
+E.~Gwynne and J.~Miller.
+\newblock Convergence of the self-avoiding walk on random quadrangulations to {$\rm SLE_{8/3}$} on {$\sqrt{8/3}$}-{L}iouville quantum gravity.
+\newblock {\em Ann. Sci. \'{E}c. Norm. Sup\'{e}r. (4)}, 54(2):305--405, 2021, \arxiv{1608.00956}. \mrnumber{4258164}
+
+\bibitem[GM21b]{GM21a}
+E.~Gwynne and J.~Miller.
+\newblock Existence and uniqueness of the {L}iouville quantum gravity metric for {$\gamma\in(0,2)$}.
+\newblock {\em Invent. Math.}, 223(1):213--333, 2021. \mrnumber{4199443}
+
+\bibitem[GMS19]{GMS19}
+E.~Gwynne, J.~Miller, and S.~Sheffield.
+\newblock Harmonic functions on mated-{CRT} maps.
+\newblock {\em Electron. J. Probab.}, 24:Paper No. 58, 55, 2019, \arxiv{1807.07511}. \mrnumber{3978208}
+
+\bibitem[GMS21]{GMS21}
+E.~Gwynne, J.~Miller, and S.~Sheffield.
+\newblock The {T}utte embedding of the mated-{CRT} map converges to {L}iouville quantum gravity.
+\newblock {\em Ann. Probab.}, 49(4):1677--1717, 2021, \arxiv{1705.11161}. \mrnumber{4260465}
+
+\bibitem[GNP20]{GNP20}
+I.~P. Goulden, A.~Nica, and D.~Puder.
+\newblock Asymptotics for a class of meandric systems, via the {H}asse diagram of {${\rm NC}(n)$}.
+\newblock {\em Int. Math. Res. Not. IMRN}, (4):983--1034, 2020, \arxiv{1708.05188}. \mrnumber{4073935}
+
+\bibitem[GP19]{GP19}
+E.~Gwynne and J.~Pfeffer.
+\newblock Bounds for distances and geodesic dimension in {L}iouville first passage percolation.
+\newblock {\em Electron. Commun. Probab.}, 24:Paper No. 56, 12, 2019, \arxiv{1903.09561}. \mrnumber{4003130}
+
+\bibitem[GP21]{GP21}
+E.~Gwynne and J.~Pfeffer.
+\newblock External diffusion-limited aggregation on a spanning-tree-weighted random planar map.
+\newblock {\em Ann. Probab.}, 49(4):1633--1676, 2021, \arxiv{1901.06860}. \mrnumber{4260464}
+
+\bibitem[GP22]{GP22}
+E.~Gwynne and J.~Pfeffer.
+\newblock K{PZ} formulas for the {L}iouville quantum gravity metric.
+\newblock {\em Trans. Amer. Math. Soc.}, 375(12):8297--8324, 2022, \arxiv{1905.11790}. \mrnumber{4504639}
+
+\bibitem[Gwy20]{Gwy20}
+E.~Gwynne.
+\newblock Random surfaces and {L}iouville quantum gravity.
+\newblock {\em Notices Amer. Math. Soc.}, 67(4):484--491, 2020, \arxiv{1908.05573}. \mrnumber{4186266}
+
+\bibitem[Kar20]{Kar20}
+V.~Kargin.
+\newblock Cycles in random meander systems.
+\newblock {\em J. Stat. Phys.}, 181(6):2322--2345, 2020, \arxiv{2011.13449}. \mrnumber{4179808}
+
+\bibitem[KMSW19]{KMSW19}
+R.~Kenyon, J.~Miller, S.~Sheffield, and D.~B. Wilson.
+\newblock Bipolar orientations on planar maps and {${\rm SLE}_{12}$}.
+\newblock {\em Ann. Probab.}, 47(3):1240--1269, 2019, \arxiv{1511.04068}. \mrnumber{3945746}
+
+\bibitem[KMT76]{KMT76}
+J.~Koml\'os, P.~Major, and G.~Tusn\'ady.
+\newblock An approximation of partial sums of independent {RV}'s, and the sample {DF}. {II}.
+\newblock {\em Z. Wahrscheinlichkeitstheorie und Verw. Gebiete}, 34(1):33--58, 1976. \mrnumber{402883}
+
+\bibitem[LG13]{LG13}
+J.-F. Le~Gall.
+\newblock Uniqueness and universality of the {B}rownian map.
+\newblock {\em Ann. Probab.}, 41(4):2880--2960, 2013, \arxiv{1105.4842}. \mrnumber{3112934}
+
+\bibitem[LG19]{LG19}
+J.-F. Le~Gall.
+\newblock Brownian geometry.
+\newblock {\em Jpn. J. Math.}, 14(2):135--174, 2019, \arxiv{1810.02664}. \mrnumber{4007665}
+
+\bibitem[Mie13]{Mie13}
+G.~Miermont.
+\newblock The {B}rownian map is the scaling limit of uniform random plane quadrangulations.
+\newblock {\em Acta Math.}, 210(2):319--401, 2013, \arxiv{1104.1606}. \mrnumber{3070569}
+
+\bibitem[MS20]{MS20}
+J.~Miller and S.~Sheffield.
+\newblock Liouville quantum gravity and the {B}rownian map {I}: the {${\rm QLE}(8/3,0)$} metric.
+\newblock {\em Invent. Math.}, 219(1):75--152, 2020, \arxiv{1507.00719}. \mrnumber{4050102}
+
+\bibitem[MS21a]{MS21a}
+J.~Miller and S.~Sheffield.
+\newblock Liouville quantum gravity and the {B}rownian map {II}: {G}eodesics and continuity of the embedding.
+\newblock {\em Ann. Probab.}, 49(6):2732--2829, 2021, \arxiv{1605.03563}. \mrnumber{4348679}
+
+\bibitem[MS21b]{MS21b}
+J.~Miller and S.~Sheffield.
+\newblock Liouville quantum gravity and the {B}rownian map {III}: the conformal structure is determined.
+\newblock {\em Probab. Theory Related Fields}, 179(3-4):1183--1211, 2021, \arxiv{1608.05391}. \mrnumber{4242633}
+
+\bibitem[Mul67]{Mul67}
+R.~C. Mullin.
+\newblock On the enumeration of tree-rooted maps.
+\newblock {\em Canadian J. Math.}, 19:174--183, 1967. \mrnumber{205882}
+
+\bibitem[She16]{She16b}
+S.~Sheffield.
+\newblock Quantum gravity and inventory accumulation.
+\newblock {\em Ann. Probab.}, 44(6):3804--3848, 2016, \arxiv{1108.2241}. \mrnumber{3572324}
+
+\bibitem[She23]{She23}
+S.~Sheffield.
+\newblock What is a random surface?
+\newblock In {\em I{CM}---{I}nternational {C}ongress of {M}athematicians. {V}ol. 2. {P}lenary lectures}, pages 1202--1258. EMS Press, Berlin, [2023] \copyright 2023, \arxiv{2203.02470}. \mrnumber{4680280}
+
+\bibitem[Shi85]{Shi85}
+M.~Shimura.
+\newblock Excursions in a cone for two-dimensional {B}rownian motion.
+\newblock {\em J. Math. Kyoto Univ.}, 25(3):433--443, 1985. \mrnumber{807490}
+
+\bibitem[Whi02]{Whi02}
+W.~Whitt.
+\newblock {\em Stochastic-process limits}.
+\newblock Springer Series in Operations Research. Springer-Verlag, New York, 2002.
+\newblock An introduction to stochastic-process limits and their application to queues. \mrnumber{1876437}
+
+\bibitem[Zai98]{Zai98}
+A.~Y. Zaitsev.
+\newblock Multidimensional version of the results of {K}oml\'os, {M}ajor and {T}usn\'ady for vectors with finite exponential moments.
+\newblock {\em ESAIM Probab. Statist.}, 2:41--108, 1998. \mrnumber{1616527}
+
+\end{thebibliography}

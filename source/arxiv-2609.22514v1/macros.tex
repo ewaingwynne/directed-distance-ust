@@ -1,0 +1,249 @@
+% Hyperref only on page numbers in table of contents
+\hypersetup{
+   colorlinks=true,
+   linktocpage,
+   }
+
+
+% Bibliography
+\def\@rst #1 #2other{#1}
+\newcommand\mrnumber[1]{\relax\ifhmode\unskip\spacefactor3000 \space\fi
+  \mrnumberhref{\expandafter\@rst #1 other}{#1}}
+\newcommand{\mrnumberhref}[2]{\href{http://www.ams.org/mathscinet-getitem?mr=#1}{MR#2}}
+
+\newcommand{\arXiv}[1]{\href{http://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\arxiv}[1]{\href{http://arxiv.org/abs/#1}{#1}}
+
+% Theoremstyles.
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{claim}{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\allowdisplaybreaks
+%\AddToHook{cmd/section/before}{\clearpage}
+
+% From top to bottom: probability measure, expectation, variance, real numbers, rational numbers, interger numbers, and (upper) half plane.
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}^{+}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zp}{\mathbb{Z}^{+}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\argmax}{arg\,max}
+\newcommand{\argmin}{arg\,min}
+\newcommand{\Hp}{\mathbb{H}^{+}}
+\newcommand{\Hm}{\mathbb{H}^{-}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\rp}{\mathrm{Re}}
+\newcommand{\ip}{\mathrm{Im}}
+
+
+% For comments
+\newcommand{\td}[1]{{\color{red}{[#1]}}}
+\newcommand{\jac}[1]{{\color{orange}{#1}}}
+\newcommand{\collaborator}[3]{\marginpar{\footnotesize\textcolor{#2!50!black}{\textbf{#1:}} {#3}}}
+\newcommand{\jbc}[1]{\collaborator{J}{blue}{#1}}
+
+% Macros for Introduction
+%-------------------------------------------------------------------------------------------------------------------------------
+% Macros for the  set of vertices, edges, faces and directed edges of planar maps.
+\newcommand{\MV}{\mathcal{V}}
+\newcommand{\ME}{\mathcal{E}}
+\newcommand{\MF}{\mathcal{F}}
+\newcommand{\DE}{\vv{\mathcal{E}}}
+
+% root edge
+\newcommand{\re}{\vv{e}}
+
+% SDP distance
+\newcommand{\sdp}{\mathrm{SDP}}
+
+% orientation set
+\newcommand{\ori}{\vv{E}}
+
+% Busemann function
+\newcommand{\Bu}{\mathcal{X}}
+
+% exponential tail decay constant
+\newcommand{\cexp}{c_{1}}
+
+% tail decay constant
+\newcommand{\cmul}{c_{2}}
+
+% Infinite meandric system walk
+\newcommand{\mst}{\mathfrak{Z}}
+\newcommand{\msl}{\mathfrak{L}}
+\newcommand{\msr}{\mathfrak{R}}
+
+% Meandric system and orientation
+\newcommand{\MS}{\mathit{MS}}
+\newcommand{\oms}{\vv{E}^{\mathit{MS}}}
+
+% Infinite Meandric system and orientation
+\newcommand{\IMS}{\widetilde{\mathit{MS}}}
+\newcommand{\oims}{\vv{E}^{\widetilde{\mathit{MS}}}}
+
+
+% Brownian motion
+\newcommand{\bml}{L}
+\newcommand{\bmr}{R}
+\newcommand{\bmt}{Z}
+
+
+% Mated-crt map and orientation
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\og}{\vv{E}^{\mathcal{G}}}
+
+% theta angle for directed LQG
+\newcommand{\wt}{\widetilde{\theta}}
+
+% directed condtinuum LDP and SDP metric
+\newcommand{\LLDP}{\mathfrak{L}_{\Phi}^{\rm{LDP}}}
+\newcommand{\LSDP}{\mathfrak{L}_{\Phi}^{\rm{SDP}}}
+
+% SLE
+\newcommand{\sle}{\text{SLE}}
+
+% Macros for Section 2
+%-------------------------------------------------------------------------------------------------------------------------------
+% Mullin triangulation
+\newcommand{\mc}{\mathfrak{t}}
+
+% Four boundaries of Mullin triangulation
+\newcommand{\pul}{\overline{\partial}_{L}}
+\newcommand{\pll}{\underline{\partial}_{L}}
+\newcommand{\pur}{\overline{\partial}_{R}}
+\newcommand{\plr}{\underline{\partial}_{R}}
+
+
+% Mullin map
+\newcommand{\ms}{\mathfrak{m}}
+
+% Mullin map orientation
+\newcommand{\orim}{\vv{E}_{\mathfrak{m}}}
+
+% Mullin map six-tuple
+\newcommand{\mm}{(\overline{M},T,C^{1},C^{2},\overline{v},\overline{e})}
+
+% Boundary arc of Mullin map
+\newcommand{\ba}{\partial\overline{M}(C_{1},C_{2})}
+
+% Contour exploration
+\newcommand{\ce}{\eta}
+
+% Upper and lower boundary of Mullin map
+\newcommand{\UV}{\overline{\mathcal{V}}}
+\newcommand{\LV}{\underline{\mathcal{V}}}
+
+% Two-dimensional simple random walk
+\newcommand{\mpw}{\mathcal{Z}}
+\newcommand{\mpwl}{\mathcal{L}}
+\newcommand{\mpwr}{\mathcal{R}}
+
+% Directed path
+\newcommand{\dg}{P}
+
+% Left and right geodesic map, orientation, and whole directed map
+\newcommand{\ml}{\mathsf{M}^{L}}
+\newcommand{\mr}{\mathsf{M}^{R}}
+\newcommand{\oriL}{\vv{E}^{L}}
+\newcommand{\oriR}{\vv{E}^{R}}
+\newcommand{\dml}{(\mathsf{M}^{L},\vv{E}^{L})}
+\newcommand{\dmr}{(\mathsf{M}^{R},\vv{E}^{R})}
+
+
+% Macros for Section 3
+%-------------------------------------------------------------------------------------------------------------------------------
+% infinite geodesic
+\newcommand{\ig}{P}
+
+% Macros for Section 4
+%-------------------------------------------------------------------------------------------------------------------------------
+% Geodesic map
+\newcommand{\gm}{\mathsf{M}}
+
+% New walk
+\newcommand{\nw}{\mathcal{Z}}
+\newcommand{\nwl}{\mathcal{L}}
+\newcommand{\nwr}{\mathcal{R}}
+
+% A stopping time
+\newcommand{\tkm}{T_{k_{m}}}
+
+% Final proof of independence
+\newcommand{\SL}{\mathcal{M}_{\ell,s}^{L}}
+\newcommand{\SR}{\mathcal{M}_{s,r}^{R}}
+\newcommand{\SW}{\mathcal{M}_{\ell,r,s}}
+
+
+% Macros for Section 6
+%-------------------------------------------------------------------------------------------------------------------------------
+
+% Directed Mullin map uniform bound constants
+\newcommand{\cba}{c_{3}}
+\newcommand{\crta}{c_{4}}
+
+% Proof of directed Mullin map uniform bound
+\newcommand{\cmn}{\mathcal{M}_{k}^{\mathrm{cut}}}
+\newcommand{\wmn}{\mathcal{M}_{k}}
+
+% Directed ST map uniform bound constants
+\newcommand{\cb}{c_{5}}
+\newcommand{\crt}{c_{6}}
+
+% Size of four boundaries in the proof of directed Mullin map lower bound 
+\newcommand{\slo}{\underline{\sigma}_{L}^{n}}
+\newcommand{\sro}{\underline{\sigma}_{R}^{n}}
+\newcommand{\sln}{\overline{\sigma}_{L}^{n}}
+\newcommand{\srn}{\overline{\sigma}_{R}^{n}}
+
+
+% Macros for Section 7
+%-------------------------------------------------------------------------------------------------------------------------------
+
+% Dual map and orientation
+\newcommand{\DM}{\mathfrak{t}^{*}}
+\newcommand{\DO}{\vv{E}^{*}}
+
+
+% Constant in the statement of first step of comparison
+\newcommand{\cpd}{c_{7}}
+
+% Constant in the statement of second step of comparison
+\newcommand{\cdu}{c_{8}}
+
+% Constant in the proof of first step of comparison
+\newcommand{\cen}{C_{0}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
