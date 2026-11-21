@@ -267,4 +267,7 @@ SEALED_THIS_TURN: 10 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `isCW_of_left_face_ext`; generic over `MData` (reusable for the Lemma 2.19 cut maps).
 - TP35 (TP3 + TP5) — LANDED: `Orientation/{Characterize,Interface}.lean` (701 lines): **Lemma 2.12** (`orient_isOrientationL212`,
   `orient_unique`), interface lemma (S) `interface_tail`, `interface_tail_upper` (checked on 222 626 darts first).
+- TP6a (Lemma 2.13 apex) — Sonnet spike only, no Lean (`review/plans/TP6a-spike.md`): design §3.4's cycle Γ is not simple (≈45%), inside case
+  fails for purple starts (needs the (2.17) closure → TP6b), new crossing-case claim (Z) validated. **Fable fallback TP6a-F** (AUTO-19 (v))
+  launched on the yellow-start apex form.
 - D6 §4–§5 design (Thm 1.7 (1), (2), Thm 1.8, Thm 1.6 provider) running.
