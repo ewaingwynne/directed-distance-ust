@@ -64,7 +64,7 @@ theorem prop_2_7 :
     (∀ (D D' : Type) [DecidableEq D] [DecidableEq D'] (m : MMap D) (m' : MMap D'),
       m.IsMullin → m'.IsMullin → MMap.Iso m m' → m.encodingWalk = m'.encodingWalk) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.prop_2_7
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

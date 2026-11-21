@@ -14525,7 +14525,7 @@
         "module": "DirectedUST.Internal.Anchors.Prop_2_7",
         "export": "DirectedUST.Internal.prop_2_7"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "23d51b59709b6c658e5bc3bc18ca12ccea825b105724871a61acbd9a18b18ea8",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
