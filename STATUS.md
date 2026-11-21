@@ -16,3 +16,9 @@ SEALED_THIS_TURN: 0
   ~/meander-sublinear-crossings), DLQG1 Lake git dep @5c4602b; UNION-B closure (20 top modules,
   6955 jobs incl. Mathlib) built in 24 s, 189 MB; smoke import OK; tools copied (meander module
   versions + seal.py) and renamed; `tools/check.sh --quick` passes. Build log `.lake/logs/`.
+
+## M1 (running)
+- S1 source audit §§1–2.3 + reference model `tools/ref/mullin.py` (Sonnet, brief `briefs/M1-source-audit.md`) — running
+- D1 carrier design spike → `review/plans/carriers.md` (Sonnet, brief `briefs/D1-carrier-design.md`) — running
+- Queue: S2 (§§2.4–2.7), S3 (§§3–4), S4 (§5), S5 (§§6–7 + GHS20 lemmas), D1 audit (fresh Sonnet),
+  D2 statement-shape design (probability spaces, Thms 1.5–1.12, 6.x), anchor probes, surface review.
