@@ -207,3 +207,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - PR2 (design P2) — LANDED: `Procedure/Surgery{Chain,Basic,PushL,PopR,PushR,PopL,Step,Dict}.lean` (3168 lines): the six one-step
   surgery lemmas (`pushL_toData`, `pushR_toData`, `popL_toData`, `popR_toData`, `step_cases`), dictionary `ofWalk_baSeg`.
   Open: `halves` dictionary (≈1k lines, face-path invariant) and orbit-count deltas → PR3/PR4.
+- PR3 (ofWalk is intrinsic Mullin; size) running.
+- D3 infinite maps / §3 design — DONE (`review/plans/INF-design.md`, AUTO-18): Thm 1.5 Tier A = INF-A1…A8 (~5.8k), Tier B (geodesics,
+  Lemmas 2.11–2.13, 2.16, 2.21, Def 3.7, Cors 3.8–3.10, Lemma 3.11) ~10k, separate design before Thm 1.7. Started: IA1 = INF-A1 + A2.

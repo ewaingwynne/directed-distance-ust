@@ -130,6 +130,14 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   `Infrastructure/Mullin/` files import frozen *definition* modules (sealed by definition) — allowed; (iv) OQ3: the transport API
   is shaped for reuse by the Lemma 2.19 cut maps. Packets C1-A … L2 (design §5, ~24k lines); the design's procedure packets
   P1–P4 are called PR1–PR4 in briefs.
+- **AUTO-18 (2026-11-21, D3 infinite-maps design `review/plans/INF-design.md`).** No defect in the frozen infinite-side definitions
+  (`FutureVertex`, its quiver, `xVertex`, `hitTimeL/R`, `IsBusemann`, `orientation`, `MullinVertex.dist`; all walks ≤ 7, random walks vs the
+  Python oracles). Routes (statements unchanged): (i) Thm 1.5 (Tier A, ~5.8k lines, packets INF-A1…A8) needs no planar topology; the
+  geodesic/topological lemmas 2.11–2.13, 2.16, 2.21, Def 3.7, Cors 3.8–3.10, Lemma 3.11 (Tier B, ~10k) are designed separately before
+  Thm 1.7; (ii) the SOURCE_GAP node `eq:2.27#almost-sure` (existence of all x_k) is proved from Lemma 3.4 + the second Borel–Cantelli
+  lemma; (iii) Lemma 3.2 uses the corrected invariant `CutInv` (the naive "new right-stack endpoints lie in {u_n} ∪ new" is false:
+  those darts end at blue vertices); (iv) the Prop 2.7 packets keep `contour m_{j+1} = contour m_j ++ [d]` and `toData_baSeg` under
+  stable names (consumed by INF-A3/A4).
 
 ## Source errata
 
