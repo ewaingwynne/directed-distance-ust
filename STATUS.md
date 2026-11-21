@@ -131,4 +131,6 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   Next: slice reviews A–G, global review + verifier.
 - K13 DONE (`KMT/{Glue,BridgeGaussian,PinnedWalk,BridgeAux,BridgeCoupling}.lean`, 2224 lines, verified; Sonnet, no Fable):
   gluing lemma, `IsBridgeLaw`, `bridge_coupling` = Chatterjee Thm 4.1 (C = 6, K = 8c, λ₀ = min(θ₀/2, 1/(24c))).
-- K14 Lemma 5.1, `kmt_1d`, `kmt_1d_kernel` (carrier corrected to continuous paths) — running. Then K15 (planar, `exists_kmt_coupling`).
+- K14 DONE (`KMT/{Skeleton,OneDim,OneDimKernel}.lean`, 1023 lines, verified): `chatterjee_lemma_5_1`, **`kmt_1d`** and
+  `kmt_1d_kernel` (skeleton-input kernel, arbitrary Brownian carrier; `_contPath`, `_wiener` non-vacuity). 1-D KMT complete.
+- Next KMT: K15 (planar corollary via 45° rotation, `exists_kmt_coupling` for the frozen `IsCouplingSeq ∧ KMTMoment`).
