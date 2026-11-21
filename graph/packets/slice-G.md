@@ -2475,7 +2475,7 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:7.3 | source/paper.txt#prop7.2-proof@L4579-L4582 | Lemma 7.3 with C0 chosen large depending on p
 EDGE: prop:7.2#coupling-existence | source/paper.txt#prop7.2-proof@L4579-L4582 | discharges both conditional premises of Lemma 7.3: IsCouplingSeq and KMTMoment (b_0,b_1)
-EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof@L4545-L4549 | the event E^n(C0)
+EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof@L4579-L4582 | the event E^n(C0) whose probability is 1-O_n(n^{-p}) for the chosen C0 (statement of Lemma 7.3 and the choice of C0)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-G/sonnet
 REVIEWER: -

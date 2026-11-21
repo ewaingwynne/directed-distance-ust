@@ -78,7 +78,7 @@ def main() -> None:
     dry = "--dry-run" in sys.argv
     texts = load()
     reviewer_slice = re.search(r"slice-([A-Z])\.review", sys.argv[1])
-    home = f"slice-{reviewer_slice.group(1)}.md" if reviewer_slice else "slice-O.md"
+    home = f"slice-{reviewer_slice.group(1)}.md" if reviewer_slice else "global.md"
     applied, skipped = [], []
     for sec in re.finditer(r"(?ms)^### (\S+) (.*?)\n(.*?)(?=^### |^## |\Z)", review):
         tag, head, body = sec.group(1), sec.group(2), sec.group(3)

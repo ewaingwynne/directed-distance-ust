@@ -1213,13 +1213,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:simultaneousRunningMinTimes, def:3.3#T-k, eq:4.3, eq:4.6
+DEPS: def:simultaneousRunningMinTimes, def:3.3#T-k, eq:4.3, eq:4.6, lem:3.4#shift-invariance
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:4.7-proof@L2938-L2940 | cone/simultaneous running minimum times of Z and of Z_m (T_{k_m} is itself such a time)
 EDGE: eq:4.3 | source/paper.txt#lem:4.7-proof@L2938-L2940 | tau_{m+1} for Z as tau(Z_m) after the shift
 EDGE: eq:4.6 | source/paper.txt#lem:4.7-proof@L2938-L2940 | definition of k_m, k_{m+1}
 EDGE: def:3.3#T-k | source/paper.txt#lem:4.7-proof@L2938-L2940 | T(Z_m) is the largest such time before tau(Z_m); T_{k_{m+1}}=T_{k_m}+T(Z_m)
+EDGE: lem:3.4#shift-invariance | source/paper.txt#lem:4.7-proof@L2938-L2940 | n > T_{k_m} is a simultaneous running minimum time of Z iff n-T_{k_m} is one of the shifted walk Z_m, hence T_{k_{m+1}} = T_{k_m} + T(Z_m)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
 REVIEWER: reviewer-D/sonnet
@@ -1945,7 +1946,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.2#P-minus-k, lem:4.2#P-plus-k, cor:3.8, ext:strong-markov-walk, def:shifted-maps, def:time-pair#window-rule
+DEPS: lem:4.2#P-minus-k, lem:4.2#P-plus-k, cor:3.8, def:3.7, eq:4.3, ext:strong-markov-walk, def:shifted-maps, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.2#P-minus-k | source/paper.txt#lem:4.2@L2557-L2558 | P_{-k} is an infinite directed path of the tau_k-shifted map
@@ -1954,6 +1955,8 @@ EDGE: cor:3.8 | source/paper.txt#lem:4.2@L2559-L2560 | uniqueness of the leftmos
 EDGE: ext:strong-markov-walk | source/paper.txt#lem:4.2@L2559-L2560 | Cor 3.8 applies to the shifted walks Z(tau_k+.)-Z(tau_k), Z(eta_k+.)-Z(eta_k), which are copies of Z (the source states this only after the lemma, L2562-2564)
 EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2557-L2560 | the shifted maps m_{tau_k,infinity}, m_{eta_k,infinity}
 EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2557-L2560 | E_{a,infinity} embeds in E_{0,infinity} through time pairs, so sub-map directed paths are directed paths of the full map
+EDGE: def:3.7 | source/paper.txt#lem:4.2@L2557-L2560 | leftmost infinite directed geodesic of the infinite directed map (m_{tau_k,infinity},E_{tau_k,infinity}) (resp. eta_k)
+EDGE: eq:4.3 | source/paper.txt#lem:4.2@L2557-L2560 | tau_k, eta_k: the stopping times defining the shifted maps; needed for the strong Markov step
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-D/sonnet
 REVIEWER: -
@@ -1977,7 +1980,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1#noncrossing-geodesics, lem:4.2, lem:4.3, cor:3.8, ext:strong-markov-walk, def:time-pair#window-rule
+DEPS: def:4.1#noncrossing-geodesics, lem:4.2, lem:4.3, cor:3.8, eq:4.3, ext:strong-markov-walk, def:time-pair#window-rule
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1#noncrossing-geodesics | source/paper.txt#thm1.7.2-proof@L2648-L2651 | the P_j lie in the geodesic map at k
@@ -1986,6 +1989,7 @@ EDGE: lem:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | (4.4)-(4.5): the m
 EDGE: cor:3.8 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | uniqueness of the leftmost infinite directed geodesic singles out P_j inside the map
 EDGE: ext:strong-markov-walk | source/paper.txt#thm1.7.2-proof@L2652-L2656 | Lemma 4.2 and Cor 3.8 applied to the shifted walks at tau_{len(k)}, eta_k, in particular for P_{k-1}
 EDGE: def:time-pair#window-rule | source/paper.txt#thm1.7.2-proof@L2652-L2656 | identification of the paths of the map with paths of m_{0,infinity} through time pairs (S3-P3)
+EDGE: eq:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | tau_k, eta_k: the stopping times at which Lemma 4.2 and Cor 3.8 are applied to the shifted walks
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-D/sonnet
 REVIEWER: -

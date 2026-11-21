@@ -293,11 +293,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: -
+DEPS: def:simultaneousRunningMinTimes, def:walkLaw
 ROUTES: thm:6.1#cut-probability-route-dw15, thm:6.1#cut-probability-route-ballot
 ROUTE_FOR: -
 EDGE: thm:6.1#cut-probability-route-dw15 | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | source route: (3.4) with the [DW15] cone bound
 EDGE: thm:6.1#cut-probability-route-ballot | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | AUTO-5 route: ballot bound instead of [DW15]
+EDGE: def:simultaneousRunningMinTimes | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | the event k in S (Definition 3.3) whose probability is bounded below
+EDGE: def:walkLaw | source/paper.txt#thm:6.1#cut-probability@L3712-L3716 | probability under the law of the one-sided walk Z
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-F/sonnet
 REVIEWER: reviewer-F/sonnet

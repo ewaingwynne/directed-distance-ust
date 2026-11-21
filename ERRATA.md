@@ -107,6 +107,16 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   everything with a small closure (63 modules) is imported; (iii) location `DirectedUST/Infrastructure/LimitTheory/HeavyTail/`;
   (iv) the `x < ·` vs `x ≤ ·` tail mismatch with DLQG1's `exists_powerTailBound` is handled by a sandwich inside the tail
   lemma; (v) whether to prove the closed form of `tailKappa` (Fresnel) is decided after packet F2.
+- **AUTO-15 (2026-11-21, global graph review Q1, Q3).** (i) The general leftmost directed geodesic of Def 2.14 (between any
+  two boundary vertices, used by Cors 3.8–3.10 for the pairs (x_k, u_{T_m})) is an ordinary graph definition node
+  `def:2.14#leftmost-general`, not a new frozen anchor: no frozen statement mentions it, so it is a provider-level definition;
+  the frozen `leftmostGeodesic` (the x¹→x² Mullin instance) stays as is, and the provider must prove the two agree there.
+  (ii) The meandric-system statements (7.32), (7.33) keep the "verbatim proof" template edges to `thm:1.12#upper-bound` /
+  `#lower-bound` (safe for topology; the provider proves them as instances of one generic lemma).
+- **Open (for the next author packet if the proof does not close): global review Q2.** Def 4.1 / proof of Thm 1.7(1): the
+  source says P_j, j ≤ k, are infinite directed paths in the map (M^{k,L}, E^{k,L}) and uses Cor 3.10; it does not show that
+  P_j for j < k − 1 is determined by that map (Lemma 4.2 gives it for the shifted maps at τ_k, η_k). Recorded as SOURCE_GAP
+  `def:4.1#Pj-determined-by-map`; the proof owner tries the shifted-map reading first.
 
 ## Source errata
 

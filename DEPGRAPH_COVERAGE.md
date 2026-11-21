@@ -1710,8 +1710,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:definition:2.14
 KIND: definition
 SOURCE: source/paper.txt#def:2.14@L1450-L1470
-DISPOSITION: NODE def:2.14, def:leftmostGeodesic, def:2.14#boundary-arc-directed
-REASON: geodesic, leftmost geodesic (anchor), and the unproved directedness of the boundary arc
+DISPOSITION: NODE def:2.14, def:2.14#leftmost-general, def:leftmostGeodesic, def:2.14#boundary-arc-directed
+REASON: geodesic, the general printed leftmost geodesic (def:2.14#leftmost-general, used by Cors 3.8/3.9 from non-apex vertices), its Lean anchor instance x1->x2 (def:leftmostGeodesic), and the unproved directedness of the boundary arc
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -2115,8 +2115,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L1219:cw-convention
 KIND: definition
 SOURCE: source/paper.txt#heading@L1219-L1222
-DISPOSITION: NODE lem:2.11
-REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)"; recorded in the conclusions of lem:2.11 and lem:2.12
+DISPOSITION: NODE def:planar-map-boundary, lem:2.11
+REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)" is recorded in def:planar-map-boundary (the same convention as inv:L892:loop-orientation) and used in the statements of lem:2.11 (no clockwise directed simple cycle) and lem:2.12; both carry an edge to def:planar-map-boundary
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: reviewer-B/sonnet
 REVIEWER: -

@@ -17,12 +17,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:orientation, def:MMap.IsMullin, lem:2.11#first-crossing
+DEPS: def:orientation, def:MMap.IsMullin, lem:2.11#first-crossing, def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:orientation | source/paper.txt#lem:2.11#proof@L1233-L1236 | Def 2.9: each edge of M minus T is singly oriented from first to second crossing of the contour exploration
 EDGE: def:MMap.IsMullin | source/paper.txt#lem:2.11#proof@L1231-L1237 | Mullin map data: ST T, contour exploration eta keeping T to its left, starting at a corner of the external face
 EDGE: lem:2.11#first-crossing | source/paper.txt#lem:2.11#proof@L1238-L1245 | proof body: first crossing of eta with the cycle is from unbounded to bounded component, forcing counterclockwise
+EDGE: def:planar-map-boundary | source/paper.txt#lem:2.11@L1219-L1225 | clockwise / counterclockwise for a simple loop (unbounded component to the left / right) used in the statement
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -75,13 +76,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:2.11, def:orientation, lem:2.12#uniqueness, lem:2.12#ccw-arc-directed
+DEPS: lem:2.11, def:orientation, lem:2.12#uniqueness, lem:2.12#ccw-arc-directed, def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.11 | source/paper.txt#lem:2.12#proof@L1257-L1259 | E_m satisfies requirement (4) by Lemma 2.11 (existence half of (a))
 EDGE: def:orientation | source/paper.txt#lem:2.12#proof@L1257-L1259 | E_m satisfies (1)-(3) by construction in Def 2.9
 EDGE: lem:2.12#uniqueness | source/paper.txt#lem:2.12#proof@L1260-L1272 | uniqueness half of (a)
 EDGE: lem:2.12#ccw-arc-directed | source/paper.txt#lem:2.12#proof@L1273-L1283 | second claim (b)
+EDGE: def:planar-map-boundary | source/paper.txt#lem:2.12@L1249-L1256 | clockwise/counterclockwise arcs and clockwise directed simple cycles in the statement
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -1761,7 +1763,7 @@ STATEMENT_SOURCE: source/paper.txt#lem:2.18#proof@L1633-L1635
 PROOF_SOURCE: source/paper.txt#lem:2.18#proof@L1633-L1635
 CONTRACT_ID: B.lem.2.18.l0-identification
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: l = 0, r in Z>=0; the restricted computation of lem:2.18#conditioning-identity
+SOURCE_HYPOTHESES: l = 0, r in Z>=0; Z, tau and E_{0,r} as in def:2.18.tau-E
 SOURCE_QUANTIFIERS: for all r in Z>=0
 SOURCE_CONCLUSION: for l=0 the first-passage restriction is vacuous (L(j) >= 0 for j < tau, so no earlier time satisfies L(j) = min_{i<j} L(i) - 1), hence "tau = n+1 iff Z|[0,n] has these properties" holds, the conditional law of the Mullin map of Z|[0,tau-1] given E_{0,r} is the Boltzmann law (2.18) and C_{0,r} = 4P[E_{0,r}] (2.22)
 CONSTANT_SCOPE: none
@@ -1952,8 +1954,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:definition:2.14
 KIND: definition
 SOURCE: source/paper.txt#def:2.14@L1450-L1470
-DISPOSITION: NODE def:2.14, def:leftmostGeodesic, def:2.14#boundary-arc-directed
-REASON: geodesic, leftmost geodesic (anchor), and the unproved directedness of the boundary arc
+DISPOSITION: NODE def:2.14, def:2.14#leftmost-general, def:leftmostGeodesic, def:2.14#boundary-arc-directed
+REASON: geodesic, the general printed leftmost geodesic (def:2.14#leftmost-general, used by Cors 3.8/3.9 from non-apex vertices), its Lean anchor instance x1->x2 (def:leftmostGeodesic), and the unproved directedness of the boundary arc
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -2357,8 +2359,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L1219:cw-convention
 KIND: definition
 SOURCE: source/paper.txt#heading@L1219-L1222
-DISPOSITION: NODE lem:2.11
-REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)"; recorded in the conclusions of lem:2.11 and lem:2.12
+DISPOSITION: NODE def:planar-map-boundary, lem:2.11
+REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)" is recorded in def:planar-map-boundary (the same convention as inv:L892:loop-orientation) and used in the statements of lem:2.11 (no clockwise directed simple cycle) and lem:2.12; both carry an edge to def:planar-map-boundary
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: reviewer-B/sonnet
 REVIEWER: -

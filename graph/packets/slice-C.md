@@ -1001,15 +1001,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:leftmostGeodesic, def:2.14
+DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:2.14#leftmost-general, def:2.14
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec3#branch-through-cut | source/paper.txt#cor:3.8#proof@L2172-L2176 | existence of finite directed paths from x_k to u_{T_m}, so P_{k,m} is defined
 EDGE: lem:3.2 | source/paper.txt#cor:3.8#proof@L2178-L2179 | every path from x_k to u_{T_{m'}} passes through u_{T_m}
-EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.8#proof@L2176-L2181 | P_{k,m} is the leftmost directed geodesic (Def 2.14) and is unique
 EDGE: def:2.14 | source/paper.txt#cor:3.8#proof@L2176-L2181 | directed geodesic
 EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2
 EDGE: sec3#m1-witness | source/paper.txt#cor:3.8#proof@L2164-L2167 | the range m>=m_1(k)
+EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.8#proof@L2176-L2181 | P_{k,m} is the leftmost directed geodesic from the boundary vertex x_k (not an apex) to u_{T_m} (Def 2.14, general form) and is unique
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -1154,13 +1154,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.9#containment, def:leftmostGeodesic, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested
+DEPS: cor:3.9#containment, def:2.14#leftmost-general, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested
 ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203-L2203 | both parts lie in the sub-maps
-EDGE: def:leftmostGeodesic | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map
 EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
 EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203-L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
+EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map from x_k (not an apex) to u_{T_m}
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -1490,7 +1490,7 @@ REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Not in the source: AUTO-5 (S3 states the formula without proof). Reflection principle / ballot theorem; the formula is not in Mathlib in this form.
+NOTE: SOURCE_GAP: AUTO-5 / S3 (review/source-audit/S3.md L84): the closed form p(k) = C(k,floor(k/2)) 2^{-k} is stated in the source audit without proof and is not in the paper. Reflection principle / ballot theorem for simple random walk on Z; the formula is not in Mathlib in this form. Leaf step with no in-graph prerequisite (the author may prefer to cite it as an ext: leaf).
 
 NODE: lem:3.11#m1-witness
 KIND: step
