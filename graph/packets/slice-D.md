@@ -1957,9 +1957,9 @@ EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2557-L2560 | the shifted maps
 EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2557-L2560 | E_{a,infinity} embeds in E_{0,infinity} through time pairs, so sub-map directed paths are directed paths of the full map
 EDGE: def:3.7 | source/paper.txt#lem:4.2@L2557-L2560 | leftmost infinite directed geodesic of the infinite directed map (m_{tau_k,infinity},E_{tau_k,infinity}) (resp. eta_k)
 EDGE: eq:4.3 | source/paper.txt#lem:4.2@L2557-L2560 | tau_k, eta_k: the stopping times defining the shifted maps; needed for the strong Markov step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1990,9 +1990,9 @@ EDGE: cor:3.8 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | uniqueness of the 
 EDGE: ext:strong-markov-walk | source/paper.txt#thm1.7.2-proof@L2652-L2656 | Lemma 4.2 and Cor 3.8 applied to the shifted walks at tau_{len(k)}, eta_k, in particular for P_{k-1}
 EDGE: def:time-pair#window-rule | source/paper.txt#thm1.7.2-proof@L2652-L2656 | identification of the paths of the map with paths of m_{0,infinity} through time pairs (S3-P3)
 EDGE: eq:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | tau_k, eta_k: the stopping times at which Lemma 4.2 and Cor 3.8 are applied to the shifted walks
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

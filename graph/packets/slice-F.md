@@ -2178,9 +2178,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-A | source/paper.txt#eq:6.37@L4104-L4108 | right-hand side
 EDGE: eq:6.31 | source/paper.txt#eq:6.37@L4104-L4108 | X(k) and X^n(-k^n) are O_P(n^{1/3}) (indices within the boundary range)
 EDGE: eq:6.36 | source/paper.txt#eq:6.37@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2207,9 +2207,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-B | source/paper.txt#eq:6.38@L4104-L4108 | right-hand side
 EDGE: eq:6.31 | source/paper.txt#eq:6.38@L4104-L4108 | X(k) and X^n(k^n) are O_P(n^{1/3})
 EDGE: eq:6.36 | source/paper.txt#eq:6.38@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

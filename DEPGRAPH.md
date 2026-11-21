@@ -9,8 +9,8 @@ EXTERNAL_POLICY: cited results and named standard theorems explicitly invoked by
 FROZEN_ANCHORS: prop:2.7, lem:2.10, lem:2.18, lem:2.18.restricted, lem:2.19, prop:3.5, thm:1.5, thm:1.6, thm:1.7.1, thm:1.7.2, thm:1.7.3, thm:1.7.4, thm:1.8, thm:1.10, thm:1.12, thm:6.1, thm:6.2, thm:6.4, prop:7.1, prop:7.2, lem:7.3, def:Step, def:walkLaw, def:MullinTriangulation.ofWalk, def:mullinMap, def:MMap.IsMullin, def:MMap.size, def:MMap.Iso, def:MMap.encodingWalk, def:orientation, def:MullinVertex, def:sdpE, def:uniformWalk, def:ustWalkLaw, def:FutureVertex, def:xVertex, def:IsBusemann, def:IsStrictStableUpwardLevyLaw, def:scalingPath, def:MeandricSystem, def:uniformMeandricSystem, def:matedCond, def:MatedCRTVertex, def:IsTwoSidedPlanarBM, def:leftmostGeodesic, def:geodesicCutMaps, def:boltzmannLaw, def:boltzC, def:simultaneousRunningMinTimes, def:MatedVertex, def:IsCouplingSeq, def:KMTMoment, def:Cond3, def:GoodEvent
 FROZEN_MANIFEST: frozen-anchor-manifest.json | sha256:e12060a82c5876554f44211d1ae4d06de077123a230d9d4a253689024a7a0a49
 WRITER: orchestrator/opus-5.5/session-764ac799
-GLOBAL_REVIEWER: -
-GLOBAL_REVIEW_REF: -
+GLOBAL_REVIEWER: reviewer-global/sonnet
+GLOBAL_REVIEW_REF: graph/reviews/global.review.md
 
 The dependency direction is `NODE -> prerequisite`. `DEPS` is conjunctive. `ROUTES` lists alternative `KIND: route`
 nodes; one route is sufficient. Lean fields are initialized planning metadata and are not evaluated here. Node schema:
@@ -22,7 +22,7 @@ STATEMENT_SOURCE: source/paper.txt#def:2.14#leftmost-general@L1454-L1460
 PROOF_SOURCE: -
 CONTRACT_ID: B.def.2.14.leftmost-general
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: (M,E) a directed map that is a planar map with boundary; x, x' vertices of M lying on dM (not necessarily distinct); the union U of all directed geodesics of (M,E) from x to x' is neither empty nor a single vertex (or x = x', in which case the geodesic is the single point x)
+SOURCE_HYPOTHESES: (M,E) a directed map that is a planar map with boundary (possibly infinite, as m_{0,inf} in Cor 3.8); x, x' vertices of M lying on dM (not necessarily distinct); the union U of all directed geodesics of (M,E) from x to x' is neither empty nor a single vertex, or x = x' (the geodesic degenerates into a single point)
 SOURCE_QUANTIFIERS: for every such directed planar map with boundary and every such pair x, x'
 SOURCE_CONCLUSION: U is a directed planar map with boundary and the leftmost directed geodesic in (M,E) from x to x' is the clockwise boundary arc of U from x to x' (a single point if x = x')
 CONSTANT_SCOPE: none
@@ -33,13 +33,13 @@ FROZEN_ABI_SHA256: -
 DEPS: def:2.14, def:planar-map-boundary
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
-EXTRACTOR: reviewer-global/sonnet
-REVIEWER: -
+TOPOLOGY_STATUS: REVIEWED
+EXTRACTOR: orchestrator/opus-5.5/session-764ac799
+REVIEWER: verifier-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: scope of the frozen anchor. The anchor def:leftmostGeodesic (and its step def:2.14#boundary-arc-directed, S2-P1) is the Mullin-map instance x = x1, x' = x2 of a finite Mullin map; that is all the Lean file carries and all S2 verified. Cors 3.8 and 3.9 use the leftmost geodesic from x_k (not an apex) to u_{T_m}, in the infinite map m_{0,inf} and in the finite map m_{0,T_m}; for those pairs the printed claims (U is a planar map with boundary; its clockwise arc is a directed geodesic; uniqueness) are asserted without argument and are not covered by the anchor. This node carries the general printed definition (second half of Definition 2.14, L1454-L1460) so that cor:3.8#geodesics-nested and cor:3.9#leftmost-identification no longer consume the instance-scoped anchor. The anchor stays the dependency of the x1->x2 uses (lem:2.19 family, def:geodesicCutMaps).
+NOTE: Record proposed by reviewer-global/sonnet (graph/reviews/global.review.md F1), entered into the graph by the central writer, independently reviewed by verifier-global/sonnet (graph/reviews/global-verify.review.md, V1). SOURCE_GAP: scope of the frozen anchor. The anchor def:leftmostGeodesic (and its step def:2.14#boundary-arc-directed, S2-P1) is the Mullin-map instance x = x1, x' = x2 of the directed Mullin map of an encoding walk; that is all the Lean file carries and all S2 verified. Cors 3.8 and 3.9 use the leftmost geodesic from x_k (not an apex) to u_{T_m}, in the infinite map m_{0,inf} and in the finite map m_{0,T_m}. For those pairs the printed claim "the union of geodesics is a directed planar map with boundary" is asserted without argument, and the clockwise boundary arc being a directed path of minimal length (a directed geodesic) is not printed at all: Def 2.14 only names the arc "the leftmost directed geodesic" and Cor 3.8 needs it to be one (to build the infinite geodesic from the P_{k,m}). Neither is covered by the anchor. The reading "leftmost geodesic from x to x is the single point" is not literal for the leftmost geodesic; it is forced by Cor 3.9 when x_k = u_{T_m} (as by Lemma 2.19 for the anchor). The hypothesis x, x' on dM is not stated by the source at the applications; it is discharged at cor:3.8#geodesics-nested and cor:3.9#leftmost-identification. This node carries the general printed definition (second half of Definition 2.14, L1454-L1460) so that those two nodes no longer consume the instance-scoped anchor. The anchor stays the dependency of the x1->x2 uses (lem:2.19 family, def:geodesicCutMaps).
 EDGE: def:2.14 | source/paper.txt#def:2.14#leftmost-general@L1450-L1454 | geodesics whose union U is taken
 EDGE: def:planar-map-boundary | source/paper.txt#def:2.14#leftmost-general@L1454-L1460 | planar map with boundary, dM, clockwise boundary arc
 
@@ -2605,7 +2605,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: First half of Definition 2.14; the leftmost geodesic is the frozen anchor def:leftmostGeodesic. L1465-1468: a geodesic never visits a point twice (minimality), not a node.
+NOTE: First half of Definition 2.14 (directed geodesic). The leftmost geodesic is def:2.14#leftmost-general (general pair of boundary vertices, used by Cors 3.8/3.9) and its Mullin x1->x2 instance, the frozen anchor def:leftmostGeodesic (used by Def 2.15 and Lemma 2.19). L1465-1468: a geodesic never visits a point twice (minimality), not a node.
 
 NODE: def:leftmostGeodesic
 KIND: definition
@@ -2663,7 +2663,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S2-P1 (the paper does not prove that the clockwise boundary arc of U is a directed path; true numerically for n<=9 and equal to the greedy leftmost path). Scoped to Mullin maps because that is all S2 verified and all the paper uses (L1462-L1466); no general claim for arbitrary directed planar maps is recorded.
+NOTE: SOURCE_GAP: S2-P1 (the paper does not prove that the clockwise boundary arc of U is a directed path; true numerically for n<=9 and equal to the greedy leftmost path). Scoped to Mullin maps (x1 -> x2) because that is all S2 verified and all the Lean anchor carries. The general pair of boundary vertices used by Cors 3.8/3.9 is recorded separately in def:2.14#leftmost-general.
 
 NODE: def:geodesicCutMaps
 KIND: definition
@@ -3916,9 +3916,9 @@ EDGE: def:2.14 | source/paper.txt#def:geodesicCutMaps@L1470-L1475 | P is a direc
 EDGE: def:orientation | source/paper.txt#def:geodesicCutMaps@L1470-L1473 | E_m restricted to the left/right pieces; dM(C1,C2) is a directed path
 EDGE: def:MMap.IsMullin | source/paper.txt#def:geodesicCutMaps@L1470-L1473 | Mullin map data m, apexes x1, x2
 EDGE: def:2.15#left-right-sets | source/paper.txt#def:geodesicCutMaps@L1495-L1522 | left and right sets and the restricted structures
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3946,9 +3946,9 @@ EDGE: lem:2.18#conditioning-identity | source/paper.txt#lem:2.18#proof@L1633-L16
 EDGE: def:boltzC | source/paper.txt#lem:2.18#proof@L1635-L1635 | C_{0,r} = sum of the weights = 4P[E_{0,r}] (2.22)
 EDGE: def:boltzmannLaw | source/paper.txt#lem:2.18#proof@L1635-L1635 | comparison with Definition 2.17
 EDGE: def:2.18.tau-E | source/paper.txt#lem:2.18#proof@L1633-L1634 | tau = n+1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4925,11 +4925,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.7, def:2.14#boundary-arc-directed
+DEPS: def:3.7, def:2.14#leftmost-general
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.7 | source/paper.txt#def:3.7@L2147-L2153 | the object being asserted well defined
-EDGE: def:2.14#boundary-arc-directed | source/paper.txt#def:3.7@L2147-L2153 | finite analogue: the clockwise boundary arc of the union of geodesics is a directed path
+EDGE: def:2.14#leftmost-general | source/paper.txt#def:3.7@L2147-L2153 | infinite analogue of the general finite statement (the union of geodesics is a directed planar map with boundary and its boundary arc from x is the leftmost geodesic); not the Mullin x1->x2 instance
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -4953,22 +4953,23 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:2.14#leftmost-general, def:2.14
+DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:2.14#leftmost-general, def:2.14, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec3#branch-through-cut | source/paper.txt#cor:3.8#proof@L2172-L2176 | existence of finite directed paths from x_k to u_{T_m}, so P_{k,m} is defined
 EDGE: lem:3.2 | source/paper.txt#cor:3.8#proof@L2178-L2179 | every path from x_k to u_{T_{m'}} passes through u_{T_m}
 EDGE: def:2.14 | source/paper.txt#cor:3.8#proof@L2176-L2181 | directed geodesic
-EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2
+EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2; u_{T_m} is a boundary cut vertex, hence lies on dm_{0,inf}
 EDGE: sec3#m1-witness | source/paper.txt#cor:3.8#proof@L2164-L2167 | the range m>=m_1(k)
 EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.8#proof@L2176-L2181 | P_{k,m} is the leftmost directed geodesic from the boundary vertex x_k (not an apex) to u_{T_m} (Def 2.14, general form) and is unique
+EDGE: def:fui-mullin-map | source/paper.txt#cor:3.8#proof@L2176-L2178 | (m_{0,inf},E_{0,inf}) is an infinite directed planar map with boundary and x_k, a vertex of a half edge (or x_{-j} on the left boundary arc), lies on its boundary: the premises of the general Definition 2.14 (the source does not state them)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Scope: the leftmost geodesic from the boundary vertex x_k to the boundary vertex u_{T_m} of the infinite map m_{0,inf} is outside the instance (x1 -> x2 of a finite Mullin map) for which def:2.14#boundary-arc-directed (S2-P1) records the planar-map-with-boundary claim; the source uses Def 2.14 here without argument.
+NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Scope: the leftmost geodesic from the boundary vertex x_k to the boundary vertex u_{T_m} of the infinite map m_{0,inf} is outside the instance (x1 -> x2 of a finite Mullin map) of the anchor def:leftmostGeodesic and of def:2.14#boundary-arc-directed (S2-P1); it is modelled by def:2.14#leftmost-general, whose planar-map-with-boundary claim and directedness of the arc are unargued in the source. The source also does not state that x_k and u_{T_m} lie on dm_{0,inf}.
 
 NODE: cor:3.8#infinite-geodesic
 KIND: step
@@ -5094,8 +5095,8 @@ NOTE: SOURCE_GAP: S3-P3 (sub-map identification: m_{T_m,inf} embeds into m_{0,in
 NODE: cor:3.9#leftmost-identification
 KIND: step
 TITLE: Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
-STATEMENT_SOURCE: source/paper.txt#cor:3.9#proof@L2203-L2203
-PROOF_SOURCE: source/paper.txt#cor:3.9#proof@L2203-L2203
+STATEMENT_SOURCE: source/paper.txt#cor:3.9@L2189-L2193
+PROOF_SOURCE: source/paper.txt#cor:3.9#proof@L2201-L2202
 CONTRACT_ID: C.cor.3.9.leftmost-identification
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; k in Z, m in Z>=0 with x_k a vertex of m_{0,T_m}
@@ -5106,20 +5107,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.9#containment, def:2.14#leftmost-general, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested
+DEPS: cor:3.9#containment, def:2.14#leftmost-general, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested, def:fui-mullin-map#V-exhaustion
 ROUTES: -
 ROUTE_FOR: -
-EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203-L2203 | both parts lie in the sub-maps
-EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
-EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203-L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
-EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map from x_k (not an apex) to u_{T_m}
+EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2201-L2202 | both parts lie in the sub-maps
+EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2201-L2202 | uniqueness of the leftmost infinite directed geodesic in the shifted map
+EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2201-L2202 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
+EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.9#proof@L2201-L2202 | uniqueness of the leftmost directed geodesic in the finite map from x_k (not an apex) to u_{T_m}
+EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#cor:3.9#proof@L2201-L2202 | x_k a vertex of m_{0,T_m} lies in V(m_{0,T_m}) (Lemma 3.11 proof, L2234-L2237), a subset of the boundary: the premise x, x' on dM of the general Definition 2.14, not stated at this application
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P4 (the leftmost property of the whole restricts to the part: stated 'from the uniqueness'), and S3-P3 (E_{0,inf} restricted to vertices of m_{T,inf} equals E_{T,inf} at cut times: no crossing black darts, red arc empty).
+NOTE: SOURCE_GAP: S3-P4 (the leftmost property of the whole restricts to the part: stated 'from the uniqueness'), and S3-P3 (E_{0,inf} restricted to vertices of m_{T,inf} equals E_{T,inf} at cut times: no crossing black darts, red arc empty). The source does not state that x_k and u_{T_m} lie on the boundary of the finite map m_{0,T_m}, which Definition 2.14 requires.
 
 NODE: cor:3.9
 KIND: corollary
@@ -5410,9 +5412,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:3.4@L2039-L2041 | n in S iff L(n), R(n) are running minima; at T_k both coordinates are at their running minimum, so the condition at n>T_k only involves Z on [T_k,n]
 EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2041-L2047 | T_k is the k-th element of S
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5436,9 +5438,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -5467,9 +5469,9 @@ EDGE: lem:3.11#vertex-membership | source/paper.txt#lem:3.11#proof@L2241-L2244 |
 EDGE: lem:2.20 | source/paper.txt#lem:3.11#proof@L2244-L2246 | u_{T_m} = x_{-L(T_m)} with L(T_m) the running minimum
 EDGE: def:xVertex | source/paper.txt#lem:3.11#proof@L2250-L2253 | the x_{-j}, j>=0, are pairwise distinct, x_k equals at most one of them
 EDGE: eq:2.27 | source/paper.txt#lem:3.11#proof@L2250-L2253 | liminf L = -infinity a.s., so the running minimum L(T_m) tends to -infinity along T_m -> infinity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7430,9 +7432,9 @@ EDGE: def:shifted-maps | source/paper.txt#lem:4.2@L2557-L2560 | the shifted maps
 EDGE: def:time-pair#window-rule | source/paper.txt#lem:4.2@L2557-L2560 | E_{a,infinity} embeds in E_{0,infinity} through time pairs, so sub-map directed paths are directed paths of the full map
 EDGE: def:3.7 | source/paper.txt#lem:4.2@L2557-L2560 | leftmost infinite directed geodesic of the infinite directed map (m_{tau_k,infinity},E_{tau_k,infinity}) (resp. eta_k)
 EDGE: eq:4.3 | source/paper.txt#lem:4.2@L2557-L2560 | tau_k, eta_k: the stopping times defining the shifted maps; needed for the strong Markov step
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -7463,9 +7465,9 @@ EDGE: cor:3.8 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | uniqueness of the 
 EDGE: ext:strong-markov-walk | source/paper.txt#thm1.7.2-proof@L2652-L2656 | Lemma 4.2 and Cor 3.8 applied to the shifted walks at tau_{len(k)}, eta_k, in particular for P_{k-1}
 EDGE: def:time-pair#window-rule | source/paper.txt#thm1.7.2-proof@L2652-L2656 | identification of the paths of the map with paths of m_{0,infinity} through time pairs (S3-P3)
 EDGE: eq:4.3 | source/paper.txt#thm1.7.2-proof@L2652-L2656 | tau_k, eta_k: the stopping times at which Lemma 4.2 and Cor 3.8 are applied to the shifted walks
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -11304,9 +11306,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-A | source/paper.txt#eq:6.37@L4104-L4108 | right-hand side
 EDGE: eq:6.31 | source/paper.txt#eq:6.37@L4104-L4108 | X(k) and X^n(-k^n) are O_P(n^{1/3}) (indices within the boundary range)
 EDGE: eq:6.36 | source/paper.txt#eq:6.37@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -11333,9 +11335,9 @@ ROUTE_FOR: -
 EDGE: thm:6.4#case-B | source/paper.txt#eq:6.38@L4104-L4108 | right-hand side
 EDGE: eq:6.31 | source/paper.txt#eq:6.38@L4104-L4108 | X(k) and X^n(k^n) are O_P(n^{1/3})
 EDGE: eq:6.36 | source/paper.txt#eq:6.38@L4104-L4108 | normalising difference
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-F/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -13817,9 +13819,9 @@ ROUTE_FOR: -
 EDGE: lem:7.3 | source/paper.txt#prop7.2-proof@L4579-L4582 | Lemma 7.3 with C0 chosen large depending on p
 EDGE: prop:7.2#coupling-existence | source/paper.txt#prop7.2-proof@L4579-L4582 | discharges both conditional premises of Lemma 7.3: IsCouplingSeq and KMTMoment (b_0,b_1)
 EDGE: def:GoodEvent | source/paper.txt#prop7.2-proof@L4579-L4582 | the event E^n(C0) whose probability is 1-O_n(n^{-p}) for the chosen C0 (statement of Lemma 7.3 and the choice of C0)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-G/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -13835,13 +13837,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * Total nodes: **475**
 * Frozen anchors: **54**
 * Versioned statement contracts: **475**
-* Total edges: **1460**
+* Total edges: **1462**
 * Root-closure nodes: **475**
 * Dependency leaves in root closure: **39**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **19**
 * Alternative routes: **8**
-* Topology review queue: **11**
+* Topology review queue: **0**
 * Explicit source gaps: **98**
 * Coverage items: **619**; excluded: **158**
 
@@ -13871,17 +13873,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Topology review queue
 
-* `def:2.14#leftmost-general` [PROPOSED] — Leftmost directed geodesic between two boundary vertices of a directed planar map with boundary (Definition 2.14, general form)
-* `def:2.15` [PROPOSED] — Left and right geodesic maps cut by an arbitrary directed geodesic (Definition 2.15 as printed)
-* `def:4.1#Pj-determined-by-map` [PROPOSED] — The geodesics P_j, j<=k (resp. j>=k), are determined by the directed left (resp. right) geodesic map at k in a manner that does not depend on k
-* `lem:2.18#l0-identification` [PROPOSED] — For l=0 there is no earlier simultaneous running minimum: free law and C_{0,r} = 4P[E_{0,r}]
-* `lem:3.11#m1-witness` [PROPOSED] — Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
-* `lem:3.4#shift-invariance` [PROPOSED] — Shift invariance of simultaneous running minimum times at a time T_k<infinity
-* `lem:4.2#leftmost-in-submap` [PROPOSED] — Conclusion of Lemma 4.2: P_{-k} (resp. P_k) is the leftmost infinite directed geodesic of the tau_k- (resp. eta_k-) shifted map
-* `prop:3.5#ballot-formula` [PROPOSED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
-* `prop:7.2#apply-lemma-7.3` [PROPOSED] — Application of Lemma 7.3 to the KMT coupling sequence: choice of C0=C0(p) with P_n[E^n(C0)]=1-O_n(n^{-p})
-* `thm:6.4#case-A-bounded` [PROPOSED] — The right-hand side of the Case A formula (6.37) is stochastically bounded by n^{1/3}, uniformly in x_k
-* `thm:6.4#case-B-bounded` [PROPOSED] — The right-hand side of the Case B formula (6.38) is stochastically bounded by n^{1/3}, uniformly in x_k
+* _(none)_
 
 ### Dependency leaves in root closure
 
@@ -13922,7 +13914,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:whitt-fclt` [REVIEWED] — Heavy-tailed functional CLT (cited)
 * `lem:7.3#bad-cell-counting` [REVIEWED] — Bad-cell counting: #cells <= K(r^2+2)<=3K r^2 with tau_k,K as in GHS20 Lemma 2.3
 * `lem:7.3#ghs20-reading` [REVIEWED] — Reading of [GHS20, Lemma 2.2] for E^n(C0): constants, window [0,n], two couplings, item (iv) dropped
-* `prop:3.5#ballot-formula` [PROPOSED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
+* `prop:3.5#ballot-formula` [REVIEWED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
 * `thm:6.1#mgf-bound` [REVIEWED] — Exponential-moment bound E exp(theta D) <= exp(K' theta^{3/2}) for theta in (0,1]
 
 ### Assumption boundary leaves
@@ -13973,9 +13965,9 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:3.9#containment` [REVIEWED] — P_k(x_k,u_{T_m}) lies in (m_{0,T_m},E_{0,T_m}) and P_k(u_{T_m},inf) lies in (m_{T_m,inf},E_{T_m,inf})
 * `cor:3.9#leftmost-identification` [REVIEWED] — Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
 * `def:2.14#boundary-arc-directed` [REVIEWED] — The clockwise boundary arc of the union of geodesics is a directed simple path
-* `def:2.14#leftmost-general` [PROPOSED] — Leftmost directed geodesic between two boundary vertices of a directed planar map with boundary (Definition 2.14, general form)
+* `def:2.14#leftmost-general` [REVIEWED] — Leftmost directed geodesic between two boundary vertices of a directed planar map with boundary (Definition 2.14, general form)
 * `def:3.7#leftmost-well-defined` [REVIEWED] — The union of infinite geodesics is a directed planar map with boundary; the leftmost infinite geodesic is its boundary arc and is unique
-* `def:4.1#Pj-determined-by-map` [PROPOSED] — The geodesics P_j, j<=k (resp. j>=k), are determined by the directed left (resp. right) geodesic map at k in a manner that does not depend on k
+* `def:4.1#Pj-determined-by-map` [REVIEWED] — The geodesics P_j, j<=k (resp. j>=k), are determined by the directed left (resp. right) geodesic map at k in a manner that does not depend on k
 * `def:fui-mullin-map#V-exhaustion` [REVIEWED] — V(m_{0,n}) increases to {x_k}_{k in Z}
 * `def:fui-mullin-map#increasing-union` [REVIEWED] — m_{0,infinity} is the increasing union of m_{0,n}; E_{0,infinity} of E_{0,n}
 * `def:fui-mullin-map#topological-lemmas` [REVIEWED] — Lemmas 2.11, 2.12, 2.13 hold for the infinite directed Mullin map
@@ -13995,7 +13987,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.16#reduction` [REVIEWED] — T^R is a spanning tree once T^L is
 * `lem:2.18#c-finite` [REVIEWED] — C_{l,r} is positive and finite
 * `lem:2.18#conditioning-identity` [REVIEWED] — Conditioning on E_{l,r}: Z|[0,n] has weight 4^{-n}; law = Boltzmann weights restricted to first-passage walks
-* `lem:2.18#l0-identification` [PROPOSED] — For l=0 there is no earlier simultaneous running minimum: free law and C_{0,r} = 4P[E_{0,r}]
+* `lem:2.18#l0-identification` [REVIEWED] — For l=0 there is no earlier simultaneous running minimum: free law and C_{0,r} = 4P[E_{0,r}]
 * `lem:2.19#Phi-image-in-product` [REVIEWED] — Phi(m) lies in M^L_{l,s} x M^R_{s,r}
 * `lem:2.19#bijection` [REVIEWED] — Phi: M_{l,r,s} -> M^L_{l,s} x M^R_{s,r} is a bijection with inverse the gluing
 * `lem:2.19#gluing` [REVIEWED] — Construction of Phi^{-1}: gluing m^L and m^R along the length-s arcs
@@ -14003,10 +13995,10 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.8#boundary-correspondence` [REVIEWED] — Boundary pieces of m correspond to those of t under f2
 * `lem:3.11#apply-2.13` [REVIEWED] — Apply Lemma 2.13 to the part of P_k from x_k to u_{T_m}: time-pair chain (3.9)
 * `lem:3.11#chain-limit` [REVIEWED] — Passing m -> infinity: the time-pair chain (3.10) for all j
-* `lem:3.11#m1-witness` [PROPOSED] — Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
+* `lem:3.11#m1-witness` [REVIEWED] — Choice of m_1(k) for Lemma 3.11: x_k in V(m_{0,T_m}) and x_k != u_{T_m} for all m>=m_1(k); infinitely many distinct u_{T_m}
 * `lem:3.11#vertex-membership` [REVIEWED] — x_k lies in m_{0,n} iff x_k belongs to V(m_{0,n})
 * `lem:4.2#P-plus-k` [REVIEWED] — P_k is an infinite directed path in (m_{eta_k,infinity},E_{eta_k,infinity})
-* `lem:4.2#leftmost-in-submap` [PROPOSED] — Conclusion of Lemma 4.2: P_{-k} (resp. P_k) is the leftmost infinite directed geodesic of the tau_k- (resp. eta_k-) shifted map
+* `lem:4.2#leftmost-in-submap` [REVIEWED] — Conclusion of Lemma 4.2: P_{-k} (resp. P_k) is the leftmost infinite directed geodesic of the tau_k- (resp. eta_k-) shifted map
 * `lem:4.3#cross-edges` [REVIEWED] — Edges of E_{0,infinity} crossing dR t_{0,tau_k} are black with one half edge in m_{0,tau_k} and one in m_{tau_k,infinity}
 * `lem:4.3#map-decomposition` [REVIEWED] — Gluing identities (4.5): M^{-k,L}=M^L_{tau_k}, M^{-k,R}=M^R_{tau_k} union m_{0,tau_k}, M^{k,L}=M^L_{eta_k} union m_{0,eta_k}, M^{k,R}=M^R_{eta_k}, with matching tree and orientation parts
 * `lem:4.6#identify-finite-maps` [REVIEWED] — The restrictions of the infinite geodesic maps to m_{0,T_{k_m}} are the finite directed left/right geodesic maps of Definition 2.15 cut by P_0(u_0,u_{T_{k_m}})
@@ -14025,7 +14017,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:2.7#f3f2f1` [REVIEWED] — f3 f2 f1 = identity on walks
 * `prop:2.7#image-is-mullin` [REVIEWED] — f2 f1 of a walk is an intrinsic Mullin map of the same size
 * `prop:2.7#surjectivity` [REVIEWED] — f2 f1 f3 = identity up to isomorphism on intrinsic Mullin maps
-* `prop:3.5#ballot-formula` [PROPOSED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
+* `prop:3.5#ballot-formula` [REVIEWED] — Ballot/reflection count: P[simple random walk of k steps stays >= 0] = C(k,floor(k/2)) 2^{-k}
 * `prop:3.5#dw15-bound` [REVIEWED] — Cone-survival lower bound P[min L = min R = 0 on [0,n]] >= c/n via [DW15] (footnote 4)
 * `prop:4.4#exhaustion-s` [REVIEWED] — Exhaustion s to infinity: (M^L_s,E^L_s) and (M^R_s,E^R_s) increase to the full left and right geodesic maps, so independence passes to the limit
 * `prop:4.4#limit-m` [REVIEWED] — Passage m to infinity: E[X^L X^R]=E[X^L]E[X^R] (4.31)

@@ -2115,29 +2115,29 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L1219:cw-convention
 KIND: definition
 SOURCE: source/paper.txt#heading@L1219-L1222
-DISPOSITION: NODE def:planar-map-boundary, lem:2.11
+DISPOSITION: NODE def:planar-map-boundary, lem:2.11, lem:2.12
 REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)" is recorded in def:planar-map-boundary (the same convention as inv:L892:loop-orientation) and used in the statements of lem:2.11 (no clockwise directed simple cycle) and lem:2.12; both carry an edge to def:planar-map-boundary
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:remark:L1285:endpoint-hypotheses
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.13@L1285-L1292
 DISPOSITION: EXCLUDED
 REASON: motivating remark: (2.14) is false without assumption (Figure 11) and both endpoint hypotheses (start in V(m), end in V-bar(m)) are needed; the hypotheses are in lem:2.13 and the counterexamples are an S2 verification, not a source claim used downstream
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:remark:L1667:T-information-2.19
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.19@L1667-L1672
 DISPOSITION: EXCLUDED
 REASON: motivating remark after the statement of Lemma 2.19: M^L records which edges of P are in T while M^R does not (T^R contains all of P, singly oriented); content is the definition of T^R, E^R in def:geodesicCutMaps / def:2.15; the sentence "without this assumption one would have to condition on additional information" is not a claim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:heading:L1962
 KIND: heading
@@ -5483,63 +5483,63 @@ KIND: definition
 SOURCE: source/paper.txt#sec2.7-walk@L1906-L1912
 DISPOSITION: NODE def:walkLaw
 REASON: the one-sided infinite simple random walk Z on Z^2 encoding m_{0,infinity}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L2562:strong-markov
 KIND: external
 SOURCE: source/paper.txt#lem4.2-proof@L2562-L2564
 DISPOSITION: NODE ext:strong-markov-walk
 REASON: strong Markov property of Z invoked (also L2624, L2688; Lemma 3.4 L2041)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L2728:hewitt-savage
 KIND: external
 SOURCE: source/paper.txt#prop4.4-plan@L2728-L2730
 DISPOSITION: NODE ext:hewitt-savage
 REASON: Hewitt-Savage 0-1 law invoked (also L2960)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L3079:backward-martingale
 KIND: external
 SOURCE: source/paper.txt#prop4.4-proof@L3079-L3081
 DISPOSITION: NODE ext:backward-martingale
 REASON: backward martingale convergence theorem invoked
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L3408:slln
 KIND: external
 SOURCE: source/paper.txt#lem5.3-proof@L3408-L3410
 DISPOSITION: NODE ext:slln
 REASON: law of large numbers invoked (also L3426)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L3743:hoeffding
 KIND: external
 SOURCE: source/paper.txt#thm6.1-proof@L3743-L3745
 DISPOSITION: NODE ext:hoeffding
 REASON: Hoeffding's inequality invoked (also L3954)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:L3832:stirling
 KIND: external
 SOURCE: source/paper.txt#thm6.2-proof@L3832-L3834
 DISPOSITION: NODE ext:stirling
 REASON: Stirling's formula (6.20) invoked (also L4818)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/opus-5.5/session-764ac799
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:AUTO-5:horizontal-decoupling
 KIND: claim

@@ -1,6 +1,7 @@
 # Status ledger
 
-Phase: M3 (dependency graph). M0 closed 2026-11-20; M1+M2 closed 2026-11-21 (statement surface frozen, R4).
+Phase: M4+ (proof campaign). M0 closed 2026-11-20; M1+M2 closed 2026-11-21 (statement surface frozen, R4); M3 closed
+2026-11-21 (dependency graph published, tag `depgraph-v1`).
 
 DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemma_2_18, lemma_2_18_restricted,
   lemma_2_19, prop_3_5, thm_1_5, thm_1_6, thm_1_7_1..4, thm_1_8, thm_1_10, thm_1_12, thm_6_1, thm_6_2, thm_6_4, prop_7_1,
@@ -128,7 +129,16 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   references (def:3.3 → def:simultaneousRunningMinTimes normalized in D). Merged: DEPGRAPH.md 466 nodes / 1272 edges / 19 external leaves / 8 routes; DEPGRAPH_COVERAGE.md 616 items. Orchestrator
   fixes: `tools/graph_fix.py` (locator/field normalization), cycle def:fui-mullin-map ↔ def:FutureVertex resolved (R1 direction),
   two reachability edges, `graph/packets/slice-X.md` (11 coverage items). Linter passes every gate except --require-reviewed.
-  Next: slice reviews A–G, global review + verifier.
+  Slice reviews A–G (fresh Sonnet each) applied and marked; global root-closure review (`graph/reviews/global.review.md`,
+  reviewer-global/sonnet: 9 roots failed on one defect — instance-scoped `leftmostGeodesic` used for general boundary pairs —
+  fixed by the new node `def:2.14#leftmost-general`; 14 fixes) and a fresh verifier (`graph/reviews/global-verify.review.md`,
+  verifier-global/sonnet: all 21 roots PASS after 7 more fixes). The new node is entered by the central writer (EXTRACTOR
+  orchestrator; NOTE records that reviewer-global proposed it and verifier-global reviewed it), so the linter's
+  global-reviewer-freshness rule holds. AUTO-15 (Q1, Q3); Q2 (P_j determined by the map) open, SOURCE_GAP.
+  **M3 CLOSED — strict gate passes** (`--require-reviewed --require-complete-coverage --require-initial-lean-status
+  --require-all-reachable --check`): 475 nodes, 1462 edges, 21 roots (closure = all 475), 39 dependency leaves,
+  19 external leaves, 0 assumption leaves, 8 alternative routes, 98 SOURCE_GAP nodes, 619 coverage items (158 EXCLUDED),
+  review queue 0, manifest sha256 e12060a8…
 - K13 DONE (`KMT/{Glue,BridgeGaussian,PinnedWalk,BridgeAux,BridgeCoupling}.lean`, 2224 lines, verified; Sonnet, no Fable):
   gluing lemma, `IsBridgeLaw`, `bridge_coupling` = Chatterjee Thm 4.1 (C = 6, K = 8c, λ₀ = min(θ₀/2, 1/(24c))).
 - K14 DONE (`KMT/{Skeleton,OneDim,OneDimKernel}.lean`, 1023 lines, verified): `chatterjee_lemma_5_1`, **`kmt_1d`** and

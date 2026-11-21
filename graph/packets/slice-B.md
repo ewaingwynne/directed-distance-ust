@@ -437,7 +437,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: First half of Definition 2.14; the leftmost geodesic is the frozen anchor def:leftmostGeodesic. L1465-1468: a geodesic never visits a point twice (minimality), not a node.
+NOTE: First half of Definition 2.14 (directed geodesic). The leftmost geodesic is def:2.14#leftmost-general (general pair of boundary vertices, used by Cors 3.8/3.9) and its Mullin x1->x2 instance, the frozen anchor def:leftmostGeodesic (used by Def 2.15 and Lemma 2.19). L1465-1468: a geodesic never visits a point twice (minimality), not a node.
 
 NODE: def:leftmostGeodesic
 KIND: definition
@@ -495,7 +495,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S2-P1 (the paper does not prove that the clockwise boundary arc of U is a directed path; true numerically for n<=9 and equal to the greedy leftmost path). Scoped to Mullin maps because that is all S2 verified and all the paper uses (L1462-L1466); no general claim for arbitrary directed planar maps is recorded.
+NOTE: SOURCE_GAP: S2-P1 (the paper does not prove that the clockwise boundary arc of U is a directed path; true numerically for n<=9 and equal to the greedy leftmost path). Scoped to Mullin maps (x1 -> x2) because that is all S2 verified and all the Lean anchor carries. The general pair of boundary vertices used by Cors 3.8/3.9 is recorded separately in def:2.14#leftmost-general.
 
 NODE: def:geodesicCutMaps
 KIND: definition
@@ -1748,9 +1748,9 @@ EDGE: def:2.14 | source/paper.txt#def:geodesicCutMaps@L1470-L1475 | P is a direc
 EDGE: def:orientation | source/paper.txt#def:geodesicCutMaps@L1470-L1473 | E_m restricted to the left/right pieces; dM(C1,C2) is a directed path
 EDGE: def:MMap.IsMullin | source/paper.txt#def:geodesicCutMaps@L1470-L1473 | Mullin map data m, apexes x1, x2
 EDGE: def:2.15#left-right-sets | source/paper.txt#def:geodesicCutMaps@L1495-L1522 | left and right sets and the restricted structures
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1778,9 +1778,9 @@ EDGE: lem:2.18#conditioning-identity | source/paper.txt#lem:2.18#proof@L1633-L16
 EDGE: def:boltzC | source/paper.txt#lem:2.18#proof@L1635-L1635 | C_{0,r} = sum of the weights = 4P[E_{0,r}] (2.22)
 EDGE: def:boltzmannLaw | source/paper.txt#lem:2.18#proof@L1635-L1635 | comparison with Definition 2.17
 EDGE: def:2.18.tau-E | source/paper.txt#lem:2.18#proof@L1633-L1634 | tau = n+1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2359,29 +2359,29 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L1219:cw-convention
 KIND: definition
 SOURCE: source/paper.txt#heading@L1219-L1222
-DISPOSITION: NODE def:planar-map-boundary, lem:2.11
+DISPOSITION: NODE def:planar-map-boundary, lem:2.11, lem:2.12
 REASON: convention "counterclockwise (resp. clockwise) = unbounded component to the right (resp. left)" is recorded in def:planar-map-boundary (the same convention as inv:L892:loop-orientation) and used in the statements of lem:2.11 (no clockwise directed simple cycle) and lem:2.12; both carry an edge to def:planar-map-boundary
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:remark:L1285:endpoint-hypotheses
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.13@L1285-L1292
 DISPOSITION: EXCLUDED
 REASON: motivating remark: (2.14) is false without assumption (Figure 11) and both endpoint hypotheses (start in V(m), end in V-bar(m)) are needed; the hypotheses are in lem:2.13 and the counterexamples are an S2 verification, not a source claim used downstream
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: inv:remark:L1667:T-information-2.19
 KIND: proof-region
 SOURCE: source/paper.txt#lem:2.19@L1667-L1672
 DISPOSITION: EXCLUDED
 REASON: motivating remark after the statement of Lemma 2.19: M^L records which edges of P are in T while M^R does not (T^R contains all of P, singly oriented); content is the definition of T^R, E^R in def:geodesicCutMaps / def:2.15; the sentence "without this assumption one would have to condition on additional information" is not a claim
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 
 ## Report

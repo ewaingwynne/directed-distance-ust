@@ -973,11 +973,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:3.7, def:2.14#boundary-arc-directed
+DEPS: def:3.7, def:2.14#leftmost-general
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:3.7 | source/paper.txt#def:3.7@L2147-L2153 | the object being asserted well defined
-EDGE: def:2.14#boundary-arc-directed | source/paper.txt#def:3.7@L2147-L2153 | finite analogue: the clockwise boundary arc of the union of geodesics is a directed path
+EDGE: def:2.14#leftmost-general | source/paper.txt#def:3.7@L2147-L2153 | infinite analogue of the general finite statement (the union of geodesics is a directed planar map with boundary and its boundary arc from x is the leftmost geodesic); not the Mullin x1->x2 instance
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -1001,22 +1001,23 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:2.14#leftmost-general, def:2.14
+DEPS: sec3#branch-through-cut, prop:3.5#cut-vertices, sec3#m1-witness, lem:3.2, def:2.14#leftmost-general, def:2.14, def:fui-mullin-map
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec3#branch-through-cut | source/paper.txt#cor:3.8#proof@L2172-L2176 | existence of finite directed paths from x_k to u_{T_m}, so P_{k,m} is defined
 EDGE: lem:3.2 | source/paper.txt#cor:3.8#proof@L2178-L2179 | every path from x_k to u_{T_{m'}} passes through u_{T_m}
 EDGE: def:2.14 | source/paper.txt#cor:3.8#proof@L2176-L2181 | directed geodesic
-EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2
+EDGE: prop:3.5#cut-vertices | source/paper.txt#cor:3.8#proof@L2162-L2164 | lambda_{T_m} critical, the premise of Lemma 3.2; u_{T_m} is a boundary cut vertex, hence lies on dm_{0,inf}
 EDGE: sec3#m1-witness | source/paper.txt#cor:3.8#proof@L2164-L2167 | the range m>=m_1(k)
 EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.8#proof@L2176-L2181 | P_{k,m} is the leftmost directed geodesic from the boundary vertex x_k (not an apex) to u_{T_m} (Def 2.14, general form) and is unique
+EDGE: def:fui-mullin-map | source/paper.txt#cor:3.8#proof@L2176-L2178 | (m_{0,inf},E_{0,inf}) is an infinite directed planar map with boundary and x_k, a vertex of a half edge (or x_{-j} on the left boundary arc), lies on its boundary: the premises of the general Definition 2.14 (the source does not state them)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Scope: the leftmost geodesic from the boundary vertex x_k to the boundary vertex u_{T_m} of the infinite map m_{0,inf} is outside the instance (x1 -> x2 of a finite Mullin map) for which def:2.14#boundary-arc-directed (S2-P1) records the planar-map-with-boundary claim; the source uses Def 2.14 here without argument.
+NOTE: SOURCE_GAP: S3-P4 (restriction of the leftmost geodesic to the part before a cut vertex is the leftmost geodesic of that part: stated as 'from the uniqueness of leftmost directed geodesics' without proof; follows from geodesics being concatenations at the cut vertex). Scope: the leftmost geodesic from the boundary vertex x_k to the boundary vertex u_{T_m} of the infinite map m_{0,inf} is outside the instance (x1 -> x2 of a finite Mullin map) of the anchor def:leftmostGeodesic and of def:2.14#boundary-arc-directed (S2-P1); it is modelled by def:2.14#leftmost-general, whose planar-map-with-boundary claim and directedness of the arc are unargued in the source. The source also does not state that x_k and u_{T_m} lie on dm_{0,inf}.
 
 NODE: cor:3.8#infinite-geodesic
 KIND: step
@@ -1142,8 +1143,8 @@ NOTE: SOURCE_GAP: S3-P3 (sub-map identification: m_{T_m,inf} embeds into m_{0,in
 NODE: cor:3.9#leftmost-identification
 KIND: step
 TITLE: Uniqueness of leftmost geodesics identifies the two parts of P_k with the leftmost geodesic/infinite geodesic of the sub-maps
-STATEMENT_SOURCE: source/paper.txt#cor:3.9#proof@L2203-L2203
-PROOF_SOURCE: source/paper.txt#cor:3.9#proof@L2203-L2203
+STATEMENT_SOURCE: source/paper.txt#cor:3.9@L2189-L2193
+PROOF_SOURCE: source/paper.txt#cor:3.9#proof@L2201-L2202
 CONTRACT_ID: C.cor.3.9.leftmost-identification
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: all maps coupled through the same one-sided infinite simple random walk Z=(L,R) on Z^2 (Section 3 setting), via the Mullin bijection; t_{0,inf}, m_{0,inf}=(M_{0,inf},T_{0,inf},C_{0,inf}) as in Section 2.7; k in Z, m in Z>=0 with x_k a vertex of m_{0,T_m}
@@ -1154,20 +1155,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: cor:3.9#containment, def:2.14#leftmost-general, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested
+DEPS: cor:3.9#containment, def:2.14#leftmost-general, def:3.7#leftmost-well-defined, cor:3.8#geodesics-nested, def:fui-mullin-map#V-exhaustion
 ROUTES: -
 ROUTE_FOR: -
-EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2203-L2203 | both parts lie in the sub-maps
-EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost infinite directed geodesic in the shifted map
-EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2203-L2203 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
-EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.9#proof@L2203-L2203 | uniqueness of the leftmost directed geodesic in the finite map from x_k (not an apex) to u_{T_m}
+EDGE: cor:3.9#containment | source/paper.txt#cor:3.9#proof@L2201-L2202 | both parts lie in the sub-maps
+EDGE: def:3.7#leftmost-well-defined | source/paper.txt#cor:3.9#proof@L2201-L2202 | uniqueness of the leftmost infinite directed geodesic in the shifted map
+EDGE: cor:3.8#geodesics-nested | source/paper.txt#cor:3.9#proof@L2201-L2202 | P_k(x_k,u_T) equals P_{k,m} as defined in Cor 3.8
+EDGE: def:2.14#leftmost-general | source/paper.txt#cor:3.9#proof@L2201-L2202 | uniqueness of the leftmost directed geodesic in the finite map from x_k (not an apex) to u_{T_m}
+EDGE: def:fui-mullin-map#V-exhaustion | source/paper.txt#cor:3.9#proof@L2201-L2202 | x_k a vertex of m_{0,T_m} lies in V(m_{0,T_m}) (Lemma 3.11 proof, L2234-L2237), a subset of the boundary: the premise x, x' on dM of the general Definition 2.14, not stated at this application
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S3-P4 (the leftmost property of the whole restricts to the part: stated 'from the uniqueness'), and S3-P3 (E_{0,inf} restricted to vertices of m_{T,inf} equals E_{T,inf} at cut times: no crossing black darts, red arc empty).
+NOTE: SOURCE_GAP: S3-P4 (the leftmost property of the whole restricts to the part: stated 'from the uniqueness'), and S3-P3 (E_{0,inf} restricted to vertices of m_{T,inf} equals E_{T,inf} at cut times: no crossing black darts, red arc empty). The source does not state that x_k and u_{T_m} lie on the boundary of the finite map m_{0,T_m}, which Definition 2.14 requires.
 
 NODE: cor:3.9
 KIND: corollary
@@ -1458,9 +1460,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:simultaneousRunningMinTimes | source/paper.txt#lem:3.4@L2039-L2041 | n in S iff L(n), R(n) are running minima; at T_k both coordinates are at their running minimum, so the condition at n>T_k only involves Z on [T_k,n]
 EDGE: def:3.3#T-k | source/paper.txt#lem:3.4@L2041-L2047 | T_k is the k-th element of S
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1484,9 +1486,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1515,9 +1517,9 @@ EDGE: lem:3.11#vertex-membership | source/paper.txt#lem:3.11#proof@L2241-L2244 |
 EDGE: lem:2.20 | source/paper.txt#lem:3.11#proof@L2244-L2246 | u_{T_m} = x_{-L(T_m)} with L(T_m) the running minimum
 EDGE: def:xVertex | source/paper.txt#lem:3.11#proof@L2250-L2253 | the x_{-j}, j>=0, are pairwise distinct, x_k equals at most one of them
 EDGE: eq:2.27 | source/paper.txt#lem:3.11#proof@L2250-L2253 | liminf L = -infinity a.s., so the running minimum L(T_m) tends to -infinity along T_m -> infinity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
