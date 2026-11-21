@@ -49,7 +49,11 @@ SEALED_THIS_TURN: 0
   (612 lines, sorry-free, standard axioms verified by orchestrator): Krylov–Bogolyubov for Feller kernels
   (`exists_isInvariant_of_isTight_cesaro`), Gaussian chain invariant measure with sub-Gaussian bound (rank-one KM2b).
   Remaining KM2b: e → 0 limit, ~1–1.5k lines (K11 shrinks; no Fable expected).
-- K1 Schauder functions + uniform convergence of Lévy–Ciesielski sums (off-frontier: R2 BM infrastructure) — running
+- K1 DONE (`Infrastructure/Brownian/{Schauder,SchauderCovariance,GaussianMax}.lean`, 549 lines, verified): Schauder
+  functions, covariance identity s·t + Σ s_{n,k}s_{n,k} = covPartial → min, Gaussian maxima, a.s. uniform convergence.
+  Process note: worker briefly had a `sorry` draft in a tracked path (fixed before landing) — keep the probes-only rule
+  prominent in briefs.
+- K2 Lévy–Ciesielski limit is Brownian on [0,1] (Gaussian fdd, covariance, measurability) — next
 - F0a frozen-candidate carrier definitions → `.lake/probes/surface/Carriers.lean` (+ oracle cross-check) — running
 - Queue: S4 (§5); F0b probability definitions + all theorem statements (AUTO-8 Busemann form); AU-M1-surface review
   (two fresh Sonnet reviewers); packet `review/approvals/M1-M2.md`
