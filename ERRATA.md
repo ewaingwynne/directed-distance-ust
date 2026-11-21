@@ -34,7 +34,28 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   isomorphism) and the local limit; those stay out. Lemma 2.19 is stated on the encoding walks
   f3(m^L), f3(m^R) (canonical representatives); the exact declaration goes to the statement packet.
   Def 2.1's loop-freeness is a lemma, not an anchor (OQ4).
+- **AUTO-2 (2026-11-20, S1-P1).** Thm 2.2(3): the root edge "unique directed edge incident to f with f on
+  its left and terminal vertex u" is not unique when u is a cut vertex (smallest walk EWEW; 29,196 of
+  62,843 excursions with n ≤ 6). Read: the root dart is the one at the corner C¹ = C² that contains λ₀.
+  No anchor depends on the root (Thm 6.2 maximizes over all vertex pairs).
+- **AUTO-3 (2026-11-20, S1-P2 / D1A-8).** Def 2.5(3) is read with "the clockwise arc ∂M(C¹, C²) is a simple
+  path". Without it the intrinsic definition admits non-images of f2 (S1 example), and Prop 2.7 fails.
+- **AUTO-4 (2026-11-20, S2-F2 / D1A-6).** §2.7 window rule (L1930-1950, prelim.tex L575): a directed edge
+  e_(a,b) of E_{0,∞} lies in E_{c,d} iff c ≤ a < b ≤ d for red edges and c < a < b ≤ d for black edges
+  (same for E_{c,∞}). Lemma 2.21 and every use in §§3–4 are unaffected (S3).
+- **AUTO-5 (2026-11-20, S3).** Prop 3.5 is proved without [DW15]: conditionally on the set of horizontal
+  steps, L and R are independent simple walks, so P[n ∈ S] = E[p(K) p(n−K)] ≥ 1/(n+2) with
+  p(k) = P[simple walk of k steps stays ≥ 0] ≥ 1/√(2(k+1)). Statement unchanged.
+- **AUTO-6 (2026-11-20, S3-P1).** Thm 1.7(1) "the increments are independent" is read as mutual
+  independence of the ℤ-indexed family; the paper's cut-independence argument gives it after a short
+  induction, which the formalization supplies.
 
 ## Source errata
 
-(none yet)
+- **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:
+  conditionally on E_{ℓ,r}, the map is Boltzmann(ℓ, r) restricted to walks with no earlier simultaneous
+  running minimum, and C_{ℓ,r} ≠ 4 P[E_{ℓ,r}] (C₁,₀ ≈ 0.419 vs 4P[E₁,₀] ≈ 0.053). The identity holds for
+  ℓ = 0. Lemma 4.5 does not use Lemma 2.18 (it derives the free law (2.18) directly), so the main line is
+  intact; the only other use is well-definedness of Def 2.17, which follows from the walk representation
+  C_{ℓ,r} = Σ_n 4^{-n} #{walks of length n ending at their simultaneous running minimum (−ℓ, −r)} < ∞.
+- E2 = AUTO-2, E3 = AUTO-3, E4 = AUTO-4 (local errata with one unambiguous fix).
