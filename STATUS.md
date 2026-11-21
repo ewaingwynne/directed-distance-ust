@@ -21,7 +21,12 @@ SEALED_THIS_TURN: 0
 - S1 source audit §§1–2.3 DONE (`review/source-audit/S1.md`): T3 P2 Q6 F0. P1 Thm 2.2(3) root dart not unique
   (repair: dart at corner C¹=C² containing λ₀); P2 Def 2.5(3) needs 'arc is simple'. Reference model
   `tools/ref/mullin.py` self-test PASSES (Prop 2.7 f3∘f2∘f1=id on all walks ≤ 8; literal Def 2.9 = time pairs).
-- S2 source audit §§2.4–2.7 + `tools/ref/geodesic.py` (exhaustive Lemma 2.19 check) — running
+- S2 source audit §§2.4–2.7 DONE (`review/source-audit/S2.md`): T5 P6 Q7 **F2**. **S2-F1 Lemma 2.18 FALSE for ℓ ≥ 1**
+  (law given E_{ℓ,r} = Boltzmann restricted to walks without earlier simultaneous running min; Lemma 2.19 fails for
+  the restricted law) → author item, impact on §4 checked by S3. S2-F2 time-pair window rule off by one for black
+  edges (Lemma 2.21 unaffected). Lemma 2.19 TRUE for the free law (2.18): exhaustive ℓ≤4, r≤2, size ≤ 11.
+  `tools/ref/geodesic.py` selftest passes.
+- S3 source audit §§3–4 + `tools/ref/busemann.py` (priority: Lemma 4.5 free vs restricted Boltzmann) — running
 - D1 carrier design DONE (`review/plans/carriers.md`, 1151 lines, Appendix A elaborates): append-only dart
   structure for t_n, literal Def 2.4/2.9, contour as σ̂/α̂ orbit; Lemma 2.19 via intrinsic Mullin-map theory
   (route b) → AUTO-1. Est. M4 ≈ 27k lines, M5 ≈ 12–17k.
