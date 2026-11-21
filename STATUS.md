@@ -140,3 +140,5 @@ SEALED_THIS_TURN: 0 theorems (171 definition anchors registered SEALED-by-defini
   F1–F8 (~9.9k lines); F1–F7 off-frontier (source-independent limit theory, no draft anchor needed), F8 = Thm 1.6 provider.
 - HT1 (FCLT packets F1 + F7a) — LANDED: `Infrastructure/LimitTheory/HeavyTail/{Basic,Decomposition,Slutsky}.lean` (602 lines;
   `dist_scalingPathR_glue_le`, `measurable_scalingPathR`, `tendstoInDistribution_of_dist_le`; standard axioms).
+- HT2 (FCLT packet F2, the risk packet) — LANDED: `HeavyTail/{ImproperIntegral,TailBounds,TailExpansion}.lean` (889 lines;
+  `tailKappa_im_pos`, `powerTailBound_of_tails`, `charFun_expansion_of_tails`; standard axioms). Closed form of κ: ~300 lines (Q3).
