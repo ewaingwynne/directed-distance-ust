@@ -117,6 +117,11 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   source says P_j, j ≤ k, are infinite directed paths in the map (M^{k,L}, E^{k,L}) and uses Cor 3.10; it does not show that
   P_j for j < k − 1 is determined by that map (Lemma 4.2 gives it for the shifted maps at τ_k, η_k). Recorded as SOURCE_GAP
   `def:4.1#Pj-determined-by-map`; the proof owner tries the shifted-map reading first.
+- **AUTO-16 (2026-11-21, P2).** Re-route keeping the statement: the Lean proof of Prop 3.5 replaces the graph's
+  strong-Markov route (`lem:3.4`, `#strong-markov-excursions`, `#stopping-time`, `def:3.3#T-k`, `ext:strong-markov-walk`) by the
+  Markov property at deterministic times (`prob_inter_shiftN`) and the renewal equation u_n = Σ_m f_m w(n−m) with F = P[T₁ < ∞];
+  the ballot route (AUTO-5) is kept. Lemma 3.4 itself (T_k stopping times, i.i.d. excursions) is still needed by later
+  results and is proved when its consumers are scheduled.
 
 ## Source errata
 
