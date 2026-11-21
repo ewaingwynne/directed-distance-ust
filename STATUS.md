@@ -185,3 +185,5 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - C0 combinatorial design — DONE (`review/plans/COMB-design.md`, AUTO-17): no frozen-definition defect; 14 packets ~24k lines
   (generic layer C1-A..C3-B ≈ 13.6k, procedure PR1–PR4 ≈ 8.8k, providers A1, L1, L2 ≈ 2k). Started: CM1 = C1-A (orbit adequacy),
   CM2 = C3-A + abstract spike of C3-B (reconstruction).
+- CM1 (C1-A) — LANDED: `Infrastructure/Mullin/Generic/{Orbit,OrbCount}.lean` (731 lines; `PermOn.toPerm`, `orbCount_eq_cycCount`,
+  orbit-count delta lemmas for the procedure steps; reuses DLQG1 `PlanarMap.PermutationSplice/SplitCount`, built per AUTO-17(ii)).
