@@ -180,4 +180,6 @@ SEALED_THIS_TURN: 2 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; 202
 - W1 **Lemma 3.4 PROVED** (internal, graph nodes lem:3.4, #stopping-time, #strong-markov-excursions, #shift-invariance,
   def:3.3#T-k): `Internal/Section3/Lemma34.lean` (`lemma_3_4`, `srmTime`, `exc`, i.i.d. excursions under walkLaw) on the generic
   `Infrastructure/Walk/StrongMarkov.lean` (`strongMarkov_inter`, `iIndepFun_block`), 766 lines; imports the sealed prop_3_5.
+- W2 Thm 6.1 concentration lemma PROVED (S5-P1 repair of [GM21a, Lemma 5.4]; nodes thm:6.1#mgf-bound, #doob-optimise,
+  #concentration-lemma): `Infrastructure/LimitTheory/Concentration.lean` (526 lines; c_a = e^{2+6K}, c_b = 1, θ = m^{-2/3}).
 - C0 (combinatorial design spike for prop_2_7 / lemma_2_10 on the frozen carriers, incl. fuel-adequacy checks) running.
