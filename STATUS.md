@@ -299,5 +299,9 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   (~900-line port of PM-L; plan in handoff) → S4C.
 - S4C — LANDED: `Internal/Section4/PrefixRight{Split,Formula,Old,Value,}.lean` (876 lines): **PM-R** `busemannFn_prefix_right` (chain lemma
   `path_split_right`, min formula). All four shift identities SI-L, PM-L, SI-R, PM-R proved.
+- S4D (CUT, partial) — LANDED `Internal/Section4/Stages.lean` (324 lines): `tauE`, `kIdx`, `stageTime`, `stageDist`, `Fsig`, `Hset`,
+  `ellStage`, `rStage`, `Em`; `Fsig_le`, `Em_meas`, `Em_tendsto`. **`Fsig_antitone` false as stated** on a null set (junk `kIdx = 0` when
+  `τ_{m+1} = ⊤`; counterexample `e1 n1 n1 n2^∞` vs `e2 n2 n1 n2^∞`) → junk fix (AUTO-23). Open: excursion additivity (needs a critical-time
+  window transfer at weak simultaneous running minima), `Fsig_antitone`, `Fsig_trivial` → S4E.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).

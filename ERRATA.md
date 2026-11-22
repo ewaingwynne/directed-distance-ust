@@ -172,6 +172,10 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   `ba ∪ P`, and the orbit counting; nothing frozen can be weakened — the glue is unavoidable). Decisions: (i) the internal class predicates
   `IsLeftClass`/`IsRightClass` (packet LG2) get a fresh Sonnet statement audit against paper L1682–1704 when they land; (ii) the §4 packet CM
   starts as soon as LG12 (SEP-LR, vertex correspondence) lands.
+- **AUTO-23 (2026-11-21, S4D).** The internal (non-frozen) stage definitions of the Prop 4.4 proof (`kIdx`, `Fsig` in
+  `Internal/Section4/Stages.lean`) are redefined on the null set `{τ_{m+1} = ⊤}` so that the junk value is consistent across `m` (e.g.
+  `kIdx m := kIdx (m−1)` there, or a fixed default stage datum); with the design's definitions `Fsig_antitone` is false on that null set.
+  No frozen statement is affected.
 
 ## Source errata
 
