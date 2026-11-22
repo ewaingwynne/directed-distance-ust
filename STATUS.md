@@ -305,6 +305,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG5 — LANDED: `Generic/EulerConn.lean`, `Geodesic/EulerAdd.lean` (980 lines): `orbCount_sig_add_phi_le` (χ ≤ 2 with half edges, DLQG1),
   generic `euler_add`, `isMullin_euler_of_add` under the package `CutSplit` (non-vacuity `cutSplit_of_tree`; all fields checked on 8 746
   A-walks ≤ 8). Open for LG14: `CutSplit` for the real cut maps (face fields `fdich`, `remL`, `remR` need the R̂(I) argument), `RConn` of the pieces.
+- BV — LANDED: `Section4/StageBoundary.lean` (696 lines): `xStage w (−i) = headM (ba[i−1])` (pairwise distinct), `xStage w j =
+  tailM (lowerRight.reverse[j−1])`, for every walk (87 380 walks checked); CM obstruction (3) resolved.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
