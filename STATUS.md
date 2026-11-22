@@ -307,6 +307,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   A-walks ≤ 8). Open for LG14: `CutSplit` for the real cut maps (face fields `fdich`, `remL`, `remR` need the R̂(I) argument), `RConn` of the pieces.
 - BV — LANDED: `Section4/StageBoundary.lean` (696 lines): `xStage w (−i) = headM (ba[i−1])` (pairwise distinct), `xStage w j =
   tailM (lowerRight.reverse[j−1])`, for every walk (87 380 walks checked); CM obstruction (3) resolved.
+- LG13 — LANDED: `Internal/Lemma219/Lemma216{Geom,Path,Count,Card,Conn,Tree,}.lean` (1712 lines): **Lemma 2.16** `lemma_2_16_left/right`
+  (T^L, T^R spanning trees of the cut maps), `rConn_leftGeodesicMap/rightGeodesicMap`, `vertex_add_gen` (V + (n+1) = V_L + V_R under SEP-LR).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
