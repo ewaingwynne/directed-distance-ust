@@ -333,7 +333,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   **`halves_rightGeodesicMap`** (= `hord`, every `w ∈ A`, via `IsCut.restSeg_right`: restSeg(m^R) = restSeg(m)), **`cut_locality_right`**, **`cut_locality`**
   (both sides, unconditional), **`glue_encodingWalk`** (IsA ℓ r of the glue, |g| + s = |a| + |b|). Not done: orientation of the glue restricted to L/R
   (route B = IsCut of the glue along Pd, which is LG18 step 1).
-- IN FLIGHT: LG18 (cut_glue, phi_surjective). Queued briefs: LG19 (`briefs/LG19-assembly.md`), STG (`briefs/STG-stage-condindep.md`, conditional on CI until lemma_2_19 seals).
+- STG — LANDED: `Internal/Section4/StageCI.lean` (131 lines): `Lemma219CI` (= the 2nd conjunct of the frozen lemma_2_19, ∀ ℓ r s),
+  **`stageCondIndep_of_CI`**, **`thm_1_7_1_of_CI`** (frozen thm_1_7_1 verbatim modulo CI; route: pushforward of μ[|GeoLen d] under (encL, encR) = product
+  on singletons, `Measure.ext_of_singleton`, `prod_prod`). Closing step once lemma_2_19 seals: `stageCondIndep_of_CI fun ℓ r s => (lemma_2_19 ℓ r s).2`.
+- IN FLIGHT: LG18 (cut_glue, phi_surjective), LG19 (assembly). Queued briefs: LG19 (`briefs/LG19-assembly.md`), STG (`briefs/STG-stage-condindep.md`, conditional on CI until lemma_2_19 seals).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
