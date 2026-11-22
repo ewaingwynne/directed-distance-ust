@@ -8,7 +8,7 @@ DRAFT_ANCHORS: 21 (DirectedUST/Frozen/Anchors/*.lean: prop_2_7, lemma_2_10, lemm
   prop_7_2, lemma_7_3)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted AU-P6 PROVED; thm_1_7_3, thm_1_7_4, prop_7_2 AU-P7 PROVED; prop_7_1, thm_1_7_2 audit pending; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
+SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; prop_2_7 AU-P3 PROVED; lemma_2_10 AU-P4 PROVED; thm_1_5 AU-P5 PROVED; lemma_2_18, lemma_2_18_restricted AU-P6 PROVED; thm_1_7_3, thm_1_7_4, prop_7_2 AU-P7 PROVED; prop_7_1, thm_1_7_2 AU-P8 PROVED; 2026-11-21) (171 definition anchors registered SEALED-by-definition at the freeze)
 
 ## Done
 - 2026-11-20: source pinned (PDF, pdftotext transcript, arXiv TeX, GHS20 TeX); private repo created;
@@ -317,5 +317,6 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `IncrEqStageInc` (→ next §4 packet) and `StageCondIndep` (conditioning on `fdist = d`; → STG from sealed lemma_2_19 + CM).
 - S4G — **thm_1_7_2 SEALED** (`Section4/Stationary.lean`, `identDistrib_of_shift_stopped`); `IncrStage.lean` proves `incrEqStageInc`;
   `CutZero.lean`, `CutAll.lean`: `thm_1_7_1_of_stageCondIndep` (only hypothesis `StageCondIndep`). Full gate: EXTERNALS OK (12 sealed).
+- AU-P8 (`review/audits/AU-P8-batch.md`): prop_7_1, thm_1_7_2 **both PROVED**. All 12 sealed theorems are now audited.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
