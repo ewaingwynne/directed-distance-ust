@@ -282,7 +282,8 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG12 (LG1 + LG2) — LANDED: `Infrastructure/Mullin/Geodesic/{Restrict,Classes}.lean` (905 lines): restriction layer (`sigOn`, `restrict`,
   `restrict_closed`, `phi_restrict_freach`, bridges to the frozen `firstIn/sigOn/sigInvOn`), `DirPath`, `IsPath12`, `IsGeo12`, `ccwArc`,
   `IsLeftClass`, `IsRightClass` (non-vacuity on four explicit maps; design's `isRightClass_replicate` false for r > 0; counting identity
-  behind Φ checked on 12 256 walks). Statement audit AU-LG2 of the class predicates pending (AUTO-22 (i)).
+  behind Φ checked on 12 256 walks). Audit `review/audits/AU-LG2-classes.md`: **all predicates FAITHFUL** (713 class members on walks ≤ 6
+  agree with an independent implementation; BFS on the frozen quiver = shortest `IsPath12`).
 - S4A (§4 TM + SL) running.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
