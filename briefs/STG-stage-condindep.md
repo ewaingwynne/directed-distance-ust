@@ -5,9 +5,8 @@ the packet table, the frozen anchor `P/DirectedUST/Frozen/Anchors/Lemma_2_19.lea
 
 Landed (read-only; import): `P/DirectedUST/Internal/Section4/*.lean` — `StageCondIndep` and `stageBlockL`/`stageBlockR` (`CondExp.lean`), `thm_1_7_1_of_stageCondIndep` (`CutAll.lean`), `geoLen_iff_fdist`,
 `stageBlockL_eq_enc`, `stageBlockR_eq_enc_of_halves` (`StageBridge.lean`), `cut_locality_left`, `cut_locality_right_of_halves`; `fdist` (`Additivity.lean`); `GeoLen` (`Internal/Lemma219/CutClasses.lean`); the Boltzmann
-API (`P/DirectedUST/Frozen/Boltzmann/*` and the landed lemmas on `boltzC`/`boltzWeight`/`boltzmannLaw`: the law is carried by `{w | IsA ℓ r w}`). Another worker (LG11) is landing `hord` (the half-edge order:
-`∀ mR, rightGeodesicMap w = .proper mR → mR.halves = (ofWalk w).toData.halves` for `w ∈ A_{ℓ,r}`) in `P/DirectedUST/Internal/Lemma219/RightHalves*.lean` and the unconditional `cut_locality_right` in
-`P/DirectedUST/Internal/Section4/CutLocalityAll.lean`; they may land during your run. Do not spawn subagents.
+API (`P/DirectedUST/Frozen/Boltzmann/*` and the landed lemmas on `boltzC`/`boltzWeight`/`boltzmannLaw`: the law is carried by `{w | IsA ℓ r w}`). LANDED (LG11): `hord` = `halves_rightGeodesicMap` (`P/DirectedUST/Internal/Lemma219/RightHalves.lean`, every `w ∈ A_{ℓ,r}`), the unconditional
+`cut_locality_right` and `cut_locality` (`P/DirectedUST/Internal/Section4/CutLocalityAll.lean`). Do not spawn subagents.
 
 ## Goal (bounded, ≈1k lines)
 
@@ -19,7 +18,7 @@ New file(s) `P/DirectedUST/Internal/Section4/StageCI*.lean` (namespace `Directed
    (`stageBlockR_eq_enc_of_halves`, `s ≤ r`); the events `{stageBlockL s = u}`, `{stageBlockR s = v}` are countable unions of the atoms `{encL = a}`, `{encR = b}` over `a ∈ gL⁻¹ u`, `b ∈ gR⁻¹ v`; sum the atom
    factorization (`List Step` is countable, all sets measurable; use `measure_iUnion`/`tsum` on the countable fibres, `ENNReal.tsum_mul_left/right`). Handle the null-event conventions (`μ[|S] = 0` when `μ S = 0`) and
    the a.e. replacement of events by `IsA`-intersections cleanly (`Measure.restrict`/`ae` equality of sets, `measure_congr`).
-2. **`stageCondIndep`** (unconditional): as soon as `hord` is landed by LG11, discharge that hypothesis. The `CI` hypothesis stays until the orchestrator seals `lemma_2_19`; then `StageCondIndep` follows by applying
+2. **`stageCondIndep_of_CI`**: discharge the `hord` hypothesis with `halves_rightGeodesicMap`. The `CI` hypothesis stays until the orchestrator seals `lemma_2_19`; then `StageCondIndep` follows by applying
    item 1 to `(lemma_2_19 ℓ r s).2` — do NOT write that last step (it needs the sealed anchor); stop at `stageCondIndep_of_CI : CI → StageCondIndep` (hord discharged) and `thm_1_7_1_of_CI` (= `thm_1_7_1_of_stageCondIndep`
    composed with it, the frozen `thm_1_7_1` statement verbatim apart from the `CI` hypothesis).
 
@@ -32,8 +31,7 @@ before building (disk is tight).
 
 ## Ownership and rules
 
-New files only (`Internal/Section4/StageCI*.lean`; ≤ 1500 lines each). Other workers are writing `Internal/Lemma219/{PhiSurj*,Assembly*,RightHalves*}.lean`, `Internal/Section4/CutLocalityAll.lean`,
-`Infrastructure/Mullin/Geodesic/{GlueCut*,GlueCounts*}.lean`, `Internal/Anchors/Lemma_2_19.lean`; do not touch them (importing a landed one is fine). Hard rules: `P/briefs/_hard_rules.md`, verbatim (importing frozen
+New files only (`Internal/Section4/StageCI*.lean`; ≤ 1500 lines each). Other workers are writing `Internal/Lemma219/{PhiSurj*,Assembly*,RightHalves*}.lean`, `Infrastructure/Mullin/Geodesic/{GlueCut*,GlueCounts*}.lean`, `Internal/Anchors/Lemma_2_19.lean`; do not touch them (importing a landed one is fine). Hard rules: `P/briefs/_hard_rules.md`, verbatim (importing frozen
 DEFINITION files and SEALED anchors is allowed; never import a DRAFT_SORRY theorem anchor or its provider). **Draft exclusively in `P/.lake/probes/STG/`; copy a file into `DirectedUST/` only once it compiles with no `sorry`.**
 Delete the probe directory at the end. Do not touch `P/graph/`, `P/DEPGRAPH*.md`, `P/DirectedUST/Frozen/`. Stop condition: land what is sorry-free and report the exact obstruction.
 
