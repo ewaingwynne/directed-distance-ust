@@ -293,6 +293,8 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S4B — LANDED: `Orientation/{IncreasingDict,IncreasingGeneral}.lean` (732 lines): dictionaries (purple starts = `RecordLowR` times;
   `upperVertices` ⊆ `TimeTarget`), **Lemma 2.13 general form** `lemma_2_13` (any `lowerVertices` start, any `upperVertices` end), cut-time
   forms incl. `x_k` for k ≥ 1; `Internal/Section4/ShiftRight.lean`: **SI-R** `busemannFn_shift_right` (no topology needed). PM-R not done
-  (~900-line port of PM-L; plan in handoff) → next packet.
+  (~900-line port of PM-L; plan in handoff) → S4C.
+- S4C — LANDED: `Internal/Section4/PrefixRight{Split,Formula,Old,Value,}.lean` (876 lines): **PM-R** `busemannFn_prefix_right` (chain lemma
+  `path_split_right`, min formula). All four shift identities SI-L, PM-L, SI-R, PM-R proved.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
