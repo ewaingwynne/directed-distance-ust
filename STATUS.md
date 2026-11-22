@@ -293,6 +293,9 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG7 — LANDED: `Internal/Lemma219/{Flood,Sets,Vertex}.lean` (1173 lines): `floodFaces_iff` (needs `WF`), `DL`/`DR` cover/inter/α-closure,
   `geodesicCutMaps_eq` (bridge to `restrict`), vertex correspondence `sameVtx_iff_tailM`, unconditional `isGeo12_iff_dist'`. Open for LG8/LG12:
   P has no half edges (adequacy), `vertex_corr_left/right` for the cut maps, `sep_lr`.
+- LG8 — LANDED: `Internal/Lemma219/{Arc,ArcLens,ArcSector}.lean` (1917 lines): literal leftmost arc adequacy (A3):
+  `leftmostGeodesic_some`, `_isGeo` (IsGeo12), `_mem` (P ⊆ G, no half edges), `_sector` (greedy + LM sector property), `_en`; lens-of-two-
+  geodesics + Jordan. Checked on all 3 436 A-walks ≤ 7.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
