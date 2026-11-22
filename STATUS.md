@@ -309,5 +309,8 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S4E — LANDED: `Section4/{Stages (AUTO-23 fix: kIdx keeps its value when τ_{m+1}=⊤), CutTransfer, Additivity, TailAnti, TailFlat, TailPerm,
   Tail}.lean` (1602 lines): critical-time window transfer `sdp_uVtx_drop_apex_srm`, `sdp_cut_transfer`, **excursion additivity (4.26)**
   `fdist_srmTime_eq_sum`, **`Fsig_antitone`**, **`Fsig_trivial`** (Hewitt–Savage on the excursions via DLQG1 `iid_sequence_hs_zero_one`). CUT done.
+- S4F (L45) — LANDED: `Section4/{Cylinders,CondExpAlg,CondExpLaw,CondExp}.lean` (837 lines): `lemma_4_5_factor`, (4.17)
+  `condExp_stagePref_indicator`, `hfac_of_stageCondIndep`, `block_pattern_indep_of_stageCondIndep`, with two named hypotheses
+  `IncrEqStageInc` (→ next §4 packet) and `StageCondIndep` (conditioning on `fdist = d`; → STG from sealed lemma_2_19 + CM).
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
