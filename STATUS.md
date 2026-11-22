@@ -342,7 +342,11 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - L52 — LANDED: `Internal/Section5/{RecursionLaws,Recursion}.lean` (511 lines): **`lemma_5_2_of_CI`** (`Rec513 fpm gpm`, only hypothesis CI;
   via `prob_inter_shiftN`, the four `lemma_5_1` cases, `identDistrib_incr_busemannFn_left/right`), CI-free `hasSum_fpm/gpm`, `fpm/gpm_nonneg`,
   `fpm_eq_zero_of_one_lt` (AnalyticData fields f_sum, g_sum, f/g_nonneg, f_supp).
-- IN FLIGHT: LG18 (cut_glue, phi_surjective), FM (`briefs/FM-finite-mean.md`, `_of_CI`).
+- LG18 (step 1) — LANDED: `Geodesic/{GlueCutFace,GlueCutSig,GlueCutMullin}.lean`, `Internal/Lemma219/PhiSurjCut.lean` (1814 lines): **`glue_isCut`**
+  (the glue is an `IsCut` along `Pg = (ccwArc mL).map inl`, `SL = inl mL.dom`, `SR = embR mR.dom`), **`glue_cut_left/right`** (unmarked isos of the
+  generic cut maps of the glue with mL, mR; both Mullin), generic `Transport.isMullin`, `glue_P_orient`, `glue_isPath12`, `glue_pSimple`.
+  Open: step 2 (literal leftmost geodesic of the glue walk = image of Pg), step 3 (transport of IsCut along iso; cut_glue), step 4 (phi_surjective).
+- IN FLIGHT: LG18b (steps 2–4, `briefs/LG18b-glue-leftmost.md`), FM (`briefs/FM-finite-mean.md`, `_of_CI`).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
