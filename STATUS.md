@@ -321,5 +321,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - AN1 — LANDED: `Internal/Thm18/{GenFun,Expansion,Quadratic}.lean` (1318 lines): `AnalyticData` (Prop package; non-vacuity in T18),
   `F_eq`, `G_eq` (the s=0, t=0 specialisations of (5.14)), `Rgen_taylor`, **Lemma 5.4** `lemma_5_4`, `six_r₃`, `r₃_pos`, branch selection,
   `F_expansion`, `G_expansion` (w_G = conj w_F), `negGen_expansion`.
+- AN2 — LANDED: `Internal/Thm18/{Tauberian,Transfer}.lean` (387 lines): characteristic-function expansions of X, Y in the form of DLQG1
+  `tauberian_above_one`, one constant `tauConst` for both tails, **`analytic_core`** (means 0, common c, both tails ~ c x^{-3/2}).
+  `tails_of_pmf` (walkLaw ↔ pmf bookkeeping) left to T18.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
