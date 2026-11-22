@@ -339,7 +339,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG19 (part) — LANDED: `Internal/Lemma219/{AssemblyRect,AssemblyBoltz}.lean` (358 lines): generic `rect_identity`, `rect_cond_factor`,
   `cond_boltz_eq`, `boltzMass_ne_top`, `weight_split`, **`condIndep_trivial`** (s = 0: encL constant = point), **`condIndep_of_rectangle_of_surj`**
   (s ≥ 1, surjectivity as explicit hypothesis). Provider draft kept in the scratchpad (LG19_Provider_keep.lean); closes once `phi_surjective` lands.
-- IN FLIGHT: LG18 (cut_glue, phi_surjective). Queued: L52 (`briefs/L52-recursion.md`), FM (`briefs/FM-finite-mean.md`), both `_of_CI` until lemma_2_19 seals.
+- L52 — LANDED: `Internal/Section5/{RecursionLaws,Recursion}.lean` (511 lines): **`lemma_5_2_of_CI`** (`Rec513 fpm gpm`, only hypothesis CI;
+  via `prob_inter_shiftN`, the four `lemma_5_1` cases, `identDistrib_incr_busemannFn_left/right`), CI-free `hasSum_fpm/gpm`, `fpm/gpm_nonneg`,
+  `fpm_eq_zero_of_one_lt` (AnalyticData fields f_sum, g_sum, f/g_nonneg, f_supp).
+- IN FLIGHT: LG18 (cut_glue, phi_surjective), FM (`briefs/FM-finite-mean.md`, `_of_CI`).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
