@@ -324,6 +324,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - CM2 — LANDED: `Section4/{CutLocalityFinalGen,CutLocalityFinalLeft,CutLocalityFinalRight,StageBridge}.lean` (640 lines): **`cut_locality_left`**
   (unconditional), `cut_locality_of_halves_order` (right side under `hord : mR.halves = m.halves`, checked on 7 698 walks), `geoLen_iff_fdist`,
   `stageBlockL_eq_enc`, `stageBlockR_eq_enc_of_halves`. Open: `hord` (= restSeg(m^R) = restSeg(m), face geometry like CutClasses2).
+- LG16b — LANDED: `Generic/{EncodingCounts,TransportGeo}.lean`, `Internal/Lemma219/CutClasses2{,b,c,d}.lean` (1473 lines): **`cut_mem_classes`**,
+  `isA_encodingWalk` (boundary counts of any Mullin encoding walk), transport of geodesics along isomorphisms, `cut_left_geom`
+  (ccwArc m^L = P, unique geodesic), `IsCut.sigOn_left_qd`.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
