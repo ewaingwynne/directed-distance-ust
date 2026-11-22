@@ -296,6 +296,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG8 — LANDED: `Internal/Lemma219/{Arc,ArcLens,ArcSector}.lean` (1917 lines): literal leftmost arc adequacy (A3):
   `leftmostGeodesic_some`, `_isGeo` (IsGeo12), `_mem` (P ⊆ G, no half edges), `_sector` (greedy + LM sector property), `_en`; lens-of-two-
   geodesics + Jordan. Checked on all 3 436 A-walks ≤ 7.
+- LG12 — LANDED: `Internal/Lemma219/{Sector,Sep}.lean` (1315 lines): `vertex_corr_left/right`, **SEP-LR** `sep_lr`, sector structure
+  `sig_glue` (Appendix A form false at the two corners x¹, x² — counterexample `[n1, n2]`; corrected with the two corner cases). CM may start.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
