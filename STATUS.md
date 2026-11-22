@@ -284,6 +284,9 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `IsLeftClass`, `IsRightClass` (non-vacuity on four explicit maps; design's `isRightClass_replicate` false for r > 0; counting identity
   behind Φ checked on 12 256 walks). Audit `review/audits/AU-LG2-classes.md`: **all predicates FAITHFUL** (713 class members on walks ≤ 6
   agree with an independent implementation; BFS on the frozen quiver = shortest `IsPath12`).
+- LG36 (LG3 + LG6) — LANDED: `Geodesic/{Transfer,Orient}.lean` (`FReach` API, TR `isCW_transfer`, `restrict_orient_left/right` — the right form
+  needs `hbaS`: S-darts on `ba(m)` edges are on P edges; false otherwise), `Internal/Lemma219/Dist.lean` (`dist_eq_some_iff`, layers,
+  `geodesicArrows`, `isGeo12_iff_dist` under the vertex correspondence `SameVtx ↔ tailM equal` — still to prove, LG7/LG12).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
