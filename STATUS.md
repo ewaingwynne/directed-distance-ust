@@ -298,6 +298,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   geodesics + Jordan. Checked on all 3 436 A-walks ≤ 7.
 - LG12 — LANDED: `Internal/Lemma219/{Sector,Sep}.lean` (1315 lines): `vertex_corr_left/right`, **SEP-LR** `sep_lr`, sector structure
   `sig_glue` (Appendix A form false at the two corners x¹, x² — counterexample `[n1, n2]`; corrected with the two corner cases). CM may start.
+- CM (partial) — LANDED `Section4/{CutLocalityCore,CutLocality}.lean` (426 lines): the shortcut argument (`cutLocality_left_reach`,
+  `cutLocality_right_reach`, reachability within distance k is the same in m and in the cut-map arrow sets). `cut_locality` itself confirmed
+  on all A-walks ≤ 8 but open: needs (1) `cut_isMullin` (LG13/LG14), (2) `cut_orient` (LG15), (3) a boundary-vertex lemma `xStage w (−i)`,
+  `xStage w j` ↔ vertices of `ba` / the ccw arc (~1k, independent) → packet BV.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
