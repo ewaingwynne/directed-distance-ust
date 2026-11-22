@@ -311,6 +311,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   (T^L, T^R spanning trees of the cut maps), `rConn_leftGeodesicMap/rightGeodesicMap`, `vertex_add_gen` (V + (n+1) = V_L + V_R under SEP-LR).
 - LG9 — LANDED: `Geodesic/{GlueArcs,Glue}.lean` (1227 lines): `embR`, `glueSig`, `glue` (design verbatim, no fix needed; all 14 IsMullin
   conjuncts of the glue checked on 407 rectangle pairs), `glue_laws`, `glue_permOn_sig_of_classes`, `GlueGood`, per-dart equations `glueSig_*`.
+- LG14 — LANDED: `Internal/Lemma219/CutMullin{Cut,Weak,Split,Sector,Pack,Gen,}.lean` (1438 lines): **`cut_isMullin`** (both geodesic cut maps
+  are intrinsic Mullin, all 14 conjuncts), `IsCut.cutSplit` (CutSplit for any connected geodesic cut; single-orbit fields by the Euler bound),
+  `restrict_boundary`, `sigOn_alp_qd_right`.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
