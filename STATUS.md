@@ -329,6 +329,7 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   (ccwArc m^L = P, unique geodesic), `IsCut.sigOn_left_qd`.
 - LG17 — LANDED: `Internal/Lemma219/{PhiInjGen,PhiInj}.lean` (627 lines): **`iso_of_cut_iso`**, **`phi_injective`** (injectivity of Φ;
   piecewise isomorphism, P identified as ccwArc m^L = ba m^R), `real_cut_all`.
+- IN FLIGHT: LG11 (hord, cut_locality, glue_encodingWalk), LG18 (cut_glue, phi_surjective). Queued briefs: LG19 (`briefs/LG19-assembly.md`), STG (`briefs/STG-stage-condindep.md`, conditional on CI until lemma_2_19 seals).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
