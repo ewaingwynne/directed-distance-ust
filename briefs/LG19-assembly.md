@@ -7,7 +7,8 @@ trivial case), the frozen anchor `P/DirectedUST/Frozen/Anchors/Lemma_2_19.lean` 
 
 Landed (read-only; import): `P/DirectedUST/Internal/Lemma219/*.lean` — `GeoLen` (`CutClasses.lean`), `cut_orient` (conjunct 1 of the anchor), `cut_mem_classes` (`1 ≤ s` → encL ∈ `IsLeftClass ℓ s`, encR ∈ `IsRightClass s r`),
 `cut_size_add` (`|w| + s = |encL w| + |encR w|`), `phi_injective`, `geoLen_some`, the class predicates `IsLeftClass`/`IsRightClass`; the Boltzmann API (`P/DirectedUST/Frozen/Boltzmann/*`, and the landed lemmas about
-`boltzC`, `boltzWeight`, `boltzmannLaw` — grep `Internal/` and `Infrastructure/` for `boltzC`); the sealed `prop_2_7`. **`phi_surjective`** (`∀ a b, IsLeftClass ℓ s a → IsRightClass s r b → ∃ w, IsA ℓ r w ∧ GeoLen s w ∧
+`boltzC`, `boltzWeight`, `boltzmannLaw` — grep `Internal/` and `Infrastructure/` for `boltzC`); the sealed `prop_2_7`; `P/DirectedUST/Internal/Section4/StageCI.lean` (`boltzmannLaw_congr_isA`, `cond_congr_isA`: the law is blind to sets modulo `IsA ℓ r`; its
+`Lemma219CI` is the anchor's second conjunct as a `Prop` — proving `Lemma219CI` outright is the same as steps 2–3, so you may state `condIndep_*` to fit it). **`phi_surjective`** (`∀ a b, IsLeftClass ℓ s a → IsRightClass s r b → ∃ w, IsA ℓ r w ∧ GeoLen s w ∧
 encL w = a ∧ encR w = b`) is being landed by another worker (LG18) in `P/DirectedUST/Internal/Lemma219/PhiSurj*.lean`; it may be absent when you start. Do not spawn subagents.
 
 ## Goal (bounded, ≈850 lines; land in order)
