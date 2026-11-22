@@ -306,5 +306,8 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `ellStage`, `rStage`, `Em`; `Fsig_le`, `Em_meas`, `Em_tendsto`. **`Fsig_antitone` false as stated** on a null set (junk `kIdx = 0` when
   `τ_{m+1} = ⊤`; counterexample `e1 n1 n1 n2^∞` vs `e2 n2 n1 n2^∞`) → junk fix (AUTO-23). Open: excursion additivity (needs a critical-time
   window transfer at weak simultaneous running minima), `Fsig_antitone`, `Fsig_trivial` → S4E.
+- S4E — LANDED: `Section4/{Stages (AUTO-23 fix: kIdx keeps its value when τ_{m+1}=⊤), CutTransfer, Additivity, TailAnti, TailFlat, TailPerm,
+  Tail}.lean` (1602 lines): critical-time window transfer `sdp_uVtx_drop_apex_srm`, `sdp_cut_transfer`, **excursion additivity (4.26)**
+  `fdist_srmTime_eq_sum`, **`Fsig_antitone`**, **`Fsig_trivial`** (Hewitt–Savage on the excursions via DLQG1 `iid_sequence_hs_zero_one`). CUT done.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).

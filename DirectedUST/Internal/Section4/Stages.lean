@@ -30,8 +30,22 @@ namespace DirectedUST.Internal
 /-- `τ_m` as an extended natural number. -/
 def tauE (ω : ℕ → Step) (m : ℕ) : ℕ∞ := (hitTimeL ω m).elim ⊤ (fun n => (n : ℕ∞))
 
-/-- `k_m = max {k : T_k < τ_m}` (4.6). -/
-def kIdx (m : ℕ) (ω : ℕ → Step) : ℕ := sSup {k : ℕ | srmTime k ω < tauE ω m}
+/-- the raw index `max {k : T_k < τ_m}` (the junk value `0` when the set is unbounded). -/
+def kRaw (m : ℕ) (ω : ℕ → Step) : ℕ := sSup {k : ℕ | srmTime k ω < tauE ω m}
+
+/-- `k_m = max {k : T_k < τ_m}` (4.6).  On the null set `{τ_{m+1} = ⊤}` the junk value is defined
+consistently across `m` (AUTO-23): `k_{m+1} := k_m` there. -/
+def kIdx : ℕ → (ℕ → Step) → ℕ
+  | 0, _ => 0
+  | m + 1, ω => if tauE ω (m + 1) = ⊤ then kIdx m ω else kRaw (m + 1) ω
+
+theorem kIdx_succ_of_ne_top {ω : ℕ → Step} {m : ℕ} (h : tauE ω (m + 1) ≠ ⊤) :
+    kIdx (m + 1) ω = kRaw (m + 1) ω := by
+  simp [kIdx, kRaw, h]
+
+theorem kIdx_succ_of_top {ω : ℕ → Step} {m : ℕ} (h : tauE ω (m + 1) = ⊤) :
+    kIdx (m + 1) ω = kIdx m ω := by
+  simp [kIdx, h]
 
 /-- the cut time `T_{k_m}` -/
 def stageTime (m : ℕ) (ω : ℕ → Step) : ℕ := (srmTime (kIdx m ω) ω).toNat
@@ -132,9 +146,15 @@ theorem measurable_sSup_nat {α : Type*} [MeasurableSpace α] (P : ℕ → Set �
   refine Measurable.iSup fun k => ?_
   exact Measurable.ite (hP k) measurable_const measurable_const
 
-theorem measurable_kIdx (m : ℕ) : Measurable (kIdx m) := by
-  unfold kIdx
-  exact measurable_sSup_nat (fun k => {ω | srmTime k ω < tauE ω m}) (fun k => measurableSet_srm_lt_tauE k m)
+theorem measurable_kRaw (m : ℕ) : Measurable (kRaw m) :=
+  measurable_sSup_nat (fun k => {ω | srmTime k ω < tauE ω m}) (fun k => measurableSet_srm_lt_tauE k m)
+
+theorem measurable_kIdx : ∀ m : ℕ, Measurable (kIdx m)
+  | 0 => measurable_const
+  | m + 1 => by
+    have hm : MeasurableSet {ω : ℕ → Step | tauE ω (m + 1) = ⊤} :=
+      measurable_tauE (m + 1) (measurableSet_singleton ⊤)
+    exact Measurable.ite hm (measurable_kIdx m) (measurable_kRaw (m + 1))
 
 theorem measurable_stageTime (m : ℕ) : Measurable (stageTime m) := by
   unfold stageTime
@@ -247,9 +267,10 @@ theorem tauE_ne_top_of_hit {ω : ℕ → Step} {m : ℕ} (h : ∃ n, (walkAt ω 
   unfold tauE hitTimeL
   simp [h]
 
-theorem le_kIdx {ω : ℕ → Step} {m K : ℕ} (hZ : ∀ j, srmTime j ω ≠ ⊤) (hτ : tauE ω m ≠ ⊤)
-    (hK : srmTime K ω < tauE ω m) : K ≤ kIdx m ω := by
-  unfold kIdx
+theorem le_kIdx {ω : ℕ → Step} {m K : ℕ} (hZ : ∀ j, srmTime j ω ≠ ⊤) (hτ : tauE ω (m + 1) ≠ ⊤)
+    (hK : srmTime K ω < tauE ω (m + 1)) : K ≤ kIdx (m + 1) ω := by
+  rw [kIdx_succ_of_ne_top hτ]
+  unfold kRaw
   apply le_csSup _ hK
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 hτ
   refine ⟨n, fun k hk => ?_⟩
