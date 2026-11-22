@@ -348,7 +348,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   Open: step 2 (literal leftmost geodesic of the glue walk = image of Pg), step 3 (transport of IsCut along iso; cut_glue), step 4 (phi_surjective).
 - FM — LANDED: `Internal/Section5/{FiniteMeanProb,FiniteMeanGeo,FiniteMean}.lean` (510 lines): **`fpm_gpm_mean_of_CI`** (Lemma 5.3; truncated
   SLLN `summable_abs_mul_of_partial_sums_nonpos/nonneg`, special times = excursions `[n1]`/`[n2]` via `ae_frequently_exc_singleton`, sign at the critical stage).
-- IN FLIGHT: LG18b (step 2: literal leftmost geodesic of the glue), LG18c (step 3a: transport of IsCut/cut maps along isomorphisms).
+- LG18c — LANDED: `Geodesic/CutTransport.lean`, `Internal/Lemma219/{PhiSurjCut2,PhiSurjAssembly}.lean` (521 lines): transport of `fc`, `RFaces`,
+  `leftDartSet`/`rightDartSet`, `sigOn` along `Transport`; `IsCut.map`, `injCutL/R_unmarkedIso`; **`cut_glue_of_leftmost`**, **`phi_surjective_of_leftmost`**
+  (only hypothesis: LG18b's `glue_leftmostGeodesic`, quantified over class pairs).
+- IN FLIGHT: LG18b (step 2: literal leftmost geodesic of the glue), T18 (`briefs/T18-assembly.md`, `_of_CI`).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
