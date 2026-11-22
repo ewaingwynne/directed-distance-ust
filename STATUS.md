@@ -290,5 +290,9 @@ SEALED_THIS_TURN: 11 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
+- S4B — LANDED: `Orientation/{IncreasingDict,IncreasingGeneral}.lean` (732 lines): dictionaries (purple starts = `RecordLowR` times;
+  `upperVertices` ⊆ `TimeTarget`), **Lemma 2.13 general form** `lemma_2_13` (any `lowerVertices` start, any `upperVertices` end), cut-time
+  forms incl. `x_k` for k ≥ 1; `Internal/Section4/ShiftRight.lean`: **SI-R** `busemannFn_shift_right` (no topology needed). PM-R not done
+  (~900-line port of PM-L; plan in handoff) → next packet.
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
