@@ -351,7 +351,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG18c — LANDED: `Geodesic/CutTransport.lean`, `Internal/Lemma219/{PhiSurjCut2,PhiSurjAssembly}.lean` (521 lines): transport of `fc`, `RFaces`,
   `leftDartSet`/`rightDartSet`, `sigOn` along `Transport`; `IsCut.map`, `injCutL/R_unmarkedIso`; **`cut_glue_of_leftmost`**, **`phi_surjective_of_leftmost`**
   (only hypothesis: LG18b's `glue_leftmostGeodesic`, quantified over class pairs).
-- IN FLIGHT: LG18b (step 2: literal leftmost geodesic of the glue), T18 (`briefs/T18-assembly.md`, `_of_CI`).
+- T18 + F8 — LANDED: `Internal/Thm18/{Assembly,Thm16}.lean` (277 lines): **`analyticData_of_CI`** (non-vacuity of `AnalyticData` for the real
+  fpm, gpm), `tails_of_pmf`, `thm_1_8_busemannFn_of_CI`, **`thm_1_8_of_CI`**, **`thm_1_6_of_CI`** (frozen statements verbatim modulo CI).
+  Providers once lemma_2_19 seals: `thm_1_8_of_CI CI X hX hB`, `thm_1_6_of_CI CI X hX hB` with `CI := fun ℓ r s => (lemma_2_19 ℓ r s).2`.
+- IN FLIGHT: LG18b (step 2: literal leftmost geodesic of the glue), D8 (§6 design, `briefs/D8-section6-design.md`).
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.
