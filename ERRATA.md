@@ -189,6 +189,7 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   `O_m` one-window bound is not uniform in small `m` (windows of length ≤ `T_n` are empty a.s.; longer ones have `m > n^{1/3}`); (7.32)
   replacing `n` by `2n` breaks the threshold (one-window bounds use the exponent `31/4`, `23/3 < 31/4 < 8`); (7.27) Thm 6.4 (2) gives a
   vertex, turned into the index pair `(1, t)` via `v = u_t` and `sdp(u_0, u_1) ≤ 1` (T110-design §2).
+
 - **AUTO-26 (2026-11-26, D9).** Thms 1.10/1.12 are built as conditional helpers `thm_1_10_of_scales`, `thm_1_12_of_scales` with the
   hypotheses `Thm61Stmt`, `Thm64Stmt` (the exact types of the frozen `thm_6_1`, `thm_6_4`; satisfiability = the sealed anchors), so
   T1–T11 run in parallel with §6; the providers wait for the seals. Shared lemmas have one owner: `exists_u_eq`, `sdpE_u_zero_one`
