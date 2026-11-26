@@ -401,7 +401,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S6-I2 — LANDED: `Infrastructure/LimitTheory/{LevyRegular,LevyRegularStable,LevyRegularJ1}.lean`, `Internal/Section6/Lower.lean` (782 lines):
   `germ_prob_one` (germ 0–1 law), `levy_exists_neg_rational` (0 regular for (−∞,0)), `isOpen_exists_lt` (J1-open dip set), **`sec6_walk_lower_bound`**
   (∀ η ∃ ε m₀, P[∀ j ≤ m, −X(−j) < ε m^{2/3}] ≤ η). Uses `import all DirectedDistances.Probability.SkorokhodJ1WholeLineLocal` (as HeavyTail/Decomposition).
-- IN FLIGHT: S6-I1 (discrete tightness of sup|X|), T11 (thm_1_10_of_scales). Queue: S6-J.
+- T11 — LANDED: `Internal/Thm110/{AssemblyWindow,AssemblyBase,AssemblyUpper,AssemblyLower,Assembly}.lean` (734 lines): `ims_window_up/low`,
+  **`thm_1_10_of_scales`** (frozen thm_1_10 verbatim modulo Thm61Stmt, Thm64Stmt; `type_of%` probe ok). Provider once thm_6_4 seals:
+  `thm_1_10_of_scales thm_6_1 thm_6_4 p hp`.
+- IN FLIGHT: S6-I1 (discrete tightness of sup|X|). Next: S6-J (thm_6_4), then providers thm_1_10, thm_1_12, audits.
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
