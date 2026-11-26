@@ -5,7 +5,7 @@ motion, I14 arc diagrams ↔ Dyck paths), `P/STATUS.md` (sealed: `prop_7_1`, `pr
 `ContPath`, `IsTwoSidedPlanarBM`), the §7 design `P/review/plans/SEC7-design.md` §4 (what Thms 1.10/1.12 need exported: window lemma, Dyck/meandric bijection MT4, Prop 7.2 at size 2n, and the open Brownian law-transfer
 item Q-D5-4), the source `P/source/paper.txt:L4693-4825` (§7.3, proofs of Thms 1.10 and 1.12 with (7.22)-(7.33)) plus Defs 1.9, 1.11 (`paper.txt:L556-650`) and the TeX source (authoritative). Frozen (read-only):
 `P/DirectedUST/Frozen/Anchors/{Thm_1_10,Thm_1_12}.lean` and their definition closures (`uniformMeandricSystem`, `MeandricPoint`, `MatedCRTVertex`, `IsTwoSidedPlanarBM`, `sdpE`, …), and the §6 anchors
-`P/DirectedUST/Frozen/Anchors/{Thm_6_1,Thm_6_4}.lean` (being designed by another agent: consume them as statements only). Published graph `P/DEPGRAPH.md` (read-only): closures of `thm:1.10`, `thm:1.12`. Do not spawn
+`P/DirectedUST/Frozen/Anchors/{Thm_6_1,Thm_6_4}.lean` (designed in `P/review/plans/SEC6-design.md`, packets S6-A…S6-J in progress: consume them as statements, and say which internal §6 lemmas — e.g. `sec6_tail_prefix` (AUTO-24) — Thms 1.10/1.12 need instead, if any). `lemma_2_19`, `thm_1_7_1`, `thm_1_8`, `thm_1_6` are now SEALED. Published graph `P/DEPGRAPH.md` (read-only): closures of `thm:1.10`, `thm:1.12`. Do not spawn
 subagents.
 
 ## Goal
