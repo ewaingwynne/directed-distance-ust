@@ -15469,7 +15469,7 @@
         "module": "DirectedUST.Internal.Anchors.Lemma_2_19",
         "export": "DirectedUST.Internal.lemma_2_19"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "a594dddcdb7ee97e3dcd96919bd7d6e17afda7142e0d3699b9629b45935d4f93",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {

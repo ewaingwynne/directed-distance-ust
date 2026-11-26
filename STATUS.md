@@ -354,7 +354,11 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - T18 + F8 — LANDED: `Internal/Thm18/{Assembly,Thm16}.lean` (277 lines): **`analyticData_of_CI`** (non-vacuity of `AnalyticData` for the real
   fpm, gpm), `tails_of_pmf`, `thm_1_8_busemannFn_of_CI`, **`thm_1_8_of_CI`**, **`thm_1_6_of_CI`** (frozen statements verbatim modulo CI).
   Providers once lemma_2_19 seals: `thm_1_8_of_CI CI X hX hB`, `thm_1_6_of_CI CI X hX hB` with `CI := fun ℓ r s => (lemma_2_19 ℓ r s).2`.
-- IN FLIGHT: LG18b (step 2: literal leftmost geodesic of the glue), D8 (§6 design, `briefs/D8-section6-design.md`).
+- LG18b — LANDED: `Geodesic/GlueGeoSeg.lean`, `Internal/Lemma219/{PhiSurjGeo,PhiSurjGeoArc,PhiSurjGeoFirst,PhiSurjGeoLM}.lean` (1308 lines):
+  `glue_path_bound`, `glue_isGeo12`, `glue_geo_mem` (geodesics of the glue lie in Pg ∪ SR), `leftmostGeodesic_of_arc` (converse of `leftmostGeodesic_en`),
+  **`glue_leftmostGeodesic`**. `Internal/Lemma219/PhiSurj.lean`: **`cut_glue`**, **`phi_surjective`** (unconditional).
+- **lemma_2_19 SEALED** (provider `Internal/Anchors/Lemma_2_19.lean`: `cut_orient`, `condIndep_trivial`, `condIndep_of_rectangle`). Audit AU-P9 pending.
+- D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
   `ae_eq_busemannFn`, Lemma 5.1 cases `busemannFn_step_n1/n2`.

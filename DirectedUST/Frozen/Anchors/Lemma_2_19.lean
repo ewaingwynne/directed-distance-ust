@@ -71,7 +71,7 @@ theorem lemma_2_19 (ℓ r s : ℕ) :
           (boltzmannLaw ℓ r)[| {w | (leftmostGeodesic w).map List.length = some s}]
             {w | (rightGeodesicMap w).encodingWalk = b}) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.lemma_2_19 ℓ r s
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
