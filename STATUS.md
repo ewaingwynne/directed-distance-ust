@@ -385,7 +385,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S6-G — LANDED: `Orientation/UpperConverse.lean`, `Internal/Section6/Range.lean` (349 lines): `timeTarget_iff_mem_upperVertices`,
   `mem_upperVertices_take_of_visit` (case A), `mem_upperVertices_take_of_blackPair` (case B), `mem_lowerVertices_iff_exists_xStage` (equality);
   checked on all 87 380 walks of length ≤ 8.
-- IN FLIGHT: T67 (shift, Markov blocks, coupling bounds), S6-F (Thm 6.4 (1) deterministic core).
+- T67 — LANDED: `Internal/Thm112/{Shift,Coupling}.lean` (694 lines): `sdpE_crt_shift(_nnreal)`, `FwdPair.indep_past_shift`, **`fwdPair_block_prob`**,
+  `exists_crt_coupling_up/low`, **`crtUp_prob_le`**, **`crtLow_prob_le`** (constants uniform over Ω; `0 < δ` needed).
+- IN FLIGHT: S6-F (Thm 6.4 (1) deterministic core), T8 (thm_1_12_of_scales).
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
