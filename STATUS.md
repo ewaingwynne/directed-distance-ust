@@ -375,7 +375,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - T12 — LANDED: `Internal/Prop71/USurj.lean` (**`exists_u_eq`**, **`sdpE_u_zero_one`**), `Infrastructure/Mated/Analytic.lean` (`union_windows_upper`,
   `block_lower`, `cond_bound`, `exp_neg_logpow_isBigO`, `chain_up/low_arith`), `Internal/Thm110/Scales.lean` (`Thm61Stmt`, `Thm64Stmt` = the frozen
   types (probe: `type_of%` rfl), `scaleUp_of_thm_6_1`, `scaleLow_of_thm_6_4`) — 630 lines.
-- IN FLIGHT: S6-DE (thm_6_1, thm_6_2 providers), T3 (bridge).
+- T3 — LANDED: `Internal/Thm110/Bridge.lean` (131 lines): `walkLaw_map_prefix`, `real_ofFn_event`, `sdp_G_le`, `sdp_IMS_le`.
+- IN FLIGHT: S6-DE (thm_6_1, thm_6_2 providers), T45 (countable-time events, law transfer).
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
