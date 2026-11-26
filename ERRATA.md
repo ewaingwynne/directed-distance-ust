@@ -183,6 +183,17 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   inequality from `lemma_2_13` (no infinite geodesics); (2) via the regularity of 0 for the stable limit (SEC6-design §2.3). Route choice
   only; no frozen statement is affected.
 
+- **AUTO-25 (2026-11-26, D9).** Thm 1.12's frozen event (over `MatedCRTVertex` of an arbitrary a.s.-continuous version) need not be
+  measurable; `P.real` of it is the outer measure, and the proof bounds exactly that (stronger than for any measurable modification).
+  Statement unchanged. The three source gaps of §7.3 found by D9 are repaired in the proof without changing any statement: (7.25) the
+  `O_m` one-window bound is not uniform in small `m` (windows of length ≤ `T_n` are empty a.s.; longer ones have `m > n^{1/3}`); (7.32)
+  replacing `n` by `2n` breaks the threshold (one-window bounds use the exponent `31/4`, `23/3 < 31/4 < 8`); (7.27) Thm 6.4 (2) gives a
+  vertex, turned into the index pair `(1, t)` via `v = u_t` and `sdp(u_0, u_1) ≤ 1` (T110-design §2).
+- **AUTO-26 (2026-11-26, D9).** Thms 1.10/1.12 are built as conditional helpers `thm_1_10_of_scales`, `thm_1_12_of_scales` with the
+  hypotheses `Thm61Stmt`, `Thm64Stmt` (the exact types of the frozen `thm_6_1`, `thm_6_4`; satisfiability = the sealed anchors), so
+  T1–T11 run in parallel with §6; the providers wait for the seals. Shared lemmas have one owner: `exists_u_eq`, `sdpE_u_zero_one`
+  (packet T2, `Internal/Prop71/USurj.lean`, consumed by S6-E); the names `IsDyckSign`, `DyckSign` are reserved for T9.
+
 ## Source errata
 
 - **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:
