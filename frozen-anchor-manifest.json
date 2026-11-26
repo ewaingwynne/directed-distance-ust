@@ -18190,7 +18190,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_6_1",
         "export": "DirectedUST.Internal.thm_6_1"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "77c2b43aca6c910c8a1683e4d4c7a594face9cf2ee3af7df1238a42b68e98c7c",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
@@ -18477,7 +18477,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_6_2",
         "export": "DirectedUST.Internal.thm_6_2"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "6528f679ecede56763c7e991f1acef437896aab80ebd670884e9a5ef2af8b268",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
