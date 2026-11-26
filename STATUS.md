@@ -370,7 +370,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - D9 Thms 1.10/1.12 design — DONE (`review/plans/T110-design.md`): no defect; AUTO-25 (outer-measure reading of Thm 1.12, three §7.3
   source-gap repairs), AUTO-26 (`_of_scales` helpers with `Thm61Stmt`/`Thm64Stmt`; shared-lemma owners); packets T1–T11 ≈ 9.75k lines
   (briefs T12, T3, T45, T67, T8, T9, T10, T11).
-- IN FLIGHT: S6-C (Hoeffding + concentration, `sec6_tail_prefix`, `absorb_poly`), T12 (T1 analysis + T2 scales, `exists_u_eq`).
+- S6-C — LANDED: `Infrastructure/LimitTheory/Absorb.lean`, `Internal/Section6/{TailHoeffding,TailIncr,TailFixed,TailPrefix}.lean` (585 lines):
+  `absorb_poly`, `walkLaw_L_le_neg` (6.11), `sec6_max_partial_sum` (6.12), `sec6_fixed_k` (6.14), **`sec6_tail_prefix`** (n ≥ 1; c n⁵ e^{-c'C̃^{3/4}}).
+- IN FLIGHT: T12 (T1 analysis + T2 scales, `exists_u_eq`), S6-DE (thm_6_1, thm_6_2 providers).
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
