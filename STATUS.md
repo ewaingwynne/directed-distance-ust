@@ -398,8 +398,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `catalan_ge`, `exists_arc_of_dyck`, **`arcOfDyck_bijective`**, `card_arcDiagram`.
 - T10 — LANDED: `Internal/Thm110/{SignPi,Sign,SignMeandric,Window}.lean` (760 lines): `signMeasure`, `DyckPair`, `dyckPair_prob_lower`,
   **`uniformMeandricSystem_eq`**, `sdpE_meandric_eq_open`, `exists/forall_point_iff`, `measure_blocks`, `measure_window_up/low`, `measure_windows_low`.
-- IN FLIGHT: S6-I2 (regularity of 0 for the stable limit → lower bound for Thm 6.4 (2)), S6-I1 (discrete tightness of sup|X|).
-  Queue: T11, S6-J.
+- S6-I2 — LANDED: `Infrastructure/LimitTheory/{LevyRegular,LevyRegularStable,LevyRegularJ1}.lean`, `Internal/Section6/Lower.lean` (782 lines):
+  `germ_prob_one` (germ 0–1 law), `levy_exists_neg_rational` (0 regular for (−∞,0)), `isOpen_exists_lt` (J1-open dip set), **`sec6_walk_lower_bound`**
+  (∀ η ∃ ε m₀, P[∀ j ≤ m, −X(−j) < ε m^{2/3}] ≤ η). Uses `import all DirectedDistances.Probability.SkorokhodJ1WholeLineLocal` (as HeavyTail/Decomposition).
+- IN FLIGHT: S6-I1 (discrete tightness of sup|X|), T11 (thm_1_10_of_scales). Queue: S6-J.
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
