@@ -58,7 +58,7 @@ theorem thm_1_10 (p : ℝ) (hp : 0 < p) :
           sdpE a b ≤ ENNReal.ofReal ((n : ℝ) ^ (1 / 3 : ℝ) * (Real.log n) ^ 8)))})
       =O[atTop] fun n : ℕ => (n : ℝ) ^ (-p) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.thm_1_10 p hp
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -406,7 +406,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `thm_1_10_of_scales thm_6_1 thm_6_4 p hp`.
 - S6-I1 — LANDED: `Infrastructure/LimitTheory/{HeavyMaxL2,HeavyMaxTrunc,HeavyMax}.lean`, `Internal/Section6/Tight.lean` (967 lines): `kolmogorov_max`,
   `heavy_max_bound`, `heavy_max_exists` (generic 3/2-tail maximal inequality), **`busemann_tight`**, **`busemann_tight_shift`**.
-- IN FLIGHT: S6-J (thm_6_4 assembly + provider). Then providers thm_1_10, thm_1_12; audits AU-P12 (thm_6_4, thm_1_10, thm_1_12).
+- S6-J — LANDED: `Internal/Section6/Thm64.lean` (322 lines): `sec6_64_lower_far`, `sec6_64_upper_near`, `sec6_thm_6_4`; provider `Internal/Anchors/Thm_6_4.lean`.
+- **thm_6_4, thm_1_10, thm_1_12 SEALED** (providers `thm_1_10_of_scales thm_6_1 thm_6_4`, `thm_1_12_of_scales thm_6_1 thm_6_4`).
+  **ALL 21 THEOREM ANCHORS SEALED**, standard axioms only. Audits AU-P12 (thm_6_4), AU-P13 (thm_1_10, thm_1_12) running.
+- NEXT (M12): layering fix (8 Infrastructure → Internal imports), dead-code removal, fresh-clone build, RESULTS.md, README, final report.
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
