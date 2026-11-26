@@ -2,7 +2,7 @@ module
 
 public import DirectedUST.Internal.Lemma219.PhiSurjCut2
 public import DirectedUST.Internal.Lemma219.PhiSurjCut
-public import DirectedUST.Infrastructure.Mullin.Geodesic.GlueCounts
+public import DirectedUST.Internal.Mullin.Geodesic.GlueCounts
 
 /-!
 # Assembly of `cut_glue` and `phi_surjective` from the leftmost-geodesic statement (packet LG18c)

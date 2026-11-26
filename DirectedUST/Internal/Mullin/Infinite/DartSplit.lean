@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Infinite.TimeModel
+public import DirectedUST.Internal.Mullin.Infinite.TimeModel
 
 /-!
 # Dart classification at a time `c` (packet TM)

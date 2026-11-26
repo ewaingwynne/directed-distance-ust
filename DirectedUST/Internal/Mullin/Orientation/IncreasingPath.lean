@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.Increasing
+public import DirectedUST.Internal.Mullin.Orientation.Increasing
 public import DirectedUST.Infrastructure.Mullin.Orientation.Interface
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutPaths
 public import DirectedUST.Frozen.MullinMap.InstQuiverMullinVertex

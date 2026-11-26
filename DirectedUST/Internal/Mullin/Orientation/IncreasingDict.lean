@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingCut
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingCut
 public import DirectedUST.Infrastructure.Mullin.Generic.Laws
 public import DirectedUST.Infrastructure.Mullin.Generic.Tree
 

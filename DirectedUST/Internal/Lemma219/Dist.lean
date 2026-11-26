@@ -1,7 +1,7 @@
 module
 
 public import DirectedUST.Infrastructure.Mullin.Geodesic.Classes
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
 public import DirectedUST.Infrastructure.Mullin.Orientation.Interface
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutPaths
 public import DirectedUST.Infrastructure.Mullin.Procedure.IsMullin

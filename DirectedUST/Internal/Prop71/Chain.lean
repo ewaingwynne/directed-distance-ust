@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingCut
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingCut
 public import DirectedUST.Infrastructure.Mullin.Orientation.DualArrow
 public import DirectedUST.Internal.Prop71.Arrow
 public import DirectedUST.Internal.Prop71.ResultA

@@ -1,7 +1,7 @@
 module
 
 public import DirectedUST.Internal.Section4.StageBoundary
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
 public import DirectedUST.Frozen.Triangulation.MullinTriangulation_lowerVertices
 
 /-!

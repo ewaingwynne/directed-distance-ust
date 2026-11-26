@@ -1,7 +1,7 @@
 module
 
 public import DirectedUST.Internal.Section4.PrefixLeft
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingGeneral
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingGeneral
 
 /-!
 # Right shift identity SI-R (packet SR)

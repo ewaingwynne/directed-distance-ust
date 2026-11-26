@@ -1,7 +1,7 @@
 module
 
 public import DirectedUST.Internal.Lemma219.Vertex
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingCut
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingCut
 public import DirectedUST.Infrastructure.Mullin.Orientation.Characterize
 public import DirectedUST.Infrastructure.Mullin.Orientation.Jordan
 public import DirectedUST.Infrastructure.Mullin.Geodesic.LensR

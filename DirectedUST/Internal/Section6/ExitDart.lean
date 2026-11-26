@@ -1,9 +1,9 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Infinite.DartSplit
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingCut
-public import DirectedUST.Infrastructure.Mullin.Orientation.UpperConverse
+public import DirectedUST.Internal.Mullin.Infinite.DartSplit
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingCut
+public import DirectedUST.Internal.Mullin.Orientation.UpperConverse
 public import DirectedUST.Internal.Section6.Range
 
 /-!

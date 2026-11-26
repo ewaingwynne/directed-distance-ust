@@ -4,7 +4,7 @@ public import DirectedUST.Internal.Prop71.USurj
 public import DirectedUST.Internal.Prop71.Level
 public import DirectedUST.Internal.Section6.CutProb
 public import DirectedUST.Infrastructure.Mated.Stretch
-public import DirectedUST.Infrastructure.Mullin.Infinite.TimeModel
+public import DirectedUST.Internal.Mullin.Infinite.TimeModel
 public import DirectedUST.Infrastructure.Walk.QuadrantCount
 public import DirectedUST.Frozen.Probability.UstWalkLaw
 public import DirectedUST.Frozen.Probability.WalkLaw

@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
 public import DirectedUST.Infrastructure.Mullin.Infinite.MonotoneCritical
 public import DirectedUST.Internal.Thm15.Core
 public import DirectedUST.Frozen.MullinMap.MullinVertex_u

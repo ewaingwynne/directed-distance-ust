@@ -3,8 +3,8 @@ module
 public import DirectedUST.Internal.Thm15.Busemann
 public import DirectedUST.Internal.Thm15.Hit
 public import DirectedUST.Frozen.Anchors.Prop_3_5
-public import DirectedUST.Infrastructure.Mullin.Infinite.TimeModel
-public import DirectedUST.Infrastructure.Mullin.Infinite.DartSplit
+public import DirectedUST.Internal.Mullin.Infinite.TimeModel
+public import DirectedUST.Internal.Mullin.Infinite.DartSplit
 
 /-!
 # Left shift identities (packet SL): SI-L and Lemma 5.1, cases `n1`, `n2`

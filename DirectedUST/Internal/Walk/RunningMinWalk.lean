@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Walk.RunningMin
+public import DirectedUST.Internal.Walk.RunningMin
 public import DirectedUST.Internal.Prop71.Tail
 public import DirectedUST.Infrastructure.Mullin.Orientation.TimePairs
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutVertex

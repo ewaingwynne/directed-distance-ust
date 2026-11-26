@@ -6,7 +6,7 @@ public import DirectedUST.Infrastructure.Mullin.Procedure.Lookup
 public import DirectedUST.Frozen.Triangulation.MullinTriangulation_step
 public import DirectedUST.Infrastructure.Mullin.Procedure.SurgeryBasic
 public import DirectedUST.Infrastructure.Mullin.Procedure.Size
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
 public import DirectedUST.Infrastructure.Mullin.Geodesic.Classes
 public import DirectedUST.Internal.Lemma219.Dist
 

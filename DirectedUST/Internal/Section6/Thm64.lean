@@ -5,7 +5,7 @@ public import DirectedUST.Internal.Section6.Range
 public import DirectedUST.Internal.Section6.Busemann69
 public import DirectedUST.Internal.Section6.Tight
 public import DirectedUST.Internal.Section6.Lower
-public import DirectedUST.Infrastructure.Walk.RunningMinWalk
+public import DirectedUST.Internal.Walk.RunningMinWalk
 public import DirectedUST.Frozen.Probability.SdpE
 
 /-!

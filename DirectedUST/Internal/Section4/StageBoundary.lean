@@ -7,9 +7,9 @@ public import DirectedUST.Infrastructure.Mullin.Procedure.SurgeryPushR
 public import DirectedUST.Infrastructure.Mullin.Procedure.SurgeryPopL
 public import DirectedUST.Infrastructure.Mullin.Procedure.SurgeryPopR
 public import DirectedUST.Infrastructure.Mullin.Orientation.TimePairs
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingDict
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingDict
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutInv
-public import DirectedUST.Infrastructure.Mullin.Infinite.TimeModel
+public import DirectedUST.Internal.Mullin.Infinite.TimeModel
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutVertex
 public import DirectedUST.Internal.Lemma218.Basic
 

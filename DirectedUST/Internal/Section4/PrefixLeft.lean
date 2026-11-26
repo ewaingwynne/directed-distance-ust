@@ -1,7 +1,7 @@
 module
 
 public import DirectedUST.Internal.Section4.ShiftLeft
-public import DirectedUST.Infrastructure.Mullin.Infinite.DartSplit
+public import DirectedUST.Internal.Mullin.Infinite.DartSplit
 
 /-!
 # PM-L: the left cut as a function of the prefix (packet SL)

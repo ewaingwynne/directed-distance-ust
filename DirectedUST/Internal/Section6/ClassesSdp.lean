@@ -5,7 +5,7 @@ public import DirectedUST.Internal.Lemma219.Vertex
 public import DirectedUST.Internal.Lemma219.Dist
 public import DirectedUST.Infrastructure.Mullin.Generic.TransportGeo
 public import DirectedUST.Internal.Prop71.Vertex
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingPath
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingPath
 public import DirectedUST.Frozen.Probability.SdpE
 
 /-!

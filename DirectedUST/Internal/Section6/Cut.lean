@@ -2,7 +2,7 @@ module
 
 public import DirectedUST.Internal.Lemma210.Marks
 public import DirectedUST.Infrastructure.Mullin.Infinite.CutVertex
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingDict
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingDict
 public import DirectedUST.Frozen.Walk.IsSimultaneousRunningMin
 
 /-!

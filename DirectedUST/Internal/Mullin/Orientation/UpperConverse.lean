@@ -1,8 +1,8 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingGeneral
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingGeneral
 public import DirectedUST.Infrastructure.Mullin.Orientation.Interface
-public import DirectedUST.Infrastructure.Mullin.Infinite.DartSplit
+public import DirectedUST.Internal.Mullin.Infinite.DartSplit
 
 /-!
 # The converse dictionary: time targets lie in `upperVertices` (packet S6-G)

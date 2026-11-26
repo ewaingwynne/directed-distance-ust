@@ -1,6 +1,6 @@
 module
 
-public import DirectedUST.Infrastructure.Mullin.Orientation.IncreasingDict
+public import DirectedUST.Internal.Mullin.Orientation.IncreasingDict
 public import DirectedUST.Internal.Thm15.Hit
 
 /-!
