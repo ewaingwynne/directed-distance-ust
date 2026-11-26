@@ -379,7 +379,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - S6-DE — LANDED: `Infrastructure/Walk/{QuadrantCountShuffle,QuadrantCount}.lean` (Dyck shuffles, `excursion_count_lower`: 16^n ≤ 216 n⁵ #E_n),
   `Internal/Section6/{UstReduction,UstTail}.lean` (`ust_count_lower`, `ust_reduction`, `ust_tail_poly`), providers `Internal/Anchors/Thm_6_{1,2}.lean`.
   **thm_6_1, thm_6_2 SEALED** (18 of 21). AU-P11 (`review/audits/AU-P11-batch.md`): **both PROVED**.
-- IN FLIGHT: T45 (countable-time events, law transfer), S6-G (converse dictionary for Thm 6.4).
+- T45 — LANDED: `Internal/Thm112/{Countable,Transfer}.lean` (513 lines): `TIdx`, `TPath`, `infT`, `CRTVQ`, `crtUp`, `crtLow`, measurability,
+  `sdpE_crt_eq_crtQ`; `FwdPair`, `BMPairOn`, `fwdPair_of_twoSided`, `FwdPair.on/shift`, **`map_pair_eq`**, **`measure_pair_eq`** (law transfer, outer measure),
+  satisfiability `exists_fwdPair`, `exists_bmPairOn`.
+- IN FLIGHT: S6-G (converse dictionary for Thm 6.4), T67 (shift, Markov blocks, coupling bounds).
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
