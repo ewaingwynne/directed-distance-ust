@@ -360,7 +360,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - **lemma_2_19 SEALED** (provider `Internal/Anchors/Lemma_2_19.lean`: `cut_orient`, `condIndep_trivial`, `condIndep_of_rectangle`).
 - **thm_1_7_1, thm_1_8, thm_1_6 SEALED** (`Internal/Section4/StageCISealed.lean`: `lemma219CI` from the sealed lemma_2_19; providers
   `thm_1_7_1_of_CI`, `thm_1_8_of_CI`, `thm_1_6_of_CI` applied to it). AU-P9 (`review/audits/AU-P9-batch.md`): lemma_2_19, thm_1_7_1 **both PROVED** (F1 cosmetic: provider docstring
-  template says "Quarantined while DRAFT_SORRY", as in all sealed providers). AU-P10 (thm_1_8, thm_1_6) running.
+  template says "Quarantined while DRAFT_SORRY", as in all sealed providers). AU-P10 (`review/audits/AU-P10-batch.md`): thm_1_8, thm_1_6 **both PROVED**.
+  16 of 21 theorem anchors sealed and audited; open: thm_6_1, thm_6_2, thm_6_4, thm_1_10, thm_1_12.
+- IN FLIGHT: D9 (Thms 1.10/1.12 design), S6-A (class counting).
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),
