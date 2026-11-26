@@ -412,7 +412,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   all 21 anchors audited PROVED.
 - M12: layering fixed (11 modules that depended on Internal moved from `Infrastructure/` to `Internal/` with paths kept: `Internal/Mullin/{Geodesic,
   Infinite,Orientation}/…`, `Internal/Walk/RunningMin*`); dead-module check: all 571 modules are in the import closure of some anchor; full gate
-  `tools/check.sh` PASSED (EXTERNALS OK, 21 sealed theorems); `RESULTS.md` (check_results OK), `README.md`. Remaining: fresh-clone build, final report.
+  `tools/check.sh` PASSED (EXTERNALS OK, 21 sealed theorems); `RESULTS.md` (check_results OK), `README.md`. Fresh-clone build of `2b289ca` (packages hard-linked, all 571 project modules
+  compiled from scratch): `Build completed successfully (19551 jobs)`, 2m17s wall / 25m CPU; `tools/check.sh` in the clone: ALL CHECKS PASSED, EXTERNALS OK
+  (21 sealed theorems); `check_results.py`: RESULTS OK. Final report: `review/FINAL-REPORT.md`. **PROJECT COMPLETE.**
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
