@@ -56,10 +56,6 @@ theorem integral_coord (c : Step → ℝ) (i : ℕ) :
   simp only [h4, smul_eq_mul]
   rw [← Finset.mul_sum]; ring
 
-theorem integral_coord_sq (c : Step → ℝ) (i : ℕ) :
-    ∫ ω, c (ω i) ^ 2 ∂walkLaw = (∑ s : Step, c s ^ 2) / 4 := by
-  simpa using integral_coord (fun s => c s ^ 2) i
-
 theorem hasSubgaussianMGF_coord (c : Step → ℝ) (hb : ∀ s, |c s| ≤ 1) (hm : ∑ s : Step, c s = 0)
     (i : ℕ) : HasSubgaussianMGF (fun ω : ℕ → Step => c (ω i)) 1 walkLaw := by
   have : IsProbabilityMeasure walkLaw := inferInstance
@@ -114,7 +110,6 @@ theorem walkLaw_exists_coordSum_ge (c : Step → ℝ) (hb : ∀ s, |c s| ≤ 1)
   refine this.trans (le_of_eq ?_)
   rw [← Real.exp_sub]; congr 1; field_simp; ring
 
-
 /-! ### Functions of the first `m` steps -/
 
 theorem measurable_restr (S : Finset ℕ) :
@@ -131,10 +126,6 @@ theorem Dep.mono {m n : ℕ} {F : (ℕ → Step) → ℝ} (h : Dep m F) (hmn : m
 
 theorem Dep.mul {m : ℕ} {F G : (ℕ → Step) → ℝ} (hF : Dep m F) (hG : Dep m G) :
     Dep m (fun ω => F ω * G ω) :=
-  fun ω ω' hh => by simp only [hF ω ω' hh, hG ω ω' hh]
-
-theorem Dep.add {m : ℕ} {F G : (ℕ → Step) → ℝ} (hF : Dep m F) (hG : Dep m G) :
-    Dep m (fun ω => F ω + G ω) :=
   fun ω ω' hh => by simp only [hF ω ω' hh, hG ω ω' hh]
 
 theorem Dep.factor {m : ℕ} {F : (ℕ → Step) → ℝ} (h : Dep m F) :
@@ -235,9 +226,6 @@ theorem alive_zero (hs : 0 < s) (ht : 0 < t) (ω : ℕ → Step) : Alive c s t 0
   intro j hj
   have : j = 0 := by omega
   subst this; rw [coordSum_zero]; exact ⟨by linarith, ht⟩
-
-theorem dep_coordSum (j : ℕ) : Dep j (fun ω => coordSum c ω j) :=
-  fun _ _ h => coordSum_congr h
 
 theorem dep_aliveInd (k : ℕ) : Dep k (aliveInd c s t k) := by
   intro ω ω' h

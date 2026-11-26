@@ -23,14 +23,6 @@ namespace DirectedUST.Internal
 
 open DirectedUST DirectedUST.Mullin DirectedUST.Mullin.Lens DirectedUST.Mullin.GM
 
-/-- (GL3) the glued map is cut back along its leftmost geodesic into `(m^L, m^R)` -/
-theorem cut_glue {ℓ s r : ℕ} {a b : List Step} (ha : IsLeftClass ℓ s a) (hb : IsRightClass s r b)
-    {mL mR : MData MDart} (hL : mullinMap a = .proper mL) (hR : mullinMap b = .proper mR) :
-    GeoLen s (glue mL mR).encodingWalk ∧
-      (leftGeodesicMap (glue mL mR).encodingWalk).encodingWalk = a ∧
-      (rightGeodesicMap (glue mL mR).encodingWalk).encodingWalk = b :=
-  cut_glue_of_leftmost ha hb hL hR (glue_leftmostGeodesic ha hb hL hR)
-
 /-- surjectivity of `Φ` onto the product of the left and right classes -/
 theorem phi_surjective (ℓ r s : ℕ) {a b : List Step} (ha : IsLeftClass ℓ s a)
     (hb : IsRightClass s r b) :

@@ -37,9 +37,6 @@ def clampBCF (R : ℝ) (hR : 0 ≤ R) : BoundedContinuousFunction ℝ ℝ :=
       have h4 : max (-R) (min R y) ≤ R := max_le (by linarith) (min_le_left _ _)
       constructor <;> linarith)
 
-theorem clampBCF_apply (R : ℝ) (hR : 0 ≤ R) (y : ℝ) :
-    clampBCF R hR y = max (-R) (min R y) := rfl
-
 /-- The capped absolute value `y ↦ min |y| R` as a bounded continuous function. -/
 def capAbsBounded (R : ℝ) (hR : 0 ≤ R) : BoundedContinuousFunction ℝ ℝ :=
   BoundedContinuousFunction.mkOfBound
@@ -51,9 +48,6 @@ def capAbsBounded (R : ℝ) (hR : 0 ≤ R) : BoundedContinuousFunction ℝ ℝ :
       have h4 : min |y| R ≤ R := min_le_right _ _
       rw [abs_le]
       constructor <;> linarith)
-
-theorem capAbsBounded_apply (R : ℝ) (hR : 0 ≤ R) (y : ℝ) :
-    capAbsBounded R hR y = min |y| R := rfl
 
 theorem trunc_cases (R y : ℝ) (hR : 0 ≤ R) :
     (R ≤ y ∧ max (-R) (min R y) = R) ∨ (y ≤ -R ∧ max (-R) (min R y) = -R) ∨

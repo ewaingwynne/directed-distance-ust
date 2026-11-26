@@ -178,16 +178,6 @@ theorem exists_invariant_subGaussianBound_rankOne {b e : ℝ} (he0 : 0 ≤ e) (h
       exact mul_le_mul_of_nonneg_left (hvb x) (by linarith))
   exact ⟨μ, h1, h2⟩
 
-/-- The planar case `E = ℝ²` used by Chatterjee's Lemma 2.1 (rank-one covariance `A = v vᵀ`). -/
-theorem exists_invariant_subGaussianBound_rankOne_plane {b e : ℝ} (he0 : 0 ≤ e) (he1 : e ≤ 1)
-    (hb : 0 ≤ b) {v : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)} (hv : Continuous v)
-    (hvb : ∀ x, ‖v x‖ ^ 2 ≤ b) :
-    ∃ (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin 2))),
-      gaussStep e (hv.const_smul (Real.sqrt (2 * e))) ∘ₘ (μ : Measure (EuclideanSpace ℝ (Fin 2)))
-        = (μ : Measure (EuclideanSpace ℝ (Fin 2))) ∧
-      SubGaussianBound b (μ : Measure (EuclideanSpace ℝ (Fin 2))) :=
-  exists_invariant_subGaussianBound_rankOne he0 he1 hb hv hvb
-
 end Stationary
 
 end

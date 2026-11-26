@@ -19,9 +19,6 @@ open scoped ENNReal
 
 namespace DirectedUST.Internal.Prop35
 
-theorem measurableSet_srm (n : ℕ) : MeasurableSet {Z : ℕ → Step | IsSimultaneousRunningMin Z n} :=
-  measurableSet_of_depsBelow (depsBelow_srm le_rfl)
-
 /-- Probability that `n` is a simultaneous running minimum time. -/
 noncomputable def pS (n : ℕ) : ℝ := (walkLaw {Z | IsSimultaneousRunningMin Z n}).toReal
 
@@ -89,7 +86,6 @@ theorem pS_renewal (n : ℕ) :
   rw [this]
   rfl
 
-
 /-- Partial sums of `P[n ∈ S]`. -/
 noncomputable def UN (N : ℕ) : ℝ := ∑ k ∈ range N, pS (k + 1)
 
@@ -121,7 +117,6 @@ theorem UN_le (N : ℕ) : UN N ≤ (∑ i ∈ range N, pT (i + 1)) * (1 + UN N) 
         rw [← Finset.mul_sum]
         exact mul_le_mul_of_nonneg_left (inner_bound (mem_range.1 hi)) (pT_nonneg _)
     _ = _ := (Finset.sum_mul _ _ _).symm
-
 
 theorem UN_lower (N : ℕ) : (1 / 3) * ∑ k ∈ range N, 1 / ((k : ℝ) + 1) ≤ UN N := by
   rw [Finset.mul_sum]

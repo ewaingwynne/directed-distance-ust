@@ -102,7 +102,6 @@ theorem signWalk_step {n : ℕ} (ε : Fin n → Bool) (k : ℤ) :
       · have : ¬ ((j.val : ℤ) < k + 1) := by omega
         simp [c1, this]
 
-
 /-! ### The generic chain bound -/
 
 /-- Chain bound: if `mk : ℤ → V` and `P` are such that consecutive points `k₁ < k₂` of `P` in
@@ -180,7 +179,6 @@ theorem sdpE_le_card_sub_one_of_consec {V : Type*} [Quiver V] (mk : ℤ → V) (
   have hpos : 1 ≤ ((Finset.Icc a b).filter P).card :=
     Finset.card_pos.mpr ⟨a, by simp [hab, hPa]⟩
   rwa [ENNReal.natCast_sub, Nat.cast_one] at h
-
 
 /-! ### The integer level-set lemma -/
 
@@ -267,73 +265,10 @@ theorem sdpE_open_le_levelSet_of_arc {SL SR : ℤ → ℤ} {lo hi : ℤ} (S : �
         exact isMeandricArc_of_levelSet S hstep m (by omega) p1 p2 hbtw)
   rwa [hma, hmb] at this
 
-/-- Integer level-set lemma for the arcs of the first walk `SL`. -/
-theorem sdpE_open_le_levelSet {SL SR : ℤ → ℤ} {lo hi : ℤ}
-    (hstep : ∀ k, |SL (k + 1) - SL k| ≤ 1)
-    (a b : OpenMeandricVertex SL SR lo hi) (hab : a.val ≤ b.val) (m : ℤ)
-    (ha : min (SL (a.val - 1)) (SL a.val) ≤ m) (hb : min (SL (b.val - 1)) (SL b.val) ≤ m) :
-    sdpE a b ≤
-      (((Finset.Icc a.val b.val).filter fun k => min (SL (k - 1)) (SL k) ≤ m).card : ℝ≥0∞) - 1 :=
-  sdpE_open_le_levelSet_of_arc SL hstep (fun x y h => open_hom_arc1 x y h) a b hab m ha hb
-
-/-- Integer level-set lemma for the arcs of the second walk `SR` (primed copy). -/
-theorem sdpE_open_le_levelSet' {SL SR : ℤ → ℤ} {lo hi : ℤ}
-    (hstep : ∀ k, |SR (k + 1) - SR k| ≤ 1)
-    (a b : OpenMeandricVertex SL SR lo hi) (hab : a.val ≤ b.val) (m : ℤ)
-    (ha : min (SR (a.val - 1)) (SR a.val) ≤ m) (hb : min (SR (b.val - 1)) (SR b.val) ≤ m) :
-    sdpE a b ≤
-      (((Finset.Icc a.val b.val).filter fun k => min (SR (k - 1)) (SR k) ≤ m).card : ℝ≥0∞) - 1 :=
-  sdpE_open_le_levelSet_of_arc SR hstep (fun x y h => open_hom_arc2 x y h) a b hab m ha hb
-
-
 /-! ### The Brownian twin -/
 
 /-- The infimum of `B` over the unit cell `[k-1, k]`. -/
 noncomputable def cellInf (B : ℝ → ℝ) (k : ℤ) : ℝ := sInf (B '' Set.Icc ((k : ℝ) - 1) k)
-
-theorem cellInf_le {B : ℝ → ℝ} (hB : ∀ k : ℤ, BddBelow (B '' Set.Icc ((k : ℝ) - 1) k)) {k : ℤ}
-    {t : ℝ} (h1 : (k : ℝ) - 1 ≤ t) (h2 : t ≤ k) : cellInf B k ≤ B t :=
-  csInf_le (hB k) ⟨t, ⟨h1, h2⟩, rfl⟩
-
-/-- Consecutive points of the level set `{k : cellInf B k ≤ h}` satisfy the edge condition (1.11). -/
-theorem matedCond_of_levelSet {B : ℝ → ℝ} (hB : ∀ k : ℤ, BddBelow (B '' Set.Icc ((k : ℝ) - 1) k))
-    (h : ℝ) {k₁ k₂ : ℤ} (hlt : k₁ < k₂) (h1 : cellInf B k₁ ≤ h) (h2 : cellInf B k₂ ≤ h)
-    (hbtw : ∀ k, k₁ < k → k < k₂ → h < cellInf B k) : matedCond B k₁ k₂ := by
-  unfold matedCond
-  change max (cellInf B k₁) (cellInf B k₂) ≤ sInf (B '' Set.Icc (k₁ : ℝ) ((k₂ : ℝ) - 1))
-  apply le_csInf
-  · exact ⟨B k₁, k₁, ⟨le_rfl, by have : (k₁ : ℝ) + 1 ≤ k₂ := by exact_mod_cast hlt
-                                 linarith⟩, rfl⟩
-  · rintro _ ⟨t, ⟨ht1, ht2⟩, rfl⟩
-    by_cases hk : k₂ = k₁ + 1
-    · subst hk
-      have : t = k₁ := by
-        push_cast at ht2
-        linarith
-      subst this
-      refine max_le (cellInf_le hB (by linarith) le_rfl) (cellInf_le hB ?_ ?_)
-      · push_cast; linarith
-      · push_cast; linarith
-    · set k : ℤ := max (⌈t⌉) (k₁ + 1) with hkdef
-      have hk1 : k₁ < k := by omega
-      have hk2 : k < k₂ := by
-        have h3 : ⌈t⌉ ≤ k₂ - 1 := by
-          apply Int.ceil_le.mpr
-          push_cast; exact ht2
-        omega
-      have hc : cellInf B k ≤ B t := by
-        apply cellInf_le hB
-        · rcases le_total ⌈t⌉ (k₁ + 1) with h4 | h4
-          · have : k = k₁ + 1 := max_eq_right h4
-            rw [this]; push_cast; linarith
-          · have : k = ⌈t⌉ := max_eq_left h4
-            rw [this]
-            have := Int.ceil_lt_add_one t
-            linarith
-        · have : (⌈t⌉ : ℝ) ≤ k := by exact_mod_cast le_max_left _ _
-          linarith [Int.le_ceil t]
-      have := hbtw k hk1 hk2
-      exact max_le (by linarith) (by linarith)
 
 theorem crt_hom_cond {L R : ℝ → ℝ} {lo hi : ℤ} (x y : MatedCRTVertex L R lo hi)
     (hlt : x.val < y.val) (h : matedCond L x.val y.val) : Nonempty (x ⟶ y) :=
@@ -342,52 +277,5 @@ theorem crt_hom_cond {L R : ℝ → ℝ} {lo hi : ℤ} (x y : MatedCRTVertex L R
 theorem crt_hom_cond' {L R : ℝ → ℝ} {lo hi : ℤ} (x y : MatedCRTVertex L R lo hi)
     (hlt : x.val < y.val) (h : matedCond R x.val y.val) : Nonempty (x ⟶ y) :=
   ⟨⟨1, hlt, fun h => absurd h (by decide), fun _ => h⟩⟩
-
-/-- Brownian twin of the level-set lemma (step (4) of Proposition 7.2). -/
-theorem sdpE_crt_le_levelSet_of_cond {L R : ℝ → ℝ} {lo hi : ℤ} (B : ℝ → ℝ)
-    (hB : ∀ k : ℤ, BddBelow (B '' Set.Icc ((k : ℝ) - 1) k))
-    (hcond : ∀ x y : MatedCRTVertex L R lo hi, x.val < y.val → matedCond B x.val y.val →
-      Nonempty (x ⟶ y))
-    (a b : MatedCRTVertex L R lo hi) (hab : a.val ≤ b.val) (h : ℝ)
-    (ha : cellInf B a.val ≤ h) (hb : cellInf B b.val ≤ h) :
-    sdpE a b ≤ (((Finset.Icc a.val b.val).filter fun k => cellInf B k ≤ h).card : ℝ≥0∞) - 1 := by
-  classical
-  let mk : ℤ → MatedCRTVertex L R lo hi := fun k =>
-    if h : lo < k ∧ k ≤ hi then ⟨k, h.1, h.2⟩ else a
-  have hmk : ∀ k, a.val ≤ k → k ≤ b.val → (mk k).val = k := by
-    intro k h1 h2
-    have : lo < k ∧ k ≤ hi := ⟨lt_of_lt_of_le a.lo_lt h1, h2.trans b.le_hi⟩
-    simp [mk, this]
-  have hma : mk a.val = a := by
-    have : lo < a.val ∧ a.val ≤ hi := ⟨a.lo_lt, a.le_hi⟩
-    simp [mk, this]
-  have hmb : mk b.val = b := by
-    have : lo < b.val ∧ b.val ≤ hi := ⟨lt_of_lt_of_le a.lo_lt hab, b.le_hi⟩
-    simp [mk, this]
-  have := sdpE_le_card_sub_one_of_consec mk (fun k => cellInf B k ≤ h) a.val b.val hab
-    ha hb (fun k₁ k₂ h1 h2 h3 p1 p2 hbtw => by
-      have v1 := hmk k₁ h1 (by omega)
-      have v2 := hmk k₂ (by omega) h3
-      apply hcond
-      · rw [v1, v2]; exact h2
-      · rw [v1, v2]
-        exact matedCond_of_levelSet hB h h2 p1 p2 (fun k hk1 hk2 => not_le.mp (hbtw k hk1 hk2)))
-  rwa [hma, hmb] at this
-
-/-- Brownian twin of the level-set lemma for the first coordinate `L`. -/
-theorem sdpE_crt_le_levelSet {L R : ℝ → ℝ} {lo hi : ℤ}
-    (hL : ∀ k : ℤ, BddBelow (L '' Set.Icc ((k : ℝ) - 1) k))
-    (a b : MatedCRTVertex L R lo hi) (hab : a.val ≤ b.val) (h : ℝ)
-    (ha : cellInf L a.val ≤ h) (hb : cellInf L b.val ≤ h) :
-    sdpE a b ≤ (((Finset.Icc a.val b.val).filter fun k => cellInf L k ≤ h).card : ℝ≥0∞) - 1 :=
-  sdpE_crt_le_levelSet_of_cond L hL (fun x y hlt hc => crt_hom_cond x y hlt hc) a b hab h ha hb
-
-/-- Brownian twin of the level-set lemma for the second coordinate `R` (primed copy). -/
-theorem sdpE_crt_le_levelSet' {L R : ℝ → ℝ} {lo hi : ℤ}
-    (hR : ∀ k : ℤ, BddBelow (R '' Set.Icc ((k : ℝ) - 1) k))
-    (a b : MatedCRTVertex L R lo hi) (hab : a.val ≤ b.val) (h : ℝ)
-    (ha : cellInf R a.val ≤ h) (hb : cellInf R b.val ≤ h) :
-    sdpE a b ≤ (((Finset.Icc a.val b.val).filter fun k => cellInf R k ≤ h).card : ℝ≥0∞) - 1 :=
-  sdpE_crt_le_levelSet_of_cond R hR (fun x y hlt hc => crt_hom_cond' x y hlt hc) a b hab h ha hb
 
 end DirectedUST.Mated

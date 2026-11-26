@@ -25,9 +25,6 @@ def uV (w : List Step) : ℕ := (MullinTriangulation.ofWalk w).u
 /-- `u_t`, `0 ≤ t ≤ |xs|`, as a natural number: the vertex `u` after the first `t` steps. -/
 def uIdx (xs : List Step) (t : ℕ) : ℕ := uV (xs.take t)
 
-theorem uV_eq (w : List Step) :
-    uV w = (MullinTriangulation.ofWalk w).dtail (MullinTriangulation.ofWalk w).act := rfl
-
 theorem uV_lt (w : List Step) : uV w < (MullinTriangulation.ofWalk w).vred.length := by
   have hs := ofWalk_wf w
   exact hs.dtail_lt hs.act_lt
@@ -104,7 +101,6 @@ theorem mullinVertex_u_val (xs : List Step) (t : Fin (xs.length + 1)) :
   unfold MullinVertex.u
   simp only [h, ↓reduceDIte]; rfl
 
-
 /-! ### `u` after one step -/
 
 section UStep
@@ -130,7 +126,6 @@ theorem popR_u (q : ℕ) (rest : List ℕ) : (s.popR j q rest).u = s.u := by
   exact h
 
 end UStep
-
 
 /-! ### The dart-level invariant: the tail of a red stack dart is `u` at its birth time -/
 
@@ -230,7 +225,6 @@ theorem uInv_all (w : List Step) : UInv w := by
   induction w using List.reverseRecOn with
   | nil => intro d hd; simp [MullinTriangulation.ofWalk, MullinTriangulation.init] at hd
   | append_singleton w x ih => exact uInv_step w x ih
-
 
 /-! ### The first coordinate along a step -/
 

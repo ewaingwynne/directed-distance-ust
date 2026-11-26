@@ -71,15 +71,11 @@ theorem cntInv_init : CntInv MullinTriangulation.init := by
   simp [MullinTriangulation.init] at hv
   interval_cases v <;> simp_all [MullinTriangulation.init]
 
-
 theorem cnt_append_pair {α : Type} [Inhabited α] (l : List α) (a b : α) (p : α → Prop)
     [DecidablePred p] : countIdx (l ++ [a, b]) p =
       countIdx l p + (if p a then 1 else 0) + if p b then 1 else 0 := by
   have : l ++ [a, b] = (l ++ [a]) ++ [b] := by simp
   rw [this, cnt_append_single, cnt_append_single]
-
-theorem get_append_pair_fst {α : Type} [Inhabited α] (l : List α) (a b : α) :
-    (l ++ [a, b])[l.length]! = a := by simp
 
 theorem cntInv_pushL {s : MullinTriangulation} (h : CntInv s) (j : ℕ) {c : EdgeColor}
     (hc : c = .red ∨ c = .yellow) : CntInv (s.pushL j c) := by
@@ -199,7 +195,6 @@ theorem cntInv_ofWalk (xs : List Step) : CntInv (MullinTriangulation.ofWalk xs) 
 
 end Count
 
-
 /-! ### The vertex of a dart is constant along the rotation -/
 
 section Rot
@@ -237,7 +232,6 @@ theorem tailM_iterate_sig (hs : WF t) (hE : 2 ≤ t.edges.length) {d : MDart} (h
     exact ⟨(tailM_sig hs hE ih.2).trans ih.1, hs.sig_mem hE ih.2⟩
 
 end Rot
-
 
 /-! ### The number of tree darts -/
 
@@ -292,7 +286,6 @@ theorem tree_count (t : MullinTriangulation) :
   congr 1
 
 end TreeCount
-
 
 /-! ### The vertex correspondence -/
 
@@ -382,7 +375,6 @@ theorem sameVtx_iff_tailM {xs : List Step} (hxs : xs ≠ []) {x y : MDart}
     exact iterate_mem_orbit hM.nodup hM.permOn_sig hx k
 
 end Corr
-
 
 /-- `IsGeo12` of the frozen Mullin map of a nonempty walk is exactly a shortest walk of oriented
 darts: the unconditional form of `isGeo12_iff_dist` (the vertex correspondence is proved). -/

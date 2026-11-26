@@ -102,12 +102,6 @@ theorem WF.z0_lt (hs : WF s) : s.lst.headD 1 < 2 * s.edges.length := by
   apply hs.lst_one_lt
   cases hl : s.lst <;> simp
 
-theorem WF.z0_ne_act (hs : WF s) : s.lst.headD 1 ≠ s.act := by
-  have := hs.act_nmem
-  cases hl : s.lst with
-  | nil => simp; exact fun h => this.1 h.symm
-  | cons p rest => simp; intro h; apply this.2.1; rw [hl]; simp [h]
-
 theorem WF.dhead_z0 (hs : WF s) : s.dhead (s.lst.headD 1) = s.dtail s.act := by
   have h := hs.lchain
   cases hl : s.lst with
@@ -120,26 +114,6 @@ theorem WF.z0_tail_red (hs : WF s) : s.vred[s.dtail (dartRev (s.lst.headD 1))]! 
   have : s.dtail (dartRev (s.lst.headD 1)) = s.dtail s.act := by
     rw [← hs.dhead_z0]; rfl
   rw [this]; exact hs.act_tail_red
-
-/-- The dart `dartRev a` of the active edge is not the top of the left stack. -/
-theorem WF.z0_ne_dartRev_act (hs : WF s) (hE : 2 ≤ s.edges.length) :
-    s.lst.headD 1 ≠ dartRev s.act := by
-  intro h
-  have hact := hs.act_eq
-  cases hl : s.lst with
-  | nil =>
-    rw [hl] at h
-    simp only [List.headD_nil] at h
-    unfold dartRev at h; split_ifs at h <;> omega
-  | cons p rest =>
-    rw [hl] at h
-    simp only [List.headD_cons] at h
-    have hp : p < 2 * s.edges.length := hs.lst_lt p (by rw [hl]; simp)
-    have hc := hs.lst_col p (by rw [hl]; simp)
-    have hry := hs.ry_dart hp hc
-    have h1 : s.dtail p = s.dhead s.act := by rw [h]; rfl
-    rw [h1, hs.act_head_blue] at hry
-    simp at hry
 
 /-! ### New darts of `pushL` -/
 
@@ -299,29 +273,6 @@ theorem pushL_sig_old (hs : WF s) (hE : 2 ≤ s.edges.length) {j : ℕ} (hj : j 
   rcases pushL_nextFrom hs hE hj hc hlt hred with ⟨h, -⟩ | ⟨-, h1, h2⟩
   · exact Or.inl h
   · exact Or.inr ⟨h1, h2⟩
-
-/-- When the left stack is non-empty its top gives an old dart that is sent to the new dart. -/
-theorem pushL_sig_top (hs : WF s) (hE : 2 ≤ s.edges.length) {j : ℕ} (hj : j = s.tris.length + 1)
-    {c : EdgeColor} (hc : c = .red ∨ (c = .yellow ∧ ∀ p ∈ s.lst.head?, s.dcol p ≠ .red))
-    {p : ℕ} {rest : List ℕ} (hl : s.lst = p :: rest) :
-    Sum.inl (dartRev p) ∈ s.mdarts ∧ s.sig (Sum.inl (dartRev p)) = s.endM ∧
-      (s.pushL j c).sig (Sum.inl (dartRev p)) = Sum.inl (2 * s.edges.length) := by
-  have hz : s.lst.headD 1 = p := by simp [hl]
-  have hp : p < 2 * s.edges.length := hs.lst_lt p (by rw [hl]; simp)
-  have hpc := hs.lst_col p (by rw [hl]; simp)
-  have hry : s.isRY (dartRev p) = true := by
-    simp [MullinTriangulation.isRY, dcol_dartRev, hpc]
-  have hmem : Sum.inl (dartRev p) ∈ s.mdarts := by
-    unfold MullinTriangulation.mdarts
-    rw [List.mem_append]; left
-    exact List.mem_map.2 ⟨dartRev p, List.mem_filter.2 ⟨List.mem_range.2 (dartRev_lt hp), hry⟩, rfl⟩
-  refine ⟨hmem, ?_⟩
-  have := pushL_nextFrom hs hE hj hc (f := dartRev p) (dartRev_lt hp) (by
-    have := hs.z0_tail_red; rwa [hz] at this)
-  rw [hz] at this
-  rcases this with ⟨-, hn⟩ | ⟨-, h1, h2⟩
-  · exact absurd (Or.inl rfl) hn
-  · exact ⟨h1, h2⟩
 
 /-! ### Sig on the new darts of `pushL` -/
 

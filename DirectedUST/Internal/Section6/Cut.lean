@@ -148,15 +148,6 @@ theorem cut_iff_srm (Z : ℕ → Step) {k : ℕ} (hk : 1 ≤ k) :
   rw [cut_iff_critical _ hne]
   exact isCriticalAt_iff Z hk
 
-/-- The point map (`k = 0`) always carries the cut marks (it is *not* a simultaneous running
-minimum time, since `IsSimultaneousRunningMin` requires `1 ≤ n`). -/
-theorem cut_marks_zero (Z : ℕ → Step) :
-    (mullinMap (prefixList Z 0)).vIdx = (mullinMap (prefixList Z 0)).arcLen ∧
-      (mullinMap (prefixList Z 0)).eIdx = 0 := by
-  have : prefixList Z 0 = [] := rfl
-  rw [this, mullinMap_nil]
-  simp [MMap.vIdx, MMap.arcLen, MMap.eIdx]
-
 end Cut
 
 end DirectedUST.Internal

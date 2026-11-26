@@ -149,9 +149,6 @@ theorem orbit_subset (hf : PermOn m f) {x y : D} (hx : x ∈ m.dom) (h : y ∈ m
   obtain ⟨k, _, rfl⟩ := mem_iterList.1 h
   exact hf.iterate_mem hx k
 
-theorem self_mem_orbit (hnd : m.dom.Nodup) (hf : PermOn m f) {x : D} (hx : x ∈ m.dom) :
-    x ∈ m.orbit f x := iterate_mem_orbit hnd hf hx 0
-
 /-! ### Reachability -/
 
 theorem PermOn.reach_symm (hf : PermOn m f) {x y : D} (hx : x ∈ m.dom)

@@ -130,12 +130,6 @@ def leftIncr (k : ℤ) (ω : ℕ → Step) : {j : ℤ // j ≤ k} → ℤ := fun
 /-- the family of increments `(D_j)_{j ≥ k+1}` of the canonical Busemann function -/
 def rightIncr (k : ℤ) (ω : ℕ → Step) : {j : ℤ // k + 1 ≤ j} → ℤ := fun j => incr (busemannFn ω) j
 
-theorem measurable_leftIncr (k : ℤ) : Measurable (leftIncr k) :=
-  measurable_pi_iff.2 fun j => measurable_incr_busemannFn j
-
-theorem measurable_rightIncr (k : ℤ) : Measurable (rightIncr k) :=
-  measurable_pi_iff.2 fun j => measurable_incr_busemannFn j
-
 /-- the σ-algebra of the left block -/
 @[instance_reducible] def blockLσ (s : ℕ) : MeasurableSpace (ℕ → Step) := MeasurableSpace.comap (blockL s) inferInstance
 

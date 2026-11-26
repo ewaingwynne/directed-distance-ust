@@ -107,15 +107,6 @@ theorem WF.z1_lt (hs : WF s) {p : ℕ} {rest : List ℕ} (hl : s.lst = p :: rest
   apply hs.lst_one_lt
   rw [hl]; cases rest <;> simp
 
-theorem WF.dhead_z1 (hs : WF s) {p : ℕ} {rest : List ℕ} (hl : s.lst = p :: rest) :
-    s.dhead (rest.headD 1) = s.dtail p := by
-  have h := hs.lchain
-  rw [hl] at h
-  cases rest with
-  | nil => simpa using (List.isChain_cons_cons.1 (List.isChain_cons_cons.1 h).2).1
-  | cons r rest' =>
-    simpa using (List.isChain_cons_cons.1 (List.isChain_cons_cons.1 h).2).1
-
 theorem popL_new_dcol (s : MullinTriangulation) (j p : ℕ) (rest : List ℕ) :
     (s.popL j p rest).dcol (2 * s.edges.length) = .green ∧
     (s.popL j p rest).dcol (2 * s.edges.length + 1) = .green := by

@@ -45,8 +45,6 @@ section Faces
 
 variable {t : MullinTriangulation}
 
-theorem toData_phi (t : MullinTriangulation) (d : MDart) : t.toData.phi d = t.phiM d := rfl
-
 /-- the face id of a dart is the least key of its `φ̂`-orbit -/
 theorem faceId_spec (h : t.toData.IsMullin) {x : MDart} (hx : x ∈ t.mdarts) :
     ∃ z, (∃ k, t.phiM^[k] x = z) ∧ t.faceId x = z.key ∧
@@ -270,26 +268,6 @@ theorem darts_inter_gen (baD P : List MDart) :
     rw [List.map_append]
     exact List.mem_append_right _ h
 
-/-- the dart set `DR` excludes the darts on edges of `ba` outside `P` (the hypothesis `hbaS` of
-`restrict_orient_right`) -/
-theorem rightDarts_ba_subset (hs : WF t) {baD P : List MDart}
-    (hba : ∀ x ∈ baD, x ∈ t.mdarts) (hP : ∀ x ∈ P, x ∈ t.mdarts) :
-    ∀ x ∈ rightDarts t baD P, (x ∈ baD ∨ t.alp x ∈ baD) → x ∈ P ∨ t.alp x ∈ P := by
-  intro x hx hb
-  obtain ⟨hxm, h⟩ := mem_rightDarts_iff.1 hx
-  have hI : ∀ z ∈ baD ++ P, z ∈ t.mdarts := fun z hz => by
-    rcases List.mem_append.1 hz with hz | hz
-    · exact hba z hz
-    · exact hP z hz
-  rcases h with h | ⟨h1, -⟩
-  · exact (edgeId_mem_iff hs hP hxm).1 h
-  · exfalso
-    apply h1
-    rw [edgeId_mem_iff hs hI hxm]
-    rcases hb with hb | hb
-    · exact Or.inl (List.mem_append_left _ hb)
-    · exact Or.inr (List.mem_append_left _ hb)
-
 /-- crossing an edge off `B` does not change membership in the flood -/
 theorem floodFaces_alp_iff (hs : WF t) {B : List ℕ} {f0 : ℕ} (hf0 : ∃ y ∈ t.mdarts, t.faceId y = f0)
     {y : MDart} (hy : y ∈ t.mdarts) (hB : t.edgeId y ∉ B) :
@@ -335,35 +313,6 @@ end Sets
 section Generic
 
 variable {t : MullinTriangulation}
-
-theorem half_mem_restSeg (h : t.toData.IsMullin) {d : MDart} (hd : d ∈ t.toData.dom)
-    (hh : t.toData.alp d = d) : d ∈ t.toData.restSeg :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.1 d hd hh
-
-/-- (T2) the half edges lie in `DR` (for a family `P` without half edges) -/
-theorem half_mem_rightDarts (hs : WF t) (h : t.toData.IsMullin) {P : List MDart}
-    (hP : ∀ x ∈ P, x ∈ t.mdarts ∧ t.alp x ≠ x) {y : MDart} (hy : y ∈ t.mdarts)
-    (hh : t.alp y = y) : y ∈ rightDarts t t.toData.baSeg P := by
-  have hba : ∀ x ∈ t.toData.baSeg, x ∈ t.mdarts := fun x hx => h.baSeg_subset_dom hx
-  have hI : ∀ z ∈ t.toData.baSeg ++ P, z ∈ t.mdarts := fun z hz => by
-    rcases List.mem_append.1 hz with hz | hz
-    · exact hba z hz
-    · exact (hP z hz).1
-  refine mem_rightDarts_iff.2 ⟨hy, Or.inr ⟨?_, ?_⟩⟩
-  · rw [edgeId_mem_iff hs hI hy]
-    rintro (hm | hm)
-    · rcases List.mem_append.1 hm with hm | hm
-      · exact h.alp_ne_of_tree hy (h.tree_baSeg y hm) hh
-      · exact (hP y hm).2 hh
-    · rw [hh] at hm
-      rcases List.mem_append.1 hm with hm | hm
-      · exact h.alp_ne_of_tree hy (h.tree_baSeg y hm) hh
-      · exact (hP y hm).2 hh
-  · rw [faceId_mem_floodFaces_iff hs h hI hy]
-    obtain ⟨k, hk⟩ := fc_restSeg_aux h (half_mem_restSeg h hy hh)
-    refine FReach.seed ?_
-    rw [Set.mem_singleton_iff]
-    exact ((fc_eq_iff h h.c1_mem hy).2 ⟨k, hk⟩).symm
 
 /-- `DL` is the generic left dart set of the lens packet -/
 theorem mem_leftDarts_iff_leftDartSet (hs : WF t) (h : t.toData.IsMullin) {P : List MDart}
@@ -458,28 +407,6 @@ theorem rightDarts_alp_closed (w : List Step) (hw : w ≠ []) (P : List MDart) {
     (MullinTriangulation.ofWalk w).alp y ∈ rightDarts (MullinTriangulation.ofWalk w)
       ((MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl) P :=
   rightDarts_alp (ofWalk_wf w) (endM_mem w hw) hy
-
-/-- (T2) the half edges lie in `DR`, for a list `P` of full edges of `M̄` -/
-theorem half_mem_rightDarts_ofWalk (w : List Step) (hw : w ≠ []) (P : List MDart)
-    (hP : ∀ x ∈ P, x ∈ (MullinTriangulation.ofWalk w).mdarts ∧
-      (MullinTriangulation.ofWalk w).alp x ≠ x) {y : MDart}
-    (hy : y ∈ (MullinTriangulation.ofWalk w).mdarts) (hh : (MullinTriangulation.ofWalk w).alp y = y) :
-    y ∈ rightDarts (MullinTriangulation.ofWalk w)
-      ((MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl) P := by
-  have := half_mem_rightDarts (ofWalk_wf w) (ofWalk_isMullin w hw) hP hy hh
-  rwa [ofWalk_baSeg] at this
-
-/-- (T2) `DR` excludes the darts of `ba ∖ P` (the hypothesis `hbaS` of `restrict_orient_right`) -/
-theorem rightDarts_ba_subset_ofWalk (w : List Step) (P : List MDart)
-    (hba : ∀ x ∈ (MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl,
-      x ∈ (MullinTriangulation.ofWalk w).mdarts)
-    (hP : ∀ x ∈ P, x ∈ (MullinTriangulation.ofWalk w).mdarts) :
-    ∀ x ∈ rightDarts (MullinTriangulation.ofWalk w)
-        ((MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl) P,
-      (x ∈ (MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl ∨
-        (MullinTriangulation.ofWalk w).alp x ∈ (MullinTriangulation.ofWalk w).lst.reverse.map Sum.inl) →
-      x ∈ P ∨ (MullinTriangulation.ofWalk w).alp x ∈ P :=
-  rightDarts_ba_subset (ofWalk_wf w) hba hP
 
 end OfWalk
 

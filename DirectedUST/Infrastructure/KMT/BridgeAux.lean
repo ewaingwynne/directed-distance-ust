@@ -34,9 +34,6 @@ theorem abs_le_walkDev {n : ℕ} {a : ℤ} (p : (Fin (n + 1) → ℤ) × (Fin (n
   Finset.le_sup' (fun i : Fin (n + 1) => |(p.1 i : ℝ) - (i.val : ℝ) * (a : ℝ) / n - p.2 i|)
     (Finset.mem_univ i)
 
-theorem walkDev_nonneg {n : ℕ} {a : ℤ} (p : (Fin (n + 1) → ℤ) × (Fin (n + 1) → ℝ)) :
-    0 ≤ walkDev n a p := (abs_nonneg _).trans (abs_le_walkDev p 0)
-
 theorem walkDev_le_iff {n : ℕ} {a : ℤ} (p : (Fin (n + 1) → ℤ) × (Fin (n + 1) → ℝ)) {M : ℝ} :
     walkDev n a p ≤ M ↔ ∀ i : Fin (n + 1), |(p.1 i : ℝ) - (i.val : ℝ) * (a : ℝ) / n - p.2 i| ≤ M := by
   unfold walkDev

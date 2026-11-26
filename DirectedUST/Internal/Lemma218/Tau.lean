@@ -151,12 +151,6 @@ theorem tauOf_of_g {ℓ r : ℕ} {ω : ℕ → Step} {m : ℕ} (h : G ℓ r ω m
 theorem mem_eEvent_of_g {ℓ r : ℕ} {ω : ℕ → Step} {m : ℕ} (h : G ℓ r ω m) : ω ∈ EEvent ℓ r :=
   (mem_eEvent_iff ℓ r ω).2 ⟨m, h⟩
 
-theorem g_unique {ℓ r : ℕ} {ω : ℕ → Step} {m m' : ℕ} (h : G ℓ r ω m) (h' : G ℓ r ω m') :
-    m = m' := by
-  have := (tauOf_of_g h).symm.trans (tauOf_of_g h')
-  have := ENat.natCast_inj.1 this
-  omega
-
 /-! ### Prefixes at the time `τ - 1` -/
 
 /-- The prefix `Z|[0, τ-1]`, as in the statement of Lemma 2.18. -/

@@ -134,17 +134,6 @@ theorem surj {d' : D'} (hd : d' ∈ m'.dom) : ∃ d ∈ m.dom, f d = d' := by
   obtain ⟨d, hd, h⟩ := T.bij.surjOn hd
   exact ⟨d, hd, h⟩
 
-theorem closed' : Closed m' := by
-  refine ⟨T.nodup', fun d' hd' => ?_⟩
-  obtain ⟨d, hd, rfl⟩ := T.surj hd'
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← T.alp d hd]; exact T.mem' (T.closed.alp_mem hd)
-  · rw [← T.sig d hd]; exact T.mem' (T.closed.sig_mem hd)
-  · rw [← T.sigInv d hd]; exact T.mem' (T.closed.sigInv_mem hd)
-
-theorem c1_mem' : m'.c1 ∈ m'.dom := T.c1 ▸ T.mem' T.c1_mem
-theorem c2_mem' : m'.c2 ∈ m'.dom := T.c2 ▸ T.mem' T.c2_mem
-
 /-- the dart lists are in bijection -/
 theorem dom_perm : (m.dom.map f).Perm m'.dom := by
   classical
@@ -299,14 +288,6 @@ theorem contains_map {l : List D} (hl : ∀ x ∈ l, x ∈ m.dom) {x : D} (hx : 
     (l.map f).contains (f x) = l.contains x :=
   contains_map_of_injOn f {d | d ∈ m.dom} T.injOn l hl hx
 
-theorem idxOf_contour {x : D} (hx : x ∈ m.dom) :
-    m'.contour.idxOf (f x) = m.contour.idxOf x := by
-  rw [T.contour]; exact T.idxOf_map (fun _ hy => T.contour_mem_dom hy) hx
-
-theorem idxOf_baSeg {x : D} (hx : x ∈ m.dom) :
-    m'.baSeg.idxOf (f x) = m.baSeg.idxOf x := by
-  rw [T.baSeg]; exact T.idxOf_map (fun _ hy => T.baSeg_mem_dom hy) hx
-
 theorem idxOf_halves {x : D} (hx : x ∈ m.dom) :
     m'.halves.idxOf (f x) = m.halves.idxOf x := by
   rw [T.halves]
@@ -314,7 +295,6 @@ theorem idxOf_halves {x : D} (hx : x ∈ m.dom) :
 
 theorem length_baSeg : m'.baSeg.length = m.baSeg.length := by rw [T.baSeg, List.length_map]
 theorem length_halves : m'.halves.length = m.halves.length := by rw [T.halves, List.length_map]
-theorem length_contour : m'.contour.length = m.contour.length := by rw [T.contour, List.length_map]
 
 omit [DecidableEq D] [DecidableEq D'] in
 /-- `orbit` is transported. -/
@@ -358,7 +338,6 @@ theorem mem_orient_iff {d : D} (hd : d ∈ m.dom) : f d ∈ m'.orient ↔ d ∈ 
   simp only [T.mem' hd, hd, true_and, T.tree d hd, ← T.alp d hd, T.contains_map hba hd,
     T.contains_map hba had, T.contour, T.idxOf_map (fun _ hy => T.contour_mem_dom hy) hd,
     T.idxOf_map (fun _ hy => T.contour_mem_dom hy) had, ne_eq, T.inj had hd]
-
 
 omit [DecidableEq D] [DecidableEq D'] in
 theorem orbit_mem_dom_sig {x : D} (hx : x ∈ m.dom) {y : D} (hy : y ∈ m.orbit m.sig x) :
@@ -410,7 +389,6 @@ theorem treeReach_rel : (∀ x ∈ m.treeReach, x ∈ m.dom) ∧
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
       exact T.reachStep_rel ih.1 ih.2
   exact key m.dom.length
-
 
 end Segments
 
@@ -543,23 +521,6 @@ theorem mmap_arcLen_halfCount_unmarkedIso {m : MMap D} {m' : MMap D'} (hm : m.Is
       obtain ⟨f, hf⟩ := h
       exact arcLen_halfCount_unmarkedIso hm hm' hf
 
-/-- Lemma 2.10 (1) at the level of `MMap`: unmarked isomorphic Mullin maps are both the point map,
-or both proper with an unmarked isomorphism `f` transporting the orientation. -/
-theorem mmap_orient_unmarkedIso {m : MMap D} {m' : MMap D'} (hm : m.IsMullin)
-    (hm' : m'.IsMullin) (h : MMap.UnmarkedIso m m') :
-    (m = MMap.point ∧ m' = MMap.point) ∨
-      ∃ (a : MData D) (b : MData D') (f : D → D'), m = MMap.proper a ∧ m' = MMap.proper b ∧
-        MData.IsUnmarkedIso f a b ∧ ∀ d ∈ a.dom, (d ∈ m.orient ↔ f d ∈ m'.orient) := by
-  cases m with
-  | point => cases m' <;> simp_all [MMap.UnmarkedIso]
-  | proper a =>
-    cases m' with
-    | point => simp [MMap.UnmarkedIso] at h
-    | proper b =>
-      obtain ⟨f, hf⟩ := h
-      exact Or.inr ⟨a, b, f, rfl, rfl, hf, orient_iso_invariant hm hm' hf⟩
-
 end MMapLevel
-
 
 end DirectedUST.Mullin

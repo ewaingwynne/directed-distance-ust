@@ -101,7 +101,6 @@ theorem isSimpleCycle_of_chain (h : m.IsMullin) {C : List D} (hne : C ≠ [])
       rw [← e1]
       exact hx
 
-
 /-! ### The arc `ba` and the path `P` as indexed families -/
 
 /-- the `j`-th dart of `ba` (total: `φ^j c1`) -/
@@ -186,7 +185,6 @@ theorem alp_bd_ne_bd (h : m.IsMullin) {j s : ℕ} (hj : j < m.baSeg.length)
 
 theorem bd_alp_ne (h : m.IsMullin) {j : ℕ} (hj : j < m.baSeg.length) : m.alp (bd m j) ≠ bd m j :=
   h.alp_ne_of_tree (bd_mem_dom h j) (h.tree_baSeg _ (bd_mem_baSeg h hj))
-
 
 end Basic
 
@@ -286,7 +284,6 @@ theorem pv_last (h : m.IsMullin) (hP : IsPath12 m P) (hne : P ≠ []) :
     sameVtx_iff_vt h (alp_qd_dom h hP (by omega)) h.c2_mem] at this
   exact this
 
-
 end PathFacts
 
 /-! ### Arcs of `ba` and of `P`, chains -/
@@ -366,7 +363,6 @@ theorem pRev_chain (h : m.IsMullin) (hP : IsPath12 m P) {k j : ℕ} (hj : j ≤ 
   rw [h.alp_alp (qd_dom hP h1), ← pv_succ h hP h2, show j - 1 - (t + 1) + 1 = j - 1 - t by omega,
     pv_lt h h1]
 
-
 end Arcs
 
 /-! ### The segment of `P` around a dart -/
@@ -402,11 +398,6 @@ theorem exists_seg (h : m.IsMullin) (hP : IsPath12 m P) {i : ℕ} (hi : i < P.le
   by_cases hli : l ≤ i
   · exact Nat.findGreatest_is_greatest (P := fun l => OnBa h (pv h P l)) hkl hli hl
   · exact Nat.find_min hex hlj ⟨by omega, by omega, hl⟩
-
-
-theorem pv_ne_uv_of_interior {k j l : ℕ} (hint : ∀ l, k < l → l < j → ¬ OnBa h (pv h P l))
-    (hkl : k < l) (hlj : l < j) {t : ℕ} (ht : t ≤ m.baSeg.length) : pv h P l ≠ uv h t :=
-  fun e => hint l hkl hlj ⟨t, ht, e.symm⟩
 
 theorem qd_not_baSeg (hP : IsPath12 m P) {i k j a b : ℕ} (hseg : IsSeg h P i k j a b) {l : ℕ}
     (hkl : k ≤ l) (hlj : l < j) : qd m P l ∉ m.baSeg := by
@@ -449,7 +440,6 @@ theorem alp_bd_ne_qd (h : m.IsMullin) (hP : IsPath12 m P) {l t : ℕ} (hl : l < 
     (ht : t < m.baSeg.length) : m.alp (bd m t) ≠ qd m P l := by
   intro e
   exact alp_bd_not_orient h ht (e ▸ qd_orient hP hl)
-
 
 theorem baArc_vt (h : m.IsMullin) (a b : ℕ) :
     (baArc m a b).map (vt h) = (List.range (b - a)).map fun t => uv h (a + t) := by
@@ -568,7 +558,6 @@ theorem lens_isSimpleCycle (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h 
       · obtain ⟨t', ht', e⟩ := mem_pRev.1 hax
         exact alp_qd_ne_qd h hP hne hs (hpl t' ht') (hpl t ht) e
 
-
 /-- the directed cycle `P[k,j) ++ ba[b,a)` when the common vertices are in the wrong order -/
 theorem dir_isSimpleCycle (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h P)
     {i k j a b : ℕ} (hseg : IsSeg h P i k j a b) (hba : b < a) :
@@ -685,7 +674,6 @@ theorem lens_isCW (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h P)
   refine isCW_of_left_face_ext h (x := bd m a) ?_ (fc_bd h (by omega))
   exact List.mem_append.2 (Or.inl (mem_baArc.2 ⟨0, by omega, rfl⟩))
 
-
 end Segment
 
 end Lens
@@ -737,7 +725,6 @@ theorem left_of_P_not_R_aux (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h
     · rw [h.alp_alp (qd_dom hP hi)]
   exact Set.disjoint_left.1
     (jordan_disjoint h (lens_isSimpleCycle h hP hs hseg (seg_order h hP hs hseg))) hL hR
-
 
 end Left
 

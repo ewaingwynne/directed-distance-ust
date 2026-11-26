@@ -79,7 +79,6 @@ theorem taylor_poly_expand (Df : E →L[ℝ] ℝ) (H : E →L[ℝ] E →L[ℝ] �
 
 end Pointwise
 
-
 section Remainder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -92,20 +91,6 @@ structure IsTestFn (f : E → ℝ) (M₁ M₂ : ℝ) : Prop where
   grad_le : ∀ x, ‖fderiv ℝ f x‖ ≤ M₁
   hess_le : ∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ M₂
   hess_uc : UniformContinuous (fderiv ℝ (fderiv ℝ f))
-
-/-- Non-vacuity: continuous linear functionals are test functions. -/
-theorem isTestFn_clm (a : E →L[ℝ] ℝ) : IsTestFn (fun x => a x) ‖a‖ 0 where
-  contDiff := a.contDiff
-  grad_le x := by rw [a.fderiv]
-  hess_le x := by
-    have : fderiv ℝ (fderiv ℝ (fun x => a x)) = fun _ => 0 := by
-      funext x; rw [show fderiv ℝ (fun x => a x) = fun _ => a from funext fun x => a.fderiv]; simp
-    simp only [this]
-    exact (norm_zero (E := E →L[ℝ] E →L[ℝ] ℝ)).le
-  hess_uc := by
-    have : fderiv ℝ (fderiv ℝ (fun x => a x)) = fun _ => 0 := by
-      funext x; rw [show fderiv ℝ (fun x => a x) = fun _ => a from funext fun x => a.fderiv]; simp
-    rw [this]; exact uniformContinuous_const
 
 theorem IsTestFn.nonneg_M₂ {f : E → ℝ} {M₁ M₂ : ℝ} (h : IsTestFn f M₁ M₂) (x : E) : 0 ≤ M₂ :=
   (norm_nonneg (fderiv ℝ (fderiv ℝ f) x)).trans (h.hess_le x)
@@ -155,7 +140,6 @@ theorem abs_taylorRem_le_mix {f : E → ℝ} {M₁ M₂ : ℝ} (h : IsTestFn f M
     linarith
 
 end Remainder
-
 
 section InnerIntegral
 
@@ -260,7 +244,6 @@ theorem abs_rho_le {f : E → ℝ} {M₁ M₂ : ℝ} (h : IsTestFn f M₁ M₂) 
   refine hle.trans (le_of_eq ?_)
   ring
 
-
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem IsTestFn.abs_sub_le {f : E → ℝ} {M₁ M₂ : ℝ} (h : IsTestFn f M₁ M₂) (x y : E) :
     |f x - f y| ≤ M₁ * ‖x - y‖ := by
@@ -279,7 +262,6 @@ omit [MeasurableSpace E] [BorelSpace E] in
 theorem IsTestFn.continuous_hess {f : E → ℝ} {M₁ M₂ : ℝ} (h : IsTestFn f M₁ M₂) :
     Continuous (fderiv ℝ (fderiv ℝ f)) :=
   h.hess_uc.continuous
-
 
 section Main
 

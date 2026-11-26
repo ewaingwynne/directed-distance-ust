@@ -113,61 +113,6 @@ theorem unique (hdis : ∀ i, O i → C i → False) (hR : PosMatching O C R)
     (hR' : PosMatching O C R') (i j : ℕ) : R i j ↔ R' i j :=
   ⟨fun h => subset_aux hdis hR hR' _ i j rfl h, fun h => subset_aux hdis hR' hR _ i j rfl h⟩
 
-/-- The set of unmatched openers is determined by the word: two position matchings have the same
-unmatched openers. -/
-theorem unmatched_opener_iff (hdis : ∀ i, O i → C i → False) (hR : PosMatching O C R)
-    (hR' : PosMatching O C R') (i : ℕ) : (∃ j, R i j) ↔ (∃ j, R' i j) :=
-  ⟨fun ⟨j, h⟩ => ⟨j, (unique hdis hR hR' i j).mp h⟩,
-    fun ⟨j, h⟩ => ⟨j, (unique hdis hR hR' i j).mpr h⟩⟩
-
-/-- The set of unmatched closers is determined by the word. -/
-theorem unmatched_closer_iff (hdis : ∀ i, O i → C i → False) (hR : PosMatching O C R)
-    (hR' : PosMatching O C R') (j : ℕ) : (∃ i, R i j) ↔ (∃ i, R' i j) :=
-  ⟨fun ⟨i, h⟩ => ⟨i, (unique hdis hR hR' i j).mp h⟩,
-    fun ⟨i, h⟩ => ⟨i, (unique hdis hR hR' i j).mpr h⟩⟩
-
-open scoped Classical in
-/-- Counting form (Lemma 2.8 pattern): the number of unmatched openers among the positions
-`< n` is the same for any two position matchings of the same word. -/
-theorem card_unmatched_opener_eq (hdis : ∀ i, O i → C i → False)
-    (hR : PosMatching O C R) (hR' : PosMatching O C R') (n : ℕ) :
-    ((List.range n).filter fun i => decide (O i ∧ ¬ ∃ j, R i j)).length =
-      ((List.range n).filter fun i => decide (O i ∧ ¬ ∃ j, R' i j)).length := by
-  congr 1
-  apply List.filter_congr
-  intro i _
-  have := unmatched_opener_iff hdis hR hR' i
-  simp only [decide_eq_decide]
-  tauto
-
-open scoped Classical in
-/-- Counting form: the number of unmatched closers among the positions `< n`. -/
-theorem card_unmatched_closer_eq (hdis : ∀ i, O i → C i → False)
-    (hR : PosMatching O C R) (hR' : PosMatching O C R') (n : ℕ) :
-    ((List.range n).filter fun i => decide (C i ∧ ¬ ∃ j, R j i)).length =
-      ((List.range n).filter fun i => decide (C i ∧ ¬ ∃ j, R' j i)).length := by
-  congr 1
-  apply List.filter_congr
-  intro i _
-  have := unmatched_closer_iff hdis hR hR' i
-  simp only [decide_eq_decide]
-  tauto
-
 end PosMatching
-
-/-- Non-vacuity: the word `(`, `)` (opener at position `0`, closer at position `1`) has the
-position matching `{(0, 1)}`. -/
-theorem posMatching_example :
-    PosMatching (fun i => i = 0) (fun i => i = 1) (fun i j => i = 0 ∧ j = 1) where
-  lt := by rintro i j ⟨rfl, rfl⟩; omega
-  opener := by rintro i j ⟨rfl, rfl⟩; rfl
-  closer := by rintro i j ⟨rfl, rfl⟩; rfl
-  right_unique := by rintro i j j' ⟨rfl, rfl⟩ ⟨-, rfl⟩; rfl
-  left_unique := by rintro i i' j ⟨rfl, rfl⟩ ⟨rfl, -⟩; rfl
-  nested := by rintro i j k l ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ h; omega
-  cover := by rintro i j t ⟨rfl, rfl⟩ h1 h2; omega
-  order := by
-    rintro s t hst hs hns ht hnt
-    exact hns ⟨1, hs, rfl⟩
 
 end DirectedUST.Mullin

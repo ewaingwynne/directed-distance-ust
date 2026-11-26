@@ -77,7 +77,6 @@ theorem cycNext_eq_imp {A R : List ℕ} {z a d : ℕ} (hnd : (A ++ z :: a :: R).
   subst hi'
   simp
 
-
 /-! ### The boundary around the active dart -/
 
 theorem WF.bdry_split {s : MullinTriangulation} (hs : WF s) :
@@ -134,15 +133,9 @@ theorem dcol_old (ho : AppendOnly s s' new T) {d : ℕ} (hd : d < 2 * s.edges.le
 theorem dtail_old (ho : AppendOnly s s' new T) {d : ℕ} (hd : d < 2 * s.edges.length) :
     s'.dtail d = s.dtail d := dtail_of_edges_append s s' new ho.edges (by omega)
 
-theorem dhead_old (ho : AppendOnly s s' new T) {d : ℕ} (hd : d < 2 * s.edges.length) :
-    s'.dhead d = s.dhead d := dhead_of_edges_append s s' new ho.edges (by omega)
-
 theorem isRY_old (ho : AppendOnly s s' new T) {d : ℕ} (hd : d < 2 * s.edges.length) :
     s'.isRY d = s.isRY d := by
   simp [MullinTriangulation.isRY, ho.dcol_old hd]
-
-theorem edges_le (ho : AppendOnly s s' new T) : s.edges.length ≤ s'.edges.length := by
-  rw [ho.edges]; simp
 
 theorem ng_old (hs : WF s) (ho : AppendOnly s s' new T) {t : TTri} (ht : t ∈ s.tris) :
     s'.ng t = s.ng t := by

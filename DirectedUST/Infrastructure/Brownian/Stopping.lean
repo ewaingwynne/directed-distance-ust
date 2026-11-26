@@ -44,11 +44,6 @@ section Hit
 
 variable {B : ℝ≥0 → Ω → ℝ} {a : ℝ}
 
-lemma hitLEFrom_const (s : ℝ≥0) :
-    hitLEFrom B a (fun _ => (s : WithTop ℝ≥0)) = hitLE B a s := by
-  funext ω
-  simp only [hitLEFrom, hitLE, WithTop.coe_le_coe]
-
 lemma hitLEFrom_of_top {σ : Ω → WithTop ℝ≥0} {ω : Ω} (h : σ ω = ⊤) :
     hitLEFrom B a σ ω = ⊤ := by
   unfold hitLEFrom
@@ -63,11 +58,6 @@ lemma hitLEFrom_of_top {σ : Ω → WithTop ℝ≥0} {ω : Ω} (h : σ ω = ⊤)
 lemma hitLEFrom_of_coe {σ : Ω → WithTop ℝ≥0} {ω : Ω} {x : ℝ≥0} (h : σ ω = x) :
     hitLEFrom B a σ ω = hitLE B a x ω := by
   simp only [hitLEFrom, hitLE, h, WithTop.coe_le_coe]
-
-lemma coe_le_hitLE (s : ℝ≥0) (ω : Ω) : (s : WithTop ℝ≥0) ≤ hitLE B a s ω := by
-  apply le_sInf
-  rintro _ ⟨u, rfl, hu, -⟩
-  exact WithTop.coe_le_coe.2 hu
 
 lemma le_hitLEFrom (σ : Ω → WithTop ℝ≥0) (ω : Ω) : σ ω ≤ hitLEFrom B a σ ω := by
   apply le_sInf
@@ -214,14 +204,6 @@ theorem isStoppingTime_hitLEFrom (hB : ∀ t, StronglyMeasurable (B t))
   refine ((Filtration.mono _ hqt) _ (hσ q)).inter ((Filtration.mono _ hqt) _ ?_)
   exact (Filtration.stronglyAdapted_natural hB q).measurable measurableSet_Iio
 
-/-- The hitting time `hitLE B a s` of `(-∞, a]` after the fixed time `s` is a stopping time of the
-natural filtration of a process with continuous paths. -/
-theorem isStoppingTime_hitLE (hB : ∀ t, StronglyMeasurable (B t))
-    (hc : ∀ ω, Continuous (B · ω)) (a : ℝ) (s : ℝ≥0) :
-    IsStoppingTime (Filtration.natural B hB) (hitLE B a s) := by
-  rw [← hitLEFrom_const]
-  exact isStoppingTime_hitLEFrom hB hc a (isStoppingTime_const _ s)
-
 /-- Adding a constant to a stopping time of a filtration indexed by `ℝ≥0` gives a stopping time. -/
 theorem isStoppingTime_add_const {f : Filtration ℝ≥0 ‹MeasurableSpace Ω›} {σ : Ω → WithTop ℝ≥0}
     (hσ : IsStoppingTime f σ) (r : ℝ≥0) : IsStoppingTime f fun ω => σ ω + r := by
@@ -353,15 +335,7 @@ theorem measurableSpace_le_dyadicApprox [MeasurableSpace Ω]
     hτ.measurableSpace ≤ (isStoppingTime_dyadicApprox hτ m).measurableSpace :=
   hτ.measurableSpace_mono (isStoppingTime_dyadicApprox hτ m) (le_dyadicApprox τ m)
 
-lemma dyadicApprox_mem_range {τ : Ω → WithTop ℝ≥0} (m : ℕ) (ω : Ω) :
-    dyadicApprox τ m ω ∈
-      insert ⊤ (Set.range fun k : ℕ => ((dyadicPt m k : ℝ≥0) : WithTop ℝ≥0)) := by
-  cases h : τ ω using WithTop.recTopCoe with
-  | top => exact Or.inl (dyadicApprox_of_top h)
-  | coe x => exact Or.inr ⟨_, (dyadicApprox_of_coe h).symm⟩
-
 end Dyadic
-
 
 end
 

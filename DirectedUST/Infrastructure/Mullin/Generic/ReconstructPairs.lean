@@ -57,12 +57,6 @@ theorem iterList_length {α : Type*} (f : α → α) (n : ℕ) (x : α) : (iterL
 
 variable {D : Type} [DecidableEq D]
 
-/-- the contour as prefix of the iterate list. -/
-theorem contour_eq (m : MData D) :
-    m.contour = (iterList m.cstep (m.dom.length + 2) (m.sigInv m.c1)).take
-      ((((((iterList m.cstep (m.dom.length + 2) (m.sigInv m.c1)).drop 1).take m.dom.length).takeWhile
-        fun x => x ≠ m.sigInv m.c2).length) + 1) := rfl
-
 theorem contour_ne_nil (m : MData D) : m.contour ≠ [] := by
   intro h
   have : m.contour.length = 0 := by rw [h]; rfl
@@ -94,7 +88,6 @@ theorem contour_succ (m : MData D) {i : ℕ} {y : D} (h : m.contour[i+1]? = some
     simp at h ⊢
     rw [← h, ← Function.iterate_succ_apply, Function.iterate_succ_apply']
   · simp only [hi, ↓reduceIte] at h; simp at h
-
 
 theorem idxOf_reverse_of_nodup {L : List D} (hL : L.Nodup) {a : D} (ha : a ∈ L) :
     L.reverse.idxOf a = L.length - 1 - L.idxOf a := by
@@ -137,7 +130,6 @@ theorem idxOf_filter_lt {l : List D} (hl : l.Nodup) (p : D → Bool) :
         · rw [List.filter_cons_of_pos px, List.idxOf_cons_ne _ hax.symm, List.idxOf_cons_ne _ hbx.symm]
           omega
         · rw [List.filter_cons_of_neg px]; exact this
-
 
 section Labels
 
@@ -186,10 +178,6 @@ def NTPair {D : Type} [DecidableEq D] (m : MData D) (i j : ℕ) : Prop :=
 def TPair {D : Type} [DecidableEq D] (m : MData D) (i j : ℕ) : Prop :=
   i < j ∧ ∃ x, m.contour[i]? = some x ∧ m.contour[j]? = some (m.alp x) ∧ m.tree x = true ∧
     x ∉ m.baSeg ∧ m.alp x ∉ m.baSeg
-
-/-- a position carrying a half edge or a dart of `ba` ("unmatched") -/
-def Unmatched {D : Type} [DecidableEq D] (m : MData D) (t : ℕ) : Prop :=
-  ∃ x, m.contour[t]? = some x ∧ (m.alp x = x ∨ x ∈ m.baSeg)
 
 namespace Recon
 
@@ -313,7 +301,6 @@ theorem alp_mem_contour (hm : m.IsMullin)
 
 end Basic
 
-
 section Pairs
 
 variable {m : MData D}
@@ -432,7 +419,6 @@ theorem ntpair_labels (hm : m.IsMullin) (hnd : m.contour.Nodup) {i j : ℕ} (h :
 
 end Pairs
 
-
 section Letters
 
 variable {m : MData D}
@@ -474,7 +460,6 @@ theorem tree_false_of_letter2 (hm : m.IsMullin) {i : ℕ} {x : D} (hx : m.contou
 
 end Letters
 
-
 section Matchings
 
 variable {m : MData D}
@@ -499,192 +484,6 @@ theorem half_idx_lt (hnd : m.contour.Nodup)
   rw [hH, idxOf_reverse_of_nodup hFn hxF, idxOf_reverse_of_nodup hFn hyF]
   have := List.idxOf_lt_length_iff.mpr hyF
   omega
-
-theorem posMatching_t (hm : m.IsMullin) (hnd : m.contour.Nodup)
-    (hmem : ∀ d ∈ m.dom, d ∈ m.contour ↔ d ∉ m.baSeg.map m.alp)
-    (hba : m.contour.filter (fun x => decide (x ∈ m.baSeg)) = m.baSeg)
-    (hnest : ∀ {i j k l : ℕ}, TPair m i j → TPair m k l → i < k → k < j → l < j)
-    (hnu : ∀ {i j t : ℕ}, TPair m i j → i < t → t < j → ¬ Unmatched m t) :
-    PosMatching (fun i => m.encodingWalk[i]? = some Step.e1)
-      (fun i => m.encodingWalk[i]? = some Step.n1) (TPair m) where
-  lt := fun h => h.1
-  opener := fun h => (tpair_labels hm hnd h).1
-  closer := fun h => (tpair_labels hm hnd h).2
-  right_unique := by
-    intro i j j' h h'
-    obtain ⟨-, x, hx, hj, -⟩ := h
-    obtain ⟨-, x', hx', hj', -⟩ := h'
-    rw [hx] at hx'
-    obtain rfl := Option.some.inj hx'
-    exact pos_inj hnd hj hj'
-  left_unique := by
-    intro i i' j h h'
-    obtain ⟨-, x, hx, hj, -⟩ := h
-    obtain ⟨-, x', hx', hj', -⟩ := h'
-    rw [hj] at hj'
-    have e := Option.some.inj hj'
-    have := congrArg m.alp e
-    rw [(mu_closure m hm (contour_sub_dom m hm hx)).2.2.2.1,
-      (mu_closure m hm (contour_sub_dom m hm hx')).2.2.2.1] at this
-    subst this
-    exact pos_inj hnd hx hx'
-  nested := hnest
-  cover := by
-    intro i j t hij hit htj hOC
-    have htn : t < m.contour.length := by
-      obtain ⟨-, x0, -, hj, -⟩ := hij
-      have := getElem?_lt hj
-      omega
-    obtain ⟨x, hx⟩ : ∃ x, m.contour[t]? = some x := ⟨_, List.getElem?_eq_getElem htn⟩
-    have hnu' := hnu hij hit htj
-    have hun : ¬ (m.alp x = x ∨ x ∈ m.baSeg) := fun h => hnu' ⟨x, hx, h⟩
-    replace hun := not_or.mp hun
-    have htree : m.tree x = true := tree_of_letter1 hm hx (by
-      rcases hOC with h | h
-      · exact Or.inl h
-      · exact Or.inr h)
-    obtain ⟨j', hj', hne, h⟩ := tpair_partner hm hnd hmem hba hx (hun.2) htree
-    rcases h with ⟨-, h⟩ | ⟨-, h⟩
-    · exact Or.inr ⟨j', h⟩
-    · exact Or.inl ⟨j', h⟩
-  order := by
-    intro s t hst hOs hns hCt hnt
-    have hwl := encodingWalk_length' m
-    have hsn : s < m.contour.length := by
-      by_contra hcon
-      rw [List.getElem?_eq_none (by omega)] at hOs
-      simp at hOs
-    have htn : t < m.contour.length := by
-      by_contra hcon
-      rw [List.getElem?_eq_none (by omega)] at hCt
-      simp at hCt
-    obtain ⟨x, hx⟩ : ∃ x, m.contour[s]? = some x := ⟨_, List.getElem?_eq_getElem hsn⟩
-    obtain ⟨y, hy⟩ : ∃ y, m.contour[t]? = some y := ⟨_, List.getElem?_eq_getElem htn⟩
-    have htx := tree_of_letter1 hm hx (Or.inl hOs)
-    have hty := tree_of_letter1 hm hy (Or.inr hCt)
-    have hxb : x ∈ m.baSeg := by
-      by_contra hxb
-      obtain ⟨j', hj', hne, h⟩ := tpair_partner hm hnd hmem hba hx hxb htx
-      rcases h with ⟨-, h⟩ | ⟨-, h⟩
-      · exact hns ⟨j', h⟩
-      · have := (tpair_labels hm hnd h).2
-        rw [hOs] at this
-        simp at this
-    have hyb : y ∈ m.baSeg := by
-      by_contra hyb
-      obtain ⟨j', hj', hne, h⟩ := tpair_partner hm hnd hmem hba hy hyb hty
-      rcases h with ⟨-, h⟩ | ⟨-, h⟩
-      · have := (tpair_labels hm hnd h).1
-        rw [hCt] at this
-        simp at this
-      · exact hnt ⟨j', h⟩
-    have hlt := ba_idx_lt hnd hba hx hy hst hxb hyb
-    rw [lab_ba m hx hxb] at hOs
-    rw [lab_ba m hy hyb] at hCt
-    have hvx := mu_vidx m hm
-    by_cases h1 : m.baSeg.idxOf x < m.vidx
-    · simp [h1] at hOs
-    · by_cases h2 : m.baSeg.idxOf y < m.vidx
-      · omega
-      · simp [h2] at hCt
-
-
-theorem posMatching_nt (hm : m.IsMullin) (hnd : m.contour.Nodup)
-    (hmem : ∀ d ∈ m.dom, d ∈ m.contour ↔ d ∉ m.baSeg.map m.alp)
-    (hba : m.contour.filter (fun x => decide (x ∈ m.baSeg)) = m.baSeg)
-    (hhal : m.contour.filter (fun x => decide (m.alp x = x)) = m.halves.reverse)
-    (hnest : ∀ {i j k l : ℕ}, NTPair m i j → NTPair m k l → i < k → k < j → l < j)
-    (hnu : ∀ {i j t : ℕ}, NTPair m i j → i < t → t < j → ¬ Unmatched m t) :
-    PosMatching (fun i => m.encodingWalk[i]? = some Step.e2)
-      (fun i => m.encodingWalk[i]? = some Step.n2) (NTPair m) where
-  lt := fun h => h.1
-  opener := fun h => (ntpair_labels hm hnd h).1
-  closer := fun h => (ntpair_labels hm hnd h).2
-  right_unique := by
-    intro i j j' h h'
-    obtain ⟨-, x, hx, hj, -⟩ := h
-    obtain ⟨-, x', hx', hj', -⟩ := h'
-    rw [hx] at hx'
-    obtain rfl := Option.some.inj hx'
-    exact pos_inj hnd hj hj'
-  left_unique := by
-    intro i i' j h h'
-    obtain ⟨-, x, hx, hj, -⟩ := h
-    obtain ⟨-, x', hx', hj', -⟩ := h'
-    rw [hj] at hj'
-    have e := Option.some.inj hj'
-    have := congrArg m.alp e
-    rw [(mu_closure m hm (contour_sub_dom m hm hx)).2.2.2.1,
-      (mu_closure m hm (contour_sub_dom m hm hx')).2.2.2.1] at this
-    subst this
-    exact pos_inj hnd hx hx'
-  nested := hnest
-  cover := by
-    intro i j t hij hit htj hOC
-    have htn : t < m.contour.length := by
-      obtain ⟨-, x0, -, hj, -⟩ := hij
-      have := getElem?_lt hj
-      omega
-    obtain ⟨x, hx⟩ : ∃ x, m.contour[t]? = some x := ⟨_, List.getElem?_eq_getElem htn⟩
-    have hnu' := hnu hij hit htj
-    have hun : ¬ (m.alp x = x ∨ x ∈ m.baSeg) := fun h => hnu' ⟨x, hx, h⟩
-    replace hun := not_or.mp hun
-    have htree : m.tree x = false := tree_false_of_letter2 hm hx (by
-      rcases hOC with h | h
-      · exact Or.inl h
-      · exact Or.inr h)
-    obtain ⟨j', hj', hne, h⟩ := ntpair_partner hm hnd hmem hba hx htree hun.1
-    rcases h with ⟨-, h⟩ | ⟨-, h⟩
-    · exact Or.inr ⟨j', h⟩
-    · exact Or.inl ⟨j', h⟩
-  order := by
-    intro s t hst hOs hns hCt hnt
-    have hwl := encodingWalk_length' m
-    have hsn : s < m.contour.length := by
-      by_contra hcon
-      rw [List.getElem?_eq_none (by omega)] at hOs
-      simp at hOs
-    have htn : t < m.contour.length := by
-      by_contra hcon
-      rw [List.getElem?_eq_none (by omega)] at hCt
-      simp at hCt
-    obtain ⟨x, hx⟩ : ∃ x, m.contour[s]? = some x := ⟨_, List.getElem?_eq_getElem hsn⟩
-    obtain ⟨y, hy⟩ : ∃ y, m.contour[t]? = some y := ⟨_, List.getElem?_eq_getElem htn⟩
-    have htx := tree_false_of_letter2 hm hx (Or.inl hOs)
-    have hty := tree_false_of_letter2 hm hy (Or.inr hCt)
-    have hxb : x ∉ m.baSeg := fun h => by
-      have := mu_baT m hm x h
-      rw [htx] at this; exact absurd this (by simp)
-    have hyb : y ∉ m.baSeg := fun h => by
-      have := mu_baT m hm y h
-      rw [hty] at this; exact absurd this (by simp)
-    have hax : m.alp x = x := by
-      by_contra hne
-      obtain ⟨j', hj', -, h⟩ := ntpair_partner hm hnd hmem hba hx htx hne
-      rcases h with ⟨-, h⟩ | ⟨-, h⟩
-      · exact hns ⟨j', h⟩
-      · have := (ntpair_labels hm hnd h).2
-        rw [hOs] at this
-        simp at this
-    have hay : m.alp y = y := by
-      by_contra hne
-      obtain ⟨j', hj', -, h⟩ := ntpair_partner hm hnd hmem hba hy hty hne
-      rcases h with ⟨-, h⟩ | ⟨-, h⟩
-      · have := (ntpair_labels hm hnd h).1
-        rw [hCt] at this
-        simp at this
-      · exact hnt ⟨j', h⟩
-    have hlt := half_idx_lt hnd hhal hx hy hst hax hay
-    rcases mu_ebar m hm with he | ⟨e, -, he, -⟩
-    · rw [lab_half_none m hx hxb htx hax he] at hOs
-      simp at hOs
-    · rw [lab_half_some m hx hxb htx hax he] at hOs
-      rw [lab_half_some m hy hyb hty hay he] at hCt
-      by_cases h1 : m.halves.idxOf x ≤ m.halves.idxOf e
-      · by_cases h2 : m.halves.idxOf y ≤ m.halves.idxOf e
-        · simp [h2] at hCt
-        · omega
-      · simp [h1] at hOs
 
 end Matchings
 
@@ -769,7 +568,6 @@ theorem half_iff (hm : m.IsMullin) (hnd : m.contour.Nodup)
     rcases h with ⟨-, h⟩ | ⟨-, h⟩
     · exact h1 j h
     · exact h2 j h
-
 
 theorem tpair_pos_iff (hm : m.IsMullin) (hnd : m.contour.Nodup)
     (hmem : ∀ d ∈ m.dom, d ∈ m.contour ↔ d ∉ m.baSeg.map m.alp)

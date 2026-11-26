@@ -111,9 +111,6 @@ theorem even_length_filter_nontree (h : m.IsMullin) :
   obtain ⟨b, hb⟩ := h3
   exact ⟨a - b, by omega⟩
 
-theorem tree_not_nontree {d : D} (ht : m.tree d = true) : (!m.tree d && m.alp d ≠ d) = false := by
-  simp [ht]
-
 /-- planarity ⇒ the dual graph (faces; one edge per non-tree edge) is a tree. -/
 theorem IsMullin.faces_eq (h : m.IsMullin) : m.orbCount m.phi = nontreeEdges m + 1 := by
   have e1 := h.2.2.1

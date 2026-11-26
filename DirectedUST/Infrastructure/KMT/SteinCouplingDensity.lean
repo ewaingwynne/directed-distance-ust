@@ -288,7 +288,6 @@ theorem steinKernel_gaussianPDFReal (x : ℝ) : steinKernel (gaussianPDFReal 0 1
   rw [h]
   simp [(hρ.pos x).ne']
 
-
 section Plane
 
 /-- The plane carrying the vector `X = (X₁, X₂)` of Chatterjee's proof of Thm 1.2. -/
@@ -490,13 +489,6 @@ theorem exists_coupling_of_steinDensity {ρ : ℝ → ℝ} (hρ : IsSteinDensity
     funext ω
     congr 2
     ring
-
-/-- Non-vacuity of `IsSteinCoeff`: `T = 1` is a Stein coefficient for a standard Gaussian. -/
-theorem isSteinCoeff_gaussian : IsSteinCoeff (gaussianReal 0 1) id (fun _ => (1 : ℝ)) := by
-  intro φ K hφ
-  have := (isSteinDensity_gaussianPDFReal.integral_mul_steinLaw hφ).2.2
-  rw [steinLaw_gaussianPDFReal] at this
-  simpa [steinKernel_gaussianPDFReal] using this
 
 end Coupling
 

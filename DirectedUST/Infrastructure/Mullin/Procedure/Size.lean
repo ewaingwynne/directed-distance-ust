@@ -74,12 +74,6 @@ theorem ofWalk_halves (xs : List Step) (hxs : xs ≠ []) :
   rw [restSeg_eq_of_cinv hs hE hM]
   exact hH
 
-theorem ofWalk_restSeg_nonempty (xs : List Step) (hxs : xs ≠ []) :
-    (MullinTriangulation.ofWalk xs).toData.restSeg ≠ [] := by
-  obtain ⟨hs, hE, R, hM, hH⟩ := cinv_ofWalk xs hxs
-  rw [restSeg_eq_of_cinv hs hE hM]
-  intro h; have := hM.face.head; rw [h] at this; simp at this
-
 /-- The Mullin map of every walk (the point map for the empty walk) is a Mullin map. -/
 theorem mullinMap_isMullin (xs : List Step) : (mullinMap xs).IsMullin := by
   by_cases h : xs = []
@@ -95,15 +89,6 @@ theorem mullinMap_size (xs : List Step) : (mullinMap xs).size = xs.length := by
   · have h' : xs.isEmpty = false := by simpa using h
     simp only [mullinMap, h', Bool.false_eq_true, ite_false, MMap.size]
     exact ofWalk_size xs h
-
-/-- The face-path invariant of the Mullin map of a walk, in terms of the frozen arcs: the external
-face of `M̄` read from `c2` is `restSeg ++ baSeg`, all half edges lie in `restSeg`. -/
-theorem ofWalk_faceInv (xs : List Step) (hxs : xs ≠ []) :
-    FaceInv (MullinTriangulation.ofWalk xs).toData (MullinTriangulation.ofWalk xs).toData.restSeg
-      (MullinTriangulation.ofWalk xs).toData.baSeg := by
-  obtain ⟨hs, hE, R, hM, hH⟩ := cinv_ofWalk xs hxs
-  rw [restSeg_eq_of_cinv hs hE hM, toData_baSeg hs hE]
-  exact hM.face
 
 /-- The dictionary entry of a stack dart whose reverse lies in a triangle. -/
 theorem hOf_of_triOf {s : MullinTriangulation} {q : ℕ} {t : TTri} (h : s.triOf (dartRev q) = some t) :

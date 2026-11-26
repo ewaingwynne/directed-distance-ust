@@ -3,7 +3,8 @@ module
 public import DirectedUST.Internal.Section4.CondExp
 public import DirectedUST.Internal.Section4.CondExpAlg
 public import DirectedUST.Internal.Section4.StageBridge
-public import DirectedUST.Internal.Section4.CutLocalityAll
+public import DirectedUST.Internal.Section4.CutLocalityFinalRight
+public import DirectedUST.Internal.Lemma219.RightHalves
 public import DirectedUST.Internal.Lemma219.CutClasses
 public import DirectedUST.Internal.Section4.CutAll
 

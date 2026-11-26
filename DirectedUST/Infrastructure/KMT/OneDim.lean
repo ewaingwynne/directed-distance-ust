@@ -103,13 +103,6 @@ variable {n : ℕ}
 noncomputable def skelDev (n : ℕ) (e : Fin n → Bool) (y : Fin (n + 1) → ℝ) : ℝ :=
   ⨆ i : Fin (n + 1), |(walkSum e i : ℝ) - y i|
 
-theorem abs_le_skelDev (e : Fin n → Bool) (y : Fin (n + 1) → ℝ) (i : Fin (n + 1)) :
-    |(walkSum e i : ℝ) - y i| ≤ skelDev n e y :=
-  le_ciSup (f := fun i : Fin (n + 1) => |(walkSum e i : ℝ) - y i|) (Set.finite_range _).bddAbove i
-
-theorem skelDev_nonneg (e : Fin n → Bool) (y : Fin (n + 1) → ℝ) : 0 ≤ skelDev n e y :=
-  (abs_nonneg _).trans (abs_le_skelDev e y 0)
-
 theorem skelDev_le_iff (e : Fin n → Bool) (y : Fin (n + 1) → ℝ) {M : ℝ} :
     skelDev n e y ≤ M ↔ ∀ i : Fin (n + 1), |(walkSum e i : ℝ) - y i| ≤ M :=
   ciSup_le_iff (Set.finite_range _).bddAbove
@@ -531,7 +524,6 @@ theorem lemma51_core {n : ℕ} (hn : 1 ≤ n) {C K l0 lam θ₀ κ₁ : ℝ}
           congr 1; ring
 
 end Core
-
 
 section Lemma51
 

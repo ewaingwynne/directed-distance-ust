@@ -66,7 +66,6 @@ theorem orbCount_eq_ncard_key {m : MData D} {f : D → D} (hnd : m.dom.Nodup) (h
   ext n
   simp
 
-
 section Vertices
 
 variable {m : MData D} {S : List D}
@@ -93,7 +92,6 @@ theorem orbCount_sigOn (hm : m.IsMullin) (hS : S ⊆ m.dom) (hnd : S.Nodup) (tr 
   exact h
 
 end Vertices
-
 
 /-! ### The sector package `CutSplit` -/
 
@@ -144,9 +142,6 @@ section Count
 
 variable {m : MData D} {SL SR : List D} {s : ℕ} {e0 : D}
 
-theorem CutSplit.mem_cutB (_ : CutSplit m SL SR s e0) {d : D} : d ∈ cutB SL SR ↔ d ∈ SL ∧ d ∈ SR := by
-  simp [cutB]
-
 /-- **Vertices:** `V(m) + (s + 1) = V(m^L) + V(m^R)`. -/
 theorem CutSplit.vertex_add (hm : m.IsMullin) (hc : CutSplit m SL SR s e0) (trL trR : D → Bool)
     (c1L c2L c1R c2R : D) (vL vR : ℕ) :
@@ -193,7 +188,6 @@ theorem CutSplit.vertex_add (hm : m.IsMullin) (hc : CutSplit m SL SR s e0) (trL 
   rw [← hunion, hinter, Set.ncard_coe_finset, hc.vcount] at this
   omega
 
-
 /-- **Edges (darts moved by `α̂`):** the two restrictions have `2 s` more such darts than `m`. -/
 theorem CutSplit.nfc_add (hnd : m.dom.Nodup) (hc : CutSplit m SL SR s e0) :
     (SL.filter fun d => m.alp d ≠ d).length + (SR.filter fun d => m.alp d ≠ d).length =
@@ -228,7 +222,6 @@ theorem CutSplit.nfc_add (hnd : m.dom.Nodup) (hc : CutSplit m SL SR s e0) :
   rw [hU, hI, List.toFinset_card_of_nodup hndB, hc.inter_len] at h2
   omega
 
-
 end Count
 
 /-! ### Faces -/
@@ -258,7 +251,6 @@ theorem notFaceRem_of_reach (hm : m.IsMullin) {S : List D} {x y : D} (hxd : x �
   have hyx : OrbReach m.phi y x := hm.permOn_phi.reach_symm hxd hxy
   rw [not_faceRem_iff] at hx ⊢
   refine ⟨fun h => hx.1 (orbReach_trans h hyx), fun z hz => hx.2 z (orbReach_trans hxy hz)⟩
-
 
 section Side
 
@@ -358,7 +350,6 @@ theorem orbCount_phi_restrict (hnd : S.Nodup) {r : D} (hrS : r ∈ S) (hr : Face
 
 end Side
 
-
 section Total
 
 variable {SL SR : List D} {s : ℕ}
@@ -424,7 +415,6 @@ end Total
 
 end Faces
 
-
 /-! ### Euler additivity -/
 
 section EulerAdd
@@ -489,67 +479,11 @@ theorem isMullin_euler_of_add {trL trR : D → Bool} {c1L c2L c1R c2R : D} {vL v
 
 end EulerAdd
 
-
 /-! ### Non-vacuity of `CutSplit` -/
 
 section NonVacuity
 
 variable {m : MData D}
-
-/-- **Non-vacuity of `CutSplit`.**  The degenerate real cut in which the geodesic `P` is the whole
-map (the Mullin map is a tree, e.g. of the walks `W^k`, `k ≥ 1`, where `ba = P` and `m^L = m^R = m`):
-`SL = SR = dom`, `s = |dom| / 2`, `e0 = c¹`. -/
-theorem cutSplit_of_tree (hm : m.IsMullin) (ht : ∀ d ∈ m.dom, m.tree d = true) :
-    CutSplit m m.dom m.dom (m.dom.length / 2) m.c1 := by
-  classical
-  have hrs := rotSys_of_isMullin hm
-  have hnf : ∀ d ∈ m.dom, m.alp d ≠ d := fun d hd => hm.alp_ne_of_tree hd (ht d hd)
-  have hfilt : (m.dom.filter fun d => m.alp d ≠ d) = m.dom :=
-    List.filter_eq_self.2 (fun d hd => by simpa using hnf d hd)
-  have hev : 2 ∣ m.dom.length := by
-    have := hrs.two_dvd_nfcOf
-    unfold nfcOf at this
-    rwa [hfilt] at this
-  have hlen : m.dom.length = 2 * (m.dom.length / 2) := by omega
-  have hV : m.orbCount m.sig = m.dom.length / 2 + 1 := by
-    have := hm.card_tree
-    rw [List.filter_eq_self.2 (fun d hd => by simpa using ht d hd)] at this
-    omega
-  have hF : m.orbCount m.phi = 1 := by
-    have h3 : (m.orbCount m.sig : ℤ) - ((m.dom.filter fun d => m.alp d ≠ d).length / 2 : ℕ) +
-        m.orbCount m.phi = 2 := hm.2.2.1
-    rw [hfilt] at h3
-    omega
-  have hreach : ∀ d ∈ m.dom, OrbReach m.phi m.c1 d := by
-    intro d hd
-    have h1 : m.orbCount m.phi = ((m.orbKey m.phi) '' {d | d ∈ m.dom}).ncard :=
-      orbCount_eq_ncard_key hm.nodup hm.permOn_phi _ (fun x hx y hy =>
-        (orbKey_eq_iff hm.nodup hm.permOn_phi hx hy).symm)
-    rw [hF] at h1
-    obtain ⟨a, ha⟩ := Set.ncard_eq_one.1 h1.symm
-    have hc1 : m.orbKey m.phi m.c1 = a := by
-      have : m.orbKey m.phi m.c1 ∈ ((m.orbKey m.phi) '' {d | d ∈ m.dom}) := ⟨m.c1, hm.c1_mem, rfl⟩
-      rw [ha] at this; exact this
-    have hd' : m.orbKey m.phi d = a := by
-      have : m.orbKey m.phi d ∈ ((m.orbKey m.phi) '' {d | d ∈ m.dom}) := ⟨d, hd, rfl⟩
-      rw [ha] at this; exact this
-    exact (orbKey_eq_iff hm.nodup hm.permOn_phi hm.c1_mem hd).1 (hc1.trans hd'.symm)
-  have hrem : ∃ r ∈ m.dom, FaceRem m m.c1 m.dom r ∧ ∀ d ∈ m.dom, FaceRem m m.c1 m.dom d →
-      OrbReach (fun z => sigOn m m.dom (m.alp z)) r d := by
-    refine ⟨m.c1, hm.c1_mem, Or.inl (orbReach_refl _ _), fun d hd _ => ?_⟩
-    exact (orbReach_phiOn_iff hm (fun x hx => hx) (fun x hx => hm.alp_mem hx) m.tree m.c1 m.c2
-      m.vidx (fun y ⟨k, hk⟩ => hk ▸ hm.permOn_phi.iterate_mem hm.c1_mem k)).2 (hreach d hd)
-  refine ⟨fun d hd => hd, fun d hd => hd, hm.nodup, hm.nodup, fun x hx => hm.alp_mem hx,
-    fun x hx => hm.alp_mem hx, fun d hd => Or.inl hd, ?_, fun d hd _ => hnf d hd, ?_, ?_, ?_,
-    hm.c1_mem, ?_, ?_, ?_⟩
-  · have := List.length_pos_iff.2 (List.ne_nil_of_mem hm.c1_mem); omega
-  · rw [List.filter_eq_self.2 (fun d hd => by simpa using hd)]; omega
-  · intro x hx y hy _ hxR; exact absurd hx hxR
-  · rw [List.filter_eq_self.2 (fun d hd => by simpa using hd), ← length_eraseDups_eq_card]
-    exact hV.trans rfl
-  · intro d hd h0; exact absurd (hreach d hd) h0
-  · exact hrem
-  · exact hrem
 
 end NonVacuity
 

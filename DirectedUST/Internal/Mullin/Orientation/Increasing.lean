@@ -49,8 +49,6 @@ open DirectedUST DirectedUST.Internal
 
 /-! ### Visits of a vertex -/
 
-theorem uAt_eq_uIdx (xs : List Step) (t : ℕ) : uAt xs t = uIdx xs t := rfl
-
 /-- `u_a = u_b` forces `L(a) = L(b)` and `L ≥ L(a)` on `[a, b]`. -/
 theorem uAt_level (xs : List Step) {a b : ℕ} (hab : a ≤ b) (hb : b ≤ xs.length)
     (h : uAt xs a = uAt xs b) :
@@ -452,15 +450,6 @@ theorem incr (h : TimePath xs k a b) (ht : TimeTarget xs (uAt xs (b k))) :
           omega
         · exact h.not_enclosed_open (by omega) hs (htr s hs.2.1 hsu).2.2
   exact fun i hi => hall k le_rfl i hi
-
-/-- **Claim (Z).**  A time path that ends at the tail of an unmatched `e2` step `s` arrives there
-before `s`. -/
-theorem last_le_open (h : TimePath xs k a b) {s : ℕ} (hs : IsOpenAt xs s)
-    (hsu : uAt xs s = uAt xs (b k)) : b k ≤ s := by
-  by_contra hcon
-  have hinc : Incr a b k := h.incr (Or.inr ⟨s, hs, hsu⟩)
-  exact h.not_enclosed_open le_rfl hs
-    (h.visit_enclosed le_rfl hinc (Nat.lt_of_not_le hcon) hsu)
 
 end TimePath
 

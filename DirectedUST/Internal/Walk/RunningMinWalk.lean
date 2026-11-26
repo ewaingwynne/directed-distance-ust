@@ -51,10 +51,7 @@ theorem stepR_neg_sum : ∑ x : Step, -stepR x = 0 := by simp [Finset.sum_neg_di
 
 theorem stepL_sq : ∑ x : Step, stepL x ^ 2 = 2 := by
   rw [univ_step]; simp [stepL, Step.vec]; norm_num
-theorem stepR_sq : ∑ x : Step, stepR x ^ 2 = 2 := by
-  rw [univ_step]; simp [stepR, Step.vec]; norm_num
 theorem stepL_neg_sq : ∑ x : Step, (-stepL x) ^ 2 = 2 := by simpa using stepL_sq
-theorem stepR_neg_sq : ∑ x : Step, (-stepR x) ^ 2 = 2 := by simpa using stepR_sq
 
 theorem coordSum_stepL (ω : ℕ → Step) (j : ℕ) :
     coordSum stepL ω j = (((walkAt ω j).1 : ℤ) : ℝ) := by
@@ -96,12 +93,6 @@ theorem walkMinR_attained (ω : ℕ → Step) (n : ℕ) :
   have hj' : j ≤ n := by simpa [Nat.lt_succ_iff] using hj
   refine ⟨j, hj', ?_⟩
   rw [hjv, listWalkAt_prefixList ω hj']
-
-theorem walkMinR_le (ω : ℕ → Step) (n : ℕ) {j : ℕ} (hj : j ≤ n) :
-    walkMinR (prefixList ω n) ≤ (walkAt ω j).2 := by
-  unfold walkMinR
-  rw [← listWalkAt_prefixList ω hj]
-  exact Finset.inf'_le _ (by simp [prefixList_length]; omega)
 
 theorem Lpos_prefixList_self (ω : ℕ → Step) (n : ℕ) :
     Lpos (prefixList ω n) n = (walkAt ω n).1 := Lpos_prefixList ω le_rfl

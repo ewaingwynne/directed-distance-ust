@@ -103,13 +103,6 @@ theorem good_m1 {ω : ℕ → Step} {k : ℤ} (h : ∃ j, Good k j ω) : Good k 
   simp only [h', dite_true]
   exact Nat.find_spec h'
 
-/-- `m1` is minimal. -/
-theorem not_good_of_lt_m1 {ω : ℕ → Step} {k : ℤ} (_h : ∃ j, Good k j ω) {i : ℕ}
-    (hi : i < m1 ω k) : ¬ Good k i ω := by
-  rcases (m1_eq_iff ω k (m1 ω k)).1 rfl with ⟨_, hmin⟩ | ⟨h0, _⟩
-  · exact hmin i hi
-  · omega
-
 theorem srmTime_m1_ne_top (ω : ℕ → Step) (k : ℤ) : srmTime (m1 ω k) ω ≠ ⊤ ∨ m1 ω k = 0 := by
   by_cases h : ∃ j, Good k j ω
   · exact Or.inl (good_m1 h).1

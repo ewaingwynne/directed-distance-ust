@@ -70,45 +70,6 @@ theorem lemma_2_13_start_le (xs : List Step) {a b : MullinVertex xs} (p : Quiver
   rw [hB0] at h1
   exact h1
 
-/-- **Lemma 2.13, apex-ending form** (`b = u_n = x²`), any start in `lowerVertices`. -/
-theorem lemma_2_13_apex (xs : List Step) (hxs : xs ≠ []) {a b : MullinVertex xs}
-    (p : Quiver.Path a b) (hsimple : p.vertices.Nodup)
-    (ha : a.val ∈ (MullinTriangulation.ofWalk xs).lowerVertices)
-    (hb : b.val = (MullinTriangulation.ofWalk xs).u) :
-    ((pathDarts p).map (tpair xs)).IsChain (fun u v => u.2 ≤ v.1) := by
-  obtain ⟨β, hβ, hβa⟩ := lowerVertices_startTime hxs ha
-  exact (lemma_2_13_of_startTime xs p hsimple hβ hβa
-    (by rw [hb, ← uAt_length]; exact timeTarget_apex xs)).1
-
-/-- **Claim (Z)**, any start in `lowerVertices`: a simple path from `lowerVertices` to the tail
-`u_s` of an unmatched `e2` step `s` only uses darts with time pairs `≤ s`. -/
-theorem lemma_2_13_open (xs : List Step) (hxs : xs ≠ []) {a b : MullinVertex xs}
-    (p : Quiver.Path a b) (hsimple : p.vertices.Nodup)
-    (ha : a.val ∈ (MullinTriangulation.ofWalk xs).lowerVertices) {s : ℕ} (hs : IsOpenAt xs s)
-    (hb : b.val = uAt xs s) : ∀ x ∈ pathDarts p, (tpair xs x).2 ≤ s := by
-  obtain ⟨β, hβ, hβa⟩ := lowerVertices_startTime hxs ha
-  exact lemma_2_13_open_of_startTime xs p hsimple hβ hβa hs hb
-
-/-- **Lemma 2.13 at a cut time, any start in `lowerVertices`** (the consumer form of Lemma 3.11):
-a simple path of the infinite directed map from a vertex of `lowerVertices` of `m_{0,T}` to the cut
-vertex `u_T` of a critical time `T ≥ 1` is a simple path of `(m_{0,T}, E_{0,T})` and its time pairs
-increase. -/
-theorem lemma_2_13_cut (Z : ℕ → Step) {T : ℕ} (hT : IsCriticalAt (prefixList Z T)) (hT1 : 1 ≤ T)
-    {a : FutureVertex Z}
-    (ha : a.val ∈ (MullinTriangulation.ofWalk (prefixList Z T)).lowerVertices)
-    (p : Quiver.Path a (uVert Z T)) (hsimple : p.vertices.Nodup) :
-    ∃ (a' b' : MullinVertex (prefixList Z T)) (q : Quiver.Path a' b'),
-      a'.val = a.val ∧ b'.val = (uVert Z T).val ∧ q.length = p.length ∧ q.vertices.Nodup ∧
-      ((pathDarts q).map (tpair (prefixList Z T))).IsChain (fun u v => u.2 ≤ v.1) := by
-  have hxs : prefixList Z T ≠ [] := by
-    intro h
-    have := prefixList_length Z T
-    rw [h] at this
-    simp at this
-    omega
-  obtain ⟨β, hβ, hβa⟩ := lowerVertices_startTime hxs ha
-  exact lemma_2_13_cut_of_startTime Z hT hβ hβa p hsimple
-
 /-! ### Purple starts at a first hit of `R` -/
 
 theorem Rw_prefixList_eq_walkAt (Z : ℕ → Step) {n j : ℕ} (hj : j ≤ n) :
@@ -145,25 +106,5 @@ theorem recordLowR_of_hitTimeR (Z : ℕ → Step) {k n T : ℕ} (h : hitTimeR Z 
   have := walkAt_snd_gt_before_hitTimeR h t ht
   have h2 := ((hitTimeR_eq_some_iff Z k n).1 h).1
   omega
-
-theorem uAt_prefixList (Z : ℕ → Step) {n T : ℕ} (h : n ≤ T) :
-    uAt (prefixList Z T) n = (MullinTriangulation.ofWalk (prefixList Z n)).u := by
-  unfold uAt
-  rw [prefixList_take Z h]
-
-/-- **Lemma 2.13 at a cut time, start `x_k = u_n`, `n = η_k = hitTimeR k`** (what Lemma 3.11
-and the right shift identities need): a simple path of the infinite directed map from `u_n` to the
-cut vertex `u_T` of a critical time `T ≥ n` is a simple path of `(m_{0,T}, E_{0,T})` and its time
-pairs increase. -/
-theorem lemma_2_13_cut_hitTimeR (Z : ℕ → Step) {T : ℕ} (hT : IsCriticalAt (prefixList Z T))
-    {k n : ℕ} (hn : hitTimeR Z k = some n) (hnT : n ≤ T) {a : FutureVertex Z}
-    (ha : a.val = (MullinTriangulation.ofWalk (prefixList Z n)).u)
-    (p : Quiver.Path a (uVert Z T)) (hsimple : p.vertices.Nodup) :
-    ∃ (a' b' : MullinVertex (prefixList Z T)) (q : Quiver.Path a' b'),
-      a'.val = a.val ∧ b'.val = (uVert Z T).val ∧ q.length = p.length ∧ q.vertices.Nodup ∧
-      ((pathDarts q).map (tpair (prefixList Z T))).IsChain (fun u v => u.2 ≤ v.1) :=
-  lemma_2_13_cut_of_startTime Z hT
-    (Or.inr (recordLowR_of_hitTimeR Z hn hnT).isPurpleTime)
-    (by rw [uAt_prefixList Z hnT, ha]) p hsimple
 
 end DirectedUST.Mullin

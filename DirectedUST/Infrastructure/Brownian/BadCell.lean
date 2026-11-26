@@ -51,9 +51,6 @@ variable {B : ℝ≥0 → Ω → ℝ} {a : ℝ} {ρ : ℝ≥0}
 
 lemma trialTime_zero : trialTime B a ρ 0 = fun _ => 0 := rfl
 
-lemma trialTime_succ (k : ℕ) :
-    trialTime B a ρ (k + 1) = hitLEFrom B a (fun ω => trialTime B a ρ k ω + ρ) := rfl
-
 lemma trialTime_add_le (k : ℕ) (ω : Ω) :
     trialTime B a ρ k ω + ρ ≤ trialTime B a ρ (k + 1) ω :=
   le_hitLEFrom (fun ω => trialTime B a ρ k ω + ρ) ω

@@ -75,7 +75,6 @@ theorem isMeandricArc_shift {S S' : ℤ → ℤ} {i : ℤ} {m : ℕ}
       rw [e2, hS k (by omega) (by omega)]
       omega
 
-
 variable {N : ℕ}
 
 /-- The shift of vertices `val ↦ val - i` from the window `(i, i+m]` to `(0, m]`. -/
@@ -148,9 +147,6 @@ abbrev SignIMS {N : ℕ} (s : SignPair N) (lo hi : ℤ) : Type :=
 def signWindowEquiv (s : SignPair N) (i m : ℕ) (h : i + m ≤ N) :
     SignIMS s (i : ℤ) ((i : ℤ) + m) ≃ SignIMS (blockAt i m h s) 0 (m : ℤ) :=
   windowShift _ _ _ _ i m
-
-theorem signWindowEquiv_val (s : SignPair N) (i m : ℕ) (h : i + m ≤ N)
-    (a : SignIMS s (i : ℤ) ((i : ℤ) + m)) : (signWindowEquiv s i m h a).val = a.val - i := rfl
 
 /-- Window shift: directed distances in `IMS_{i,i+m}(s)` and `IMS_{0,m}(block)` agree. -/
 theorem sdpE_open_blockShift (s : SignPair N) (i m : ℕ) (h : i + m ≤ N)

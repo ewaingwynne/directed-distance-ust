@@ -78,8 +78,6 @@ theorem firstIn_unique {S : List MDart} {z d : MDart} (h : s.firstIn S z = some 
   · rw [h1, hk1]
   · exact absurd (by rw [hk1]; exact (firstIn_min h).1) (hmin k1 h1)
 
-
-
 variable {xs : List Step}
 
 /-- the least positive `σ`-power sending `z` to a dart `r` at its vertex has no earlier return
@@ -696,26 +694,6 @@ theorem leftmostGeodesic_isGeo (ℓ r : ℕ) (w : List Step) (_hw : IsA ℓ r w)
     obtain rfl := Option.some.inj hP
     exact hgeo
 
-/-- **Adequacy (A3), membership.**  The frozen arc consists of geodesic arrows (never the reverse
-of one), is a list of darts of `M̄` without half edges, and has length `d(0, u)`. -/
-theorem leftmostGeodesic_mem (ℓ r : ℕ) (w : List Step) (_hw : IsA ℓ r w) (hne : w ≠ [])
-    {P : List MDart} (hP : leftmostGeodesic w = some P) :
-    (∀ p ∈ P, p ∈ geodesicArrows (MullinVertex.dist w) w 0 (MullinTriangulation.ofWalk w).u ∧
-      p ∈ (MullinTriangulation.ofWalk w).mdarts ∧
-      (MullinTriangulation.ofWalk w).alp p ≠ p ∧ (MullinTriangulation.ofWalk w).alp p ∉ P) ∧
-    MullinVertex.dist w 0 (MullinTriangulation.ofWalk w).u = some P.length := by
-  obtain ⟨len, hlen⟩ := Option.ne_none_iff_exists'.1 (dist_zero_u_ne_none w)
-  by_cases h0 : len = 0
-  · subst h0
-    rw [leftmostGeodesic_unfold_zero hlen rfl] at hP
-    obtain rfl := (Option.some.inj hP).symm
-    exact ⟨fun p hp => absurd hp (by simp), by simpa using hlen⟩
-  · obtain ⟨P', st, en, hP', hl, hmem, -⟩ := leftmostGeodesic_spec_pos hne hlen h0
-    rw [hP'] at hP
-    obtain rfl := Option.some.inj hP
-    refine ⟨fun p hp => ⟨(hmem p hp).1, (hmem p hp).2.1, (hmem p hp).2.2, fun hap => ?_⟩, by rw [hl]; exact hlen⟩
-    exact geodesicArrows_alp_not_mem w (hmem p hp).1 (hmem _ hap).1
-
 /-- **Adequacy (A3), greedy and the sector property (LM).**  Writing `D = G ∪ α̂ G`: for consecutive
 darts `a, b` of the arc, `b` is the first `D`-dart (equivalently, the first geodesic arrow) clockwise
 at or after `σ̂ (α̂ a)` -- no `D`-dart lies strictly between `α̂ a` and `b` in the rotation at the head
@@ -776,31 +754,6 @@ theorem leftmostGeodesic_sector (ℓ r : ℕ) (w : List Step) (_hw : IsA ℓ r w
       obtain rfl := Option.some.inj ha
       have := hD (len - 1) (by omega)
       rwa [show len - 1 + 1 = len by omega, hlast] at this
-
-/-- **Adequacy (A3), first occurrence of `en`.**  For a nonempty arc, the `φ_U`-orbit of the first
-`D`-dart `st` at `C¹` meets `en` (the first `D`-dart at `C²`) for the first time at index `|P|`. -/
-theorem leftmostGeodesic_en (ℓ r : ℕ) (w : List Step) (_hw : IsA ℓ r w) (hne : w ≠ [])
-    {P : List MDart} (hP : leftmostGeodesic w = some P) (hPne : P ≠ []) :
-    ∃ st en, (MullinTriangulation.ofWalk w).firstIn
-        (geodesicArrows (MullinVertex.dist w) w 0 (MullinTriangulation.ofWalk w).u ++
-          (geodesicArrows (MullinVertex.dist w) w 0 (MullinTriangulation.ofWalk w).u).map
-            (MullinTriangulation.ofWalk w).alp) (MullinTriangulation.ofWalk w).startM = some st ∧
-      (MullinTriangulation.ofWalk w).firstIn
-        (geodesicArrows (MullinVertex.dist w) w 0 (MullinTriangulation.ofWalk w).u ++
-          (geodesicArrows (MullinVertex.dist w) w 0 (MullinTriangulation.ofWalk w).u).map
-            (MullinTriangulation.ofWalk w).alp) (MullinTriangulation.ofWalk w).endM = some en ∧
-      P.head? = some st ∧ (phiU w)^[P.length] st = en ∧
-      ∀ i, i < P.length → (phiU w)^[i] st ≠ en := by
-  obtain ⟨len, hlen⟩ := Option.ne_none_iff_exists'.1 (dist_zero_u_ne_none w)
-  by_cases h0 : len = 0
-  · subst h0
-    rw [leftmostGeodesic_unfold_zero hlen rfl] at hP
-    exact absurd (Option.some.inj hP).symm hPne
-  · obtain ⟨P', st, en, hP', hl, hmem, hgeo, hstD, hstG, hhead, henD, hD, hG, hlast, hne', hP_i⟩ :=
-      leftmostGeodesic_spec_pos hne hlen h0
-    rw [hP'] at hP
-    obtain rfl := Option.some.inj hP
-    exact ⟨st, en, hstD, henD, hhead, by rw [hl]; exact hlast, fun i hi => hne' i (by omega)⟩
 
 end Final
 

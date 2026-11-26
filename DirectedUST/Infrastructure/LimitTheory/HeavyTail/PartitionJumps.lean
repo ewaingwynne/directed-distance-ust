@@ -121,59 +121,6 @@ section Pair
 
 variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
 
-/-- **Pair theorem with Lévy fields** (F6a + F6d + assembly).  Under the hypotheses of
-`halfLine_local_pair_of_tails`, both half-line paths converge in distribution on the
-zero-at-zero carrier to one law `μ`, and `μ` has every field of
-`IsStrictStableUpwardLevyLaw (3/2)` except `meanZero`. -/
-theorem halfLine_fclt_pair_levy
-    (P₁ : Measure Ω₁) (P₂ : Measure Ω₂) [IsProbabilityMeasure P₁] [IsProbabilityMeasure P₂]
-    (ζ₁ : ℕ → Ω₁ → ℝ) (ζ₂ : ℕ → Ω₂ → ℝ) (c : ℝ) (hc : 0 < c)
-    (hm₁ : ∀ j, Measurable (ζ₁ j)) (hi₁ : iIndepFun ζ₁ P₁)
-    (hd₁ : ∀ j, IdentDistrib (ζ₁ j) (ζ₁ 0) P₁ P₁)
-    (hint₁ : Integrable (ζ₁ 0) P₁) (hmean₁ : ∫ ω, ζ₁ 0 ω ∂P₁ = 0)
-    (hup₁ : (fun x : ℝ => P₁.real {ω | x ≤ ζ₁ 0 ω} - c * x ^ (-(3 / 2 : ℝ)))
-      =o[atTop] fun x : ℝ => x ^ (-(3 / 2 : ℝ)))
-    (hlow₁ : ∃ C c₁ : ℝ, 0 < C ∧ 0 < c₁ ∧
-      ∀ x : ℝ, 0 ≤ x → P₁.real {ω | ζ₁ 0 ω ≤ -x} ≤ C * Real.exp (-(c₁ * x)))
-    (hm₂ : ∀ j, Measurable (ζ₂ j)) (hi₂ : iIndepFun ζ₂ P₂)
-    (hd₂ : ∀ j, IdentDistrib (ζ₂ j) (ζ₂ 0) P₂ P₂)
-    (hint₂ : Integrable (ζ₂ 0) P₂) (hmean₂ : ∫ ω, ζ₂ 0 ω ∂P₂ = 0)
-    (hup₂ : (fun x : ℝ => P₂.real {ω | x ≤ ζ₂ 0 ω} - c * x ^ (-(3 / 2 : ℝ)))
-      =o[atTop] fun x : ℝ => x ^ (-(3 / 2 : ℝ)))
-    (hlow₂ : ∃ C c₁ : ℝ, 0 < C ∧ 0 < c₁ ∧
-      ∀ x : ℝ, 0 ≤ x → P₂.real {ω | ζ₂ 0 ω ≤ -x} ≤ C * Real.exp (-(c₁ * x))) :
-    ∃ μ : ProbabilityMeasure CadlagLocalZero,
-      TendstoInDistribution (fun (k : ℕ) (ω : Ω₁) => halfPathZero ζ₁ k ω) atTop
-        (id : CadlagLocalZero → CadlagLocalZero) (fun _ => P₁) (μ : Measure CadlagLocalZero) ∧
-      TendstoInDistribution (fun (k : ℕ) (ω : Ω₂) => halfPathZero ζ₂ k ω) atTop
-        (id : CadlagLocalZero → CadlagLocalZero) (fun _ => P₂) (μ : Measure CadlagLocalZero) ∧
-      LevyFieldsNoMean (μ : Measure CadlagLocalZero) := by
-  obtain ⟨ν, h₁, h₂, h0, -, hpart⟩ := halfLine_local_pair_of_tails P₁ P₂ ζ₁ ζ₂ c hc hm₁ hi₁ hd₁
-    hint₁ hmean₁ hup₁ hlow₁ hm₂ hi₂ hd₂ hint₂ hmean₂ hup₂ hlow₂
-  obtain ⟨μ, hmap, hμ₁⟩ := tendstoInDistribution_zero_of_local P₁ (halfPathZero ζ₁) ν h0 h₁
-  obtain ⟨μ', hmap', hμ₂⟩ := tendstoInDistribution_zero_of_local P₂ (halfPathZero ζ₂) ν h0 h₂
-  have hemb : MeasurableEmbedding (Subtype.val : CadlagLocalZero → CadlagLocal) :=
-    MeasurableEmbedding.subtype_coe isClosed_cadlagLocal_zero.measurableSet
-  have hμμ' : μ' = μ := by
-    apply Subtype.ext
-    calc (μ' : Measure CadlagLocalZero)
-        = Measure.comap Subtype.val (Measure.map Subtype.val (μ' : Measure CadlagLocalZero)) :=
-          (hemb.comap_map _).symm
-      _ = Measure.comap Subtype.val (Measure.map Subtype.val (μ : Measure CadlagLocalZero)) := by
-          rw [hmap', hmap]
-      _ = μ := hemb.comap_map _
-  subst hμμ'
-  refine ⟨μ', hμ₁, hμ₂, ?_⟩
-  have hchar : StablePartitionChar (tailKappa c) (μ' : Measure CadlagLocalZero) :=
-    stablePartitionChar_of_local (tailKappa c) _ (ν : Measure CadlagLocal) hmap hpart
-  obtain ⟨hind, hstat, hstab, hnd⟩ :=
-    levy_of_stablePartitionChar (tailKappa c) (μ' : Measure CadlagLocalZero)
-      (tailKappa_im_pos c hc) hchar
-  refine ⟨inferInstance, hind, hstat, hstab, hnd, ?_⟩
-  have hae := ae_upwardJumps_of_tendsto P₁ ζ₁ hd₁ hlow₁ ν h₁
-  rw [← hmap] at hae
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hae
-
 end Pair
 
 end

@@ -68,7 +68,6 @@ theorem lowerRight_getElem (hw : IsA ℓ r w) (hne : w ≠ []) {j : ℕ} (hj1 : 
   have : k + (r - j) = M.halves.length - j := by omega
   rwa [this] at hx
 
-
 /-- **Right cut locality for one `j`, conditional on the order of the half edges**: if the half
 edges of `m^R`, listed along its outer face, are those of `m` in the same order, the stage
 distances agree.  The hypothesis `hord` is the one still missing (see the module doc). -/
@@ -208,7 +207,6 @@ theorem cut_locality_right_ne_of_halves (hw : IsA ℓ r w) (hne : w ≠ []) {P :
     rw [h1]
     exact C.reach_iff hs hsu k
 
-
 /-- **Right cut locality for one `j`, conditional on the order of the half edges** (all cases,
 including the degenerate `P = []`). -/
 theorem cut_locality_right_of_halves (hw : IsA ℓ r w)
@@ -228,16 +226,5 @@ theorem cut_locality_right_of_halves (hw : IsA ℓ r w)
       rw [leftmostGeodesic_nil_eq] at hP
       exact hPne (Option.some.inj hP).symm
     exact cut_locality_right_ne_of_halves hw hne hP hPne hord hj
-
-/-- **Cut locality** (Appendix B statement), conditional on the order of the half edges of the right
-cut map (`hord`).  The left conjunct is unconditional (`cut_locality_left`). -/
-theorem cut_locality_of_halves_order (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w)
-    (hord : ∀ mR : MData MDart, rightGeodesicMap w = .proper mR →
-      mR.halves = (MullinTriangulation.ofWalk w).toData.halves) :
-    (∀ i : ℕ, i ≤ ℓ → dStage w (xStage w (-(i : ℤ))) =
-        dStage (leftGeodesicMap w).encodingWalk (xStage (leftGeodesicMap w).encodingWalk (-(i : ℤ)))) ∧
-    (∀ j : ℕ, j ≤ r → dStage w (xStage w j) =
-        dStage (rightGeodesicMap w).encodingWalk (xStage (rightGeodesicMap w).encodingWalk j)) :=
-  ⟨fun _ hi => cut_locality_left hw hi, fun _ hj => cut_locality_right_of_halves hw hord hj⟩
 
 end Right

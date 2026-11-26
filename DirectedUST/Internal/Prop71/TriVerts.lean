@@ -27,11 +27,6 @@ theorem red_old {s s' : MullinTriangulation} {new : List TEdge} {T : TTri}
   obtain ⟨vs, h⟩ := ho.vred
   rw [h, List.getElem?_append_left hy]
 
-theorem dhead_act_blue (w : List Step) :
-    (MullinTriangulation.ofWalk w).vred[(MullinTriangulation.ofWalk w).dhead
-      (MullinTriangulation.ofWalk w).act]? = some false :=
-  opt_of_bang ((ofWalk_wf w).dhead_lt (ofWalk_wf w).act_lt) (ofWalk_wf w).act_head_blue
-
 section TriOps
 
 variable (s : MullinTriangulation) (hs : WF s) (j : ℕ)
@@ -193,7 +188,6 @@ theorem tri_step (w : List Step) (x : Step) :
   · rw [hst]; exact tri_pushL _ hs _ _
   · rw [hst]; exact tri_popR _ hs _ q rest hr hq
   · rw [hst]; exact tri_pushR _ hs _ _
-
 
 /-! ### The vertices of `Δ_j` -/
 

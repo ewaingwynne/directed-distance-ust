@@ -63,25 +63,6 @@ theorem walkLaw_prefix_apply (k : ℕ) (A : Set (Fin k → Step)) :
     nsmul_eq_mul]
   rw [Set.ncard_eq_toFinset_card A hf]
 
-/-- `P[k ∈ S] ≥ 1/(k+2)` for `k ≥ 1` (ballot count of the proof of Proposition 3.5). -/
-theorem walkLaw_srm_ge {k : ℕ} (hk : 1 ≤ k) :
-    1 ≤ walkLaw {Z | IsSimultaneousRunningMin Z k} * ((k : ℝ≥0∞) + 2) := by
-  have : {Z : ℕ → Step | IsSimultaneousRunningMin Z k} = Prop35.SufLE k 0 0 := by
-    ext Z; simp only [Set.mem_ofPred_eq]; rw [Prop35.isSRM_iff]; simp [hk]
-  rw [this]
-  exact Prop35.one_le_walkLaw_sufLE k
-
-theorem walkLaw_srm_ge' {k : ℕ} (hk : 1 ≤ k) :
-    ((k : ℝ≥0∞) + 2)⁻¹ ≤ walkLaw {Z | IsSimultaneousRunningMin Z k} := by
-  have h := walkLaw_srm_ge hk
-  have h0 : ((k : ℝ≥0∞) + 2) ≠ 0 := by positivity
-  have ht : ((k : ℝ≥0∞) + 2) ≠ ⊤ := by simp
-  calc ((k : ℝ≥0∞) + 2)⁻¹ = 1 * ((k : ℝ≥0∞) + 2)⁻¹ := (one_mul _).symm
-    _ ≤ walkLaw {Z | IsSimultaneousRunningMin Z k} * ((k : ℝ≥0∞) + 2) *
-        ((k : ℝ≥0∞) + 2)⁻¹ := by
-        gcongr
-    _ = _ := by rw [mul_assoc, ENNReal.mul_inv_cancel h0 ht, mul_one]
-
 /-- The class-counting bound for `E_k = {prefixList ω k ∈ F}` with `F` a union of unmarked
 isomorphism classes of walks of length `k`: `P[E_k] ≤ (k+1)² P[E_k ∩ {k ∈ S}]`. -/
 theorem E_k_le_strong {k : ℕ} (hk : 1 ≤ k) (F : Set (List Step))
@@ -107,39 +88,12 @@ theorem E_k_le_strong {k : ℕ} (hk : 1 ≤ k) (F : Set (List Step))
       ≤ (((k : ℝ≥0∞) + 1) ^ 2) * ((A ∩ CutSet k).ncard : ℝ≥0∞) * (4⁻¹ : ℝ≥0∞) ^ k := by gcongr
     _ = _ := by ring
 
-/-- **`E_k_le`** (design form): `P[E_k] ≤ (k+1)²(k+2) P[E_k ∩ {k ∈ S}]`. -/
-theorem E_k_le {k : ℕ} (hk : 1 ≤ k) (F : Set (List Step))
-    (hF : ∀ xs ys : List Step, xs.length = k → ys.length = k →
-      (mullinMap xs).UnmarkedIso (mullinMap ys) → (xs ∈ F ↔ ys ∈ F)) :
-    walkLaw {ω | prefixList ω k ∈ F} ≤
-      (((k : ℝ≥0∞) + 1) ^ 2 * ((k : ℝ≥0∞) + 2)) * walkLaw ({ω | prefixList ω k ∈ F} ∩
-        {ω | IsSimultaneousRunningMin ω k}) := by
-  refine (E_k_le_strong hk F hF).trans ?_
-  have h2 : (1 : ℝ≥0∞) ≤ (k : ℝ≥0∞) + 2 := by
-    calc (1 : ℝ≥0∞) ≤ 2 := by norm_num
-      _ ≤ _ := le_add_self
-  refine mul_le_mul_left ?_ _
-  calc (((k : ℝ≥0∞) + 1) ^ 2) = (((k : ℝ≥0∞) + 1) ^ 2) * 1 := (mul_one _).symm
-    _ ≤ (((k : ℝ≥0∞) + 1) ^ 2) * ((k : ℝ≥0∞) + 2) := by gcongr
-
 /-- The class-counting bound for the events `{sdp(u_0, u_k) ≥ T}` consumed by the tail estimates. -/
 theorem sdp_event_le {k : ℕ} (hk : 1 ≤ k) (T : ℝ≥0∞) :
     walkLaw {ω | T ≤ sdpEnds (prefixList ω k)} ≤
       (((k : ℝ≥0∞) + 1) ^ 2) * walkLaw ({ω | T ≤ sdpEnds (prefixList ω k)} ∩
         {ω | IsSimultaneousRunningMin ω k}) :=
   E_k_le_strong hk {xs | T ≤ sdpEnds xs} (fun xs ys _ _ h => by
-    simp only [Set.mem_ofPred_eq]; rw [sdp_class_invariant h])
-
-/-- Non-vacuity: the `sdp(u_0,u_k) ≥ T` events are unions of classes (`sdp_class_invariant`). -/
-theorem classInvariant_sdp_event (k : ℕ) (T : ℝ≥0∞) :
-    ClassInvariant {w : Fin k → Step | T ≤ sdpEnds (List.ofFn w)} := fun w w' h => by
-  simp only [Set.mem_ofPred_eq]; rw [sdp_class_invariant h]
-
-theorem sdp_event_le_design {k : ℕ} (hk : 1 ≤ k) (T : ℝ≥0∞) :
-    walkLaw {ω | T ≤ sdpEnds (prefixList ω k)} ≤
-      (((k : ℝ≥0∞) + 1) ^ 2 * ((k : ℝ≥0∞) + 2)) * walkLaw ({ω | T ≤ sdpEnds (prefixList ω k)} ∩
-        {ω | IsSimultaneousRunningMin ω k}) :=
-  E_k_le hk {xs | T ≤ sdpEnds xs} (fun xs ys _ _ h => by
     simp only [Set.mem_ofPred_eq]; rw [sdp_class_invariant h])
 
 end DirectedUST.Internal

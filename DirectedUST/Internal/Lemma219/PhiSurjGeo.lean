@@ -120,10 +120,6 @@ theorem onP_sameVtx (hg : (glue mL mR).IsMullin) {z y : D ⊕ D'} (hz : z ∈ (g
   obtain ⟨j, hj, e⟩ := hp
   exact ⟨j, hj, ((sameVtx_iff_vt hg hz hy).1 h).symm.trans e⟩
 
-theorem not_onP_sameVtx (hg : (glue mL mR).IsMullin) {z y : D ⊕ D'} (hz : z ∈ (glue mL mR).dom)
-    (hy : y ∈ (glue mL mR).dom) (h : SameVtx (glue mL mR) z y) (hp : ¬ OnP hg z) : ¬ OnP hg y :=
-  fun hy' => hp (onP_sameVtx hg hy hz (sameVtx_symm' hg hz hy h) hy')
-
 /-- from a dart of the left block off `Pg`, at a vertex off `Pg`, the next dart stays in the left
 block off `Pg` -/
 theorem block_step_L (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin) {a b : D ⊕ D'}
@@ -175,7 +171,6 @@ theorem block_step_R (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin) {a b : D 
 
 end Blocks
 
-
 section ListLemmas
 
 theorem chain_block {α : Type} {R : α → α → Prop} {N B : α → Prop}
@@ -223,7 +218,6 @@ theorem first_return {α : Type} {N : α → Prop} :
         · exact hdl x hx
 
 end ListLemmas
-
 
 section Rep
 
@@ -286,7 +280,6 @@ theorem unemb_rep (G : GlueGood mL mR) {j : ℕ} (hj : j ≤ (ccwArc mL).length)
 
 end Rep
 
-
 section Seg
 
 variable {D D' : Type} [DecidableEq D] [DecidableEq D'] {mL : MData D} {mR : MData D'}
@@ -325,7 +318,6 @@ theorem seg_both (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin) {d : D ⊕ D'
     rw [← he] at e2
     have i2 := pv_inj hg hc.ne hc.simple (by omega) (by omega) (h1.trans e2)
     omega
-
 
 omit [DecidableEq D] [DecidableEq D'] in
 theorem unl_mem_dom {z : D ⊕ D'} (hz : z ∈ glueSL mL mR) : unl mL mR z ∈ mL.dom := by
@@ -470,7 +462,6 @@ theorem seg_right (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin)
     omega
   · omega
 
-
 theorem seg_first_return (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin)
     (hU : ∀ Q, IsGeo12 mL Q → Q = ccwArc mL) {trR : D ⊕ D' → Bool}
     (htr : ∀ d ∈ glueSR mL mR, trR d = true ↔
@@ -531,7 +522,6 @@ theorem seg_first_return (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin)
     have := seg_right G hg htr hne (fun x hx => (hB x hx).1) (fun x hx => (hB x hx).2) ho hch hi hk
       hstart hend
     exact ⟨this, fun _ q hq => (hB q hq).1⟩
-
 
 theorem path_bound (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin)
     (hU : ∀ Q, IsGeo12 mL Q → Q = ccwArc mL) {trR : D ⊕ D' → Bool}
@@ -606,7 +596,6 @@ theorem path_bound (G : GlueGood mL mR) (hg : (glue mL mR).IsMullin)
     rcases List.mem_append.1 hq with hq | hq
     · exact b2 (by omega) q hq
     · exact c2 (by omega) q hq
-
 
 end Seg
 

@@ -162,52 +162,6 @@ theorem cycCount_mul_swap_of_sameCycle (σ : Equiv.Perm β) {a b : β} (hab : a 
   rw [← cycCount_eq_fintypeCard, ← cycCount_eq_fintypeCard] at h
   exact h
 
-/-- If `a`, `b` are in different cycles, exchanging their images merges the two cycles. -/
-theorem sameCycle_mul_swap_of_not_sameCycle (σ : Equiv.Perm β) {a b : β}
-    (hs : ¬ σ.SameCycle a b) : (σ * Equiv.swap a b).SameCycle a b := by
-  set g := σ * Equiv.swap a b with hg
-  have hab : a ≠ b := fun h => hs (h ▸ Equiv.Perm.SameCycle.refl σ a)
-  have hperiodic : b ∈ Function.periodicPts (⇑σ) := by
-    refine ⟨orderOf σ, orderOf_pos σ, ?_⟩
-    change (⇑σ)^[orderOf σ] b = b
-    rw [← Equiv.Perm.coe_pow, pow_orderOf_eq_one]; rfl
-  set p := Function.minimalPeriod (⇑σ) b with hp
-  have hppos : 0 < p := Function.minimalPeriod_pos_of_mem_periodicPts hperiodic
-  have hga : g a = σ b := by simp [hg]
-  have hnotA : ∀ j : ℕ, (σ ^ j) b ≠ a := by
-    intro j hj
-    exact hs ((Equiv.Perm.SameCycle.symm ⟨(j : ℤ), by simpa using hj⟩))
-  have hnotB : ∀ j : ℕ, 1 ≤ j → j < p → (σ ^ j) b ≠ b := by
-    intro j hj1 hjp hjb
-    apply Function.not_isPeriodicPt_of_pos_of_lt_minimalPeriod (by omega) hjp
-    change (⇑σ)^[j] b = b
-    rw [← Equiv.Perm.coe_pow]; exact hjb
-  have hclaim : ∀ j : ℕ, 1 ≤ j → j ≤ p → (g ^ j) a = (σ ^ j) b := by
-    intro j hj1 hjp
-    induction j with
-    | zero => omega
-    | succ j ih =>
-      rcases Nat.eq_zero_or_pos j with rfl | hjpos
-      · simp [hga]
-      · have ih' := ih hjpos (by omega)
-        have h1 : (σ ^ j) b ≠ a := hnotA j
-        have h2 : (σ ^ j) b ≠ b := hnotB j hjpos (by omega)
-        rw [pow_succ', Equiv.Perm.mul_apply, ih', hg, Equiv.Perm.mul_apply,
-          Equiv.swap_apply_of_ne_of_ne h1 h2, pow_succ', Equiv.Perm.mul_apply]
-  refine ⟨(p : ℤ), ?_⟩
-  rw [zpow_natCast, hclaim p hppos le_rfl]
-  have := Function.iterate_minimalPeriod (f := ⇑σ) (x := b)
-  rw [← Equiv.Perm.coe_pow] at this
-  exact this
-
-theorem cycCount_mul_swap_of_not_sameCycle (σ : Equiv.Perm β) {a b : β}
-    (hs : ¬ σ.SameCycle a b) : cycCount (σ * Equiv.swap a b) + 1 = cycCount σ := by
-  have hab : a ≠ b := fun h => hs (h ▸ Equiv.Perm.SameCycle.refl σ a)
-  have h := cycCount_mul_swap_of_sameCycle (σ * Equiv.swap a b) hab
-    (sameCycle_mul_swap_of_not_sameCycle σ hs)
-  rw [mul_assoc, Equiv.swap_mul_self, mul_one] at h
-  exact h.symm
-
 end CycDelta
 
 /-! ### Delta lemmas for list-bounded data -/
@@ -389,71 +343,6 @@ theorem orbCount_swap_split {a b : D} (hnd : m.dom.Nodup) (hf : PermOn m f)
   rw [orbCount_of_equiv hnd' (sameDomEquiv hdom) _ (swap_h hf hdom ha hb hold hfa hfb),
     cycCount_mul_swap_of_sameCycle _ (fun h => hab (congrArg Subtype.val h))
       ((hf.sameCycle_toPerm_iff ⟨a, ha⟩ ⟨b, hb⟩).2 hsame), orbCount_eq_cycCount hnd hf]
-
-/-- Exchanging the images of two darts of different orbits merges them: one orbit fewer. -/
-theorem orbCount_swap_merge {a b : D} (hnd : m.dom.Nodup) (hf : PermOn m f)
-    (hdom : m'.dom = m.dom) (ha : a ∈ m.dom) (hb : b ∈ m.dom)
-    (hold : ∀ d ∈ m.dom, d ≠ a → d ≠ b → f' d = f d)
-    (hfa : f' a = f b) (hfb : f' b = f a) (hdiff : ¬ ∃ k, f^[k] a = b) :
-    m'.orbCount f' + 1 = m.orbCount f := by
-  have hnd' : m'.dom.Nodup := by rw [hdom]; exact hnd
-  rw [orbCount_of_equiv hnd' (sameDomEquiv hdom) _ (swap_h hf hdom ha hb hold hfa hfb),
-    orbCount_eq_cycCount hnd hf]
-  exact cycCount_mul_swap_of_not_sameCycle _
-    (fun h => hdiff ((hf.sameCycle_toPerm_iff ⟨a, ha⟩ ⟨b, hb⟩).1 h))
-
-/-- Pairing two distinct fixed points (e.g. two half edges of an involution) into a 2-cycle
-removes one orbit. -/
-theorem orbCount_pair_fixed {a b : D} (hnd : m.dom.Nodup) (hf : PermOn m f)
-    (hdom : m'.dom = m.dom) (ha : a ∈ m.dom) (hb : b ∈ m.dom) (hab : a ≠ b)
-    (hfa : f a = a) (hfb : f b = b)
-    (hold : ∀ d ∈ m.dom, d ≠ a → d ≠ b → f' d = f d)
-    (hpa : f' a = b) (hpb : f' b = a) :
-    m'.orbCount f' + 1 = m.orbCount f := by
-  refine orbCount_swap_merge hnd hf hdom ha hb hold (by rw [hpa, hfb]) (by rw [hpb, hfa]) ?_
-  rintro ⟨k, hk⟩
-  have : f^[k] a = a := Function.iterate_fixed hfa k
-  exact hab (this.symm.trans hk)
-
-/-- Appending two fresh darts forming a 2-cycle (a new edge) adds one orbit. -/
-theorem orbCount_fresh_pair {n₁ n₂ : D} (hnd : m.dom.Nodup) (hf : PermOn m f)
-    (hdom : m'.dom = m.dom ++ [n₁, n₂]) (hn₁ : n₁ ∉ m.dom) (hn₂ : n₂ ∉ m.dom) (hne : n₁ ≠ n₂)
-    (hold : ∀ d ∈ m.dom, f' d = f d) (h1 : f' n₁ = n₂) (h2 : f' n₂ = n₁) :
-    m'.orbCount f' = m.orbCount f + 1 := by
-  let m₁ : MData D := { m with dom := m.dom ++ [n₁] }
-  let f₁ : D → D := fun d => if d = n₁ then n₁ else f d
-  have hdom₁ : m₁.dom = m.dom ++ [n₁] := rfl
-  have hold₁ : ∀ d ∈ m.dom, f₁ d = f d := by
-    intro d hd
-    have : d ≠ n₁ := fun h => hn₁ (h ▸ hd)
-    simp [f₁, this]
-  have hf₁ : PermOn m₁ f₁ := permOn_fresh_fixed hf hdom₁ hn₁ hold₁ (by simp [f₁])
-  have hnd₁ : m₁.dom.Nodup := nodup_fresh hnd hn₁ hdom₁
-  have c1 : m₁.orbCount f₁ = m.orbCount f + 1 :=
-    orbCount_fresh_fixed hnd hf hdom₁ hn₁ hold₁ (by simp [f₁])
-  have hn₂' : n₂ ∉ m₁.dom := by simp [hdom₁, hn₂, hne.symm]
-  let m₂ : MData D := { m with dom := m₁.dom ++ [n₂] }
-  let f₂ : D → D := fun d => if d = n₂ then n₂ else f₁ d
-  have hdom₂ : m₂.dom = m₁.dom ++ [n₂] := rfl
-  have hold₂ : ∀ d ∈ m₁.dom, f₂ d = f₁ d := by
-    intro d hd
-    have : d ≠ n₂ := fun h => hn₂' (h ▸ hd)
-    simp [f₂, this]
-  have hf₂ : PermOn m₂ f₂ := permOn_fresh_fixed hf₁ hdom₂ hn₂' hold₂ (by simp [f₂])
-  have hnd₂ : m₂.dom.Nodup := nodup_fresh hnd₁ hn₂' hdom₂
-  have c2 : m₂.orbCount f₂ = m₁.orbCount f₁ + 1 :=
-    orbCount_fresh_fixed hnd₁ hf₁ hdom₂ hn₂' hold₂ (by simp [f₂])
-  have hdomm : m'.dom = m₂.dom := by rw [hdom, hdom₂, hdom₁]; simp
-  have ha : n₁ ∈ m₂.dom := by simp [hdom₂, hdom₁]
-  have hb : n₂ ∈ m₂.dom := by simp [hdom₂]
-  have hfa : f₂ n₁ = n₁ := by simp [f₂, f₁, hne]
-  have hfb : f₂ n₂ = n₂ := by simp [f₂]
-  have key := orbCount_pair_fixed (m' := m') (f' := f') hnd₂ hf₂ hdomm ha hb hne hfa hfb (by
-    intro d hd hd1 hd2
-    have hdm : d ∈ m.dom := by simpa [hdom₂, hdom₁, hd1, hd2] using hd
-    rw [hold d hdm]
-    simp [f₂, f₁, hd1, hd2]) h1 h2
-  omega
 
 end Deltas
 

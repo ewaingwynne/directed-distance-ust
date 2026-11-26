@@ -49,7 +49,6 @@ theorem window_Rw (xs : List Step) {c d : ℕ} (hcd : c ≤ d) (hd : d ≤ xs.le
     rw [Rw_succ _ (h1.trans h2), show c + (j + 1) = (c + j) + 1 by omega, Rw_succ xs h2, ih (by omega)]
     ring
 
-
 theorem redTimes_window (xs : List Step) {c d : ℕ} (hcd : c ≤ d) (hd : d ≤ xs.length) (j : ℕ) :
     j ∈ redTimes ((xs.take d).drop c) ↔ (1 ≤ j ∧ j ≤ d - c ∧ c + j ∈ redTimes xs) := by
   unfold redTimes
@@ -95,7 +94,6 @@ theorem blackPairs_window (xs : List Step) {c d : ℕ} (hcd : c ≤ d) (hd : d �
       rw [window_Rw xs hcd hd _ (by omega), window_Rw xs hcd hd _ (by omega)]
       rw [show b + c = c + b by omega, show j + c = c + j by omega] at this
       omega
-
 
 /-- **Window theorem** (AUTO-4): the (kind, time pair) set of the orientation of the window walk
 `(xs.take d).drop c`, shifted by `c`, is the set of those oriented darts of `xs` that lie in the
@@ -165,25 +163,5 @@ theorem window_tpairSet (xs : List Step) (c d : ℕ) (hcd : c ≤ d) (hd : d ≤
       · rw [hq1, hq2]
         show (true, p.1, p.2) = (true, p.1 - c + c, p.2 - c + c)
         simp only [Prod.mk.injEq, true_and]; omega
-
-/-- **Lemma 2.21**: `E_{0,a}` and `E_{a,∞}` are disjoint as (kind, time pair) sets. -/
-theorem lemma_2_21 (xs : List Step) (a : ℕ) (ha : a ≤ xs.length) :
-    Disjoint (tpairSet (xs.take a)) (shiftSet a (tpairSet (xs.drop a))) := by
-  rw [Set.disjoint_left]
-  intro q hq1 hq2
-  have h1 : q.2.2 ≤ a := by
-    rw [tpairSet_eq] at hq1
-    rcases hq1 with ⟨j, ⟨-, hj, -⟩, rfl⟩ | ⟨p, ⟨-, -, hp, -⟩, rfl⟩
-    · simp only [List.length_take] at hj
-      show j ≤ a; omega
-    · simp only [List.length_take] at hp
-      show p.2 ≤ a; omega
-  have h2 : a < q.2.2 := by
-    obtain ⟨r, hr, rfl⟩ := hq2
-    rw [tpairSet_eq] at hr
-    rcases hr with ⟨j, ⟨hj, -, -⟩, rfl⟩ | ⟨p, ⟨hp, hp2, -⟩, rfl⟩
-    · show a < j + a; omega
-    · show a < p.2 + a; omega
-  omega
 
 end DirectedUST.Mullin

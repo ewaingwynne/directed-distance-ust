@@ -256,25 +256,6 @@ theorem iIndepFun_exc : iIndepFun exc walkLaw :=
 theorem identDistrib_exc (k : ℕ) : IdentDistrib (exc k) (exc 0) walkLaw walkLaw :=
   identDistrib_block uniformStep isCoordStoppingTime_srmTime_one ae_srmTime_one_ne_top k
 
-/-- Increments of any functionals of the excursions are independent. -/
-theorem iIndepFun_comp_exc {β : ℕ → Type*} [∀ j, MeasurableSpace (β j)]
-    (f : ∀ j, List Step → β j) : iIndepFun (fun j => f j ∘ exc j) walkLaw :=
-  iIndepFun_exc.comp f fun _ => measurable_from_top
-
-/-- Functionals of the excursions are identically distributed. -/
-theorem identDistrib_comp_exc {β : Type*} [MeasurableSpace β] (f : List Step → β) (k : ℕ) :
-    IdentDistrib (f ∘ exc k) (f ∘ exc 0) walkLaw walkLaw :=
-  (identDistrib_exc k).comp measurable_from_top
-
-/-- `T_{k+1} - T_k = |exc k|` almost surely. -/
-theorem ae_length_exc (k : ℕ) :
-    ∀ᵐ Z ∂walkLaw, ((exc k Z).length : ℕ∞) = srmTime (k + 1) Z - srmTime k Z := by
-  filter_upwards [ae_srmTime_ne_top (k + 1)] with Z hZ
-  have h := block_length_of_ne_top (τ := srmTime 1) (k := k) (ω := Z) (by
-    rw [← srmTime_eq_iterTime]; exact hZ)
-  rw [← srmTime_eq_iterTime, ← srmTime_eq_iterTime] at h
-  exact h
-
 /-- Reconstruction of `Z` from its excursions: almost surely the concatenation of the first `k`
 excursions is the prefix of `Z` of length `T_k`. -/
 theorem ae_flatten_exc :
@@ -289,36 +270,6 @@ theorem ae_flatten_exc :
 
 theorem measurable_exc (j : ℕ) : Measurable (exc j) := fun _ _ =>
   measurableSet_block_preimage isCoordStoppingTime_srmTime_one j _
-
-/-- **`lem:3.4#strong-markov-excursions` (increments)**: `T_{k+1} - T_k` has the law of `T_1`. -/
-theorem identDistrib_srmTime_diff (k : ℕ) :
-    IdentDistrib (fun Z => srmTime (k + 1) Z - srmTime k Z) (srmTime 1) walkLaw walkLaw := by
-  set L : List Step → ℕ∞ := fun l => (l.length : ℕ∞) with hL
-  have hLm : ∀ j, AEMeasurable (L ∘ exc j) walkLaw := fun j =>
-    ((measurable_from_top (f := L)).comp (measurable_exc j)).aemeasurable
-  have e : ∀ j, (fun Z => srmTime (j + 1) Z - srmTime j Z) =ᵐ[walkLaw] (L ∘ exc j) :=
-    fun j => (ae_length_exc j).mono fun Z h => h.symm
-  have e0 : (fun Z => srmTime (0 + 1) Z - srmTime 0 Z) = srmTime 1 := by
-    funext Z; simp [srmTime_zero]
-  have h1 : IdentDistrib (fun Z => srmTime (k + 1) Z - srmTime k Z) (L ∘ exc k) walkLaw walkLaw :=
-    IdentDistrib.of_ae_eq ((hLm k).congr (e k).symm) (e k)
-  have h3 : IdentDistrib (L ∘ exc 0) (fun Z => srmTime (0 + 1) Z - srmTime 0 Z) walkLaw walkLaw :=
-    IdentDistrib.of_ae_eq (hLm 0) (e 0).symm
-  rw [e0] at h3
-  exact (h1.trans (identDistrib_comp_exc L k)).trans h3
-
-/-- **`lem:3.4`** (Lemma 3.4, with conditioning on `{T_k < ∞}` vacuous since all `T_k` are a.s.
-finite): the `T_k` are stopping times, `T_{k+1} - T_k` has the law of `T_1`, and the excursions
-are i.i.d., with `T_{k+1} - T_k` their lengths. -/
-theorem lemma_3_4 :
-    (∀ k : ℕ, IsCoordStoppingTime (srmTime k : (ℕ → Step) → ℕ∞)) ∧
-    (∀ k : ℕ, IdentDistrib (fun Z => srmTime (k + 1) Z - srmTime k Z) (srmTime 1)
-      walkLaw walkLaw) ∧
-    iIndepFun exc walkLaw ∧
-    (∀ k : ℕ, IdentDistrib (exc k) (exc 0) walkLaw walkLaw) ∧
-    (∀ k : ℕ, ∀ᵐ Z ∂walkLaw, ((exc k Z).length : ℕ∞) = srmTime (k + 1) Z - srmTime k Z) :=
-  ⟨isCoordStoppingTime_srmTime, identDistrib_srmTime_diff, iIndepFun_exc, identDistrib_exc,
-    ae_length_exc⟩
 
 end DirectedUST.Internal
 

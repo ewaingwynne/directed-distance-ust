@@ -321,8 +321,6 @@ theorem two_mul_edgesH : 2 * (MH h).numEdges = Nat.card (HA m) + Nat.card (HH m)
 
 theorem edgeInv_MH (x : HD m) : (MH h).edgeInv x = alpH h x := rfl
 
-theorem rot_MH (x : HD m) : (MH h).rot x = rotH h x := rfl
-
 theorem connected_MH (hc : RConn m) : (MH h).IsConnected := by
   have hsymm : ∀ x y : HD m, (fun x y : HD m => y = (MH h).rot x ∨ y = (MH h).rot.symm x ∨
       y = (MH h).edgeInv x ∨ y = (MH h).edgeInv.symm x) x y → (fun x y : HD m =>

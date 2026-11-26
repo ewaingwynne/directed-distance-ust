@@ -146,35 +146,6 @@ theorem ne_nil_of_geo_ne_nil {w : List Step} {P : List MDart} (hP : leftmostGeod
   rw [leftmostGeodesic_nil_eq] at hP
   exact hPne (Option.some.inj hP).symm
 
-/-- **`iso_of_cut_iso`** (INJ): two maps in `A_{ℓ,r}` with the same geodesic length whose left and
-right cut maps are isomorphic are isomorphic.  The piecewise map is an isomorphism by `sig_glue`;
-`P` is intrinsic in `m^L` (its counterclockwise boundary arc), so the two partial isomorphisms
-agree on `P`. -/
-theorem iso_of_cut_iso {w w' : List Step} {ℓ r s : ℕ} (hw : IsA ℓ r w) (hw' : IsA ℓ r w')
-    (hs : GeoLen s w) (hs' : GeoLen s w')
-    (hL : MMap.Iso (leftGeodesicMap w) (leftGeodesicMap w'))
-    (hR : MMap.Iso (rightGeodesicMap w) (rightGeodesicMap w')) :
-    MMap.Iso (mullinMap w) (mullinMap w') := by
-  obtain ⟨P, hP, hPs⟩ := geoLen_some hw hs
-  obtain ⟨P', hP', hPs'⟩ := geoLen_some hw' hs'
-  by_cases hPne : P = []
-  · have hPne' : P' = [] := by
-      rw [← List.length_eq_zero_iff, hPs', ← hPs, hPne]; rfl
-    subst hPne hPne'
-    rw [(cutMaps_of_nil w hP).2, (cutMaps_of_nil w' hP').2] at hR
-    exact hR
-  · have hPne' : P' ≠ [] := by
-      intro h0
-      apply hPne
-      rw [← List.length_eq_zero_iff, hPs, ← hPs', h0]; rfl
-    have hne := ne_nil_of_geo_ne_nil hP hPne
-    have hne' := ne_nil_of_geo_ne_nil hP' hPne'
-    obtain ⟨-, eL, eR, -⟩ := real_cut_all ℓ r w hw hne hP hPne
-    obtain ⟨-, eL', eR', -⟩ := real_cut_all ℓ r w' hw' hne' hP' hPne'
-    rw [eL, eL'] at hL
-    rw [eR, eR'] at hR
-    exact iso_of_real_cut_iso hw hw' hne hne' hP hP' hPne hPne' hL hR
-
 /-- **`phi_injective`**: the map `Φ` (the pair of encoding walks of the two geodesic cut maps) is
 injective on `{w ∈ A_{ℓ,r} : GeoLen s w}`. -/
 theorem phi_injective (ℓ r s : ℕ) {w w' : List Step} (hw : IsA ℓ r w) (hw' : IsA ℓ r w')

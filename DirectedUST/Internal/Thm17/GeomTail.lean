@@ -65,13 +65,6 @@ theorem rTau_eq_iff (Z : ℕ → Step) (n : ℕ) :
     · intro h'; exact absurd h' (by simp)
     · rintro ⟨h1, -⟩; exact absurd ⟨n, h1⟩ h
 
-theorem rTau_ne_top_iff (Z : ℕ → Step) : rTau Z ≠ ⊤ ↔ ∃ n, RMinHit Z n := by
-  classical
-  unfold rTau
-  split_ifs with h
-  · simp [h]
-  · simp [h]
-
 theorem depsBelow_rHit (n : ℕ) : DepsBelow n {Z | RMinHit Z n} := by
   intro Z Z' h
   simp only [RMinHit, Set.mem_ofPred_eq]
@@ -85,7 +78,6 @@ theorem isCoordStoppingTime_rTau : IsCoordStoppingTime rTau := by
   simp only [Set.mem_ofPred_eq, rTau_eq_iff]
   rw [e n le_rfl]
   exact and_congr_right fun _ => forall₂_congr fun j hj => by rw [e j hj.le]
-
 
 /-- "At least `m` times of `rMinTimes`" (also true if `rMinTimes` is infinite). -/
 def RMinAtLeast (m : ℕ) : Set (ℕ → Step) := {Z | ∃ s : Finset ℕ, m ≤ s.card ∧ ↑s ⊆ rMinTimes Z}
@@ -163,7 +155,6 @@ theorem rMinAtLeast_subset (m : ℕ) :
         have := hmem.2 (t + j) (by omega)
         omega
 
-
 theorem walkLaw_ne_n2 : walkLaw {Z : ℕ → Step | Z 0 ≠ Step.n2} = 3 / 4 := by
   have hm : MeasurableSet {Z : ℕ → Step | Z 0 = Step.n2} :=
     Prop35.measurableSet_of_depsBelow (m := 1) fun Z Z' h => by
@@ -216,7 +207,6 @@ theorem walkLaw_rMinCount (m : ℕ) :
   refine ⟨hfin.toFinset, ?_, by simp⟩
   rw [Set.ncard_eq_toFinset_card _ hfin] at hZ'
   exact hZ'
-
 
 /-- Conditional helper (not the Theorem 1.7(3) provider): the final real-analysis step of the
 assembly.  If almost surely `X 1 - X 0 ≥ -(rMinCount - 1)`, the increment has an exponential lower

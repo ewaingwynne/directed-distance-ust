@@ -117,10 +117,4 @@ theorem cut_isMullin_right (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) :
       rw [this]
       exact hmR
 
-/-- **`cut_isMullin`** (Appendix A of the design): both geodesic cut maps of `w ∈ A_{ℓ,r}` are
-Mullin maps. -/
-theorem cut_isMullin (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) :
-    (leftGeodesicMap w).IsMullin ∧ (rightGeodesicMap w).IsMullin :=
-  ⟨cut_isMullin_left ℓ r w hw, cut_isMullin_right ℓ r w hw⟩
-
 end DirectedUST.Internal

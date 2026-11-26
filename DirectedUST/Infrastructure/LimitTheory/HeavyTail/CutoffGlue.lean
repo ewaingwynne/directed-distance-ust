@@ -85,10 +85,6 @@ def tupleRestrict (N : ℕ) (x : LocalCutoffTuple (N + 1)) : LocalCutoffTuple N 
 theorem continuous_tupleRestrict (N : ℕ) : Continuous (tupleRestrict N) :=
   continuous_pi fun _ => continuous_apply _
 
-/-- `finiteCutoffWindows N` is the restriction of `finiteCutoffWindows (N + 1)`. -/
-theorem tupleRestrict_finiteCutoffWindows (N : ℕ) (x : CadlagLocal) :
-    tupleRestrict N (finiteCutoffWindows (N + 1) x) = finiteCutoffWindows N x := rfl
-
 /-- Compatible sequences of cutoff tuples (the inverse limit of the tuple spaces). -/
 abbrev CutoffTrajectory :=
   {y : (N : ℕ) → LocalCutoffTuple N // ∀ N, tupleRestrict N (y (N + 1)) = y N}

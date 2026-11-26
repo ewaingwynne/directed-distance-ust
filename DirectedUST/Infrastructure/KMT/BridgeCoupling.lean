@@ -532,7 +532,6 @@ theorem bridge_step {c θ₀ C K l0 : ℝ} (hc : 1 < c)
       simpa [Int.cast_sub] using this
     exact glue_bound hK hC0 hC hk1 hk2 hkn hlam0 hlamθ hα0 hα ψ κ κ' hψT hψL hψR hBL hBR
 
-
 section Base
 
 theorem ae_mem_uniformOn_finset {X : Type*} [MeasurableSpace X] [MeasurableSingletonClass X]
@@ -804,21 +803,6 @@ theorem bridge_coupling : ∃ C K l0 : ℝ, 0 < l0 ∧ ∀ n : ℕ, 2 ≤ n → 
           exact ih (n - n / 2) (by omega) (by omega) s hs
   intro n hn a ha
   exact key n (by omega) a ha
-
-/-- Thm 4.1 with the first marginal written as the walk of a uniformly permuted `±1` sequence
-(the carrier of `tusnady_cond`). -/
-theorem bridge_coupling_perm : ∃ C K l0 : ℝ, 0 < l0 ∧ ∀ (n : ℕ), 2 ≤ n → ∀ e : Fin n → Bool,
-    ∃ ρ : Measure ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℝ)), IsProbabilityMeasure ρ ∧
-      ρ.map Prod.fst = (uniformOn (Set.univ : Set (Equiv.Perm (Fin n)))).map
-        (fun π => walkOf fun j => e (π j)) ∧ IsBridgeLaw n (ρ.map Prod.snd) ∧
-      ∀ lam : ℝ, 0 < lam → lam < l0 →
-        ∫⁻ p, ENNReal.ofReal (Real.exp (lam * walkDev n (walkSum e n) p)) ∂ρ ≤
-          ENNReal.ofReal (Real.exp (C * Real.log n +
-            K * lam ^ 2 * (walkSum e n : ℝ) ^ 2 / n)) := by
-  obtain ⟨C, K, l0, hl0, h⟩ := bridge_coupling
-  refine ⟨C, K, l0, hl0, fun n hn e => ?_⟩
-  obtain ⟨ρ, hρ, h1, h2, h3⟩ := h n hn (walkSum e n) ⟨walkOf e, walkOf_isPinned e⟩
-  exact ⟨ρ, hρ, by rw [h1, map_walkOf_perm e rfl], h2, h3⟩
 
 end
 

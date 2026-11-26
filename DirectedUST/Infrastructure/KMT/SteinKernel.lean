@@ -82,7 +82,6 @@ theorem integrable_F : Integrable (fun x => (|x| + x ^ 2) * ρ x) := by
   refine this.congr (Filter.Eventually.of_forall fun x => ?_)
   simp only [Pi.add_apply]; ring
 
-
 /-! ### Tails -/
 
 theorem integrableOn_Ioi_mul_id (x : ℝ) : IntegrableOn (fun y => y * ρ y) (Ioi x) :=
@@ -136,7 +135,6 @@ theorem steinTail_pos (x : ℝ) : 0 < steinTail ρ x := by
         simp only [Pi.zero_apply]; linarith
       · exact hρ.integrable_mul_id.integrableOn.neg
     rw [integral_neg] at this; linarith
-
 
 /-! ### Decay of the tail -/
 
@@ -196,7 +194,6 @@ theorem tendsto_mul_steinTail_neg :
       have h3 : (1 + t) * (-y) ≤ -y + y ^ 2 := by nlinarith
       calc -((1 + t) * (y * ρ y)) = ((1 + t) * (-y)) * ρ y := by ring
         _ ≤ (-y + y ^ 2) * ρ y := by gcongr
-
 
 /-! ### Integration by parts on intervals and on the line -/
 
@@ -279,7 +276,6 @@ theorem integrable_steinTail : Integrable (steinTail ρ) := by
       mul_nonneg (sq_nonneg x) (hρ.nonneg x))
   nlinarith
 
-
 theorem integrable_steinTail_mul_deriv {K : ℝ≥0} {φ : ℝ → ℝ} (hφ : LipschitzWith K φ) :
     Integrable (fun x => steinTail ρ x * deriv φ x) := by
   refine hρ.integrable_steinTail.mul_bdd (c := K) ?_ ?_
@@ -328,7 +324,6 @@ theorem integral_steinTail_mul_deriv_eq {K : ℝ≥0} {φ : ℝ → ℝ} (hφ : 
   rw [zero_add] at hR'
   refine tendsto_nhds_unique hL (hR'.congr fun t => ?_)
   rw [hρ.integral_steinTail_mul_deriv hφ]
-
 
 /-! ### The law and the kernel -/
 
@@ -400,7 +395,6 @@ theorem integral_comp_steinLaw {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
   rw [h1, h2]
   exact (hρ.integral_mul_steinLaw hφ).2.2
 
-
 /-! ### Uniqueness -/
 
 theorem integrable_steinKernel : Integrable (steinKernel ρ) (steinLaw ρ) := by
@@ -414,107 +408,6 @@ theorem absolutelyContinuous_steinLaw : steinLaw ρ ≪ volume :=
 theorem volume_absolutelyContinuous_steinLaw : volume ≪ steinLaw ρ :=
   withDensity_absolutelyContinuous' hρ.measurable_ofReal_density.aemeasurable
     (Filter.Eventually.of_forall fun x => by simpa using hρ.pos x)
-
-/-- The sign function used in the uniqueness argument. -/
-noncomputable def signFn (d : ℝ → ℝ) (x : ℝ) : ℝ :=
-  if 0 < d x then 1 else if d x < 0 then -1 else 0
-
-omit hρ in
-theorem measurable_signFn {d : ℝ → ℝ} (hd : Measurable d) : Measurable (signFn d) := by
-  unfold signFn
-  exact Measurable.ite (measurableSet_lt measurable_const hd)
-    measurable_const (Measurable.ite (measurableSet_lt hd measurable_const)
-      measurable_const measurable_const)
-
-omit hρ in
-theorem abs_signFn_le (d : ℝ → ℝ) (x : ℝ) : |signFn d x| ≤ 1 := by
-  unfold signFn; split_ifs <;> simp
-
-omit hρ in
-theorem signFn_mul (d : ℝ → ℝ) (x : ℝ) : signFn d x * d x = |d x| := by
-  unfold signFn
-  split_ifs with h1 h2
-  · rw [abs_of_pos h1]; ring
-  · rw [abs_of_neg h2]; ring
-  · have : d x = 0 := le_antisymm (not_lt.1 h1) (not_lt.1 h2)
-    simp [this]
-
-omit hρ in
-theorem exists_lipschitz_deriv_eq_signFn {d : ℝ → ℝ} (hd : Measurable d) :
-    ∃ φ : ℝ → ℝ, LipschitzWith 1 φ ∧ ∀ᵐ x, deriv φ x = signFn d x := by
-  set s := signFn d with hs
-  have hsm : Measurable s := measurable_signFn hd
-  have hint : ∀ a b : ℝ, IntervalIntegrable s volume a b := fun a b =>
-    intervalIntegrable_iff.2 (Measure.integrableOn_of_bounded (M := 1)
-      (by simp) hsm.aestronglyMeasurable
-      (Filter.Eventually.of_forall fun x => by simpa using abs_signFn_le d x))
-  refine ⟨fun x => ∫ t in (0:ℝ)..x, s t, ?_, ?_⟩
-  · refine LipschitzWith.of_dist_le_mul fun x y => ?_
-    rw [Real.dist_eq, NNReal.coe_one, one_mul, Real.dist_eq,
-      intervalIntegral.integral_interval_sub_left (hint 0 x) (hint 0 y)]
-    have := intervalIntegral.norm_integral_le_of_norm_le_const (a := y) (b := x) (C := 1)
-      (f := s) (fun t _ => by simpa using abs_signFn_le d t)
-    rw [Real.norm_eq_abs] at this
-    rw [one_mul] at this
-    exact this.trans (by rw [abs_sub_comm])
-  · have hloc : LocallyIntegrable s volume :=
-      locallyIntegrable_iff.2 fun k hk => Measure.integrableOn_of_bounded (M := 1)
-        hk.measure_lt_top.ne hsm.aestronglyMeasurable
-        (Filter.Eventually.of_forall fun x => by simpa using abs_signFn_le d x)
-    filter_upwards [_root_.LocallyIntegrable.ae_hasDerivAt_integral hloc] with x hx
-    exact (hx 0).deriv
-
-
-/-- Uniqueness of the Stein kernel (Chatterjee, Lemma 2.3, second assertion): a measurable,
-integrable `h₁` satisfying the integration by parts identity for every Lipschitz `φ` agrees
-with `steinKernel ρ` almost everywhere. -/
-theorem steinKernel_unique {h₁ : ℝ → ℝ} (hm : Measurable h₁) (hi : Integrable h₁ (steinLaw ρ))
-    (hid : ∀ (K : ℝ≥0) (φ : ℝ → ℝ), LipschitzWith K φ →
-      ∫ x, x * φ x ∂steinLaw ρ = ∫ x, h₁ x * deriv φ x ∂steinLaw ρ) :
-    h₁ =ᵐ[steinLaw ρ] steinKernel ρ := by
-  set d : ℝ → ℝ := fun x => h₁ x - steinKernel ρ x with hd
-  have hdm : Measurable d := hm.sub hρ.continuous_steinKernel.measurable
-  obtain ⟨φ, hφ, hae⟩ := exists_lipschitz_deriv_eq_signFn hdm
-  have hae' : ∀ᵐ x ∂steinLaw ρ, deriv φ x = signFn d x :=
-    (absolutelyContinuous_steinLaw (ρ := ρ)).ae_le hae
-  have hsm := measurable_signFn hdm
-  have hb : ∀ {g : ℝ → ℝ}, Integrable g (steinLaw ρ) → Integrable (fun x => g x * signFn d x)
-      (steinLaw ρ) := fun {g} hg => hg.mul_bdd (c := 1) hsm.aestronglyMeasurable
-    (Filter.Eventually.of_forall fun x => by simpa using abs_signFn_le d x)
-  have e1 := hid 1 φ hφ
-  have e2 := (hρ.integral_mul_steinLaw hφ).2.2
-  have i1 := hb hi
-  have i2 := hb hρ.integrable_steinKernel
-  have h3 : ∫ x, h₁ x * signFn d x ∂steinLaw ρ = ∫ x, steinKernel ρ x * signFn d x ∂steinLaw ρ := by
-    have c1 : ∫ x, h₁ x * deriv φ x ∂steinLaw ρ = ∫ x, h₁ x * signFn d x ∂steinLaw ρ :=
-      integral_congr_ae (hae'.mono fun x hx => by simp only [hx])
-    have c2 : ∫ x, steinKernel ρ x * deriv φ x ∂steinLaw ρ =
-        ∫ x, steinKernel ρ x * signFn d x ∂steinLaw ρ :=
-      integral_congr_ae (hae'.mono fun x hx => by simp only [hx])
-    rw [← c1, ← c2, ← e1, e2]
-  have h4 : ∫ x, |d x| ∂steinLaw ρ = 0 := by
-    have : ∫ x, |d x| ∂steinLaw ρ =
-        ∫ x, h₁ x * signFn d x ∂steinLaw ρ - ∫ x, steinKernel ρ x * signFn d x ∂steinLaw ρ := by
-      rw [← integral_sub i1 i2]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      change |d x| = _
-      rw [← signFn_mul d x]
-      simp only [hd]; ring
-    rw [this, h3, sub_self]
-  have hi' : Integrable (fun x => |d x|) (steinLaw ρ) :=
-    (hi.sub hρ.integrable_steinKernel).abs
-  have := (integral_eq_zero_iff_of_nonneg (fun x => abs_nonneg (d x)) hi').1 h4
-  filter_upwards [this] with x hx
-  have : d x = 0 := abs_eq_zero.1 hx
-  simp only [hd] at this; linarith
-
-theorem steinKernel_unique_volume {h₁ : ℝ → ℝ} (hm : Measurable h₁)
-    (hi : Integrable h₁ (steinLaw ρ))
-    (hid : ∀ (K : ℝ≥0) (φ : ℝ → ℝ), LipschitzWith K φ →
-      ∫ x, x * φ x ∂steinLaw ρ = ∫ x, h₁ x * deriv φ x ∂steinLaw ρ) :
-    h₁ =ᵐ[volume] steinKernel ρ :=
-  hρ.volume_absolutelyContinuous_steinLaw.ae_le (hρ.steinKernel_unique hm hi hid)
-
 
 /-! ### The converse: the test function of Stein's equation -/
 

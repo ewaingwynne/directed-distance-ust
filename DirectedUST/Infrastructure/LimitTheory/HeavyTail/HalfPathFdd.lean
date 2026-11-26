@@ -28,9 +28,6 @@ noncomputable section
 /-- Evaluation of a half-line path at time `t` (`t < 0` is read as `0`), as in `DirectedUST.evalAt`. -/
 def evalLocal (t : ℝ) (x : CadlagLocal) : ℝ := x.1 ⟨max t 0, le_max_right _ _⟩
 
-theorem evalAt_eq_evalLocal (t : ℝ) (x : CadlagLocalZero) :
-    DirectedUST.evalAt t x = evalLocal t x.1 := rfl
-
 theorem measurable_evalLocal (t : ℝ) : Measurable (evalLocal t) :=
   measurable_cadlagLocal_eval _
 

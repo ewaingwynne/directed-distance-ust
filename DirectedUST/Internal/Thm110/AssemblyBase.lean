@@ -65,10 +65,6 @@ theorem signSeqLaw_real_prefix (m : ℕ) (A : Set (SignPair m)) :
   rw [Measure.real, Measure.real, ← signSeqLaw_map_prefix m,
     Measure.map_apply (measurable_signPrefix m) MeasurableSet.of_discrete]
 
-theorem signSeqLaw_prefix (m : ℕ) (A : Set (SignPair m)) :
-    signSeqLaw (signPrefix m ⁻¹' A) = signMeasure m A := by
-  rw [← signSeqLaw_map_prefix m, Measure.map_apply (measurable_signPrefix m) MeasurableSet.of_discrete]
-
 /-- The "green path": in `IMS_{lo,hi}`, `sdp(a, b) ≤ b - a`. -/
 theorem sdpE_open_le_sub {SL SR : ℤ → ℤ} {lo hi : ℤ} :
     ∀ (d : ℕ) (a b : OpenMeandricVertex SL SR lo hi), b.val - a.val = d → sdpE a b ≤ (d : ℝ≥0∞) := by

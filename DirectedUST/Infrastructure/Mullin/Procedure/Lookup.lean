@@ -426,14 +426,6 @@ theorem WF.phi_bdry_cons (hs : WF s) {A B : List ℕ} {a b : ℕ}
   rw [hs.phi_of_bdry (hs.bdry_lt ha) ha, h]
   exact cycNext_cons_cons (h ▸ hs.bdry_nodup)
 
-theorem WF.phi_bdry_last (hs : WF s) {A : List ℕ} {a : ℕ} (h : s.bdry = A ++ [a]) :
-    s.phi a = 1 := by
-  have ha : a ∈ s.bdry := by rw [h]; simp
-  rw [hs.phi_of_bdry (hs.bdry_lt ha) ha, h]
-  rw [cycNext_last (h ▸ hs.bdry_nodup)]
-  have : s.bdry[0]'(by rw [h]; simp) = 1 := by simp [MullinTriangulation.bdry]
-  simpa [h] using this
-
 /-! ### `nextFrom` -/
 
 theorem dartRev_lt {n d : ℕ} (hd : d < 2 * n) : dartRev d < 2 * n := by
@@ -729,16 +721,6 @@ theorem WF.phi_lst_head (hs : WF s) {p : ℕ} {rest : List ℕ} (hl : s.lst = p 
     s.phi p = s.act := by
   apply hs.phi_bdry_cons (A := [1] ++ rest.reverse) (B := s.rst)
   simp [MullinTriangulation.bdry, hl]
-
-theorem WF.phi_act (hs : WF s) : s.phi s.act = s.rst.headD 1 := by
-  cases hr : s.rst with
-  | nil =>
-    apply hs.phi_bdry_last (A := [1] ++ s.lst.reverse)
-    simp [MullinTriangulation.bdry, hr]
-  | cons q B =>
-    simp only [List.headD_cons]
-    apply hs.phi_bdry_cons (A := [1] ++ s.lst.reverse) (B := B)
-    simp [MullinTriangulation.bdry, hr]
 
 theorem WF.phi_one (hs : WF s) : s.phi 1 = (s.lst.reverse ++ [s.act]).headD 0 := by
   cases hl : s.lst.reverse with

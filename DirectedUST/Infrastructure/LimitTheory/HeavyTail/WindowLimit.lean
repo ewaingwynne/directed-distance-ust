@@ -605,50 +605,6 @@ theorem halfWindow_tendsto_pair
     tendstoInDistribution_halfWindow P₂ ζ₂ hm₂ hT ν₁ hW₂, hz₁, fun t ht => hc₁ t ht,
     fun m t ht0 ht u => hF₁.integral_partition hz₁ m t ht0 ht u⟩
 
-/-- The pair theorem from the tail hypotheses (`hexp` and tightness derived from
-`charFun_expansion_of_tails` and `halfWindow_tight`). -/
-theorem halfWindow_tendsto_pair_of_tails
-    (P₁ : Measure Ω₁) (P₂ : Measure Ω₂) [IsProbabilityMeasure P₁] [IsProbabilityMeasure P₂]
-    (ζ₁ : ℕ → Ω₁ → ℝ) (ζ₂ : ℕ → Ω₂ → ℝ) (c : ℝ) (hc : 0 < c)
-    (hm₁ : ∀ j, Measurable (ζ₁ j)) (hi₁ : iIndepFun ζ₁ P₁)
-    (hd₁ : ∀ j, IdentDistrib (ζ₁ j) (ζ₁ 0) P₁ P₁)
-    (hint₁ : Integrable (ζ₁ 0) P₁) (hmean₁ : ∫ ω, ζ₁ 0 ω ∂P₁ = 0)
-    (hup₁ : (fun x : ℝ => P₁.real {ω | x ≤ ζ₁ 0 ω} - c * x ^ (-(3 / 2 : ℝ)))
-      =o[atTop] fun x : ℝ => x ^ (-(3 / 2 : ℝ)))
-    (hlow₁ : ∃ C c₁ : ℝ, 0 < C ∧ 0 < c₁ ∧
-      ∀ x : ℝ, 0 ≤ x → P₁.real {ω | ζ₁ 0 ω ≤ -x} ≤ C * Real.exp (-(c₁ * x)))
-    (hm₂ : ∀ j, Measurable (ζ₂ j)) (hi₂ : iIndepFun ζ₂ P₂)
-    (hd₂ : ∀ j, IdentDistrib (ζ₂ j) (ζ₂ 0) P₂ P₂)
-    (hint₂ : Integrable (ζ₂ 0) P₂) (hmean₂ : ∫ ω, ζ₂ 0 ω ∂P₂ = 0)
-    (hup₂ : (fun x : ℝ => P₂.real {ω | x ≤ ζ₂ 0 ω} - c * x ^ (-(3 / 2 : ℝ)))
-      =o[atTop] fun x : ℝ => x ^ (-(3 / 2 : ℝ)))
-    (hlow₂ : ∃ C c₁ : ℝ, 0 < C ∧ 0 < c₁ ∧
-      ∀ x : ℝ, 0 ≤ x → P₂.real {ω | ζ₂ 0 ω ≤ -x} ≤ C * Real.exp (-(c₁ * x)))
-    {T : ℝ} (hT : 0 < T) :
-    ∃ ν : ProbabilityMeasure (J1WindowD T hT),
-      TendstoInDistribution (fun (n : ℕ) (ω : Ω₁) => scaledPartialSumWindow ζ₁ (3 / 2) n hT ω)
-        atTop (id : J1WindowD T hT → J1WindowD T hT) (fun _ => P₁)
-        (ν : Measure (J1WindowD T hT)) ∧
-      TendstoInDistribution (fun (n : ℕ) (ω : Ω₂) => scaledPartialSumWindow ζ₂ (3 / 2) n hT ω)
-        atTop (id : J1WindowD T hT → J1WindowD T hT) (fun _ => P₂)
-        (ν : Measure (J1WindowD T hT)) ∧
-      (∀ᵐ x ∂(ν : Measure (J1WindowD T hT)), x.path.1 ⟨0, le_rfl, hT.le⟩ = 0) ∧
-      (∀ t : J1Window T, (t : ℝ) < T →
-        (ν : Measure (J1WindowD T hT)) {x | ¬ ContinuousAt x.path.1 t} = 0) ∧
-      ∀ (m : ℕ) (t : ℕ → J1Window T), (t 0 : ℝ) = 0 → Monotone t → ∀ u : Fin m → ℝ,
-        ∫ x, Complex.exp (Complex.I * ((∑ j : Fin m,
-            u j * (x.path.1 (t (j.val + 1)) - x.path.1 (t j.val)) : ℝ) : ℂ))
-            ∂(ν : Measure (J1WindowD T hT)) =
-          ∏ j : Fin m, Complex.exp
-            (-((((t (j.val + 1) : ℝ) - (t j.val : ℝ) : ℝ) : ℂ) *
-              psiKappa (tailKappa c) (u j))) :=
-  halfWindow_tendsto_pair P₁ P₂ ζ₁ ζ₂ c hm₁ hi₁ hd₁
-    (charFun_expansion_of_tails P₁ (ζ₁ 0) (hm₁ 0) hint₁ hmean₁ c hc hup₁ hlow₁)
-    hm₂ hi₂ hd₂
-    (charFun_expansion_of_tails P₂ (ζ₂ 0) (hm₂ 0) hint₂ hmean₂ c hc hup₂ hlow₂) hT
-    (halfWindow_tight P₁ ζ₁ c hm₁ hi₁ hd₁ hint₁ hmean₁ hup₁ hlow₁ hT)
-    (halfWindow_tight P₂ ζ₂ c hm₂ hi₂ hd₂ hint₂ hmean₂ hup₂ hlow₂ hT)
-
 end Pair
 
 end

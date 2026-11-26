@@ -125,9 +125,6 @@ theorem mem_pinnedFinset {n : ℕ} {a : ℤ} {w : Fin (n + 1) → ℤ} :
 theorem pinnedWalks_eq_coe (n : ℕ) (a : ℤ) : pinnedWalks n a = ↑(pinnedFinset n a) := by
   ext w; simp [pinnedWalks, mem_pinnedFinset]
 
-theorem pinnedWalks_finite (n : ℕ) (a : ℤ) : (pinnedWalks n a).Finite := by
-  rw [pinnedWalks_eq_coe]; exact Finset.finite_toSet _
-
 open Classical in
 theorem card_pinnedFinset (n : ℕ) (a : ℤ) :
     (pinnedFinset n a).card =

@@ -75,7 +75,6 @@ theorem genFun_tendsto_one {p : ℤ → ℝ} (hp : HasSum p 1)
   have : (t : ℂ) ≠ 0 := by exact_mod_cast ht
   field_simp; ring
 
-
 /-! ### Lemma 5.4 -/
 
 theorem F_sq (h : AnalyticData f g) (t : ℝ) :
@@ -128,7 +127,6 @@ theorem R_div_sq_tendsto (h : AnalyticData f g) (h1 : r₁ f g = 0) :
   field_simp
   push_cast
   ring
-
 
 theorem f_mean_abs (h : AnalyticData f g) : Summable fun y : ℤ => |(y : ℝ)| * |f y| := by
   refine h.f_mean.congr fun y => ?_
@@ -208,7 +206,6 @@ theorem lemma_5_4 (h : AnalyticData f g) :
   · simpa [mom] using hf0
   · simpa [mom] using hg0
 
-
 /-! ### `r₃ > 0` -/
 
 theorem six_r₃ (h : AnalyticData f g) :
@@ -252,7 +249,6 @@ theorem r₃_pos (h : AnalyticData f g) : 0 < r₃ f g := by
   have := hsum.tsum_pos hnn y₀ hpos
   have h6 := six_r₃ h
   linarith
-
 
 /-! ### Branch selection -/
 
@@ -348,7 +344,6 @@ theorem branch_expansion (a R e v : ℝ → ℂ) (ε : ℂ) (r κ : ℝ) (hκ : 
   change a t / (u t : ℂ) - v t = (a t - v t * (u t : ℂ)) / (u t : ℂ)
   field_simp
 
-
 /-- the constant `w_F`, `w_F² = -i r₃`, `Re w_F = -√(r₃/2) < 0`. -/
 noncomputable def wF (f g : ℤ → ℝ) : ℂ :=
   ((-Real.sqrt (r₃ f g / 2) : ℝ) : ℂ) * (1 - Complex.I)
@@ -381,10 +376,6 @@ theorem wF_sq (h : AnalyticData f g) : wF f g ^ 2 = -(Complex.I * (r₃ f g : �
 
 theorem wF_re (f g : ℤ → ℝ) : (wF f g).re = -Real.sqrt (r₃ f g / 2) := by
   unfold wF; simp
-
-theorem conj_wF (f g : ℤ → ℝ) :
-    conj (wF f g) = ((-Real.sqrt (r₃ f g / 2) : ℝ) : ℂ) * (1 + Complex.I) := by
-  unfold wF; simp [map_mul, Complex.conj_ofReal, sub_eq_add_neg]
 
 theorem conj_wF_sq (h : AnalyticData f g) : conj (wF f g) ^ 2 = Complex.I * (r₃ f g : ℂ) := by
   rw [← map_pow, wF_sq h]; simp
@@ -449,7 +440,6 @@ theorem G_expansion_tendsto (h : AnalyticData f g) :
     change (genFun g t - 1) ^ 2 = 1 * Rgen f g t * (1 + (genFun g t - 1))
     rw [this]; ring
 
-
 /-! ### The expansions, in the form consumed by the Tauberian step -/
 
 theorem isLittleO_of_tendsto_div (e : ℝ → ℂ) (u : ℝ → ℝ) (hu : ∀ᶠ t in 𝓝[≠] (0 : ℝ), u t ≠ 0)
@@ -502,27 +492,6 @@ theorem mom_low_one_neg (h : AnalyticData f g) : mom (lowPart g) 1 < 0 := by
     nlinarith
   have := hneg.tsum_pos hnn y₀ hpos
   rw [tsum_neg] at this
-  unfold mom
-  linarith
-
-theorem high_mean (h : AnalyticData f g) :
-    ∑' y : ℤ, (y : ℝ) * highPart g y = -mom (lowPart g) 1 := by
-  have hs := summable_lowPart h.g_sum.summable
-  have hm1 := summable_mom hs (summable_low_moment h 3) (k := 1) (by norm_num)
-  have h0 := (lemma_5_4 h).2.2.2
-  have hsum : Summable fun y : ℤ => (y : ℝ) * g y := by
-    refine Summable.of_norm_bounded h.g_mean (fun y => ?_)
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (h.g_nonneg y)]
-  have hsplit : ∀ y : ℤ, (y : ℝ) * g y = (y : ℝ) ^ 1 * lowPart g y + (y : ℝ) * highPart g y := by
-    intro y
-    have := lowPart_add_highPart g y
-    simp only [pow_one]
-    rw [← this]; ring
-  have hhi : Summable fun y : ℤ => (y : ℝ) * highPart g y := by
-    refine (hsum.sub hm1).congr fun y => ?_
-    rw [hsplit y]; simp only [pow_one]; ring
-  have := hm1.tsum_add hhi
-  rw [← tsum_congr hsplit, h0] at this
   unfold mom
   linarith
 

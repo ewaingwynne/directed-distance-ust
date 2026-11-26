@@ -27,39 +27,6 @@ section Cut
 variable {D D' : Type} [DecidableEq D] [DecidableEq D'] {f : D → D'} {m : MData D} {m' : MData D'}
   {h : m.IsMullin} {h' : m'.IsMullin} {P SL SR : List D}
 
-/-- **Transport of a geodesic cut.** -/
-theorem IsCut.map (T : Transport f m m') (hc : IsCut h P SL SR) :
-    IsCut h' (P.map f) (SL.map f) (SR.map f) := by
-  have hP : ∀ x ∈ P, x ∈ m.dom := fun _ hx => hc.P_sub_dom hx
-  have hPm : ∀ x ∈ P.map f, x ∈ m'.dom := by
-    intro x hx
-    obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
-    exact T.mem' (hP y hy)
-  refine ⟨(T.isPath12_map_iff hP).2 hc.path, by simpa using hc.ne,
-    (T.pSimple_map_iff h h' hP).2 hc.simple,
-    hc.ndL.map_on fun x hx y hy hxy => T.injOn (hc.subL hx) (hc.subL hy) hxy,
-    hc.ndR.map_on fun x hx y hy hxy => T.injOn (hc.subR hx) (hc.subR hy) hxy, ?_, ?_⟩
-  · intro z
-    constructor
-    · intro hz
-      obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hz
-      obtain ⟨hxd, hxl⟩ := (hc.memL x).1 hx
-      exact ⟨T.mem' hxd, (T.leftDartSet_map_iff h h' hP hxd).2 hxl⟩
-    · rintro ⟨hzd, hzl⟩
-      obtain ⟨x, hxd, rfl⟩ := T.surj hzd
-      exact List.mem_map_of_mem ((hc.memL x).2
-        ⟨hxd, (T.leftDartSet_map_iff h h' hP hxd).1 hzl⟩)
-  · intro z
-    constructor
-    · intro hz
-      obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hz
-      obtain ⟨hxd, hxl⟩ := (hc.memR x).1 hx
-      exact ⟨T.mem' hxd, (T.rightDartSet_map_iff h h' hP hxd).2 hxl⟩
-    · rintro ⟨hzd, hzl⟩
-      obtain ⟨x, hxd, rfl⟩ := T.surj hzd
-      exact List.mem_map_of_mem ((hc.memR x).2
-        ⟨hxd, (T.rightDartSet_map_iff h h' hP hxd).1 hzl⟩)
-
 variable {SL' SR' : List D'}
 
 /-- `f` maps the left set bijectively onto the left set of the image cut -/

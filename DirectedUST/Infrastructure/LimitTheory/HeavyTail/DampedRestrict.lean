@@ -163,13 +163,6 @@ theorem continuous_cutoffWindowD_restrictWindow (n : ℕ) {T : ℝ} (hT : (n : �
     linarith
   · exact lt_of_le_of_lt (ciSup_le fun t => key t) (by linarith)
 
-/-- The cutoff factor is continuous on the whole window space. -/
-theorem continuous_cutoffFactor (N : ℕ) {T : ℝ} (hT : (N : ℝ) + 1 < T) :
-    Continuous (cutoffFactor N hT) := by
-  apply continuous_pi
-  intro i
-  exact continuous_cutoffWindowD_restrictWindow i.val (cutoff_index_lt hT i)
-
 end
 
 end

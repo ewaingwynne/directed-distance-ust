@@ -230,69 +230,6 @@ theorem integrable_mul_deriv (hφ : LipschitzWith K φ) {g : ℝ → ℝ} (hg : 
     simpa using norm_deriv_le_of_lipschitz hφ (x₀ := u + y)
   exact mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)
 
-theorem measurable_deriv_comp_add (u : ℝ) : Measurable fun y : ℝ => deriv φ (u + y) :=
-  (measurable_deriv φ).comp (measurable_const.add measurable_id)
-
-/-- **Chatterjee, Lemma 3.3 (first identity)**: for `X` Rademacher and `Y` uniform on `[-1, 1]`,
-independent, `E[X φ(X + Y)] = E[(1 - X Y) φ'(X + Y)]` for Lipschitz `φ`. -/
-theorem rademacher_intparts_fst (hφ : LipschitzWith K φ) :
-    ∫ p, ((sgn p.1 : ℤ) : ℝ) * φ (((sgn p.1 : ℤ) : ℝ) + p.2) ∂(uniformBool.prod uniformSymm) =
-      ∫ p, (1 - ((sgn p.1 : ℤ) : ℝ) * p.2) * deriv φ (((sgn p.1 : ℤ) : ℝ) + p.2)
-        ∂(uniformBool.prod uniformSymm) := by
-  have hcont : ∀ b : Bool, Measurable fun y : ℝ => φ (((sgn b : ℤ) : ℝ) + y) := fun b =>
-    hφ.continuous.measurable.comp (measurable_const.add measurable_id)
-  have hbd : ∀ b : Bool, ∀ y ∈ Set.Icc (-1 : ℝ) 1, |1 - ((sgn b : ℤ) : ℝ) * y| ≤ 2 := by
-    intro b y hy
-    rw [abs_le] at *
-    cases b <;> simp <;> constructor <;> linarith [hy.1, hy.2]
-  have m1 : ∀ b : Bool, Measurable fun y : ℝ => ((sgn (b, y).1 : ℤ) : ℝ) * φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2) :=
-    fun b => (hcont b).const_mul ((sgn b : ℤ) : ℝ)
-  have i1 : ∀ b : Bool, Integrable (fun y : ℝ => ((sgn (b, y).1 : ℤ) : ℝ) * φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2)) uniformSymm :=
-    fun b => (integrable_comp_add hφ ((sgn b : ℤ) : ℝ)).const_mul ((sgn b : ℤ) : ℝ)
-  have m2 : ∀ b : Bool, Measurable fun y : ℝ => (1 - ((sgn (b, y).1 : ℤ) : ℝ) * (b, y).2) * deriv φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2) :=
-    fun b => Measurable.fun_mul (by fun_prop) (measurable_deriv_comp_add (φ := φ) ((sgn b : ℤ) : ℝ))
-  have i2 : ∀ b : Bool, Integrable (fun y : ℝ => (1 - ((sgn (b, y).1 : ℤ) : ℝ) * (b, y).2) * deriv φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2)) uniformSymm :=
-    fun b => integrable_mul_deriv hφ (g := fun y => 1 - ((sgn b : ℤ) : ℝ) * y)
-        (measurable_const.sub (measurable_const.mul measurable_id)) (hbd b) ((sgn b : ℤ) : ℝ)
-  rw [integral_prod_uniformSymm _ _ m1 i1, integral_prod_uniformSymm _ _ m2 i2]
-  simp only [Fintype.sum_bool, uniformBool_real_singleton, sgn_true, sgn_false]
-  have h := lemma33_pair hφ (x := 1) (Or.inl rfl) 0
-  simp only [integral_const_mul, Int.cast_one, Int.cast_neg, zero_add, smoothAvg, one_pow,
-    neg_one_sq] at h ⊢
-  linarith
-
-
-/-- **Chatterjee, Lemma 3.3 (second identity)**: `E[Y φ(X + Y)] = (1/2) E[(1 - Y²) φ'(X + Y)]`. -/
-theorem rademacher_intparts_snd (hφ : LipschitzWith K φ) :
-    ∫ p, p.2 * φ (((sgn p.1 : ℤ) : ℝ) + p.2) ∂(uniformBool.prod uniformSymm) =
-      (1 / 2) * ∫ p, (1 - p.2 ^ 2) * deriv φ (((sgn p.1 : ℤ) : ℝ) + p.2)
-        ∂(uniformBool.prod uniformSymm) := by
-  have hcont : ∀ b : Bool, Measurable fun y : ℝ => φ (((sgn b : ℤ) : ℝ) + y) := fun b =>
-    hφ.continuous.measurable.comp (measurable_const.add measurable_id)
-  have hbd : ∀ y ∈ Set.Icc (-1 : ℝ) 1, |y| ≤ 1 := fun y hy => abs_le.2 hy
-  have hbd2 : ∀ y ∈ Set.Icc (-1 : ℝ) 1, |1 - y ^ 2| ≤ 1 := by
-    intro y hy
-    rw [abs_le]; constructor <;> nlinarith [hy.1, hy.2]
-  have m1 : ∀ b : Bool, Measurable fun y : ℝ => (b, y).2 * φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2) :=
-    fun b => Measurable.fun_mul measurable_id (hcont b)
-  have i1 : ∀ b : Bool, Integrable (fun y : ℝ => (b, y).2 * φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2)) uniformSymm :=
-    fun b => by
-      have := integrable_uniformSymm_of_continuous
-        (f := fun y : ℝ => y * φ (((sgn b : ℤ) : ℝ) + y)) (by have := hφ.continuous; fun_prop)
-      exact this
-  have m2 : ∀ b : Bool, Measurable fun y : ℝ => (1 - (b, y).2 ^ 2) * deriv φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2) :=
-    fun b => Measurable.fun_mul (by fun_prop) (measurable_deriv_comp_add (φ := φ) ((sgn b : ℤ) : ℝ))
-  have i2 : ∀ b : Bool, Integrable (fun y : ℝ => (1 - (b, y).2 ^ 2) * deriv φ (((sgn (b, y).1 : ℤ) : ℝ) + (b, y).2)) uniformSymm :=
-    fun b => integrable_mul_deriv hφ (g := fun y => 1 - y ^ 2) (by fun_prop) hbd2 ((sgn b : ℤ) : ℝ)
-  rw [integral_prod_uniformSymm _ _ m1 i1, integral_prod_uniformSymm _ _ m2 i2]
-  simp only [Fintype.sum_bool, uniformBool_real_singleton, sgn_true, sgn_false]
-  have h1 := integral_mul_eq_deriv hφ 1
-  have h2 := integral_mul_eq_deriv hφ (-1)
-  have e : ∀ y : ℝ, (1 - y ^ 2) / 2 = (1 / 2) * (1 - y ^ 2) := fun y => by ring
-  simp only [Int.cast_one, Int.cast_neg, e, mul_assoc, integral_const_mul] at h1 h2 ⊢
-  rw [h1, h2]
-  ring
-
 end Lemma33c
 
 section Pair
@@ -357,8 +294,6 @@ theorem abs_clampY_le (y : ℝ) : |clampY y| ≤ 1 := by
   constructor
   · exact le_max_left _ _
   · exact max_le (by norm_num) (min_le_left _ _)
-
-theorem clampY_mem (y : ℝ) : clampY y ∈ Set.Icc (-1 : ℝ) 1 := abs_le.1 (abs_clampY_le y)
 
 theorem ae_clampY : ∀ᵐ y ∂uniformSymm, clampY y = y := by
   filter_upwards [ae_mem_Icc_uniformSymm] with y hy using clampY_of_mem hy

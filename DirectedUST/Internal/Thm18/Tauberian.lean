@@ -63,7 +63,6 @@ theorem law_tail (p : ℤ → ℝ) (hn : ∀ y, 0 ≤ p y) (hs : HasSum p 1) (φ
   · intro y
     exact ne_top_of_le_ne_top (PMF.apply_ne_top _ y) (Set.indicator_le_self _ _ y)
 
-
 /-! ### helper estimates -/
 
 theorem o_of_rpow_bound (e : ℝ → ℂ) (C β : ℝ) (hβ : 3 / 2 < β)
@@ -95,7 +94,6 @@ theorem isLittleO_unit_mul (a φ : ℝ → ℂ) (ha : ∀ t, ‖a t‖ = 1)
 theorem exp_pow_eq (t : ℝ) (n : ℕ) : Complex.exp ((t : ℂ) * Complex.I) ^ n = expI t (n : ℤ) := by
   unfold expI
   rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
-
 
 /-! ### `Y = B(1)-B(0)` positive part -/
 
@@ -140,7 +138,6 @@ theorem Y_char_expansion (h : AnalyticData f g) :
   · simp only [ht, ↓reduceIte]; push_cast; ring
   · simp only [ht, ↓reduceIte, Complex.conj_conj]; push_cast; ring
 
-
 /-! ### `X = 1 - (B(0)-B(-1))` -/
 
 theorem charX_eq (hsupp : ∀ x : ℤ, 1 < x → f x = 0) (t : ℝ) :
@@ -157,9 +154,6 @@ theorem charX_eq (hsupp : ∀ x : ℤ, 1 < x → f x = 0) (t : ℝ) :
     have : expI t (1 - x) = expI t 1 * expI (-t) x := by
       unfold expI; rw [← Complex.exp_add]; congr 1; push_cast; ring
     rw [this]; ring
-
-theorem eventually_cmp_norm (c : ℂ) (t : ℝ) : ‖(if 0 < t then c else starRingEnd ℂ c)‖ = ‖c‖ := by
-  split_ifs <;> simp
 
 theorem X_char_expansion (h : AnalyticData f g) :
     (fun t : ℝ => (∑' x : ℤ, (f x : ℂ) * Complex.exp ((t : ℂ) * Complex.I) ^ (1 - x).toNat) - 1 -
@@ -214,7 +208,6 @@ theorem X_char_expansion (h : AnalyticData f g) :
   · simp only [ht, ↓reduceIte, hu]; push_cast; ring
   · simp only [ht, ↓reduceIte, Complex.conj_conj, hu]; push_cast; ring
 
-
 /-! ### Application of the Tauberian theorem -/
 
 theorem im_conj_wF_ne (h : AnalyticData f g) : (conj (wF f g)).im < 0 := by
@@ -238,7 +231,6 @@ theorem Y_tauberian (h : AnalyticData f g) :
       simp only [law_integral, e]
       exact Y_char_expansion h)
   exact this
-
 
 theorem X_tauberian (h : AnalyticData f g) :
     (fun R : ℝ => (pmfOf f h.f_nonneg h.f_sum).toMeasure.real {ω | R < (((1 - ω).toNat : ℕ) : ℝ)} -

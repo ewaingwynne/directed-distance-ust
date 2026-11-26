@@ -449,3 +449,8 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   and Lemma 2.13), `fpm`, `gpm`, `gpm_deep` (= the `g_deep` field of `AnalyticData`).
 - D6 §4–§5 design — DONE (`review/plans/SEC45-design.md`, AUTO-21): 17 packets ≈25.4k lines (TM, SL, CUT, L45, CM, STG, SR, P44, T17, L51, L52,
   FM, L55, AN1, AN2, T18, F8); prerequisites TP6a/b (Lemma 2.13) and the Lemma 2.19/2.16 provider (D7 design commissioned).
+- 2026-11-26 (author request): **unused Lean code removed.** Exact closure of the 21 anchors computed from the compiled environment
+  (`getUsedConstants` over types and values, from all Frozen declarations); 298 unused declaration ranges deleted (3 045 lines) plus 3 `example`s
+  and the emptied module `Internal/Section4/CutLocalityAll.lean`; kept despite being off the closure: notation helpers, 16 small `@[simp]`/`@[ext]`
+  lemmas (34 lines; simp may use rfl lemmas without a term reference) and 17 declarations the remaining code names (rfl lemmas in `simp only`, one
+  instance). Full gate PASSED (EXTERNALS OK, 21 sealed theorems). Now 570 files, 108 865 lines (87 852 non-blank, non-comment).

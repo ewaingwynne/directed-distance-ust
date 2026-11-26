@@ -49,17 +49,6 @@ theorem matedVertex_nonempty_hom_iff (xs : List Step) {lo hi : ℕ} (hhi : hi �
   · rintro ⟨hlt, h⟩
     exact ⟨⟨by omega, hlt, by omega, h⟩, hlt⟩
 
-/-- Beyond the walk the statement fails: `t*_{0,2}` of the empty walk has no arrows. -/
-theorem matedVertex_hom_iff_fails_beyond :
-    ¬ (∀ a b : MatedVertex ([] : List Step) 0 2, Nonempty (a ⟶ b) ↔ a.val < b.val ∧
-      (b.val = a.val + 1 ∨ IsMeandricArc (coordL []) a.val b.val ∨
-        IsMeandricArc (coordR []) a.val b.val)) := by
-  intro h
-  have := (h ⟨1, by omega, by omega⟩ ⟨2, by omega, by omega⟩).2 ⟨by simp, Or.inl rfl⟩
-  obtain ⟨⟨k, hk, -⟩⟩ := this
-  simp [MullinTriangulation.dualEdge, MullinTriangulation.ofWalk, MullinTriangulation.triOf,
-    MullinTriangulation.init] at hk
-
 /-- The arrows of `IMS_{lo,hi}(S, S')` between two vertices. -/
 theorem open_nonempty_hom_iff {SL SR : ℤ → ℤ} {lo hi : ℤ} (x y : OpenMeandricVertex SL SR lo hi) :
     Nonempty (x ⟶ y) ↔ x.val < y.val ∧

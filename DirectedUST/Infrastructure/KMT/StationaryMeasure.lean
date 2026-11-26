@@ -448,11 +448,6 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The pairing `⟪X, ∇f(X)⟫` of the source is `fderiv ℝ f x x`. -/
-theorem inner_gradient_self_eq_fderiv (f : E → ℝ) (x : E) :
-    ⟪gradient f x, x⟫ = fderiv ℝ f x x := by
-  simp [gradient, InnerProductSpace.toDual_symm_apply]
-
 /-- **Chatterjee, Lemma 2.1, rank-one case** (`A(x) = v(x) v(x)ᵀ`, `‖v x‖² ≤ b`).  There is a
 probability measure `μ` on `E` with the sub-Gaussian bound `∫ exp⟪θ, x⟫ dμ ≤ exp (b ‖θ‖²)` and the
 identity `E⟪X, ∇f(X)⟫ = E Hess f(X)(v(X), v(X)) = E tr(A(X) Hess f(X))` for every `f ∈ C²` with
@@ -469,23 +464,6 @@ theorem exists_stationary_lemma21 {b : ℝ} (hb : 0 ≤ b) {v : E → E} (hv : C
               = ∫ x, fderiv ℝ (fderiv ℝ f) x (v x) (v x) ∂(μ : Measure E) := by
   obtain ⟨μ, hsg, hcore⟩ := exists_stationary_core hb hv hvb
   exact ⟨μ, hsg, fun hf h1 h2 h3 => identity_extend hv hvb hsg (fun hT => hcore hT) hf h1 h2 h3⟩
-
-/-- The planar case `E = ℝ²` of `exists_stationary_lemma21`. -/
-theorem exists_stationary_lemma21_plane {b : ℝ} (hb : 0 ≤ b)
-    {v : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)} (hv : Continuous v)
-    (hvb : ∀ x, ‖v x‖ ^ 2 ≤ b) :
-    ∃ μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin 2)),
-      SubGaussianBound b (μ : Measure (EuclideanSpace ℝ (Fin 2))) ∧
-      ∀ {f : EuclideanSpace ℝ (Fin 2) → ℝ}, ContDiff ℝ 2 f →
-        Integrable (fun x => f x ^ 2) (μ : Measure (EuclideanSpace ℝ (Fin 2))) →
-        Integrable (fun x => ‖fderiv ℝ f x‖ ^ 2) (μ : Measure (EuclideanSpace ℝ (Fin 2))) →
-        Integrable (fun x => fderiv ℝ (fderiv ℝ f) x (v x) (v x))
-          (μ : Measure (EuclideanSpace ℝ (Fin 2))) →
-          Integrable (fun x => fderiv ℝ f x x) (μ : Measure (EuclideanSpace ℝ (Fin 2))) ∧
-            ∫ x, fderiv ℝ f x x ∂(μ : Measure (EuclideanSpace ℝ (Fin 2)))
-              = ∫ x, fderiv ℝ (fderiv ℝ f) x (v x) (v x)
-                  ∂(μ : Measure (EuclideanSpace ℝ (Fin 2))) :=
-  exists_stationary_lemma21 hb hv hvb
 
 end
 

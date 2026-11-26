@@ -354,17 +354,4 @@ theorem lemma_3_2_arrow (Z : ℕ → Step) {n N : ℕ} (hn : IsCriticalAt (prefi
 
 /-! ### Non-vacuity -/
 
-theorem isCriticalAt_n1 : IsCriticalAt [Step.n1] := by
-  unfold IsCriticalAt; decide
-
-theorem isCriticalAt_n1_n2 : IsCriticalAt [Step.n1, Step.n2] := by
-  unfold IsCriticalAt; decide
-
-theorem not_isCriticalAt_e1 : ¬ IsCriticalAt [Step.e1] := by
-  unfold IsCriticalAt; decide
-
-/-- `CutInv` is satisfied by real critical stages and later stages. -/
-theorem cutInv_n1_example : CutInv [Step.n1] [Step.e1, Step.e2, Step.n2, Step.n1] :=
-  cutInv_append _ _ isCriticalAt_n1.1 isCriticalAt_n1.2
-
 end DirectedUST.Mullin

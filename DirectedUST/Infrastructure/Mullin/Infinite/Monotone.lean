@@ -116,7 +116,6 @@ theorem step_facts (hs : WF s) (hE : 2 ≤ s.edges.length) {j : ℕ} (hj : j = s
       rw [h1]; simp only [List.mem_append] at h' ⊢; tauto
     · intro q hq; left; simpa [MullinTriangulation.pushR] using hq
 
-
 /-- Abstract one-step monotonicity of the orientation `MData.orient`: an oriented dart stays oriented
 and keeps its edge partner. -/
 theorem orient_step_mono {D : Type} [DecidableEq D] {m m' : MData D} (hM : m.IsMullin) {e : D}
@@ -228,22 +227,6 @@ theorem orientation_prefix_stable (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {
     obtain ⟨g1, g2, g3⟩ := orientation_snoc_stable (prefixList Z (m + k)) (Z (m + k)) h1
     rw [← Nat.add_assoc, prefixList_succ]
     exact ⟨g1, g2.trans h2, g3.trans h3⟩
-
-theorem orientation_prefix_mono (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {x : MDart}
-    (hx : x ∈ orientation (prefixList Z m)) : x ∈ orientation (prefixList Z n) :=
-  (orientation_prefix_stable Z h hx).1
-
-theorem tailM_prefix_stable (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {x : MDart}
-    (hx : x ∈ orientation (prefixList Z m)) :
-    (MullinTriangulation.ofWalk (prefixList Z n)).tailM x =
-      (MullinTriangulation.ofWalk (prefixList Z m)).tailM x :=
-  (orientation_prefix_stable Z h hx).2.1
-
-theorem headM_prefix_stable (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {x : MDart}
-    (hx : x ∈ orientation (prefixList Z m)) :
-    (MullinTriangulation.ofWalk (prefixList Z n)).headM x =
-      (MullinTriangulation.ofWalk (prefixList Z m)).headM x :=
-  (orientation_prefix_stable Z h hx).2.2
 
 theorem arr_prefix_mono (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {a b : ℕ}
     (hab : Arr (prefixList Z m) a b) : Arr (prefixList Z n) a b := by

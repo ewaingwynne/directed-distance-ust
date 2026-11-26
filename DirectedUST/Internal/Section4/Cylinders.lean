@@ -48,7 +48,6 @@ theorem lemma_4_5_factor (m ℓ r : ℕ) (_hℓ : ℓ < m) (w : List Step) (_hw 
   rw [Lemma218.walkLaw_cyl] at h
   exact h
 
-
 theorem enat_nat_add_lt_add_iff (n : ℕ) (a b : ℕ∞) : (n : ℕ∞) + a < n + b ↔ a < b := by
   induction a using ENat.recTopCoe <;> induction b using ENat.recTopCoe <;> simp [← Nat.cast_add]
 
@@ -130,7 +129,6 @@ theorem stageTime_eq_iff_shift_mem {ω : ℕ → Step} {n ℓ r m : ℕ} (hm : 1
   rw [hadd, hT, enat_nat_add_lt_add_iff]
   rfl
 
-
 /-! ### The stage prefix and its cylinders -/
 
 /-- the finite walk `Z|[0,T_{k_M}]` read at the stage -/
@@ -148,11 +146,6 @@ def rrW (w : List Step) : ℕ := (-(endPos w).2).toNat
 /-- the stage data `(Z|[T_{k_{m+1}},∞), Z(T_{k_{m+1}}), SDP(u_0,u_{T_{k_{m+1}}}))` generating `Fsig m` -/
 def stageData (m : ℕ) (ω : ℕ → Step) : (ℕ → Step) × (ℤ × ℤ) × ℕ :=
   (shiftN (stageTime (m + 1) ω) ω, walkAt ω (stageTime (m + 1) ω), stageDist (m + 1) ω)
-
-theorem Fsig_eq_comap (m : ℕ) :
-    Fsig m = MeasurableSpace.comap (stageData m) inferInstance := rfl
-
-theorem measurable_stageData' (m : ℕ) : Measurable (stageData m) := measurable_stageData m
 
 theorem measurable_stagePref (M : ℕ) : Measurable (stagePref M) :=
   measurable_comp_nat (stageTime M) (measurable_stageTime M) (fun n ω => prefixList ω n)

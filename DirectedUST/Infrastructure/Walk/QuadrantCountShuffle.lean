@@ -65,8 +65,6 @@ def stp (p : ℤ × ℤ) (x : Step) : ℤ × ℤ := (p.1 + x.vec.1, p.2 + x.vec.
 
 theorem walkPos_eq (xs : List Step) : walkPos xs = xs.scanl stp (0, 0) := rfl
 
-theorem dl_nil : dl [] = 0 := by simp [dl]
-
 theorem dl_cons (x : DyckStep) (a : List DyckStep) :
     dl (x :: a) = dv x + dl a := by
   cases x <;> simp [dl, dv] <;> ring
@@ -77,9 +75,6 @@ theorem nonnegFrom_cons {h : ℤ} {x : DyckStep} {a : List DyckStep} (hn : Nonne
   have := hn (i + 1)
   rw [List.take_succ_cons, dl_cons] at this
   linarith
-
-theorem nonnegFrom_nil {h : ℤ} (hh : 0 ≤ h) : NonnegFrom h [] := by
-  intro i; simpa [dl] using hh
 
 theorem quad_shuf : ∀ (m : List Bool) (a b : List DyckStep) (h h' : ℤ),
     m.count true = a.length → m.count false = b.length → NonnegFrom h a → NonnegFrom h' b →

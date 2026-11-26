@@ -46,7 +46,7 @@ that its definition closure is byte-identical to the frozen one.
 ## 2. Intermediate results of the paper
 
 They are proved as internal lemmas (no separate anchors); the dependency graph `DEPGRAPH.md` (tag `depgraph-v1`, 475 nodes)
-records every step. Main locations:
+records every step. Only code used by the 21 anchors is kept (unused declarations were removed on 2026-11-26). Main locations:
 
 | Paper | Lean | File |
 |---|---|---|
@@ -54,11 +54,11 @@ records every step. Main locations:
 | Lemma 2.11 (Jordan-type lemma, no clockwise cycle) | `no_cw_cycle`, Jordan lemma | `Infrastructure/Mullin/Orientation/{Jordan,NoCwCycle}.lean` |
 | Lemma 2.12 (orientation characterised) | `orient_unique` | `Infrastructure/Mullin/Orientation/Characterize.lean` |
 | Lemma 2.13 (increasing time pairs along geodesics) | `lemma_2_13` | `Internal/Mullin/Orientation/{IncreasingGeneral,IncreasingCut}.lean` |
-| Lemma 2.16 (spanning trees of the cut maps) | `lemma_2_16_left`, … | `Internal/Lemma219/Lemma216*.lean` |
+| Lemma 2.16 (spanning trees of the cut maps) | `lemma216Concl_left`, `lemma216Concl_right` | `Internal/Lemma219/Lemma216*.lean` |
 | Lemmas 2.20, 2.21 (window rule) | | `Infrastructure/Mullin/Orientation/Window.lean` |
 | Lemma 3.2 (cut vertices) | `lemma_3_2` | `Internal/Thm15/Core.lean`, `Infrastructure/Mullin/Infinite/CutVertex.lean` |
-| Lemma 3.4 | `lemma_3_4` | `Internal/Section3/Lemma34.lean` |
-| Prop 4.4, Lemma 4.5 (stage conditional independence, Hewitt–Savage) | `lemma_4_5_factor`, `block_pattern_indep`, `stageCondIndep_of_CI` | `Internal/Section4/*.lean` |
+| Lemma 3.4 (i.i.d. excursions between simultaneous running minima) | `iIndepFun_exc`, `identDistrib_exc`, `ae_flatten_exc` | `Internal/Section3/Lemma34.lean` |
+| Prop 4.4, Lemma 4.5 (stage conditional independence, Hewitt–Savage) | `lemma_4_5_factor`, `block_pattern_indep_of_stageCondIndep`, `stageCondIndep_of_CI` | `Internal/Section4/*.lean` |
 | Lemma 5.1 (one-step relations) | `lemma_5_1` | `Internal/Section5/StepRelations.lean` |
 | Lemma 5.2 (recursion (5.13)) | `lemma_5_2_of_CI` | `Internal/Section5/Recursion.lean` |
 | Lemma 5.3 (finite first moments) | `fpm_gpm_mean_of_CI` | `Internal/Section5/FiniteMean.lean` |

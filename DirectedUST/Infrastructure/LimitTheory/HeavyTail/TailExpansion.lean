@@ -141,8 +141,6 @@ theorem integral_expRem_eq (P : Measure Ω) [IsProbabilityMeasure P] (Z : Ω →
 theorem expRem_neg (t z : ℝ) : expRem (-t) (-z) = expRem t z := by
   unfold expRem; congr 3 <;> simp
 
-theorem expRem_zero (s : ℝ) : expRem s 0 = 0 := by simp [expRem]
-
 /-- `φ(t) - 1` splits into the two layer-cake integrals (positive and negative parts). -/
 theorem charFun_sub_one_eq (P : Measure Ω) [IsProbabilityMeasure P] (Y : Ω → ℝ) (hY : Measurable Y)
     (hint : Integrable Y P) (hmean : ∫ ω, Y ω ∂P = 0) {t : ℝ} (ht : t ≠ 0)

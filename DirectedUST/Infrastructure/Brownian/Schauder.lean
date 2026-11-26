@@ -41,9 +41,6 @@ noncomputable def schauderBound (n : ℕ) : ℝ := (Real.sqrt ((2 : ℝ) ^ n))�
 lemma continuous_tentFn : Continuous tentFn := by
   unfold tentFn; fun_prop
 
-lemma continuous_unitClamp : Continuous unitClamp := by
-  unfold unitClamp; fun_prop
-
 lemma tentFn_nonneg (x : ℝ) : 0 ≤ tentFn x := le_max_left _ _
 
 lemma tentFn_le (x : ℝ) : tentFn x ≤ 1 / 2 := by
@@ -70,14 +67,6 @@ lemma schauderBound_pos (n : ℕ) : 0 < schauderBound n := by
   have : 0 < Real.sqrt ((2 : ℝ) ^ n) := Real.sqrt_pos.2 (by positivity)
   positivity
 
-lemma schauderBound_eq_rpow (n : ℕ) :
-    schauderBound n = (2 : ℝ) ^ (-((n : ℝ) / 2) - 1) := by
-  unfold schauderBound
-  rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
-    Real.rpow_sub (by norm_num), Real.rpow_neg (by norm_num), Real.rpow_one]
-  have : (n : ℝ) * (1 / 2) = n / 2 := by ring
-  rw [this]
-
 lemma continuous_schauder (n k : ℕ) : Continuous (schauder n k) := by
   unfold schauder
   exact continuous_const.mul (continuous_tentFn.comp (by fun_prop))
@@ -100,20 +89,6 @@ lemma schauder_support {n k : ℕ} {t : ℝ} (h : schauder n k t ≠ 0) :
     intro h0; apply h; unfold schauder; rw [h0, mul_zero]
   have := lt_of_tentFn_ne_zero h'
   constructor <;> linarith [this.1, this.2]
-
-lemma schauder_eq_zero_of_not_mem {n k : ℕ} {t : ℝ}
-    (h : ¬ ((k : ℝ) < (2 : ℝ) ^ n * t ∧ (2 : ℝ) ^ n * t < k + 1)) : schauder n k t = 0 := by
-  by_contra hc
-  exact h (schauder_support hc)
-
-/-- Support in the dyadic interval `[k 2^{-n}, (k+1) 2^{-n}]`. -/
-lemma schauder_support_Icc {n k : ℕ} {t : ℝ} (h : schauder n k t ≠ 0) :
-    (k : ℝ) / 2 ^ n ≤ t ∧ t ≤ (k + 1) / 2 ^ n := by
-  have hs := schauder_support h
-  have hp : (0 : ℝ) < 2 ^ n := by positivity
-  constructor
-  · rw [div_le_iff₀ hp]; linarith [hs.1]
-  · rw [le_div_iff₀ hp]; linarith [hs.2]
 
 /-- Disjoint supports at a fixed level. -/
 lemma schauder_mul_schauder_eq_zero {n k k' : ℕ} (hk : k ≠ k') (t : ℝ) :

@@ -53,9 +53,6 @@ theorem FutMin.snoc {xs : List Step} {s : ℕ} (h : FutMin xs s) (x : Step)
   · rw [Lpos_snoc_le xs x (by omega)]; exact h.2 t h1 (by omega)
   · rw [show t = xs.length + 1 by omega, Lpos_snoc_succ]; exact hle
 
-theorem FutMin.snoc_last (xs : List Step) (x : Step) : FutMin (xs ++ [x]) (xs ++ [x]).length :=
-  FutMin.last _
-
 theorem old_dart_facts {s s' : MullinTriangulation} {new : List TEdge} {T : TTri}
     (ho : AppendOnly s s' new T) {d : ℕ} (hd : d < 2 * s.edges.length) :
     s'.dcol d = s.dcol d ∧ s'.dtail d = s.dtail d ∧ s'.dhead d = s.dhead d :=

@@ -80,10 +80,6 @@ theorem cind_add_eq_one {P Q : Prop} (hPQ : ¬ (P ↔ Q)) : cind P + cind Q = 1 
   by_cases hP : P <;> by_cases hQ : Q <;> simp_all [cind_pos, cind_neg]
 
 omit [DecidableEq D] in
-theorem cind_not_add {P : Prop} : cind (¬ P) + cind P = 1 := by
-  by_cases hP : P <;> simp [cind_pos, cind_neg, hP]
-
-omit [DecidableEq D] in
 /-- over a duplicate-free list, the indicators of `x = y` add up to the indicator of `y ∈ l`. -/
 theorem sum_cind_eq {l : List D} (hl : l.Nodup) (y : D) :
     (l.map fun x => cind (x = y)).sum = cind (y ∈ l) := by
@@ -146,7 +142,6 @@ theorem sum_cutInd (hC : IsSimpleCycle h C) (S : Vtx h → Prop) :
   rw [h1, Finset.sum_add_distrib, sum_shift F C.length]
   exact CharTwo.add_self_eq_zero _
 
-
 variable {h : m.IsMullin} {C : List D}
 
 theorem nodup (hC : IsSimpleCycle h C) : C.Nodup :=
@@ -161,12 +156,6 @@ theorem alp_not_mem (hC : IsSimpleCycle h C) {x : D} (hx : x ∈ C) : m.alp x �
   have hd := (hC.mem_dom x hx).1
   have := hC.edge_inj hx hax (by rw [h.alp_alp hd]; exact Sym2.eq_swap)
   exact (hC.mem_dom x hx).2 this.symm
-
-theorem onC_alp (h : m.IsMullin) {x : D} (hx : x ∈ m.dom) (h' : OnC m C x) :
-    OnC m C (m.alp x) := by
-  rcases h' with h' | h'
-  · exact Or.inr (by rw [h.alp_alp hx]; exact h')
-  · exact Or.inl h'
 
 omit [DecidableEq D] in
 /-- the position of a dart of `C` -/

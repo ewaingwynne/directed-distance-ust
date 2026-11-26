@@ -387,8 +387,6 @@ theorem lemma_2_3 (xs : List Step) :
 
 theorem toData_vidx (s : MullinTriangulation) : s.toData.vidx = s.lowerLeft.length := rfl
 
-theorem toData_c2 (s : MullinTriangulation) : s.toData.c2 = s.endM := rfl
-
 theorem toData_dom (s : MullinTriangulation) : s.toData.dom = s.mdarts := rfl
 
 /-- `vidx` of the Mullin map of a walk is `- min L` (Lemma 2.3, yellow arc). -/

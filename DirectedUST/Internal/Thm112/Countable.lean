@@ -272,11 +272,6 @@ theorem sdpE_crt_eq_crtQ {m : ℕ} {g h : ℝ → ℝ} (hg : ContinuousOn g (Icc
     exact ⟨⟨k, h1, fun hk => (matedCond_iff_matedCondT hg a.lo_lt h1 b.le_hi).2 (h2 hk),
       fun hk => (matedCond_iff_matedCondT hh a.lo_lt h1 b.le_hi).2 (h3 hk)⟩⟩
 
-/-- `restrictT` of a path indexed by `ℝ≥0` is `restrictR` of its extension to `ℝ`
-(`t ↦ B t.toNNReal`). -/
-theorem restrictT_eq_restrictR (m : ℕ) (B : ℝ≥0 → ℝ) :
-    restrictT m B = restrictR m (fun t => B t.toNNReal) := rfl
-
 /-- `sdpE_crt_eq_crtQ` in the form used for processes indexed by `ℝ≥0`. -/
 theorem sdpE_crt_eq_crtQ_nnreal {m : ℕ} {L R : ℝ≥0 → ℝ} (hL : ContinuousOn L {t | t ≤ (m : ℝ≥0)})
     (hR : ContinuousOn R {t | t ≤ (m : ℝ≥0)})

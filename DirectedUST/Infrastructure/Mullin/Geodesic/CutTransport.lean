@@ -64,16 +64,6 @@ theorem fc_map_iff (h : m.IsMullin) (h' : m'.IsMullin) {x y : D} (hx : x ∈ m.d
   · rintro ⟨k, rfl⟩
     exact ⟨k, (T.iterate_phi hx k).symm⟩
 
-theorem vt_map_iff (h : m.IsMullin) (h' : m'.IsMullin) {x y : D} (hx : x ∈ m.dom)
-    (hy : y ∈ m.dom) : vt h' (f x) = vt h' (f y) ↔ vt h x = vt h y := by
-  rw [vt_eq_iff h' (T.mem' hx) (T.mem' hy), vt_eq_iff h hx hy]
-  constructor
-  · rintro ⟨k, hk⟩
-    refine ⟨k, T.injOn (h.permOn_sig.iterate_mem hx k) hy ?_⟩
-    rw [T.iterate_sig hx, hk]
-  · rintro ⟨k, rfl⟩
-    exact ⟨k, (T.iterate_sig hx k).symm⟩
-
 omit [DecidableEq D] [DecidableEq D'] in
 theorem bd_map (j : ℕ) : bd m' j = f (bd m j) := by
   unfold bd
@@ -173,38 +163,6 @@ theorem rightDartSet_map_iff {P : List D} (hP : ∀ x ∈ P, x ∈ m.dom) {x : D
   rw [e1, ← T.alp x hx, T.mem_map_iff_of_dom hP hx, T.mem_map_iff_of_dom hP (h.alp_mem hx),
     T.mem_map_iff_of_dom hI hx, T.mem_map_iff_of_dom hI (h.alp_mem hx),
     T.rFaces_map_iff h h' hI hx]
-
-/-- `PSimple` is transported -/
-theorem pSimple_map_iff {P : List D} (hP : ∀ x ∈ P, x ∈ m.dom) :
-    PSimple h' (P.map f) ↔ PSimple h P := by
-  unfold PSimple
-  set L : List D := P ++ (P.getLast?.map m.alp).toList with hL
-  have hLd : ∀ x ∈ L, x ∈ m.dom := by
-    intro x hx
-    rcases List.mem_append.1 hx with hx | hx
-    · exact hP x hx
-    · obtain ⟨d, hd, rfl⟩ := Option.mem_toList.1 hx |> fun h => by
-        simpa [Option.map_eq_some_iff] using h
-      exact h.alp_mem (hP d (List.mem_of_getLast? hd))
-  have e1 : P.map (vt h) ++ (P.getLast?.map fun d => vt h (m.alp d)).toList =
-      L.map (vt h) := by
-    rw [hL, List.map_append]
-    congr 1
-    cases P.getLast? <;> simp
-  have e2 : (P.map f).map (vt h') ++ ((P.map f).getLast?.map fun d => vt h' (m'.alp d)).toList =
-      L.map (fun x => vt h' (f x)) := by
-    rw [hL, List.map_append, List.map_map, List.getLast?_map]
-    congr 1
-    cases hl : P.getLast? with
-    | none => simp
-    | some d =>
-      have hd : d ∈ m.dom := hP d (List.mem_of_getLast? hl)
-      simp [T.alp d hd]
-  rw [e1, e2]
-  unfold List.Nodup
-  rw [List.pairwise_map, List.pairwise_map]
-  refine List.Pairwise.iff_of_mem fun {a b} ha hb => ?_
-  exact not_congr (T.vt_map_iff h h' (hLd a ha) (hLd b hb))
 
 end Faces
 

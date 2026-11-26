@@ -255,7 +255,6 @@ theorem arcDiagram_eq_of_iff (ε : Fin (2 * n) → Bool) (U V : ArcDiagram n)
   · have h1 := (hU x (U.1 x)).mp ⟨rfl, h⟩
     exact ((hV x (U.1 x)).mpr h1).1.symm
 
-
 /-! ### Surjectivity: reading the signs off an arc diagram -/
 
 section Surj
@@ -276,8 +275,6 @@ theorem mem_openSet {a : ℕ} {i : Fin (2 * n)} :
 theorem V_inv (i : Fin (2 * n)) : V.1 (V.1 i) = i := V.2.1 i
 
 theorem V_ne (i : Fin (2 * n)) : V.1 i ≠ i := V.2.2.1 i
-
-theorem V_ne_val (i : Fin (2 * n)) : (V.1 i).val ≠ i.val := fun h => V_ne V i (Fin.ext h)
 
 theorem openSet_eq_empty {a : ℕ} (ha : 2 * n ≤ a) : openSet V a = ∅ := by
   ext i
@@ -440,7 +437,6 @@ theorem arcRel_signOfArc {x y : Fin (2 * n)} (hxy : V.1 x = y) (hlt : x < y) :
     omega
 
 end Surj
-
 
 /-- Existence and uniqueness of the arc diagram (7.7) of a Dyck sign vector. -/
 theorem exists_arc_of_dyck (ε : DyckSign n) :

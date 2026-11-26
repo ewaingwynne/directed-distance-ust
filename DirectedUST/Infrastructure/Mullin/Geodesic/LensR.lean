@@ -68,7 +68,6 @@ theorem pot_sig_iter (h : m.IsMullin) {C : List D} (hC : IsSimpleCycle h C) {x :
     rw [Function.iterate_succ_apply', fc_sig h hd, ← pot_not_onC h hC hd (hnon t ht (by omega))]
     exact this
 
-
 /-! ### The edges of `ba ∪ P` at a vertex of `P` -/
 
 section Right
@@ -106,7 +105,6 @@ theorem onI_cases (h : m.IsMullin) (hP : IsPath12 m P) (hne : P ≠ []) (hs : PS
       rw [hxx]
       congr 2
       omega
-
 
 /-- the last and the first dart of a lens cycle -/
 theorem lens_last_head (_hP : IsPath12 m P) {i k j a b : ℕ} (hseg : IsSeg h P i k j a b)
@@ -200,7 +198,6 @@ theorem no_bad_sector (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h P) {i
   have key : ∀ x : ZMod 2, x = x + 1 → False := by decide
   exact key _ (hB1.symm.trans hpot)
 
-
 omit [DecidableEq D] in
 theorem bd_succ_eq (a : ℕ) : bd m (a + 1) = m.sig (m.alp (bd m a)) := by
   rw [bd_succ]; rfl
@@ -245,7 +242,6 @@ theorem right_zero (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h P) (hne 
   have : fc h (bd m 0) = fc h m.c1 := rfl
   rw [this] at h2
   exact h2
-
 
 /-- the right faces of consecutive darts of `P` are joined avoiding `ba ∪ P` -/
 theorem right_step (h : m.IsMullin) (hP : IsPath12 m P) (hs : PSimple h P) {i : ℕ} (hi1 : 1 ≤ i)
@@ -338,13 +334,6 @@ theorem right_of_P_in_R_all (h : m.IsMullin) {P : List D} (hP : IsPath12 m P)
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hp
   rw [← Lens.qd_eq_getElem m hi]
   exact Lens.right_all h hP hsimple hi
-
-/-- `right_of_P_in_R`, in the shape of the design (Appendix A; the hypothesis `hpb` is not
-needed). -/
-theorem right_of_P_in_R (h : m.IsMullin) {P : List D} (hP : IsPath12 m P) (hsimple : PSimple h P)
-    {p : D} (hp : p ∈ P) (_hpb : p ∉ m.baSeg ∧ m.alp p ∉ m.baSeg) :
-    fc h (m.alp p) ∈ RFaces h (m.baSeg ++ P) :=
-  right_of_P_in_R_all h hP hsimple hp
 
 /-! ### (H1): the external-face hypotheses of the transfer lemma -/
 
@@ -540,7 +529,6 @@ theorem hext_right (h : m.IsMullin) {P : List D} (hP : IsPath12 m P) (hsimple : 
         rw [e] at h1
         exact hgR (t + 1) (by omega) (by omega) h1
 
-
 /-! ### (H1): every face is reachable from the external face avoiding `P` -/
 
 namespace Lens
@@ -674,7 +662,6 @@ end All
 
 end Lens
 
-
 /-! ### Directed geodesics are `PSimple` -/
 
 namespace Lens
@@ -776,7 +763,6 @@ theorem isPath12_shortcut (h : m.IsMullin) (hQ : IsPath12 m Q) (hne : Q ≠ []) 
     rw [uv_last h] at e
     exact e
 
-
 end Geo
 
 end Lens
@@ -799,7 +785,6 @@ theorem pSimple_of_isGeo12 (h : m.IsMullin) {Q : List D} (hQ : IsGeo12 m Q) : PS
   have := hQ.2 _ hshort
   simp only [List.length_append, List.length_take, List.length_drop] at this
   omega
-
 
 /-- (H1) in the form consumed by `restrict_orient_right`: for any dart list `S ⊆ DR` -/
 theorem hext_right_of_subset (h : m.IsMullin) {P : List D} (hP : IsPath12 m P)

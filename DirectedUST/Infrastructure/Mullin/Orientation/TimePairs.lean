@@ -114,7 +114,6 @@ theorem newDart_inl_triOf (xs : List Step) (x : Step) {d : ℕ}
       have : s.dcol q ≠ .blue := hn q (by simp [hr])
       simp [newDart, hr, this] at h
 
-
 /-- details of the new black dart of a right pop -/
 theorem newDart_inr_info (xs : List Step) (x : Step) {a : ℕ}
     (h : newDart (MullinTriangulation.ofWalk xs) x = some (Sum.inr a)) :
@@ -161,7 +160,6 @@ theorem newDart_inr_info (xs : List Step) (x : Step) {a : ℕ}
             simp [MullinTriangulation.step, hr, hq]
           rw [this, ← h]; exact halpn'
       · simp [newDart, hr, hq] at h
-
 
 /-- the reverse of an oriented red/yellow dart lies in a triangle -/
 theorem inl_triOf_some (xs : List Step) {d : ℕ} (hd : (Sum.inl d : MDart) ∈ orientation xs) :
@@ -217,7 +215,6 @@ theorem tpair_newDart (xs : List Step) (x : Step) {n : MDart}
     refine ⟨?_, hlt⟩
     simp only [tpair, hal]
     rw [min_eq_left hlt.le, max_eq_right hlt.le]
-
 
 /-! ### The walk-level data -/
 
@@ -299,7 +296,6 @@ theorem ofWalk_ext_triOf (pre zs : List Step) {d : ℕ} {t : TTri}
     (MullinTriangulation.ofWalk (pre ++ zs)).triOf d = some t := by
   obtain ⟨E, Ts, -, h2⟩ := ofWalk_ext pre zs
   exact triOf_of_tris_append h2 h
-
 
 theorem dcol_step_old (s : MullinTriangulation) (j : ℕ) (x : Step) {q : ℕ}
     (hq : q < 2 * s.edges.length) : (s.step j x).dcol q = s.dcol q := by
@@ -396,7 +392,6 @@ theorem rst_extend (pre zs : List Step)
       have : (MullinTriangulation.ofWalk ys).rst.head? = some b := by rw [hB1, hBB]; rfl
       exact hn b this hbb
 
-
 /-- The matching lemma: if `xs[a-1] = e2` and `R` stays `≥ R(a)` from time `a` on and ends at `R(a)`,
 then the dart pushed at step `a` is the top of the right stack. -/
 theorem rst_matching (xs : List Step) (a : ℕ) (ha : 1 ≤ a) (hax : a ≤ xs.length)
@@ -461,7 +456,6 @@ theorem rst_matching (xs : List Step) (a : ℕ) (ha : 1 ≤ a) (hax : a ≤ xs.l
       (by rw [hstep]; exact h1)
     rw [hxs] at h2
     exact ⟨_, h2, by simp only [TTri.mk.injEq, and_true, true_and]; omega⟩
-
 
 /-! ### The dictionary data: red times and black pairs -/
 
@@ -584,7 +578,6 @@ theorem redTimes_snoc (xs : List Step) (x : Step) (j : ℕ) :
       · left; first | exact h | exact h.symm
       · right; first | exact h | exact h.symm
 
-
 theorem step_vec_snd_eq_one {y : Step} (h : y.vec.2 = 1) : y = Step.e2 := by
   cases y <;> simp_all [Step.vec]
 
@@ -643,7 +636,6 @@ theorem exists_openPair (xs : List Step) {q : ℕ} {rest : List ℕ}
   · simp only [Nat.add_sub_cancel]; omega
   · intro k hk hk'
     exact hmax k hk' (by omega)
-
 
 theorem OpenPair.rst_matching {xs : List Step} {a : ℕ} (h : OpenPair xs a) :
     ∃ rest, (MullinTriangulation.ofWalk xs).rst =
@@ -777,7 +769,6 @@ theorem tpairSet_eq (xs : List Step) : tpairSet xs = dictSet xs := by
   | append_singleton xs x ih =>
     rw [tpairSet_snoc, dictSet_snoc, ih]
 
-
 /-! ### Consequences of the dictionary -/
 
 theorem mem_dictSet_of_orientation {xs : List Step} {x : MDart} (hx : x ∈ orientation xs) :
@@ -792,15 +783,6 @@ theorem tpair_lt {xs : List Step} {x : MDart} (hx : x ∈ orientation xs) :
     rw [e]; simp only; omega
   · have e : tpair xs x = (p.1, p.2) := (Prod.mk.inj hq).2
     rw [e]; simp only; omega
-
-theorem tpair_red {xs : List Step} {x : MDart} (hx : x ∈ orientation xs)
-    (hr : isBlack x = false) : (tpair xs x).1 + 1 = (tpair xs x).2 := by
-  have h := mem_dictSet_of_orientation hx
-  rcases h with ⟨j, ⟨h1, h2, -⟩, hq⟩ | ⟨p, hp, hq⟩
-  · have e : tpair xs x = (j - 1, j) := (Prod.mk.inj hq).2
-    rw [e]; simp only; omega
-  · rw [(Prod.mk.inj hq).1] at hr
-    exact absurd hr (by simp)
 
 theorem orientation_append_mono (ys zs : List Step) {x : MDart} (hx : x ∈ orientation ys) :
     x ∈ orientation (ys ++ zs) ∧ tpair (ys ++ zs) x = tpair ys x := by
@@ -821,55 +803,12 @@ theorem orientation_take_mono (xs : List Step) (b : ℕ) {x : MDart}
   have := (orientation_append_mono (xs.take b) (xs.drop b) hx).1
   rwa [List.take_append_drop] at this
 
-theorem tpair_prefix_stable (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {x : MDart}
-    (hx : x ∈ orientation (prefixList Z m)) :
-    tpair (prefixList Z n) x = tpair (prefixList Z m) x := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    have h1 := (orientation_prefix_stable Z (Nat.le_add_right m k) hx).1
-    rw [← Nat.add_assoc, prefixList_succ, tpair_snoc_stable _ _ h1]
-    exact ih (Nat.le_add_right _ _)
-
 theorem tpair_second_of_new {xs : List Step} {x : Step} {n : MDart}
     (h : newDart (MullinTriangulation.ofWalk xs) x = some n) :
     (tpair (xs ++ [x]) n).2 = xs.length + 1 := by
   cases n with
   | inl d => rw [(tpair_newDart xs x h).1 rfl]
   | inr a => rw [((tpair_newDart xs x h).2 a rfl).1]
-
-theorem tpair_injOn {xs : List Step} {x y : MDart} (hx : x ∈ orientation xs)
-    (hy : y ∈ orientation xs) (h : tpair xs x = tpair xs y ∧ isBlack x = isBlack y) : x = y := by
-  induction xs using List.reverseRecOn generalizing x y with
-  | nil => rw [orientation_nil] at hx; simp at hx
-  | append_singleton xs z ih =>
-    have hnew : ∀ {n : MDart}, newDart (MullinTriangulation.ofWalk xs) z = some n →
-        n ∉ orientation xs := by
-      intro n hn hno
-      have h1 := tpair_second_of_new hn
-      rw [tpair_snoc_stable xs z hno] at h1
-      have := (tpair_lt hno).2
-      omega
-    rcases (mem_orientation_snoc xs z x).1 hx with hx' | hx'
-    · rcases (mem_orientation_snoc xs z y).1 hy with hy' | hy'
-      · rw [tpair_snoc_stable xs z hx', tpair_snoc_stable xs z hy'] at h
-        exact ih hx' hy' h
-      · exfalso
-        have h1 := tpair_second_of_new hy'
-        have h2 := congrArg Prod.snd h.1
-        rw [tpair_snoc_stable xs z hx'] at h2
-        have := (tpair_lt hx').2
-        omega
-    · rcases (mem_orientation_snoc xs z y).1 hy with hy' | hy'
-      · exfalso
-        have h1 := tpair_second_of_new hx'
-        have h2 := congrArg Prod.snd h.1
-        rw [tpair_snoc_stable xs z hy'] at h2
-        have := (tpair_lt hy').2
-        omega
-      · rw [hx'] at hy'
-        exact Option.some.inj hy'
 
 theorem mem_orientation_take_iff {xs : List Step} {x : MDart} (hx : x ∈ orientation xs) {b : ℕ}
     (hb : b ≤ xs.length) : x ∈ orientation (xs.take b) ↔ (tpair xs x).2 ≤ b := by

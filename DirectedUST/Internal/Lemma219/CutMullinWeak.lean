@@ -45,9 +45,6 @@ section Count0
 
 variable {m : MData D} {SL SR : List D} {s : ℕ} {e0 : D}
 
-theorem CutSplit0.mem_cutB (_ : CutSplit0 m SL SR s e0) {d : D} : d ∈ cutB SL SR ↔ d ∈ SL ∧ d ∈ SR := by
-  simp [cutB]
-
 /-- **Vertices:** `V(m) + (s + 1) = V(m^L) + V(m^R)`. -/
 theorem CutSplit0.vertex_add (hm : m.IsMullin) (hc : CutSplit0 m SL SR s e0) (trL trR : D → Bool)
     (c1L c2L c1R c2R : D) (vL vR : ℕ) :
@@ -192,7 +189,6 @@ theorem CutSplit0.orbCount_phi (hm : m.IsMullin) (hc : CutSplit0 m SL SR s e0) :
   omega
 
 end Faces0
-
 
 section FaceGe
 

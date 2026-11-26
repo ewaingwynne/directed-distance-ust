@@ -203,37 +203,4 @@ end Real
 
 /-! ### The statements of Lemma 2.16 -/
 
-/-- **Lemma 2.16 (left).**  For `w ∈ A_{ℓ,r}`, the tree of the left geodesic map `m^L` is a spanning
-tree: its darts are closed under `α̂` and contain no half edge, every dart of `m^L` is reachable
-from `c1` by rotations and tree edges (`treeReach`), and the number of tree edges is the number of
-vertices minus one. -/
-theorem lemma_2_16_left (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {m : MData MDart}
-    (hL : leftGeodesicMap w = .proper m) :
-    (∀ d ∈ m.dom, m.tree d = true → m.alp d ∈ m.dom ∧ m.alp d ≠ d) ∧
-      (∀ d ∈ m.dom, d ∈ m.treeReach) ∧
-      (m.dom.filter fun d => m.tree d).length / 2 + 1 = m.orbCount m.sig := by
-  obtain ⟨h1, h2, h3, -⟩ := lemma216Concl_left ℓ r w hw hL
-  exact ⟨h1, h2, h3⟩
-
-/-- **Lemma 2.16 (right).**  The same for the right geodesic map `m^R`, whose tree is the tree of
-the Mullin map together with the edges of the geodesic `P`. -/
-theorem lemma_2_16_right (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {m : MData MDart}
-    (hR : rightGeodesicMap w = .proper m) :
-    (∀ d ∈ m.dom, m.tree d = true → m.alp d ∈ m.dom ∧ m.alp d ≠ d) ∧
-      (∀ d ∈ m.dom, d ∈ m.treeReach) ∧
-      (m.dom.filter fun d => m.tree d).length / 2 + 1 = m.orbCount m.sig := by
-  obtain ⟨h1, h2, h3, -⟩ := lemma216Concl_right ℓ r w hw hR
-  exact ⟨h1, h2, h3⟩
-
-/-- the left geodesic map is a connected rotation system (the hypothesis of
-`isMullin_euler_of_add`) -/
-theorem rConn_leftGeodesicMap (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {m : MData MDart}
-    (hL : leftGeodesicMap w = .proper m) : RConn m :=
-  (lemma216Concl_left ℓ r w hw hL).2.2.2
-
-/-- the right geodesic map is a connected rotation system -/
-theorem rConn_rightGeodesicMap (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {m : MData MDart}
-    (hR : rightGeodesicMap w = .proper m) : RConn m :=
-  (lemma216Concl_right ℓ r w hw hR).2.2.2
-
 end DirectedUST.Internal

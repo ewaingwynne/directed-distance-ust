@@ -833,37 +833,6 @@ end Classes
 
 section Final
 
-/-- **The glue of an `M^L_{ℓ,s}` map and an `M^R_{s,r}` map satisfies the rotation-system laws**
-(conjuncts 1, 2, 4 and the `c1`/`c2` part of `IsMullin (glue mL mR)`; the Euler, tree-spanning and
-boundary conjuncts are packet LG10). -/
-theorem glue_laws {ℓ s r : ℕ} {a b : List Step} (ha : IsLeftClass ℓ s a)
-    (hb : IsRightClass s r b) {mL mR : MData MDart} (hL : mullinMap a = .proper mL)
-    (hR : mullinMap b = .proper mR) :
-    (glue mL mR).dom.Nodup ∧
-    (∀ d ∈ (glue mL mR).dom, (glue mL mR).alp d ∈ (glue mL mR).dom ∧
-      (glue mL mR).sig d ∈ (glue mL mR).dom ∧ (glue mL mR).sigInv d ∈ (glue mL mR).dom ∧
-      (glue mL mR).alp ((glue mL mR).alp d) = d ∧
-      (glue mL mR).sig ((glue mL mR).sigInv d) = d ∧
-      (glue mL mR).sigInv ((glue mL mR).sig d) = d) ∧
-    (∀ d ∈ (glue mL mR).dom, (glue mL mR).tree d = true →
-      (glue mL mR).tree ((glue mL mR).alp d) = true ∧ (glue mL mR).alp d ≠ d) ∧
-    (glue mL mR).c1 ∈ (glue mL mR).dom ∧ (glue mL mR).c2 ∈ (glue mL mR).dom := by
-  have G := GlueGood.of_classes ha hb hL hR
-  exact ⟨glue_nodup G, fun d hd => ⟨glue_alp_mem G hd, glueSig_mem_dom G hd,
-    glue_sigInv_mem G hd, glue_alp_alp G hd, glue_sig_sigInv G hd, glue_sigInv_sig G hd⟩,
-    fun d hd ht => glue_tree G hd ht, glue_c1_mem G, glue_c2_mem G⟩
-
-/-- `σ` of the glue is a permutation of its dart list, with inverse `sigInv` -/
-theorem glue_permOn_sig_of_classes {ℓ s r : ℕ} {a b : List Step} (ha : IsLeftClass ℓ s a)
-    (hb : IsRightClass s r b) {mL mR : MData MDart} (hL : mullinMap a = .proper mL)
-    (hR : mullinMap b = .proper mR) : PermOn (glue mL mR) (glue mL mR).sig ∧
-      PermOn (glue mL mR) (glue mL mR).sigInv ∧ PermOn (glue mL mR) (glue mL mR).alp := by
-  have G := GlueGood.of_classes ha hb hL hR
-  refine ⟨glue_permOn_sig G, ⟨fun d hd => glue_sigInv_mem G hd, fun d hd e he h => ?_⟩,
-    ⟨fun d hd => glue_alp_mem G hd, fun d hd e he h => ?_⟩⟩
-  · rw [← glue_sig_sigInv G hd, h, glue_sig_sigInv G he]
-  · rw [← glue_alp_alp G hd, h, glue_alp_alp G he]
-
 end Final
 
 end DirectedUST.Mullin

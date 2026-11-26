@@ -115,7 +115,6 @@ end IsCut
 
 end SizeGen
 
-
 /-- the length-zero geodesic: the degenerate branch of the cut maps -/
 theorem cutMaps_of_nil (w : List Step) (hP : leftmostGeodesic w = some []) :
     leftGeodesicMap w = .point ∧ rightGeodesicMap w = mullinMap w := by
@@ -167,7 +166,6 @@ theorem cut_size_add (ℓ r s : ℕ) (w : List Step) (hw : IsA ℓ r w) (hs : Ge
     rw [e1, e2, ← e0]
     omega
 
-
 section GeoGen
 
 variable {D : Type} [DecidableEq D] {m : MData D}
@@ -212,7 +210,6 @@ theorem isPath12_of_restrict (h : m.IsMullin) {S : List D} (hS : S ⊆ m.dom)
     exact (sameVtx_iff_vt h (hS (hα _ hyS)) hm2).2 (this.trans hv2)
   · have := (sameVtx_restrict_vt h hS tr c1 c2 v hc1S hc2S).1 (hnil hQ0)
     exact (sameVtx_iff_vt h hm1 hm2).2 (hv1.symm.trans (this.trans hv2))
-
 
 end GeoGen
 
@@ -361,25 +358,6 @@ theorem cut_right_isGeo12 (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {mR :
   have hg := hic.right_isGeo12 (real_isGeo12 ℓ r w hw hne hP) _ htr (hmR ▸ hI)
   rw [hmR]
   exact ⟨by rwa [hbaR], by rw [hbaR]⟩
-
-/-- **No shorter path in the left cut map** (the left part of the `SDP = s` clause of
-`cut_mem_classes`): every directed path `x¹ → x²` of `m^L` has length at least `|P|`. -/
-theorem cut_left_path_ge (ℓ r : ℕ) (w : List Step) (hw : IsA ℓ r w) {mL : MData MDart}
-    (hL : leftGeodesicMap w = .proper mL) {P : List MDart} (hP : leftmostGeodesic w = some P)
-    {Q : List MDart} (hQ : IsPath12 mL Q) : P.length ≤ Q.length := by
-  obtain ⟨P', b1, bl, p1, pl, hP', -, -, hp1, -⟩ := cutMaps_proper_data w hL
-  obtain rfl : P' = P := Option.some.inj (hP'.symm.trans hP)
-  have hPne : P' ≠ [] := by rintro rfl; simp at hp1
-  have hne := ofWalk_ne_nil_of_leftProper w hL
-  obtain ⟨hic, hL', -⟩ := real_cut_pack ℓ r w hw hne hP hPne
-  rw [hL] at hL'
-  have hmL := MMap.proper.inj hL'
-  have hI : mL.IsMullin := by
-    have h0 := cut_isMullin_left ℓ r w hw
-    rw [hL] at h0
-    exact h0
-  subst hmL
-  exact hic.left_path_ge (real_isGeo12 ℓ r w hw hne hP) hI hQ
 
 end RealGeo
 

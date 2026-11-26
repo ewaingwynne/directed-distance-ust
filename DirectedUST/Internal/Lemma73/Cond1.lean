@@ -46,7 +46,6 @@ lemma real_le_exp_moment [IsProbabilityMeasure P] {f : Ω → ℝ} (hf : AEMeasu
   rw [Measure.real, Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ (Real.exp_pos _)]
   linarith
 
-
 /-- Every function on `Fin n → Step` is measurable (`Step` carries the discrete σ-algebra). -/
 lemma measurable_of_finStep (n : ℕ) {β : Type} [MeasurableSpace β] (g : (Fin n → Step) → β) :
     Measurable g := by
@@ -68,7 +67,6 @@ lemma aemeasurable_L {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)] {P : �
 lemma measurable_eucl : Measurable (fun p : (ℝ × ℝ) × (ℝ × ℝ) => eucl p.1 p.2) := by
   unfold eucl; fun_prop
 
-
 lemma sup_tail [IsProbabilityMeasure P] {n : ℕ} (d : Fin (n + 1) → Ω → ℝ)
     (hd : ∀ j, AEMeasurable (d j) P) {b₀ : ℝ} (hb₀ : 0 < b₀) {K : ℝ}
     (h : ∫⁻ ω, ENNReal.ofReal (Real.exp (b₀ * ⨆ j, d j ω)) ∂P ≤ ENNReal.ofReal K) (a : ℝ) :
@@ -77,11 +75,6 @@ lemma sup_tail [IsProbabilityMeasure P] {n : ℕ} (d : Fin (n + 1) → Ω → �
     (real_le_exp_moment (f := fun ω => ⨆ j, d j ω) (AEMeasurable.iSup hd) hb₀ h a)
   rintro ω ⟨j, hj⟩
   exact hj.le.trans (le_ciSup (f := fun j => d j ω) (Set.finite_range _).bddAbove j)
-
-lemma rpow_exp_le {n : ℕ} (hn : 1 ≤ n) {e p : ℝ} (hep : e ≤ -p) :
-    (n : ℝ) ^ e ≤ (n : ℝ) ^ (-p) :=
-  Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn) hep
-
 
 /-- Condition (1) of `GoodEvent`. -/
 def Cond1 (n : ℕ) (c : ℝ) (z : Fin n → Step) (s : Fin n → Bool × Bool) (bl br : ℝ≥0 → ℝ) : Prop :=

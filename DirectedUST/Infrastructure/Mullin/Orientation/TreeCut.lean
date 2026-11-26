@@ -219,8 +219,6 @@ theorem tree_cut_core (h : m.IsMullin) {C : List D} (hC : IsSimpleCycle h C) {y 
 
 /-! ### The windows of a tree pair and of a dart of `ba` -/
 
-theorem wv_def (h : m.IsMullin) (t : ℕ) : wv h t = vt h (ctrX m t) := rfl
-
 /-- (tree pair) The class of the root, outside the window `(i, j]`. -/
 theorem tpair_win (h : m.IsMullin) {i j : ℕ} (hp : TPair m i j) {t : ℕ}
     (ht : t < m.contour.length) (hnt : m.tree (ctrX m t) = false) :

@@ -64,13 +64,6 @@ theorem lvlTau_eq_iff (Z : ℕ → Step) (n : ℕ) :
     · intro h'; exact absurd h' (by simp)
     · rintro ⟨h1, -⟩; exact absurd ⟨n, h1⟩ h
 
-theorem lvlTau_ne_top_iff (Z : ℕ → Step) : lvlTau Z ≠ ⊤ ↔ ∃ n, LvlHit Z n := by
-  classical
-  unfold lvlTau
-  split_ifs with h
-  · simp [h]
-  · simp [h]
-
 theorem depsBelow_lvlHit (n : ℕ) : DepsBelow n {Z | LvlHit Z n} := by
   intro Z Z' h
   simp only [LvlHit, Set.mem_ofPred_eq]
@@ -84,7 +77,6 @@ theorem isCoordStoppingTime_lvlTau : IsCoordStoppingTime lvlTau := by
   simp only [Set.mem_ofPred_eq, lvlTau_eq_iff]
   rw [e n le_rfl]
   exact and_congr_right fun _ => forall₂_congr fun j hj => by rw [e j hj.le]
-
 
 /-- "At least `m` times of `lvlTimes`" (also true if `lvlTimes` is infinite). -/
 def LvlAtLeast (m : ℕ) : Set (ℕ → Step) := {Z | ∃ s : Finset ℕ, m ≤ s.card ∧ ↑s ⊆ lvlTimes Z}
@@ -162,7 +154,6 @@ theorem lvlAtLeast_subset (m : ℕ) :
         have := hmem.2 (t + j) (by omega)
         omega
 
-
 theorem walkLaw_ne_n1 : walkLaw {Z : ℕ → Step | Z 0 ≠ Step.n1} = 3 / 4 := by
   have hm : MeasurableSet {Z : ℕ → Step | Z 0 = Step.n1} :=
     Prop35.measurableSet_of_depsBelow (m := 1) fun Z Z' h => by
@@ -204,8 +195,6 @@ theorem walkLaw_lvlAtLeast (m : ℕ) : walkLaw (LvlAtLeast (m + 1)) ≤ ((3 : �
         refine mul_le_mul' ?_ ih
         exact (measure_mono Set.inter_subset_left).trans walkLaw_ne_n1.le
       _ = ((3 : ℝ≥0∞) / 4) ^ (m + 1) := by rw [pow_succ']
-
-
 
 /-! ### Visits -/
 
@@ -278,7 +267,6 @@ theorem visits_tail (n t₀ k : ℕ) :
       _ ≤ _ := walkLaw_lvlAtLeast k
   have := ENNReal.toReal_mono (ENNReal.pow_ne_top (ENNReal.div_ne_top (by simp) (by norm_num))) h1
   simpa [Measure.real, ENNReal.toReal_pow, ENNReal.toReal_div] using this
-
 
 /-! ### Constants -/
 

@@ -102,32 +102,6 @@ def StageCondIndep : Prop :=
       (boltzmannLaw ℓ r)[|{w | fdist w = d}] {w | stageBlockL s w = u} *
         (boltzmannLaw ℓ r)[|{w | fdist w = d}] {w | stageBlockR s w = v}
 
-
-/-- Sanity check of the package `StageCondIndep` in the degenerate case `s = 0` (both blocks are
-empty, so the statement is `c = c * c` for `c ∈ {0, 1}`); the genuine instances `s ≥ 1` come from
-`lemma_2_19` in STG. -/
-theorem stageCondIndep_zero (ℓ r d : ℕ) (u v : Fin 0 → ℤ) :
-    (boltzmannLaw ℓ r)[|{w | fdist w = d}] ({w | stageBlockL 0 w = u} ∩ {w | stageBlockR 0 w = v}) =
-      (boltzmannLaw ℓ r)[|{w | fdist w = d}] {w | stageBlockL 0 w = u} *
-        (boltzmannLaw ℓ r)[|{w | fdist w = d}] {w | stageBlockR 0 w = v} := by
-  have hU : {w | stageBlockL 0 w = u} = Set.univ :=
-    Set.eq_univ_of_forall fun w => Subsingleton.elim _ _
-  have hV : {w | stageBlockR 0 w = v} = Set.univ :=
-    Set.eq_univ_of_forall fun w => Subsingleton.elim _ _
-  rw [hU, hV, Set.inter_univ]
-  obtain ⟨hC0, hCt⟩ := boltzC_pos_lt ℓ r
-  have hle : (boltzmannLaw ℓ r) {w | fdist w = d} ≤ 1 := by
-    rw [boltzmannLaw_apply]
-    calc (boltzC ℓ r)⁻¹ * boltzMass ℓ r {w | fdist w = d} ≤ (boltzC ℓ r)⁻¹ * boltzC ℓ r :=
-          by gcongr; exact boltzMass_le_boltzC ℓ r _
-      _ = 1 := ENNReal.inv_mul_cancel hC0.ne' hCt.ne
-  rw [cond_apply (measurableSet_listStep _), Set.inter_univ]
-  by_cases h0 : (boltzmannLaw ℓ r) {w | fdist w = d} = 0
-  · simp [h0]
-  · have h1 : ((boltzmannLaw ℓ r) {w | fdist w = d})⁻¹ * (boltzmannLaw ℓ r) {w | fdist w = d} = 1 :=
-      ENNReal.inv_mul_cancel h0 (ne_top_of_le_ne_top ENNReal.one_ne_top hle)
-    simp [h1]
-
 /-! ### Conditional factorization `hfac` -/
 
 theorem integrable_indicator_one {S : Set (ℕ → Step)} (hS : MeasurableSet S) :
@@ -244,7 +218,6 @@ theorem hfac_of_stageCondIndep (hI : IncrEqStageInc) (hC : StageCondIndep) (s : 
     have := hC (ellStage m ω) (rStage m ω) (stageDist (m + 1) ω) s hs1 hs2 u v
     simp only [stageTheta, hSL, hSR, this, ENNReal.toReal_mul]
   · simp [Set.indicator, hE']
-
 
 /-- **Block pattern independence (step 7)** from the two stage hypotheses: the left block
 `(D_{-i})_{i<s}` and the right block `(D_{i+1})_{i<s}` of the Busemann increments are independent

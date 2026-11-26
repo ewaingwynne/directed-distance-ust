@@ -41,17 +41,6 @@ theorem ust_count_lower {n : ℕ} (hn : 1 ≤ n) :
   rw [mul_one_div, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
   linarith
 
-theorem uniformWalk_real_excSet (n : ℕ) :
-    (uniformWalk (2 * n)).real (excSet n) = ((excSet n).ncard : ℝ) * (1 / 4 : ℝ) ^ (2 * n) := by
-  rw [measureReal_def, uniformWalk_apply, ENNReal.toReal_mul, ENNReal.toReal_pow]
-  simp
-
-/-- The same bound for the uniform walk measure on `Fin (2n) → Step`. -/
-theorem ust_count_lower_uniformWalk {n : ℕ} (hn : 1 ≤ n) :
-    1 / (216 * (n : ℝ) ^ 5) ≤ (uniformWalk (2 * n)).real (excSet n) := by
-  rw [uniformWalk_real_excSet, ← walkLaw_real_excSet]
-  exact ust_count_lower hn
-
 /-- The set of walks with two vertices at directed distance `≥ T`. -/
 def farSet (n : ℕ) (T : ℝ≥0∞) : Set (Fin (2 * n) → Step) :=
   {w | ∃ x y : MullinVertex (List.ofFn w), T ≤ sdpE x y}

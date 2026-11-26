@@ -92,7 +92,6 @@ theorem idxOf_lt_snoc_iff {α : Type*} [BEq α] [LawfulBEq α] (c : List α) (e 
       List.idxOf_of_notMem h2, e1, e2]
     omega
 
-
 /-- the oriented inl-dart predicate of the stage `s`: `d` is a tree dart which lies on the left stack
 or whose reverse does not. -/
 def OrL (s : MullinTriangulation) (d : ℕ) : Prop :=
@@ -149,8 +148,6 @@ theorem orL_pushL (hs : WF s) (j : ℕ) {c : EdgeColor} (hc : c = .red ∨ c = .
           · subst d3; simp [g3]
           · have : ¬ d < 2 * (s.edges.length + 2) := by omega
             simp [this, h1n, d0]
-
-
 
 theorem orL_pushR (hs : WF s) (j : ℕ) {c : EdgeColor} (hc : c = .blue ∨ c = .purple) (d : ℕ) :
     OrL (s.pushR j c) d ↔ OrL s d := by
@@ -325,11 +322,6 @@ def newDart (s : MullinTriangulation) : Step → Option MDart
       if s.dcol q = .blue then (s.triOf (dartRev q)).map fun t => Sum.inr t.birth else none
     | [] => none
 
-theorem inr_ne_contourDart_inl {s : MullinTriangulation} {x : Step} {d : ℕ} {b : ℕ}
-    (h : contourDart s x = Sum.inl d) : (Sum.inr b : MDart) ≠ contourDart s x := by
-  rw [h]; exact Sum.inr_ne_inl
-
-
 theorem contour_single_inr (s : MullinTriangulation) {x : Step} (hx : s = MullinTriangulation.ofWalk [x])
     (hd : s.toData.dom = [Sum.inr 1]) : (Sum.inr 1 : MDart) ∈ s.toData.contour := by
   subst hx
@@ -442,7 +434,6 @@ theorem inr_mem_contour (xs : List Step) (hxs : xs ≠ []) {b : ℕ}
             · exact h
           subst this
           simp [contourDart, hj]
-
 
 /-- Right-hand side of the black-dart criterion, as a predicate on a stage and a contour. -/
 def OrR (s : MullinTriangulation) (c : List MDart) (b : ℕ) : Prop :=
@@ -632,7 +623,6 @@ theorem mem_orientation_inr_snoc (xs : List Step) (hxs : xs ≠ []) (x : Step) (
     change (Sum.inr b : MDart) ∈ (s.pushR (xs.length + 1) .purple).toData.dom ↔
       (Sum.inr b : MDart) ∈ s.toData.dom ∨ _
     rw [h1, h0]; simp [inlDarts, List.mem_append]
-
 
 /-- Red/yellow darts: the keystone of the step lemma (valid for every walk). -/
 theorem mem_orientation_inl_snoc (xs : List Step) (x : Step) (d : ℕ) :

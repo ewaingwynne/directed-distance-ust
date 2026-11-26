@@ -184,9 +184,6 @@ theorem sigOn_mem_aux (hp : PermOn m m.sig) (hS : S ⊆ m.dom) {z : D} (hz : z �
   obtain ⟨k, hk, hkS, -⟩ := sigOn_spec hp (hS hz) (meets_of_mem hp (hS hz) hz)
   rwa [hk]
 
-theorem sigOn_mem_dom (hp : PermOn m m.sig) (hS : S ⊆ m.dom) {z : D} (hz : z ∈ S) :
-    sigOn m S z ∈ m.dom := hS (sigOn_mem_aux hp hS hz)
-
 omit [DecidableEq D] in
 /-- injectivity of the restricted rotation on `S`, the case `k < k'` of the step counts -/
 theorem sigOn_inj_aux (hp : PermOn m m.sig) {x x' : D} (hx : x ∈ m.dom) (hx' : x' ∈ m.dom)
@@ -244,7 +241,6 @@ theorem sigInvOn_sigOn_aux (hp : PermOn m m.sig) (hS : S ⊆ m.dom) {z : D} (hz 
     sigInvOn m S (sigOn m S z) = z :=
   sigOn_inj hp hS (sigInvOn_mem_aux hp hS (sigOn_mem_aux hp hS hz)) hz
     (sigOn_sigInvOn_aux hp hS (sigOn_mem_aux hp hS hz))
-
 
 theorem sigOn_eq_sig (hp : PermOn m m.sig) {z : D} (hz : z ∈ m.dom) (h : m.sig z ∈ S) :
     sigOn m S z = m.sig z := by
@@ -323,14 +319,6 @@ theorem permOn_sigOn (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆ m.
     (c1 c2 : D) (v : ℕ) : PermOn (restrict m S tr c1 c2 v) (sigOn m S) :=
   ⟨fun _ hd => sigOn_mem m hm hS hd, fun _ hd _ he h => sigOn_inj hm.permOn_sig hS hd he h⟩
 
-theorem permOn_sigInvOn (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆ m.dom)
-    (tr : D → Bool) (c1 c2 : D) (v : ℕ) : PermOn (restrict m S tr c1 c2 v) (sigInvOn m S) :=
-  ⟨fun _ hd => sigInvOn_mem m hm hS hd, fun d hd e he h => by
-    have h1 := sigOn_sigInvOn m hm hS hd
-    have h2 := sigOn_sigInvOn m hm hS he
-    have : sigInvOn m S d = sigInvOn m S e := h
-    rw [← h1, ← h2, this]⟩
-
 /-- (G0.2) the `σ_S`-orbit of a dart is the `σ`-orbit intersected with `S` (the vertices of the
 sub-map).  Stated for arbitrary marks `tr c1 c2 v` (the orbit only sees `dom` and `sig`). -/
 theorem orbit_sigOn (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆ m.dom) {z y : D}
@@ -366,13 +354,6 @@ theorem restrict_closed (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆
     (hnd : S.Nodup) (hα : ∀ x ∈ S, m.alp x ∈ S) (tr : D → Bool) (c1 c2 : D) (v : ℕ) :
     Closed (restrict m S tr c1 c2 v) :=
   ⟨hnd, fun d hd => let h := restrict_rotLaws m hm hS hα tr c1 c2 v d hd; ⟨h.1, h.2.1, h.2.2.1⟩⟩
-
-theorem permOn_alp_restrict (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆ m.dom)
-    (hα : ∀ x ∈ S, m.alp x ∈ S) (tr : D → Bool) (c1 c2 : D) (v : ℕ) :
-    PermOn (restrict m S tr c1 c2 v) m.alp :=
-  ⟨fun d hd => hα d hd, fun d hd e he h => by
-    have := congrArg m.alp h
-    rwa [hm.alp_alp (hS hd), hm.alp_alp (hS he)] at this⟩
 
 theorem permOn_phi_restrict (m : MData D) (hm : m.IsMullin) {S : List D} (hS : S ⊆ m.dom)
     (hα : ∀ x ∈ S, m.alp x ∈ S) (tr : D → Bool) (c1 c2 : D) (v : ℕ) :

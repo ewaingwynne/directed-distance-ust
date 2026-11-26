@@ -67,7 +67,6 @@ theorem sdpE_embed_eq {V : Type u} [Quiver.{v} V] {W : Type u'} [Quiver.{v'} W] 
     · rw [sdpE_eq_top_of_not_reachable hr]
       exact le_top
 
-
 /-! ### Open meandric systems -/
 
 /-- The inclusion of vertices of a smaller window into a larger one. -/
@@ -151,46 +150,5 @@ theorem sdpE_crt_window {L R : ℝ → ℝ} {lo hi lo' hi' : ℤ}
   rw [e2, e1]
 
 /-! ### The discrete mated map -/
-
-/-- The inclusion of vertices of a smaller window into a larger one. -/
-def _root_.DirectedUST.MatedVertex.widen {xs : List Step} {lo hi lo' hi' : ℕ} (h1 : lo' ≤ lo) (h2 : hi ≤ hi')
-    (a : MatedVertex xs lo hi) : MatedVertex xs lo' hi' :=
-  ⟨a.val, lt_of_le_of_lt h1 a.lo_lt, a.le_hi.trans h2⟩
-
-theorem sdpE_widen_mated {xs : List Step} {lo hi lo' hi' : ℕ} (h1 : lo' ≤ lo) (h2 : hi ≤ hi')
-    (a b : MatedVertex xs lo hi) :
-    sdpE (a.widen h1 h2) (b.widen h1 h2) = sdpE a b := by
-  refine sdpE_embed_eq (DirectedUST.MatedVertex.widen h1 h2) (fun x => (x.val : ℤ))
-    (fun x y ⟨e⟩ => by exact_mod_cast e.2.2) ?_
-    (fun x y ⟨e⟩ => ⟨⟨e.1, e.2⟩⟩) (fun x y ⟨e⟩ => ⟨⟨e.1, e.2⟩⟩) ?_ a b
-  · intro x y hxy
-    cases x; cases y
-    simp only [MatedVertex.widen, MatedVertex.mk.injEq] at hxy ⊢
-    exact hxy
-  · intro w x y hx hy
-    refine ⟨⟨w.val, lt_of_lt_of_le x.lo_lt (by exact_mod_cast hx),
-      (by exact_mod_cast hy : w.val ≤ y.val).trans y.le_hi⟩, rfl⟩
-
-/-- Window lemma for `t*`: the directed distance between `a ≤ b` does not depend on the window
-containing both. -/
-theorem sdpE_mated_window {xs : List Step} {lo hi lo' hi' : ℕ}
-    (a b : MatedVertex xs lo hi) (a' b' : MatedVertex xs lo' hi')
-    (ha : a'.val = a.val) (hb : b'.val = b.val) (hab : a.val ≤ b.val) :
-    sdpE a' b' = sdpE a b := by
-  let ta : MatedVertex xs (a.val - 1) b.val := ⟨a.val, by have := a.lo_lt; omega, hab⟩
-  let tb : MatedVertex xs (a.val - 1) b.val := ⟨b.val, by have := a.lo_lt; omega, le_rfl⟩
-  have e1 := sdpE_widen_mated (xs := xs) (lo := a.val - 1) (hi := b.val) (lo' := lo)
-    (hi' := hi) (by have := a.lo_lt; omega) b.le_hi ta tb
-  have e2 := sdpE_widen_mated (xs := xs) (lo := a.val - 1) (hi := b.val) (lo' := lo')
-    (hi' := hi') (by have := a'.lo_lt; omega) (by have := b'.le_hi; omega) ta tb
-  have h1 : ta.widen (by have := a.lo_lt; omega) b.le_hi = a := rfl
-  have h2 : tb.widen (by have := a.lo_lt; omega) b.le_hi = b := rfl
-  have h3 : ta.widen (by have := a'.lo_lt; omega) (by have := b'.le_hi; omega) = a' := by
-    obtain ⟨v, _, _⟩ := a'; simp only [MatedVertex.widen, ta, MatedVertex.mk.injEq]; exact ha.symm
-  have h4 : tb.widen (by have := a'.lo_lt; omega) (by have := b'.le_hi; omega) = b' := by
-    obtain ⟨v, _, _⟩ := b'; simp only [MatedVertex.widen, tb, MatedVertex.mk.injEq]; exact hb.symm
-  rw [h3, h4] at e2
-  rw [h1, h2] at e1
-  rw [e2, e1]
 
 end DirectedUST.Mated

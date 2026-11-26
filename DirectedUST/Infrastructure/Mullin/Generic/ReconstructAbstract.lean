@@ -56,7 +56,6 @@ theorem reconF_alp_ba {m : MData D} {m' : MData D'} {b : D} (hb : b ∈ m.contou
   simp only [hab, hb, ↓reduceIte]
   rw [haa]
 
-
 theorem sig_cstep {m : MData D} (hm : m.IsMullin) {x : D} (hx : x ∈ m.dom) :
     m.sig (m.cstep x) = if m.tree x = true then m.alp x else x := by
   unfold MData.cstep
@@ -442,45 +441,5 @@ theorem recon_isIso (hw : m.encodingWalk = m'.encodingWalk)
 end Iso
 
 end Recon
-
-/-- **Conditional helper for `iso_of_encodingWalk_eq`.**  Two intrinsic Mullin data with equal
-encoding walks are isomorphic, provided each satisfies the following facts (to be discharged for
-every `IsMullin` datum by packets C2-B and C2-C):
-* `hnd`, `hmem`: the contour is duplicate-free and contains exactly the darts of `dom` that are
-  not reverses of darts of `ba`;
-* `hend`: the exploration stops where the contour definition says;
-* `hba`, `hhal`: the darts of `ba` occur in the contour in the order of `ba`, and the half edges
-  occur in the contour in the reverse of the order of `halves`;
-* the four non-crossing properties `hnn`, `hnu`, `htn`, `htu`. -/
-theorem iso_of_encodingWalk_eq_of_props {D D' : Type} [DecidableEq D] [DecidableEq D']
-    {m : MData D} {m' : MData D'} (hm : m.IsMullin) (hm' : m'.IsMullin)
-    (hw : m.encodingWalk = m'.encodingWalk)
-    (hnd : m.contour.Nodup)
-    (hmem : ∀ d ∈ m.dom, d ∈ m.contour ↔ d ∉ m.baSeg.map m.alp)
-    (hend : ∀ x, m.contour.getLast? = some x → m.cstep x = m.sigInv m.c2)
-    (hba : m.contour.filter (fun x => decide (x ∈ m.baSeg)) = m.baSeg)
-    (hhal : m.contour.filter (fun x => decide (m.alp x = x)) = m.halves.reverse)
-    (hnn : ∀ {i j k l : ℕ}, NTPair m i j → NTPair m k l → i < k → k < j → l < j)
-    (hnu : ∀ {i j t : ℕ}, NTPair m i j → i < t → t < j → ¬ Unmatched m t)
-    (htn : ∀ {i j k l : ℕ}, TPair m i j → TPair m k l → i < k → k < j → l < j)
-    (htu : ∀ {i j t : ℕ}, TPair m i j → i < t → t < j → ¬ Unmatched m t)
-    (hnd' : m'.contour.Nodup)
-    (hmem' : ∀ d ∈ m'.dom, d ∈ m'.contour ↔ d ∉ m'.baSeg.map m'.alp)
-    (hend' : ∀ x, m'.contour.getLast? = some x → m'.cstep x = m'.sigInv m'.c2)
-    (hba' : m'.contour.filter (fun x => decide (x ∈ m'.baSeg)) = m'.baSeg)
-    (hhal' : m'.contour.filter (fun x => decide (m'.alp x = x)) = m'.halves.reverse)
-    (hnn' : ∀ {i j k l : ℕ}, NTPair m' i j → NTPair m' k l → i < k → k < j → l < j)
-    (hnu' : ∀ {i j t : ℕ}, NTPair m' i j → i < t → t < j → ¬ Unmatched m' t)
-    (htn' : ∀ {i j k l : ℕ}, TPair m' i j → TPair m' k l → i < k → k < j → l < j)
-    (htu' : ∀ {i j t : ℕ}, TPair m' i j → i < t → t < j → ¬ Unmatched m' t) :
-    MData.Iso m m' := by
-  have Pt := Recon.posMatching_t hm hnd hmem hba htn htu
-  have Pt' := Recon.posMatching_t hm' hnd' hmem' hba' htn' htu'
-  have Pn := Recon.posMatching_nt hm hnd hmem hba hhal hnn hnu
-  have Pn' := Recon.posMatching_nt hm' hnd' hmem' hba' hhal' hnn' hnu'
-  obtain ⟨Rt, Rn⟩ := Recon.rel_eq hw Pt Pt' Pn Pn'
-  exact ⟨Recon.reconF m m', Recon.recon_isIso hw
-    (fun hx hx' => Recon.pos_data hw Rt Rn hm hnd hmem hba hm' hnd' hmem' hba' hx hx')
-    hm hnd hmem hba hhal hend hm' hnd' hmem' hba' hhal' hend'⟩
 
 end DirectedUST.Mullin

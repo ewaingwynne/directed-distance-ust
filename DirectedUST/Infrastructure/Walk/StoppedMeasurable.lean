@@ -54,17 +54,4 @@ theorem measurableSet_stopped {τ : (ℕ → Step) → ℕ∞} (hτ : IsCoordSto
   rw [this]
   exact MeasurableSet.iUnion fun n => (depsBelow_stopped_cell hτ p n).measurableSet
 
-/-- A function of the prefix read at a coordinate stopping time is measurable. -/
-theorem measurable_stopped {β : Type*} [MeasurableSpace β] [MeasurableSingletonClass β] [Countable β]
-    {τ : (ℕ → Step) → ℕ∞} (hτ : IsCoordStoppingTime τ) (f : List Step → β) (d : β) :
-    Measurable fun ω => if τ ω = ⊤ then d else f (prefixList ω (τ ω).toNat) := by
-  refine measurable_to_countable' fun b => ?_
-  have : (fun ω => if τ ω = ⊤ then d else f (prefixList ω (τ ω).toNat)) ⁻¹' {b} =
-      {ω | τ ω ≠ ⊤ ∧ f (prefixList ω (τ ω).toNat) = b} ∪ ({ω | τ ω = ⊤} ∩ {_ω | d = b}) := by
-    ext ω
-    by_cases h : τ ω = ⊤ <;> simp [h]
-  rw [this]
-  exact (measurableSet_stopped hτ (fun xs => f xs = b)).union
-    (hτ.measurableSet_top.inter (MeasurableSet.const _))
-
 end DirectedUST.Infrastructure.Walk

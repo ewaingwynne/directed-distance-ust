@@ -84,18 +84,12 @@ theorem isVert_mono (Z : ℕ → Step) {m n : ℕ} (h : m ≤ n) {v : ℕ}
     rw [← ht, List.getElem?_append_left hlt]
     exact hv
 
-theorem isVert_iff_of_vred_getElem (xs : List Step) (v : ℕ) :
-    IsVert xs v ↔ v = 0 ∨ (MullinTriangulation.ofWalk xs).vred[v]? = some true := Iff.rfl
-
 /-- Every vertex of the infinite map is a vertex of all sufficiently late stages. -/
 theorem FutureVertex.exists_isVert (Z : ℕ → Step) (a : FutureVertex Z) :
     ∃ n₀, ∀ n ≥ n₀, IsVert (prefixList Z n) a.val := by
   rcases a.property with h | ⟨n₀, h⟩
   · exact ⟨0, fun n _ => Or.inl h⟩
   · exact ⟨n₀, fun n hn => isVert_mono Z hn (Or.inr h)⟩
-
-/-- Vertices of a stage with an id inside `vred` are vertices of the infinite map. -/
-theorem MullinVertex.isVert (xs : List Step) (v : MullinVertex xs) : IsVert xs v.val := v.property
 
 /-! ### The cut vertex `u_n` is red -/
 
@@ -200,11 +194,6 @@ def stageEmb (Z : ℕ → Step) (n : ℕ) (v : MullinVertex (prefixList Z n)) : 
 @[simp] theorem stageEmb_val (Z : ℕ → Step) (n : ℕ) (v : MullinVertex (prefixList Z n)) :
     (stageEmb Z n v).val = v.val := rfl
 
-theorem stageEmb_injective (Z : ℕ → Step) (n : ℕ) : Function.Injective (stageEmb Z n) := by
-  intro a b h
-  cases a; cases b
-  simpa [stageEmb] using congrArg FutureVertex.val h
-
 /-- The stage quiver embeds in the infinite quiver (identity on dart ids). -/
 def stageFunctor (Z : ℕ → Step) (n : ℕ) :
     MullinVertex (prefixList Z n) ⥤q FutureVertex Z where
@@ -216,9 +205,6 @@ def stageFunctor (Z : ℕ → Step) (n : ℕ) :
 
 @[simp] theorem stageFunctor_map_val (Z : ℕ → Step) (n : ℕ) {a b : MullinVertex (prefixList Z n)}
     (f : a ⟶ b) : ((stageFunctor Z n).map f).1 = f.1 := rfl
-
-theorem arr_of_hom (xs : List Step) {a b : MullinVertex xs} (f : a ⟶ b) : Arr xs a.val b.val :=
-  ⟨f.1, f.2.1, f.2.2.1, f.2.2.2⟩
 
 /-! ### Stopping-time dependence of the hitting times -/
 

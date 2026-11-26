@@ -120,10 +120,6 @@ lemma measurable_lcB (t : ℝ) : Measurable (lcB t) := by
   exact measurable_of_tendsto_metrizable (fun m => (measurable_lcSum m t).indicator measurableSet_lcGood)
     (tendsto_pi_nhds.2 h)
 
-lemma measurable_lcPath : Measurable (fun (ω : LCSpace) (t : ℝ) => lcB t ω) :=
-  measurable_pi_iff.2 measurable_lcB
-
-
 section Comb
 
 variable {ι : Type*}
@@ -210,115 +206,6 @@ theorem hasLaw_lcComb (T : Finset ι) (τ a : ι → ℝ) (hτ : ∀ i ∈ T, τ
     exact tendsto_finsetSum _ fun i _ => (tendsto_lcSum hω (τ i)).const_mul (a i)
 
 end Comb
-
-
-
-
-/-- The Lévy–Ciesielski process on `[0,1]`, indexed by `ℝ≥0` and frozen at time `1`. -/
-noncomputable def lcProcess (t : ℝ≥0) (ω : LCSpace) : ℝ := lcB (min (t : ℝ) 1) ω
-
-lemma measurable_lcProcess (t : ℝ≥0) : Measurable (lcProcess t) := measurable_lcB _
-
-lemma continuous_lcProcess (ω : LCSpace) : Continuous (fun t : ℝ≥0 => lcProcess t ω) :=
-  (continuous_lcB ω).comp (by fun_prop)
-
-lemma lcProcess_of_le {t : ℝ≥0} (ht : t ≤ 1) (ω : LCSpace) : lcProcess t ω = lcB t ω := by
-  unfold lcProcess
-  rw [min_eq_left (by exact_mod_cast ht)]
-
-lemma lcProcess_mem {t : ℝ≥0} (ht : t ≤ 1) : (t : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
-  ⟨t.2, by exact_mod_cast ht⟩
-
-lemma hasGaussianLaw_lcProcess_restrict (I : Finset ℝ≥0) (hI : ∀ t ∈ I, t ≤ 1) :
-    HasGaussianLaw (fun ω => I.restrict (lcProcess · ω)) lcMeasure := by
-  refine ⟨(measurable_pi_iff.2 fun t => measurable_lcProcess _).aemeasurable, ?_⟩
-  refine isGaussian_of_map_eq_gaussianReal fun L => ?_
-  have hL : ∀ ω, L (I.restrict (lcProcess · ω)) =
-      ∑ i : I, (L (fun j => if i = j then 1 else 0)) * lcB (i : ℝ≥0) ω := by
-    intro ω
-    have := LinearMap.pi_apply_eq_sum_univ (L : (I → ℝ) →ₗ[ℝ] ℝ) (I.restrict (lcProcess · ω))
-    simp only [ContinuousLinearMap.coe_coe, smul_eq_mul] at this
-    rw [this]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_comm]
-    simp only [Finset.restrict]
-    rw [lcProcess_of_le (hI i i.2)]
-  have hlaw := hasLaw_lcComb (Finset.univ : Finset I) (fun i => ((i : ℝ≥0) : ℝ))
-    (fun i => L (fun j => if i = j then 1 else 0)) (fun i _ => lcProcess_mem (hI i i.2))
-  refine ⟨0, (∑ i : I, ∑ j : I, (L (fun k => if i = k then 1 else 0)) * (L (fun k => if j = k then 1 else 0)) * min ((i : ℝ≥0) : ℝ) ((j : ℝ≥0) : ℝ)).toNNReal, ?_⟩
-  have hvec : Measurable (fun ω => I.restrict (lcProcess · ω)) :=
-    measurable_pi_iff.2 fun t => measurable_lcProcess t.1
-  rw [Measure.map_map L.continuous.measurable hvec]
-  have : (L ∘ fun ω => I.restrict (lcProcess · ω)) = fun ω =>
-      ∑ i : I, (L (fun j => if i = j then 1 else 0)) * lcB ((i : ℝ≥0) : ℝ) ω := by
-    funext ω; exact hL ω
-  rw [this]
-  exact hlaw.map_eq
-
-
-
-lemma hasLaw_lcProcess {t : ℝ≥0} (ht : t ≤ 1) :
-    HasLaw (lcProcess t) (gaussianReal 0 t) lcMeasure := by
-  have h := hasLaw_lcComb (Finset.univ : Finset Unit) (fun _ => (t : ℝ)) (fun _ => 1)
-    (fun _ _ => lcProcess_mem ht)
-  simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, min_self, mul_one,
-    Real.toNNReal_coe] at h
-  have e : lcProcess t = fun ω => lcB (t : ℝ) ω := funext (lcProcess_of_le ht)
-  rw [e]; exact h
-
-lemma covariance_lcProcess {s t : ℝ≥0} (hst : s ≤ t) (ht : t ≤ 1) :
-    cov[lcProcess s, lcProcess t; lcMeasure] = s := by
-  have hs : s ≤ 1 := hst.trans ht
-  have h := hasLaw_lcComb (Finset.univ : Finset (Fin 2)) ![(s : ℝ), (t : ℝ)] (fun _ => 1)
-    (by intro i _; fin_cases i
-        · exact lcProcess_mem hs
-        · exact lcProcess_mem ht)
-  simp only [Fin.sum_univ_two, one_mul, mul_one, Matrix.cons_val_zero, Matrix.cons_val_one,
-    min_self] at h
-  have hst' : min (s : ℝ) t = s := min_eq_left (by exact_mod_cast hst)
-  rw [min_comm (t : ℝ) s, hst'] at h
-  have hv := h.variance_eq
-  have e : (fun ω => lcB (s : ℝ) ω + lcB (t : ℝ) ω) = lcProcess s + lcProcess t := by
-    funext ω; simp [lcProcess_of_le hs, lcProcess_of_le ht]
-  rw [e] at hv
-  have m2s := (hasLaw_lcProcess hs).hasGaussianLaw.memLp_two
-  have m2t := (hasLaw_lcProcess ht).hasGaussianLaw.memLp_two
-  rw [variance_add m2s m2t, (hasLaw_lcProcess hs).variance_eq, (hasLaw_lcProcess ht).variance_eq,
-    variance_id_gaussianReal, variance_id_gaussianReal] at hv
-  rw [variance_id_gaussianReal] at hv
-  rw [Real.coe_toNNReal _ (by positivity)] at hv
-  linarith
-
-
-
-/-- The finite-dimensional laws of the Lévy–Ciesielski process on `[0,1]` are those of Brownian
-motion. -/
-theorem hasLaw_lcProcess_projectiveFamily (I : Finset ℝ≥0) (hI : ∀ t ∈ I, t ≤ 1) :
-    HasLaw (fun ω => I.restrict (lcProcess · ω)) (projectiveFamily I) lcMeasure := by
-  refine hasLaw_projectiveFamily_of_covariance I measurable_lcProcess
-    (hasGaussianLaw_lcProcess_restrict I hI) (fun t ht => ?_) (fun s hs t ht hst => ?_)
-  · rw [(hasLaw_lcProcess (hI t ht)).integral_eq, integral_id_gaussianReal]
-  · exact covariance_lcProcess hst (hI t ht)
-
-/-- **Lévy–Ciesielski: Brownian motion on `[0,1]`.** The process `t ↦ B (min t 1)` indexed by `ℝ≥0`
-has Brownian finite-dimensional laws on `[0,1]` and continuous paths (everywhere). -/
-theorem lcProcess_isBrownianRealOn :
-    (∀ I : Finset ℝ≥0, (∀ t ∈ I, t ≤ 1) →
-      HasLaw (fun ω => I.restrict (lcProcess · ω)) (projectiveFamily I) lcMeasure) ∧
-    (∀ ω, Continuous (fun t : ℝ≥0 => lcProcess t ω)) ∧
-    (∀ t, Measurable (lcProcess t)) ∧
-    Measurable (fun (ω : LCSpace) (t : ℝ≥0) => lcProcess t ω) :=
-  ⟨hasLaw_lcProcess_projectiveFamily, continuous_lcProcess, measurable_lcProcess,
-    measurable_pi_iff.2 measurable_lcProcess⟩
-
-/-- The Lévy–Ciesielski process on `[0,1]` in the form of the fields of `IsBrownianRealOn 1`:
-Brownian finite-dimensional laws for `I ⊆ [0,1]` and almost surely continuous paths on `[0,1]`. -/
-theorem lcProcess_brownianOn_one :
-    (∀ I : Finset ℝ≥0, (∀ t ∈ I, t ≤ 1) →
-      HasLaw (fun ω => I.restrict (lcProcess · ω)) (projectiveFamily I) lcMeasure) ∧
-    ∀ᵐ ω ∂lcMeasure, ContinuousOn (lcProcess · ω) {t : ℝ≥0 | t ≤ 1} :=
-  ⟨hasLaw_lcProcess_projectiveFamily, Filter.Eventually.of_forall fun ω =>
-    (continuous_lcProcess ω).continuousOn⟩
 
 end
 

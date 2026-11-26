@@ -79,11 +79,6 @@ variable (ψ : Measure (S × Z)) [IsProbabilityMeasure ψ] (κ : S → Measure (
 instance : IsProbabilityMeasure (glueMeasure ψ κ κ') := by
   unfold glueMeasure; infer_instance
 
-/-- The first coordinate of the glued measure is `ψ`. -/
-theorem glueMeasure_map_fst : (glueMeasure ψ κ κ').map Prod.fst = ψ := by
-  unfold glueMeasure
-  exact Measure.fst_compProd _ _
-
 /-- Iterated-integral formula for the glued measure. -/
 theorem lintegral_glueMeasure {f : (S × Z) × ((A × B) × (A' × B')) → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ p, f p ∂(glueMeasure ψ κ κ') =

@@ -73,12 +73,6 @@ section Level
 
 variable [IsProbabilityMeasure P]
 
-/-- `τ` finite part: the set `A ∩ {τ ≠ ⊤}` is measurable for `A ∈ F_τ`. -/
-lemma measurableSet_inter_ne_top {f : Filtration ℝ≥0 ‹MeasurableSpace Ω›} {τ : Ω → WithTop ℝ≥0}
-    (hτ : IsStoppingTime f τ) {A : Set Ω} (hA : MeasurableSet[hτ.measurableSpace] A) :
-    MeasurableSet (A ∩ {ω | τ ω ≠ ⊤}) :=
-  (hτ.measurableSpace_le _ hA).inter (hτ.measurable' (measurableSet_singleton ⊤).compl)
-
 /-- The increment law along the dyadic approximation `τ_m`, restricted to `A ∩ {τ < ⊤}`. -/
 lemma map_incr_dyadic (hB : IsPreBrownianReal B P) (hm : ∀ t, StronglyMeasurable (B t))
     (hc : ∀ ω, Continuous (B · ω)) {τ : Ω → WithTop ℝ≥0}
@@ -235,43 +229,6 @@ theorem strongMarkov_increment_inter_ne_top (hB : IsBrownianReal B P)
     smul_eq_mul] at h
   rw [Set.inter_comm _ (A ∩ {ω | τ ω ≠ ⊤})] at h
   exact h
-
-/-- **Strong Markov property, fixed-lag increment** (`KMT-design` §2.1, B5).  For a Brownian
-motion with continuous paths and a stopping time `τ` of its natural filtration which is finite
-everywhere, `A ∈ F_τ`, `s ≥ 0` and Borel `G`:
-`P (A ∩ {B (τ + s) - B τ ∈ G}) = P A * N(0, s) G`. -/
-theorem strongMarkov_increment (hB : IsBrownianReal B P)
-    (hm : ∀ t, StronglyMeasurable (B t)) (hc : ∀ ω, Continuous (B · ω))
-    {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime (Filtration.natural B hm) τ)
-    (hfin : ∀ ω, τ ω ≠ ⊤) {A : Set Ω} (hA : MeasurableSet[hτ.measurableSpace] A) (s : ℝ≥0)
-    {G : Set ℝ} (hG : MeasurableSet G) :
-    P (A ∩ {ω | B ((τ ω).untopD 0 + s) ω - B ((τ ω).untopD 0) ω ∈ G}) =
-      P A * gaussianReal 0 s G := by
-  have h := strongMarkov_increment_inter_ne_top hB hm hc hτ hA s hG
-  have hA' : A ∩ {ω | τ ω ≠ ⊤} = A := by
-    ext ω
-    exact ⟨fun h => h.1, fun h => ⟨h, hfin ω⟩⟩
-  rw [hA'] at h
-  exact h
-
-/-- The strong Markov increment for an almost surely finite stopping time. -/
-theorem strongMarkov_increment_ae (hB : IsBrownianReal B P)
-    (hm : ∀ t, StronglyMeasurable (B t)) (hc : ∀ ω, Continuous (B · ω))
-    {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime (Filtration.natural B hm) τ)
-    (hfin : ∀ᵐ ω ∂P, τ ω ≠ ⊤) {A : Set Ω} (hA : MeasurableSet[hτ.measurableSpace] A)
-    (s : ℝ≥0) {G : Set ℝ} (hG : MeasurableSet G) :
-    P (A ∩ {ω | B ((τ ω).untopD 0 + s) ω - B ((τ ω).untopD 0) ω ∈ G}) =
-      P A * gaussianReal 0 s G := by
-  have h := strongMarkov_increment_inter_ne_top hB hm hc hτ hA s hG
-  have hnull : P {ω | τ ω ≠ ⊤}ᶜ = 0 := by
-    convert ae_iff.1 hfin using 2
-  have h1 : P (A ∩ {ω | τ ω ≠ ⊤}) = P A := measure_inter_conull hnull
-  have h2 : P (A ∩ {ω | τ ω ≠ ⊤} ∩
-      {ω | B ((τ ω).untopD 0 + s) ω - B ((τ ω).untopD 0) ω ∈ G}) =
-      P (A ∩ {ω | B ((τ ω).untopD 0 + s) ω - B ((τ ω).untopD 0) ω ∈ G}) := by
-    rw [Set.inter_right_comm]
-    exact measure_inter_conull hnull
-  rw [← h2, h, h1]
 
 end Main
 

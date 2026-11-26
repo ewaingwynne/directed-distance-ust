@@ -107,10 +107,6 @@ theorem TIdx.toNN_le {m : ℕ} (q : TIdx m) : q.toNN ≤ (m : ℝ≥0) := by
   have : ((q.1 : ℚ) : ℝ) ≤ m := by exact_mod_cast q.2.2
   rw [TIdx.toNN, Real.toNNReal_le_iff_le_coe]; simpa using this
 
-theorem TIdx.toNN_coe {m : ℕ} (q : TIdx m) : (q.toNN : ℝ) = (q.1 : ℝ) := by
-  have : (0 : ℝ) ≤ ((q.1 : ℚ) : ℝ) := by exact_mod_cast q.2.1
-  simp [TIdx.toNN, this]
-
 theorem aemeasurable_restrictT {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {m : ℕ}
     {B : ℝ≥0 → Ω → ℝ} (h : IsBrownianRealOn (m : ℝ≥0) B P) :
     AEMeasurable (fun ω => restrictT m (B · ω)) P := by
@@ -158,18 +154,6 @@ theorem map_path_eq {Ω : Type u} {Ω' : Type u'} [MeasurableSpace Ω] [Measurab
   rw [map_restrict_restrictT h', map_restrict_restrictT h]
 
 /-! ### Non-vacuity -/
-
-/-- `FwdPair` is satisfiable (the forward halves of the planar Brownian motion). -/
-theorem exists_fwdPair :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (L R : ℝ≥0 → Ω → ℝ), FwdPair L R P := by
-  obtain ⟨Ω, _, P, _, L, R, h⟩ := Infrastructure.Brownian.exists_twoSidedPlanarBM
-  exact ⟨Ω, _, P, _, _, fwdPair_of_twoSided h⟩
-
-/-- `BMPairOn` is satisfiable at every horizon. -/
-theorem exists_bmPairOn (m : ℕ) :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (L R : ℝ≥0 → Ω → ℝ), BMPairOn m L R P := by
-  obtain ⟨Ω, _, P, L, R, h⟩ := exists_fwdPair
-  exact ⟨Ω, _, P, L, R, h.on m⟩
 
 /-! ### The law of the pair -/
 

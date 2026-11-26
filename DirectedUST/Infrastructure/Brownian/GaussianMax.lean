@@ -168,16 +168,6 @@ theorem exists_continuous_tendstoUniformly_of_bound (c : ℝ) (a : ℕ → ℕ �
   have := fun n k => continuous_schauder n k
   fun_prop
 
-/-- **Almost-sure uniform convergence.** For standard Gaussian coefficients `ξ n k`, almost surely the
-Lévy–Ciesielski partial sums `c(ω) t + ∑_{n<m} ∑_{k<2^n} ξ n k ω s_{n,k}(t)` converge uniformly on `ℝ`
-to a continuous function. -/
-theorem ae_exists_continuous_tendstoUniformly (c : Ω → ℝ) (ξ : ℕ → ℕ → Ω → ℝ)
-    (hξ : ∀ n k, HasLaw (ξ n k) (gaussianReal 0 1) P) :
-    ∀ᵐ ω ∂P, ∃ F : ℝ → ℝ, Continuous F ∧
-      TendstoUniformly (lcPartialSum (c ω) (fun n k => ξ n k ω)) F atTop := by
-  filter_upwards [ae_eventually_forall_abs_le ξ hξ] with ω hω
-  exact exists_continuous_tendstoUniformly_of_bound (c ω) (fun n k => ξ n k ω) hω
-
 end
 
 end DirectedUST.Infrastructure.Brownian

@@ -141,77 +141,11 @@ theorem kmt_1d_kernel_comap : ∃ b₀ b₁ K : ℝ, 0 < b₀ ∧ 0 ≤ b₁ ∧
 
 end Kernel
 
-
 section ContPath
-
-theorem measurable_contPath_eval (t : ℝ≥0) : Measurable fun ω : ContPath => ω.1 t :=
-  (measurable_pi_apply t).comp measurable_subtype_coe
-
-/-- **1-D KMT, kernel form on the space of continuous paths.**  The walk is a Markov-kernel image
-of the Brownian path (through its integer-time skeleton), so that several walks can be glued over
-one Brownian motion.  This is the corrected carrier of `KMT-design.md` §2.3 `kmt_1d_kernel`
-(`ContPath` instead of `ℝ≥0 → ℝ` with the product σ-algebra, where `IsBrownianReal` is
-unsatisfiable). -/
-theorem kmt_1d_kernel_contPath : ∃ b₀ b₁ K : ℝ, 0 < b₀ ∧ 0 ≤ b₁ ∧ 0 < K ∧ ∀ n : ℕ, 1 ≤ n →
-    ∃ κ : Kernel ContPath (Fin n → Bool), IsMarkovKernel κ ∧
-      ∀ μ : Measure ContPath, IsBrownianReal (fun (t : ℝ≥0) (ω : ContPath) => ω.1 t) μ →
-        (μ ⊗ₘ κ).snd = Measure.pi (fun _ : Fin n => uniformBool) ∧
-        ∫⁻ q, ENNReal.ofReal (Real.exp (b₀ * ⨆ j : Fin (n + 1),
-            |(walkSum q.2 j : ℝ) - q.1.1 ((j : ℕ) : ℝ≥0)|)) ∂(μ ⊗ₘ κ) ≤
-          ENNReal.ofReal (K * (n : ℝ) ^ b₁) := by
-  obtain ⟨b₀, b₁, K, hb₀, hb₁, hK, h⟩ := kmt_1d_kernel_comap.{0}
-  refine ⟨b₀, b₁, K, hb₀, hb₁, hK, fun n hn => ?_⟩
-  obtain ⟨κ, hκ, hκB⟩ := h n hn
-  refine ⟨κ.comap (bmSkeleton n (fun (t : ℝ≥0) (ω : ContPath) => ω.1 t))
-    (measurable_bmSkeleton n measurable_contPath_eval), inferInstance, fun μ hμ => ?_⟩
-  exact hκB μ (fun (t : ℝ≥0) (ω : ContPath) => ω.1 t) hμ measurable_contPath_eval
-
-/-- The premise of `kmt_1d_kernel_contPath` is satisfied by Wiener measure (`exists_wiener`): the
-kernel form holds for a concrete probability measure on `ContPath` under which the coordinate
-process is a Brownian motion. -/
-theorem kmt_1d_kernel_wiener : ∃ b₀ b₁ K : ℝ, 0 < b₀ ∧ 0 ≤ b₁ ∧ 0 < K ∧ ∀ n : ℕ, 1 ≤ n →
-    ∃ κ : Kernel ContPath (Fin n → Bool), IsMarkovKernel κ ∧
-      ∃ μ : Measure ContPath, IsProbabilityMeasure μ ∧
-        IsBrownianReal (fun (t : ℝ≥0) (ω : ContPath) => ω.1 t) μ ∧ (∀ᵐ ω ∂μ, ω.1 0 = 0) ∧
-        (μ ⊗ₘ κ).snd = Measure.pi (fun _ : Fin n => uniformBool) ∧
-        ∫⁻ q, ENNReal.ofReal (Real.exp (b₀ * ⨆ j : Fin (n + 1),
-            |(walkSum q.2 j : ℝ) - q.1.1 ((j : ℕ) : ℝ≥0)|)) ∂(μ ⊗ₘ κ) ≤
-          ENNReal.ofReal (K * (n : ℝ) ^ b₁) := by
-  obtain ⟨b₀, b₁, K, hb₀, hb₁, hK, h⟩ := kmt_1d_kernel_contPath
-  obtain ⟨μ, hμP, hμB, hμ0⟩ := exists_wiener
-  refine ⟨b₀, b₁, K, hb₀, hb₁, hK, fun n hn => ?_⟩
-  obtain ⟨κ, hκ, hκB⟩ := h n hn
-  exact ⟨κ, hκ, μ, hμP, hμB, hμ0, hκB μ hμB⟩
 
 end ContPath
 
 section Measure
-
-/-- A 1-D coupling at horizon `n` with exponential moment (7.9): the steps `ε` have the law of the
-simple walk, `B` is a Brownian motion on `ℝ≥0` (with continuous paths), and
-`E exp(b₀ max_{j ≤ n} |S_j - B_j|) ≤ K n^{b₁}`. -/
-structure IsKMTCoupling1 (b₀ b₁ K : ℝ) (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    (ε : Ω → Fin n → Bool) (B : ℝ≥0 → Ω → ℝ) : Prop where
-  prob : IsProbabilityMeasure P
-  law : HasLaw ε (Measure.pi fun _ : Fin n => uniformBool) P
-  bm : IsBrownianReal B P
-  moment : ∫⁻ ω, ENNReal.ofReal (Real.exp (b₀ * ⨆ j : Fin (n + 1),
-    |(walkSum (ε ω) j : ℝ) - B ((j : ℕ) : ℝ≥0) ω|)) ∂P ≤ ENNReal.ofReal (K * (n : ℝ) ^ b₁)
-
-/-- **1-D KMT for the simple walk, measure form** (Chatterjee, Lemma 5.1 extended to paths): the
-steps are coupled with a Brownian motion `B` on `ℝ≥0`, not only with its skeleton. -/
-theorem kmt_1d : ∃ b₀ b₁ K : ℝ, 0 < b₀ ∧ 0 ≤ b₁ ∧ 0 < K ∧ ∀ n : ℕ, 1 ≤ n →
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (ε : Ω → Fin n → Bool)
-      (B : ℝ≥0 → Ω → ℝ), IsKMTCoupling1 b₀ b₁ K n P ε B := by
-  obtain ⟨b₀, b₁, K, hb₀, hb₁, hK, h⟩ := kmt_1d_kernel_wiener
-  refine ⟨b₀, b₁, K, hb₀, hb₁, hK, fun n hn => ?_⟩
-  obtain ⟨κ, hκ, μ, hμP, hμB, -, hsnd, hmom⟩ := h n hn
-  have hfst : HasLaw (Prod.fst : ContPath × (Fin n → Bool) → ContPath) μ (μ ⊗ₘ κ) :=
-    ⟨measurable_fst.aemeasurable, Measure.fst_compProd μ κ⟩
-  refine ⟨ContPath × (Fin n → Bool), inferInstance, μ ⊗ₘ κ, Prod.snd,
-    fun t q => q.1.1 t, ⟨inferInstance, ⟨measurable_snd.aemeasurable, hsnd⟩, ?_, hmom⟩⟩
-  exact { hasLaw := fun I => (hμB.hasLaw I).comp hfst
-          cont := Filter.Eventually.of_forall fun q => q.1.2 }
 
 end Measure
 

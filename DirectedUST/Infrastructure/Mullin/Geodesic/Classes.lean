@@ -78,7 +78,6 @@ def IsGeo12 (m : MData D) (Q : List D) : Prop :=
 /-- the counterclockwise boundary arc from `x¹` to `x²` (reverse of `restSeg`, darts reversed) -/
 def ccwArc (m : MData D) : List D := (m.restSeg.map m.alp).reverse
 
-
 /-! ### `SameVtx` -/
 
 variable {m : MData D}
@@ -121,18 +120,6 @@ theorem sameVtx_iff_vt (h : m.IsMullin) {x y : D} (hx : x ∈ m.dom) (hy : y ∈
     SameVtx m x y ↔ vt h x = vt h y := by
   rw [sameVtx_iff h.permOn_sig hx, vt_eq_iff h hx hy]
 
-omit [DecidableEq D] in
-/-- a function constant on `σ`-orbits (vertices) takes equal values at `SameVtx` darts -/
-theorem pot_sameVtx (hp : PermOn m m.sig) {ρ : D → ℕ} (hσ : ∀ x ∈ m.dom, ρ (m.sig x) = ρ x)
-    {x y : D} (hx : x ∈ m.dom) (h : SameVtx m x y) : ρ y = ρ x := by
-  obtain ⟨k, hk⟩ := (sameVtx_iff hp hx).1 h
-  rw [← hk]
-  clear hk h
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', hσ _ (hp.iterate_mem hx k), ih]
-
 /-! ### A vertex potential bounds directed paths from below -/
 
 section Potential
@@ -141,106 +128,6 @@ variable (hp : PermOn m m.sig) (hα : ∀ x ∈ m.dom, m.alp x ∈ m.dom) {ρ : 
   (hσ : ∀ x ∈ m.dom, ρ (m.sig x) = ρ x) (hρ : ∀ x ∈ m.orient, ρ (m.alp x) ≤ ρ x + 1)
 
 include hp hα hσ hρ
-
-theorem chain_pot : ∀ (Q : List D) (x : D), (∀ y ∈ x :: Q, y ∈ m.orient) →
-    List.IsChain (fun a b => SameVtx m (m.alp a) b) (x :: Q) →
-    ∀ y ∈ (x :: Q).getLast?, ρ (m.alp y) ≤ ρ x + Q.length + 1 := by
-  intro Q
-  induction Q with
-  | nil =>
-    intro x hx _ y hy
-    simp only [List.getLast?_singleton, Option.mem_def, Option.some.injEq] at hy
-    subst hy
-    simpa using hρ x (hx x (by simp))
-  | cons z Q ih =>
-    intro x hx hch y hy
-    rw [List.isChain_cons_cons] at hch
-    have hxo : x ∈ m.orient := hx x (by simp)
-    have hz : ρ z = ρ (m.alp x) :=
-      pot_sameVtx hp hσ (hα x (mem_dom_of_mem_orient hxo)) hch.1
-    have := ih z (fun w hw => hx w (List.mem_cons_of_mem _ hw)) hch.2 y
-      (by simpa [List.getLast?_cons_cons] using hy)
-    have h1 := hρ x hxo
-    simp only [List.length_cons] at this ⊢
-    omega
-
-theorem chain_level : ∀ (Q : List D) (x : D), (∀ y ∈ x :: Q, y ∈ m.orient) →
-    List.IsChain (fun a b => SameVtx m (m.alp a) b) (x :: Q) →
-    ∀ y ∈ (x :: Q).getLast?, ρ (m.alp y) = ρ x + Q.length + 1 →
-    ∀ i (hi : i < Q.length + 1), ρ (x :: Q)[i] = ρ x + i := by
-  intro Q
-  induction Q with
-  | nil =>
-    intro x _ _ y _ _ i hi
-    have : i = 0 := by simpa using hi
-    subst this; rfl
-  | cons z Q ih =>
-    intro x hx hch y hy hyeq i hi
-    rw [List.isChain_cons_cons] at hch
-    have hxo : x ∈ m.orient := hx x (by simp)
-    have hz : ρ z = ρ (m.alp x) :=
-      pot_sameVtx hp hσ (hα x (mem_dom_of_mem_orient hxo)) hch.1
-    have hy' : y ∈ (z :: Q).getLast? := by simpa [List.getLast?_cons_cons] using hy
-    have hle := chain_pot hp hα hσ hρ Q z (fun w hw => hx w (List.mem_cons_of_mem _ hw)) hch.2 y hy'
-    have h1 := hρ x hxo
-    simp only [List.length_cons] at hyeq hi
-    have hzx : ρ z = ρ x + 1 := by omega
-    have := ih z (fun w hw => hx w (List.mem_cons_of_mem _ hw)) hch.2 y hy' (by omega)
-    cases i with
-    | zero => rfl
-    | succ i =>
-      have := this i (by omega)
-      simp only [List.getElem_cons_succ]
-      omega
-
-/-- **Potential lower bound.**  If `ρ` is constant on vertices and increases by at most one along
-each oriented dart, any `x¹ → x²` directed path is at least as long as `ρ(x²) − ρ(x¹)`. -/
-theorem IsPath12.length_ge {Q : List D} (hQ : IsPath12 m Q) (hc1 : m.c1 ∈ m.dom) :
-    ρ m.c2 ≤ ρ m.c1 + Q.length := by
-  obtain ⟨hd, hhead, hlast, hnil⟩ := hQ
-  rw [dirPath_iff] at hd
-  cases Q with
-  | nil =>
-    have := pot_sameVtx hp hσ hc1 (hnil rfl)
-    simp [this]
-  | cons x Q =>
-    have hxo := hd.1 x (by simp)
-    have hx1 : ρ x = ρ m.c1 := pot_sameVtx hp hσ hc1 (hhead x (by simp))
-    obtain ⟨y, hy⟩ : ∃ y, y ∈ (x :: Q).getLast? := by
-      cases h : (x :: Q).getLast? with
-      | none => simp at h
-      | some y => exact ⟨y, rfl⟩
-    have hyo : y ∈ m.orient := hd.1 y (List.mem_of_getLast? hy)
-    have h2 : ρ m.c2 = ρ (m.alp y) :=
-      pot_sameVtx hp hσ (hα y (mem_dom_of_mem_orient hyo)) (hlast y hy)
-    have := chain_pot hp hα hσ hρ Q x hd.1 hd.2 y hy
-    simp only [List.length_cons]
-    omega
-
-/-- Levels of an exact path: a path of length exactly `ρ(x²) − ρ(x¹)` climbs by one at each step. -/
-theorem IsPath12.level {Q : List D} (hQ : IsPath12 m Q) (hc1 : m.c1 ∈ m.dom)
-    (hlen : ρ m.c2 = ρ m.c1 + Q.length) :
-    ∀ i (hi : i < Q.length), ρ Q[i] = ρ m.c1 + i := by
-  obtain ⟨hd, hhead, hlast, hnil⟩ := hQ
-  rw [dirPath_iff] at hd
-  cases Q with
-  | nil => intro i hi; simp at hi
-  | cons x Q =>
-    have hxo := hd.1 x (by simp)
-    have hx1 : ρ x = ρ m.c1 := pot_sameVtx hp hσ hc1 (hhead x (by simp))
-    obtain ⟨y, hy⟩ : ∃ y, y ∈ (x :: Q).getLast? := by
-      cases h : (x :: Q).getLast? with
-      | none => simp at h
-      | some y => exact ⟨y, rfl⟩
-    have hyo : y ∈ m.orient := hd.1 y (List.mem_of_getLast? hy)
-    have h2 : ρ m.c2 = ρ (m.alp y) :=
-      pot_sameVtx hp hσ (hα y (mem_dom_of_mem_orient hyo)) (hlast y hy)
-    intro i hi
-    have hlen' : ρ (m.alp y) = ρ x + Q.length + 1 := by
-      simp only [List.length_cons] at hlen
-      omega
-    have := chain_level hp hα hσ hρ Q x hd.1 hd.2 y hy hlen' i (by simpa using hi)
-    rw [this, hx1]
 
 end Potential
 
@@ -252,29 +139,6 @@ variable (hp : PermOn m m.sig) (hα : ∀ x ∈ m.dom, m.alp x ∈ m.dom) {ρ : 
   (hσ : ∀ x ∈ m.dom, ρ (m.sig x) = ρ x) (hρ : ∀ x ∈ m.orient, ρ (m.alp x) ≤ ρ x + 1)
 
 include hp hα hσ hρ
-
-/-- A path whose length meets the potential bound is a directed geodesic. -/
-theorem isGeo12_of_potential {Q : List D} (hQ : IsPath12 m Q) (hc1 : m.c1 ∈ m.dom)
-    (hlen : ρ m.c2 = ρ m.c1 + Q.length) : IsGeo12 m Q :=
-  ⟨hQ, fun Q' hQ' => by
-    have := IsPath12.length_ge hp hα hσ hρ hQ' hc1
-    omega⟩
-
-/-- Uniqueness of the geodesic when the potential is injective on the oriented darts. -/
-theorem eq_of_isGeo12_of_potential {Q Q0 : List D} (hQ : IsGeo12 m Q) (hQ0 : IsPath12 m Q0)
-    (hc1 : m.c1 ∈ m.dom) (hlen : ρ m.c2 = ρ m.c1 + Q0.length)
-    (hinj : ∀ x ∈ m.orient, ∀ y ∈ m.orient, ρ x = ρ y → x = y) : Q = Q0 := by
-  have h1 := IsPath12.length_ge hp hα hσ hρ hQ.1 hc1
-  have h2 := hQ.2 Q0 hQ0
-  have hl : Q.length = Q0.length := by omega
-  have hlev := IsPath12.level hp hα hσ hρ hQ.1 hc1 (by omega)
-  have hlev0 := IsPath12.level hp hα hσ hρ hQ0 hc1 hlen
-  refine List.ext_getElem hl fun i hi hi' => ?_
-  have e1 := hlev i hi
-  have e2 := hlev0 i hi'
-  have ho : ∀ {R : List D}, IsPath12 m R → ∀ j (hj : j < R.length), R[j] ∈ m.orient :=
-    fun {R} hR j hj => ((dirPath_iff m R).1 hR.1).1 _ (List.getElem_mem hj)
-  exact hinj _ (ho hQ.1 i hi) _ (ho hQ0 i hi') (by omega)
 
 end Geodesics
 
@@ -305,165 +169,5 @@ theorem iterList_eq_map_range {α : Type*} (f : α → α) (n : ℕ) (x : α) :
   by_cases h : i < n
   · simp [h]
   · simp [h]
-
-/-- Criterion for membership in `M^L_{ℓ,s}` from a vertex potential (used for the explicit
-instances below; also the shape of the argument for the maps cut by a geodesic). -/
-theorem isLeftClass_of_potential {ℓ s : ℕ} {a : List Step} {m : MData MDart} (hs : 1 ≤ s)
-    (ha : IsA ℓ 0 a) (hm : mullinMap a = .proper m) (hp : PermOn m m.sig)
-    (hα : ∀ x ∈ m.dom, m.alp x ∈ m.dom) {ρ : MDart → ℕ}
-    (hσ : ∀ x ∈ m.dom, ρ (m.sig x) = ρ x) (hρ : ∀ x ∈ m.orient, ρ (m.alp x) ≤ ρ x + 1)
-    (hc1 : m.c1 ∈ m.dom) (hpath : IsPath12 m (ccwArc m)) (hlen : (ccwArc m).length = s)
-    (hpot : ρ m.c2 = ρ m.c1 + s)
-    (hinj : ∀ x ∈ m.orient, ∀ y ∈ m.orient, ρ x = ρ y → x = y) : IsLeftClass ℓ s a :=
-  ⟨hs, ha, m, hm, isGeo12_of_potential hp hα hσ hρ hpath hc1 (hlen ▸ hpot), hlen,
-    fun _ hQ => eq_of_isGeo12_of_potential hp hα hσ hρ hQ hpath hc1 (hlen ▸ hpot) hinj⟩
-
-/-- Criterion for membership in `M^R_{s,r}` from a vertex potential. -/
-theorem isRightClass_of_potential {s r : ℕ} {b : List Step} {m : MData MDart} (hs : 1 ≤ s)
-    (hb : IsA s r b) (hm : mullinMap b = .proper m) (hp : PermOn m m.sig)
-    (hα : ∀ x ∈ m.dom, m.alp x ∈ m.dom) {ρ : MDart → ℕ}
-    (hσ : ∀ x ∈ m.dom, ρ (m.sig x) = ρ x) (hρ : ∀ x ∈ m.orient, ρ (m.alp x) ≤ ρ x + 1)
-    (hc1 : m.c1 ∈ m.dom) (hpath : IsPath12 m m.baSeg) (hlen : m.baSeg.length = s)
-    (hpot : ρ m.c2 = ρ m.c1 + s) : IsRightClass s r b :=
-  ⟨hs, hb, m, hm, isGeo12_of_potential hp hα hσ hρ hpath hc1 (hlen ▸ hpot), hlen⟩
-
-/-- the Mullin map of the walk `n1` -/
-abbrev mapN1 : MData MDart := (MullinTriangulation.ofWalk [Step.n1]).toData
-
-theorem mapN1_orient : mapN1.orient = [Sum.inl 2] := by
-  simp only [MData.orient, iterList_eq_map_range, MData.baSeg]
-  decide +kernel
-
-theorem mapN1_ccwArc : ccwArc mapN1 = [Sum.inl 2] := by
-  simp only [ccwArc, MData.restSeg, iterList_eq_map_range]
-  decide +kernel
-
-theorem isA_n1 : IsA 1 0 [Step.n1] := by
-  simp [IsA, walkPos, Step.vec]
-
-theorem isLeftClass_one : IsLeftClass 1 1 [Step.n1] := by
-  have hor := mapN1_orient
-  have hccw := mapN1_ccwArc
-  refine isLeftClass_of_potential (m := mapN1) (ρ := fun x => if x = Sum.inl 3 then 1 else 0)
-    le_rfl isA_n1 rfl ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · unfold PermOn; decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · rw [hor]; decide +kernel
-  · decide +kernel
-  · rw [hccw]
-    refine ⟨(dirPath_iff _ _).2 ⟨?_, ?_⟩, ?_, ?_, ?_⟩
-    · rw [hor]; decide +kernel
-    · exact List.isChain_singleton _
-    · simp only [List.head?_cons, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · simp only [List.getLast?_singleton, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · intro h; simp at h
-  · rw [hccw]; rfl
-  · decide +kernel
-  · rw [hor]; decide +kernel
-
-theorem mapN1_baSeg : mapN1.baSeg = [Sum.inl 2] := by
-  simp only [MData.baSeg, iterList_eq_map_range]
-  decide +kernel
-
-theorem isRightClass_one_zero : IsRightClass 1 0 [Step.n1] := by
-  have hor := mapN1_orient
-  have hba := mapN1_baSeg
-  refine isRightClass_of_potential (m := mapN1) (ρ := fun x => if x = Sum.inl 3 then 1 else 0)
-    le_rfl isA_n1 rfl ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · unfold PermOn; decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · rw [hor]; decide +kernel
-  · decide +kernel
-  · rw [hba]
-    refine ⟨(dirPath_iff _ _).2 ⟨?_, ?_⟩, ?_, ?_, ?_⟩
-    · rw [hor]; decide +kernel
-    · exact List.isChain_singleton _
-    · simp only [List.head?_cons, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · simp only [List.getLast?_singleton, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · intro h; simp at h
-  · rw [hba]; rfl
-  · decide +kernel
-
-/-- the Mullin map of the walk `n1 n1` -/
-abbrev mapN1N1 : MData MDart := (MullinTriangulation.ofWalk [Step.n1, Step.n1]).toData
-
-theorem isA_n1n1 : IsA 2 0 [Step.n1, Step.n1] := by
-  simp [IsA, walkPos, Step.vec]
-
-theorem isLeftClass_two : IsLeftClass 2 2 [Step.n1, Step.n1] := by
-  have hor : mapN1N1.orient = [Sum.inl 2, Sum.inl 6] := by
-    simp only [MData.orient, iterList_eq_map_range, MData.baSeg]
-    decide +kernel
-  have hccw : ccwArc mapN1N1 = [Sum.inl 2, Sum.inl 6] := by
-    simp only [ccwArc, MData.restSeg, iterList_eq_map_range]
-    decide +kernel
-  refine isLeftClass_of_potential (m := mapN1N1)
-    (ρ := fun x => if x = Sum.inl 7 then 2 else if x = Sum.inl 3 ∨ x = Sum.inl 6 then 1 else 0)
-    (by norm_num) isA_n1n1 rfl ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · unfold PermOn; decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · rw [hor]; decide +kernel
-  · decide +kernel
-  · rw [hccw]
-    refine ⟨(dirPath_iff _ _).2 ⟨?_, ?_⟩, ?_, ?_, ?_⟩
-    · rw [hor]; decide +kernel
-    · simp only [List.isChain_cons_cons, List.isChain_singleton, and_true, SameVtx, MData.orbit,
-        iterList_eq_map_range]
-      decide +kernel
-    · simp only [List.head?_cons, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · simp only [List.getLast?_cons_cons, List.getLast?_singleton, Option.mem_def,
-        Option.some.injEq, forall_eq', SameVtx, MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · intro h; simp at h
-  · rw [hccw]; rfl
-  · decide +kernel
-  · rw [hor]; decide +kernel
-
-/-- the Mullin map of the walk `n1 n2` (one boundary edge, one right half edge) -/
-abbrev mapN1N2 : MData MDart := (MullinTriangulation.ofWalk [Step.n1, Step.n2]).toData
-
-theorem isA_n1n2 : IsA 1 1 [Step.n1, Step.n2] := by
-  simp [IsA, walkPos, Step.vec]
-
-theorem isRightClass_one_one : IsRightClass 1 1 [Step.n1, Step.n2] := by
-  have hor : mapN1N2.orient = [Sum.inl 2] := by
-    simp only [MData.orient, iterList_eq_map_range, MData.baSeg]
-    decide +kernel
-  have hba : mapN1N2.baSeg = [Sum.inl 2] := by
-    simp only [MData.baSeg, iterList_eq_map_range]
-    decide +kernel
-  refine isRightClass_of_potential (m := mapN1N2)
-    (ρ := fun x => if x = Sum.inl 2 then 0 else 1) le_rfl isA_n1n2 rfl ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · unfold PermOn; decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · rw [hor]; decide +kernel
-  · decide +kernel
-  · rw [hba]
-    refine ⟨(dirPath_iff _ _).2 ⟨?_, ?_⟩, ?_, ?_, ?_⟩
-    · rw [hor]; decide +kernel
-    · exact List.isChain_singleton _
-    · simp only [List.head?_cons, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · simp only [List.getLast?_singleton, Option.mem_def, Option.some.injEq, forall_eq', SameVtx,
-        MData.orbit, iterList_eq_map_range]
-      decide +kernel
-    · intro h; simp at h
-  · rw [hba]; rfl
-  · decide +kernel
 
 end DirectedUST.Mullin
