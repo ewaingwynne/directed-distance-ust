@@ -7,8 +7,8 @@ You are a fresh Sonnet auditor for the Lean 4 formalization in `P = ~/directed-d
 
 | anchor | frozen file | manifest id | provider | seal commit |
 |---|---|---|---|---|
-| `DirectedUST.thm_1_10` | `P/DirectedUST/Frozen/Anchors/Thm_1_10.lean` | `thm.thm_1_10.v1` | `DirectedUST.Internal.thm_1_10` | SEAL_110 |
-| `DirectedUST.thm_1_12` | `P/DirectedUST/Frozen/Anchors/Thm_1_12.lean` | `thm.thm_1_12.v1` | `DirectedUST.Internal.thm_1_12` | SEAL_110 |
+| `DirectedUST.thm_1_10` | `P/DirectedUST/Frozen/Anchors/Thm_1_10.lean` | `thm.thm_1_10.v1` | `DirectedUST.Internal.thm_1_10` | `1117e4a` |
+| `DirectedUST.thm_1_12` | `P/DirectedUST/Frozen/Anchors/Thm_1_12.lean` | `thm.thm_1_12.v1` | `DirectedUST.Internal.thm_1_12` | `1117e4a` |
 
 The approved `DRAFT_SORRY` baseline of every anchor is the freeze commit `473c0c8`; the only allowed change since then is the proof body (`git -C P diff 473c0c8 HEAD -- <frozen file>`). Source: `P/source/paper.txt` (Defs 1.9, 1.11, Thms 1.10, 1.12 `L556-650`; §7.3 proofs `L4693-4825`; formulas in `P/source/arxiv-2609.22514v1/*.tex`); designs `P/review/plans/{SEC7-design,T110-design}.md`.
 The definitions in each statement's closure (`uniformMeandricSystem`, `MeandricSystem`, `MeandricPoint`, `ArcDiagram`, `MatedCRTVertex`, `IsTwoSidedPlanarBM`, `sdpE`, …) were audited at M1 (`P/review/audits/AU-M1-surface-{A,B,C}.md`) — bind to those audits if their bytes are unchanged since `473c0c8` (manifest `definition_closure` hashes), otherwise audit them.

@@ -7,7 +7,7 @@ You are a fresh Sonnet auditor for the Lean 4 formalization in `P = ~/directed-d
 
 | anchor | frozen file | manifest id | provider | seal commit |
 |---|---|---|---|---|
-| `DirectedUST.thm_6_4` | `P/DirectedUST/Frozen/Anchors/Thm_6_4.lean` | `thm.thm_6_4.v1` | `DirectedUST.Internal.thm_6_4` | SEAL_64 |
+| `DirectedUST.thm_6_4` | `P/DirectedUST/Frozen/Anchors/Thm_6_4.lean` | `thm.thm_6_4.v1` | `DirectedUST.Internal.thm_6_4` | `1117e4a` |
 
 The approved `DRAFT_SORRY` baseline of every anchor is the freeze commit `473c0c8`; the only allowed change since then is the proof body (`git -C P diff 473c0c8 HEAD -- <frozen file>`). Source: `P/source/paper.txt` (§6.2: Thm 6.4 `L3893-4186`, proofs of (1) and (2), Figure 25; formulas in `P/source/arxiv-2609.22514v1/*.tex`); source audits `P/review/source-audit/S*.md`.
 The definitions in each statement's closure (`walkLaw`, `prefixList`, `MullinVertex`, `MullinVertex.u`, `sdpE`, `lowerVertices`, `upperVertices`, …) were audited at M1 (`P/review/audits/AU-M1-surface-{A,B,C}.md`) — bind to those audits if their bytes are unchanged since `473c0c8` (manifest `definition_closure` hashes), otherwise audit them.
