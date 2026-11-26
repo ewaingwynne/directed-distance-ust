@@ -8,8 +8,8 @@ cut maps; AUTO-8: Thms 1.6–1.8 are stated for every measurable a.s.-Busemann `
 
 | anchor | frozen file | manifest id | provider | seal commit |
 |---|---|---|---|---|
-| `DirectedUST.thm_1_8` | `P/DirectedUST/Frozen/Anchors/Thm_1_8.lean` | `thm.thm_1_8.v1` | `DirectedUST.Internal.thm_1_8` | SEAL_18 |
-| `DirectedUST.thm_1_6` | `P/DirectedUST/Frozen/Anchors/Thm_1_6.lean` | `thm.thm_1_6.v1` | `DirectedUST.Internal.thm_1_6` | SEAL_16 |
+| `DirectedUST.thm_1_8` | `P/DirectedUST/Frozen/Anchors/Thm_1_8.lean` | `thm.thm_1_8.v1` | `DirectedUST.Internal.thm_1_8` | `11543f0` |
+| `DirectedUST.thm_1_6` | `P/DirectedUST/Frozen/Anchors/Thm_1_6.lean` | `thm.thm_1_6.v1` | `DirectedUST.Internal.thm_1_6` | `11543f0` |
 
 The approved `DRAFT_SORRY` baseline of every anchor is the freeze commit `473c0c8`; the only allowed change since then is the proof body (`git -C P diff 473c0c8 HEAD -- <frozen file>`). Source: `P/source/paper.txt`
 (Thm 1.6 statement and its proof `L526-…` from Thms 1.7, 1.8 via the heavy-tailed FCLT, AUTO-13 glue convention; Thm 1.8 `L495-…`; §5 `L3094-3587`: Lemmas 5.1–5.5 and the proof of Thm 1.8 `L3518-…`; formulas in `P/source/arxiv-2609.22514v1/*.tex`); source audits `P/review/source-audit/S*.md`.

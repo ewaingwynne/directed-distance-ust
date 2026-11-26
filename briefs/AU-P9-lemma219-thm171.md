@@ -8,8 +8,8 @@ cut maps; AUTO-8: Thms 1.6–1.8 are stated for every measurable a.s.-Busemann `
 
 | anchor | frozen file | manifest id | provider | seal commit |
 |---|---|---|---|---|
-| `DirectedUST.lemma_2_19` | `P/DirectedUST/Frozen/Anchors/Lemma_2_19.lean` | `thm.lemma_2_19.v1` | `DirectedUST.Internal.lemma_2_19` | SEAL_219 |
-| `DirectedUST.thm_1_7_1` | `P/DirectedUST/Frozen/Anchors/Thm_1_7_1.lean` | `thm.thm_1_7_1.v1` | `DirectedUST.Internal.thm_1_7_1` | SEAL_171 |
+| `DirectedUST.lemma_2_19` | `P/DirectedUST/Frozen/Anchors/Lemma_2_19.lean` | `thm.lemma_2_19.v1` | `DirectedUST.Internal.lemma_2_19` | `e1a5ff0` |
+| `DirectedUST.thm_1_7_1` | `P/DirectedUST/Frozen/Anchors/Thm_1_7_1.lean` | `thm.thm_1_7_1.v1` | `DirectedUST.Internal.thm_1_7_1` | `11543f0` |
 
 The approved `DRAFT_SORRY` baseline of every anchor is the freeze commit `473c0c8`; the only allowed change since then is the proof body (`git -C P diff 473c0c8 HEAD -- <frozen file>`). Source: `P/source/paper.txt`
 (Lemma 2.19 `L1643-1680` with Defs 2.14–2.17 and the proof of Lemma 2.19; Thm 1.7 `L464-491` and the §4 proof of (1); formulas in `P/source/arxiv-2609.22514v1/*.tex`); source audits `P/review/source-audit/S*.md`.
