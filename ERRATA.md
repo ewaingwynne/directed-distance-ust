@@ -177,6 +177,12 @@ Author answered Q1–Q3 of PLAN.md §11 on 2026-11-20, choosing the recommended 
   `kIdx m := kIdx (m−1)` there, or a fixed default stage datum); with the design's definitions `Fsig_antitone` is false on that null set.
   No frozen statement is affected.
 
+- **AUTO-24 (2026-11-26, D8).** §6 route: Thms 6.1 and 6.2 share the internal (non-frozen) intermediate bound `sec6_tail_prefix`
+  (`P[max_{i≤j≤n} sdp(u_i,u_j) ≥ C̃ n^{1/3}] ≤ c n⁵ exp(−c' C̃^{3/4})`, paper (6.16)/(6.22)) and the generic `absorb_poly`; the frozen `thm_6_2`
+  is not derived from the frozen `thm_6_1` (conditioning on the excursion event costs a polynomial factor). Thm 6.4 (1) via a deterministic
+  inequality from `lemma_2_13` (no infinite geodesics); (2) via the regularity of 0 for the stable limit (SEC6-design §2.3). Route choice
+  only; no frozen statement is affected.
+
 ## Source errata
 
 - **E1 (S2-F1, D1A-1; author item in the M1–M2 packet).** Lemma 2.18 (L1603-1640) is false for ℓ ≥ 1:
