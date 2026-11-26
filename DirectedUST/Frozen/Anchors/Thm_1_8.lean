@@ -60,7 +60,7 @@ theorem thm_1_8 (X : (ℕ → Step) → ℤ → ℤ) (hX : Measurable X)
       ((fun x : ℝ => walkLaw.real {ω | ((X ω 0 - X ω (-1) : ℤ) : ℝ) ≤ -x} - c * x ^ (-(3 / 2 : ℝ)))
           =o[atTop] fun x : ℝ => x ^ (-(3 / 2 : ℝ))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact DirectedUST.Internal.thm_1_8 X hX hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

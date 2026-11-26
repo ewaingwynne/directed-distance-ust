@@ -357,7 +357,9 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
 - LG18b — LANDED: `Geodesic/GlueGeoSeg.lean`, `Internal/Lemma219/{PhiSurjGeo,PhiSurjGeoArc,PhiSurjGeoFirst,PhiSurjGeoLM}.lean` (1308 lines):
   `glue_path_bound`, `glue_isGeo12`, `glue_geo_mem` (geodesics of the glue lie in Pg ∪ SR), `leftmostGeodesic_of_arc` (converse of `leftmostGeodesic_en`),
   **`glue_leftmostGeodesic`**. `Internal/Lemma219/PhiSurj.lean`: **`cut_glue`**, **`phi_surjective`** (unconditional).
-- **lemma_2_19 SEALED** (provider `Internal/Anchors/Lemma_2_19.lean`: `cut_orient`, `condIndep_trivial`, `condIndep_of_rectangle`). Audit AU-P9 pending.
+- **lemma_2_19 SEALED** (provider `Internal/Anchors/Lemma_2_19.lean`: `cut_orient`, `condIndep_trivial`, `condIndep_of_rectangle`).
+- **thm_1_7_1, thm_1_8, thm_1_6 SEALED** (`Internal/Section4/StageCISealed.lean`: `lemma219CI` from the sealed lemma_2_19; providers
+  `thm_1_7_1_of_CI`, `thm_1_8_of_CI`, `thm_1_6_of_CI` applied to it). Audits AU-P9 (lemma_2_19, thm_1_7_1), AU-P10 (thm_1_8, thm_1_6) running.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
   `sdp_uVtx_drop`, SI-L `busemannFn_shift_left`, PM-L `busemannFn_prefix_left` (exit formula checked on 9848 vertices),

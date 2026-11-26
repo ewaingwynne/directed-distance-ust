@@ -16214,7 +16214,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_1_6",
         "export": "DirectedUST.Internal.thm_1_6"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "10c7fd750587eacf063867141cef24faef8991d88730fe9d629d225f1fb5321e",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
@@ -16525,7 +16525,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_1_7_1",
         "export": "DirectedUST.Internal.thm_1_7_1"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "049450be1f5b40291f7304ad70e26225dfb7482bc97c0cbf4775c783179f2389",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
@@ -17769,7 +17769,7 @@
         "module": "DirectedUST.Internal.Anchors.Thm_1_8",
         "export": "DirectedUST.Internal.thm_1_8"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "1d102549a65b327d8892dd731ee3de3e8595e7574ac9d6a363a8d4d5a98a926a",
       "suffix_sha256": "311a91bba568bcfac0a07950aaf18d84195f0fcdb643a70dc8ed89b168a532f6",
       "draft_allowlist": {
