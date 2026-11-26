@@ -389,7 +389,10 @@ SEALED_THIS_TURN: 12 theorems (lemma_7_3 AU-P1 PROVED; prop_3_5 AU-P2 PROVED; pr
   `exists_crt_coupling_up/low`, **`crtUp_prob_le`**, **`crtLow_prob_le`** (constants uniform over Ω; `0 < δ` needed).
 - S6-F — LANDED: `Internal/Section6/{ExitDart,Core}.lean` (809 lines): `core_list`, `exit_cases`, `sdp_drop_le_of_window`, `shift_good`,
   **`sec6_64_key`**, **`sec6_64_key_lower`** (deterministic Thm 6.4 (1) inequality, critical time chosen inside; 3104 numeric checks, 0 violations).
-- IN FLIGHT: T8 (thm_1_12_of_scales), S6-H (running-min bounds for σ).
+- T8 — LANDED: `Internal/Thm112/{AssemblyBase,AssemblyUpper,AssemblyLower,Assembly}.lean` (640 lines): **`thm_1_12_of_scales`** (frozen thm_1_12
+  verbatim modulo Thm61Stmt, Thm64Stmt; probe: `type_of% @thm_1_12 := @thm_1_12_of_scales h61 h64` elaborates). Provider once thm_6_4 seals:
+  `thm_1_12_of_scales thm_6_1 thm_6_4 P L R hB p hp`.
+- IN FLIGHT: S6-H (running-min bounds for σ), T9 (Dyck words, arc diagrams).
   Queue — §6 worker: S6-DE → S6-G → S6-F → S6-H → S6-I → S6-J; T worker: T3 → T45 → T67 → T8 → T9 → T10 → T11.
 - D8 §6 design — DONE (`review/plans/SEC6-design.md`): no defect; 10 packets S6-A…S6-J ≈ 12k lines.
 - S4A (TM + SL) — LANDED: `Infinite/{TimeModel,DartSplit}.lean`, `Internal/Section4/{ShiftLeft,PrefixLeft}.lean` (1802 lines): `NewClosed`,
