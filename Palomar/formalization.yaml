@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: Directed distances in spanning-tree-decorated planar maps
+  description: >-
+    We study directed distances in planar maps constructed from walks.
+    The finite spanning-tree model uses uniform quadrant excursions, and the
+    infinite model uses a one-sided simple random walk. In the infinite model,
+    the Busemann function normalized by X(0) = 0 exists and is unique almost
+    surely. We prove sharp increment tail estimates and a two-sided strictly
+    3/2-stable Lévy scaling limit. For finite maps we bound the directed
+    diameter and estimate boundary distances. Comparisons under coupled
+    encodings give distance exponent 1/3 up to polylogarithmic factors for
+    uniform meandric systems and the √2-mated-CRT map. The interface covers
+    twenty statements from arXiv:2609.22514v2, including finiteness of the
+    Boltzmann mass in Lemma 2.18. Within this scope, a comparison with v2
+    found only minor issues and no major mathematical mistakes in the main results.
+  authors: [Jacopo Borga, Ewain Gwynne, Yuanzheng Wang]
+  responsible_maintainers: [Jacopo Borga, Ewain Gwynne, Yuanzheng Wang]
+  # Draft value for the new Palomar interface only. The repository as a
+  # whole still needs an approved root licence before submission.
+  license: MIT
+classification:
+  arxiv: [math.PR, math.CO, math-ph]
+sources:
+  - type: paper
+    title: "Directed distances in spanning-tree-decorated planar maps: exact exponent, scaling limit and universality"
+    authors: [Jacopo Borga, Ewain Gwynne, Yuanzheng Wang]
+    id: "arXiv:2609.22514v2"
+    url: https://arxiv.org/abs/2609.22514v2
+    relationship: formalizes
+    note: >-
+      Revision of 7 December 2026. The claims and qualifications are identified
+      in the README and docs/ERRATA-AND-DEVIATIONS.md. The v1 conditional-law
+      statement is excluded. The proof of finiteness uses disjoint walk events.
+related_formalizations:
+  - id: https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean/tree/5c4602bfd296e4e095fa3ea0e489c235ca1654e1
+    relationship: builds-on
+    note: >-
+      DirectedDistances supplies the shortest directed path construction and
+      probability infrastructure. The two J1 metrics are specified by explicit
+      distance formulas. The Solution supplies the metric instances and proofs.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The underlying project's CLAUDE.md and STATUS.md document agent-assisted
+        development, including Sonnet proof writing and audits and Fable work
+        on selected proof packets.
+    - method: agent
+      tool_setup: >-
+        OpenAI Codex assisted with the v2 comparison, the Lean specialization
+        of Lemma 2.18, preparation of this interface, documentation and local
+        verification. The release workflow draws on Scott Armstrong's
+        LeanAutoformalizationSkills.
+review:
+  status: agent-reviewed
+  notes: >-
+    The original frozen statements have author approvals and project audits
+    for v1. The v2 comparison is recorded in review/source-audit/arxiv-v2.md
+    in this repository. The Palomar interface received a separate agent
+    review of its scope and interface. The submitter approved the abstract,
+    mathematical scope and disclosures. The review found only minor issues
+    and no major mathematical mistakes in the main results within that scope.
+    The two local corrections concern the root dart and a time-window endpoint.
+    The scope exclusions and simple-arc convention remain explicit. Full
+    Palomar verification is pending.
+scope:
+  submission_status: >-
+    Draft only. MIT covers new interface material under Palomar/. The
+    repository root has no licence at the reviewed revision. Confirm the
+    repository licence and align project.license before submission.
+  paper_statements: 20
+  auxiliary_path_theorems: 5
+  path_space_definitions: 6
+  qualifications: docs/ERRATA-AND-DEVIATIONS.md
+  limitations: >-
+    Only the listed declarations are submitted for comparison. The original
+    project's restricted first-passage supplement and remaining statements of
+    the paper are outside this interface.
+  permitted_axioms: [propext, Classical.choice, Quot.sound]
+  novelty: Unknown relative to other formalizations.
+known_gaps:
+  - The uniform excursion model is used directly. The identification with the abstract law on spanning-tree-decorated planar maps is outside the development.
+  - The infinite map is constructed from a one-sided walk. Identification with the local limit of finite maps is outside the development.
+source_conventions:
+  - A distinguished corner resolves the nonunique root dart at cut vertices in Theorem 2.2(3). The diameter estimate uses all ordered pairs.
+  - The clockwise tree arc in Definition 2.5(3) is required to be simple. The single-vertex map is handled separately.
+  - In Section 2.7 a red edge can start at the left endpoint of a time window. A black edge requires its first matching step strictly inside that boundary.
+  - Lemma 2.18 proves only finiteness for all nonnegative boundary sizes. Lean uses disjoint walk events in place of enumeration.
+  - Lemma 2.19 uses encoding walks and forward-only geodesic edges on the right. Conditioning on a null length event gives the zero measure.
+  - Theorem 1.6 uses positive integer scales and left limits for reversal. Its two local J1 metrics are constrained by explicit distance identities.
+  - Lemma 7.3 counts only full unit cells inside the time interval. Theorem 1.12 bounds outer measure without an extra measurability assumption.

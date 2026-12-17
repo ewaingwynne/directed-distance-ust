@@ -1,0 +1,34 @@
+# Inactive template. GitHub only reads workflows under .github/workflows/.
+# For a future full check, use the exact target commit on the palomar branch.
+name: Palomar full mechanical check
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorization_relationship:
+        description: Confirm your relationship to the original DirectedUST Lean project
+        required: true
+        type: choice
+        options:
+          - Select a confirmed relationship
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      inputs.authorization_relationship == 'I am a responsible author or maintainer' ||
+      inputs.authorization_relationship == 'I have approval from a responsible author or maintainer'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: '371b10270cd842146ac1d535cfa756092da526ff'
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"Palomar","comparator_config_path":"Palomar/comparator.json","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}

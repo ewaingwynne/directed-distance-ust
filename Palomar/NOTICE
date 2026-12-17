@@ -1,0 +1,34 @@
+Directed distances in spanning-tree-decorated planar maps
+
+MIT covers the new wrapper material. Dependency licenses and notices remain
+in effect. No license grant is made on behalf of third-party rights holders.
+
+DirectedUST at 362c2700a117681b6402671a510bd7a5471d5296
+https://github.com/ewaingwynne/directed-distance-ust
+The Lean files adapt definitions, theorem statements and descriptions from
+the substantive project. The submitter has confirmed permission from the
+relevant rights holders to adapt and distribute these materials in this
+wrapper, including public rendering and archiving by Palomar. This permission
+does not change the licensing of the underlying repository.
+
+DirectedDistances at 5c4602bfd296e4e095fa3ea0e489c235ca1654e1
+https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean
+Copyright (c) 2026 DirectedDistances contributors. All rights reserved.
+Apache License 2.0 (third-party/Apache-2.0.txt).
+The interface extracts the shortest path definition and adapts the path
+and gluing constructions. It expands the distance formulas and exposes the
+metric instances and regularity theorems as comparison targets.
+
+Upstream DirectedDistances notice
+
+DLQG1-bipolar-triangulations-Lean
+Copyright 2026 Jacopo Borga.
+
+Mathematical source: Directed distances in bipolar-oriented triangulations:
+exact exponents and scaling limits, by Jacopo Borga and Ewain Gwynne.
+
+Built using Lean 4, Mathlib, Lake and elan. Individual source notices and
+third-party dependency licenses retain their effect.
+
+Release workflow and documentation structure adapted from Scott Armstrong's
+lean-public-release workflow and HighContrastHomogenization.

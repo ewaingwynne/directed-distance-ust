@@ -1,0 +1,138 @@
+{
+  "fixedToolchain": false,
+  "lakeDir": ".lake",
+  "name": "directed_ust_palomar",
+  "packages": [
+    {
+      "configFile": "lakefile.toml",
+      "dir": "..",
+      "inherited": false,
+      "manifestFile": "lake-manifest.json",
+      "name": "directedust",
+      "scope": "",
+      "type": "path"
+    },
+    {
+      "configFile": "lakefile.lean",
+      "inherited": true,
+      "inputRev": "v4.36.0-rc2",
+      "manifestFile": "lake-manifest.json",
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "5c4602bfd296e4e095fa3ea0e489c235ca1654e1",
+      "manifestFile": "lake-manifest.json",
+      "name": "DirectedDistances",
+      "rev": "5c4602bfd296e4e095fa3ea0e489c235ca1654e1",
+      "scope": "",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean.git"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "main",
+      "manifestFile": "lake-manifest.json",
+      "name": "plausible",
+      "rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "main",
+      "manifestFile": "lake-manifest.json",
+      "name": "LeanSearchClient",
+      "rev": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "main",
+      "manifestFile": "lake-manifest.json",
+      "name": "importGraph",
+      "rev": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "configFile": "lakefile.lean",
+      "inherited": true,
+      "inputRev": "main",
+      "manifestFile": "lake-manifest.json",
+      "name": "proofwidgets",
+      "rev": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "master",
+      "manifestFile": "lake-manifest.json",
+      "name": "aesop",
+      "rev": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "master",
+      "manifestFile": "lake-manifest.json",
+      "name": "Qq",
+      "rev": "b0256621cb88178e9ad932a53633077b3029e621",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "main",
+      "manifestFile": "lake-manifest.json",
+      "name": "batteries",
+      "rev": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+      "scope": "leanprover-community",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "configFile": "lakefile.toml",
+      "inherited": true,
+      "inputRev": "v4.36.0-rc2",
+      "manifestFile": "lake-manifest.json",
+      "name": "Cli",
+      "rev": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+      "scope": "leanprover",
+      "subDir": null,
+      "type": "git",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ],
+  "packagesDir": "../.lake/packages",
+  "version": "1.2.0"
+}

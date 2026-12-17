@@ -1,0 +1,20 @@
+name = "directed_ust_palomar"
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Use the proofs and pinned dependencies from this same checkout.
+[[require]]
+name = "directedust"
+path = ".."
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

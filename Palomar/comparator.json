@@ -1,0 +1,44 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DirectedUST.Palomar.thm_1_5",
+    "DirectedUST.Palomar.thm_1_6",
+    "DirectedUST.Palomar.thm_1_7_1",
+    "DirectedUST.Palomar.thm_1_7_2",
+    "DirectedUST.Palomar.thm_1_7_3",
+    "DirectedUST.Palomar.thm_1_7_4",
+    "DirectedUST.Palomar.thm_1_8",
+    "DirectedUST.Palomar.thm_1_10",
+    "DirectedUST.Palomar.thm_1_12",
+    "DirectedUST.Palomar.prop_2_7",
+    "DirectedUST.Palomar.lemma_2_10",
+    "DirectedUST.Palomar.lemma_2_18_v2",
+    "DirectedUST.Palomar.lemma_2_19",
+    "DirectedUST.Palomar.prop_3_5",
+    "DirectedUST.Palomar.thm_6_1",
+    "DirectedUST.Palomar.thm_6_2",
+    "DirectedUST.Palomar.thm_6_4",
+    "DirectedUST.Palomar.prop_7_1",
+    "DirectedUST.Palomar.prop_7_2",
+    "DirectedUST.Palomar.lemma_7_3",
+    "DirectedDistances.Probability.palomarLocalDist_eq",
+    "DirectedDistances.Probability.palomarWholeDist_eq",
+    "DirectedDistances.Probability.palomarPathStructures_eq",
+    "DirectedDistances.Probability.wholeLineGlue_isCadlag",
+    "DirectedDistances.Probability.floorStep_isCadlag"
+  ],
+  "definition_names": [
+    "DirectedDistances.Probability.j1LocalMetricSpace",
+    "DirectedDistances.Probability.wholeLineLocalMetricSpace",
+    "DirectedDistances.Probability.j1LocalTopologicalSpace",
+    "DirectedDistances.Probability.wholeLineLocalTopologicalSpace",
+    "DirectedDistances.Probability.j1LocalMeasurableSpace",
+    "DirectedDistances.Probability.wholeLineLocalMeasurableSpace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
