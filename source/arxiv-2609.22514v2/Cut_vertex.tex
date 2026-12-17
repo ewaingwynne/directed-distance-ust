@@ -1,0 +1,174 @@
+\section{Boundary cut vertices: proof of \Cref{thm:Busemann exists} and infinite directed geodesics}\label{sec:cut vertex}
+
+The key objects of this section are the boundary cut vertices of $\ms_{0,\infty}$, as defined in \Cref{def:boundary cut vertex}. Using the existence of infinitely many such boundary cut vertices (\Cref{prop:infinitely many cone time}), in \Cref{subsec:boundary cut vertex} we prove the existence of the Busemann function, as stated in \Cref{thm:Busemann exists}, and in \Cref{subsec:infinite directed geodesic} we prove the existence and certain properties of the infinite directed geodesics in $(\ms_{0,\infty},\ori_{0,\infty})$.\\
+
+Throughout this section, all the maps are coupled together and are encoded by the same one-sided infinite simple random walk $\mpw=(\mpwl,\mpwr)$ on $\Z^{2}$ via the Mullin bijection. Recall the definitions of the FUI Mullin triangulation $\mc_{0,\infty}$ and the FUI Mullin map $\ms_{0,\infty}=(\overline{M}_{0,\infty},T_{0,\infty},C_{0,\infty})$ given in~\Cref{subsec:local limit}. (In particular, $\mc_{0,\infty}$ and $\ms_{0,\infty}$ determine each other, and deleting all the half edges of $\ms_{0,\infty}$ produces exactly the FUIST map $(M_{0,\infty},\lambda_{0},T_{0,\infty})$ in \Cref{def:FUIST map}.)
+
+\subsection{Boundary cut vertex and existence of Busemann function}\label{subsec:boundary cut vertex}
+In this section, we introduce the boundary cut vertices of $\ms_{0,\infty}$ in \Cref{def:boundary cut vertex} and use them to prove \Cref{thm:Busemann exists}. The strategy is to use some random walk estimates to show that there are almost surely infinitely many boundary cut vertices of $\ms_{0,\infty}$, which further implies the coalescence of directed geodesics. A similar idea has already appeared in the proof of the analogous result \cite[Theorem 1.4]{BG25}, and this section is the counterpart in our setting of \cite[Sections 4.1 and 4.2]{BG25}.\\
+
+We first give the definition of a boundary cut vertex of $\ms_{0,\infty}$. It turns out that the most convenient definition involves $\mc_{0,\infty}$, whose set of red vertices is exactly the set of vertices of $\ms_{0,\infty}$. Recall that the boundary of $\mc_{0,\infty}$ contains three parts: a one-ended infinite red path $\pll\mc_{0,\infty}$, a green edge $\lambda_{0}$, and a one-ended infinite blue path $\plr\mc_{0,\infty}$. (Recall that $\pll\mc_{0,\infty}$ and $\plr\mc_{0,\infty}$ are introduced before \Cref{def:FUIST map}.) See \Cref{fig:fuist} for an illustration. Recall the definition, given above \Cref{lem:boundary of infinite Mullin triangulation}, of the $n$-th active edge $\lambda_n$ of $\mc_{0,\infty}$, whose endpoints are the red vertex $u_n$ and the blue vertex $v_n$.
+\begin{figure}
+\centering
+\includegraphics[width=0.6\linewidth]{Figures/boundary_cut_vertex.png}
+\caption{Illustration for \Cref{def:boundary cut vertex}. Here $\lambda_{n}$ is a critical edge of $\mc_{0,\infty}$, and $u_{n}$ is a boundary cut vertex of $\ms_{0,\infty}$. }
+\label{fig:boundary cut vertex}
+\vspace{0.5cm}
+\end{figure}
+\begin{definition}\label[definition]{def:boundary cut vertex}
+For each $n\geq 0$, the $n$-th active edge $\lambda_{n}$ in $\mc_{0,\infty}$ is called a \textbf{critical edge} of $\mc_{0,\infty}$ if $u_{n}\in\pll\mc_{0,\infty}$ and $v_{n}\in\plr\mc_{0,\infty}$. When $\lambda_{n}$ is a critical edge, we say $u_{n}$ is a \textbf{boundary cut vertex} of $\ms_{0,\infty}$.
+\end{definition}
+See \Cref{fig:boundary cut vertex} for an illustration. One can also verify that in \Cref{fig:fuist}, the vertex $x_{4}=x_{-3}$ is a boundary cut vertex of $\ms_{0,\infty}$. We remark that the boundary cut vertices of $\ms_{0,\infty}$ can be defined in a more intrinsic way. Indeed, $\pll\mc_{0,\infty}$ is the left boundary arc of $\ms_{0,\infty}$, and a vertex $u$ in $\ms_{0,\infty}$ is connected to a vertex $v$ in $\plr\mc_{0,\infty}$ via a green edge in $\mc_{0,\infty}$ if and only if $u$ lies in the right boundary arc of $\ms_{0,\infty}$. The proof is omitted for the sake of brevity.
+
+The reason that we are interested in the critical edges and boundary cut vertices is the following. (We require that a path in $\ms_{0,\infty}$ does not use any half edges.)
+
+\begin{lemma}\label[lemma]{lem:boundary cut vertex}
+The following holds almost surely. For all $n\geq 0$, if $\lambda_{n}$ is a critical edge of $\mc_{0,\infty}$, then for every vertex $u$ in $\ms_{0,n}$ and every vertex $u'$ in $\ms_{0,\infty}$ that is not a vertex in $\ms_{0,n}$, each path in $\ms_{0,\infty}$ that starts at $u$ and ends at $u'$ must go through $u_{n}$.   
+\end{lemma}
+
+\begin{proof}
+Recall that the red, blue, and green edges in $\mc_{0,\infty}$ do not cross each other, and each black edge in $\ms_{0,\infty}$ crosses exactly one blue edge in $\mc_{0,\infty}$ but no red or green edges. In addition, for all $n\geq 0$, the edge set of $\ms_{0,n}$ consists of all the red edges in $\mc_{0,n}$, all the black edges in $\ms_{0,\infty}$ that cross a blue edge in $\mc_{0,n}\setminus\partial\mc_{0,n}$, and some half edges. 
+
+Now the case $n=0$ is trivial. Suppose $\lambda_{n}$ is a critical edge of $\mc_{0,\infty}$ where $n\in\Zp$. By definition of the critical edge, $\partial\mc_{0,n}$ consists of four parts: the green starting edge $\lambda_{0}$ which is part of $\partial\mc_{0,\infty}$; $\pll\mc_{0,n}$ which is contained in $\pll\mc_{0,\infty}$; the green active edge $\lambda_{n}$; and $\plr\mc_{0,n}$ which is part of $\plr\mc_{0,\infty}$. See \Cref{fig:boundary cut vertex} for an illustration. Furthermore, by our assumption, $u$ lies in the closure of the unique bounded connected component of $\C\setminus\partial\mc_{0,n}$, and $u'$ lies in the unique unbounded connected component of $\C\setminus\partial\mc_{0,n}$. So every path in $\ms_{0,\infty}$ that starts at $u$ and ends at $u'$ has to exit $\partial\mc_{0,n}$ and enter the unique unbounded connected component of $\C\setminus\partial\mc_{0,n}$ at some point. In order not to cross $\partial\mc_{0,\infty}$ or the interior of a green edge, every such path can only exit $\ms_{0,n}$ at $u_{n}$. The conclusion thus follows.
+\end{proof}
+
+\Cref{lem:boundary cut vertex} implies that sufficiently long leftmost directed geodesics in the directed FUI Mullin map $(\ms_{0,\infty},\ori_{0,\infty})$ are forced to coalesce at boundary cut vertices, if they exist. This is why critical edges and boundary cut vertices play a key role in proving \Cref{thm:Busemann exists}. Meanwhile, it follows from \Cref{lem:boundary of infinite Mullin triangulation} that for each $n\geq 1$, $\lambda_{n}$ is a critical edge of $\mc_{0,\infty}$ if and only if 
+\begin{equation}\label{eq:cone time without -1}
+\mpwl(n)=\min_{0\leq j\leq n}\mpwl(j)\quad\text{and}\quad\mpwr(n)=\min_{0\leq j\leq n}\mpwr(j).
+\end{equation} 
+We thus make the following definition.
+
+\begin{definition}\label[definition]{def:cone time}
+We call $n\in\Zp$ a \textbf{simultaneous running minimum time of $\mpw$} if
+\begin{equation}\label{eq:cone time}
+\mpwl(n)=\min_{0\leq j\leq n}\mpwl(j)\quad\text{and}\quad\mpwr(n)=\min_{0\leq j\leq n}\mpwr(j).
+\end{equation}
+Denote by $S$ the set of simultaneous running minimum times, and write $\#S$ for the number of elements in $S$. Set $T_{0}$ as $0$. For each $1\leq k\leq \#S$, let $T_{k}$ be the $k$-th smallest number in $S$, and for each $k>\#S$, let $T_{k}$ be $\infty$. For each $1\leq k\leq \#S$, the time $T_{k}$ is called the \textbf{$k$-th simultaneous running minimum time of $\mpw$}. 
+\end{definition}
+
+The following result is then a direct consequence of \Cref{def:cone time} and the strong Markov property of $\mpw$.
+
+\begin{lemma}\label[lemma]{lem:basic property of cone time}
+ For all $k\geq 0$, the time $T_{k}$ is a stopping time for $\mpw$. In addition, for every $k\in\Zp$, conditioning on the event $\{T_{k}<\infty\}$, the time increment $T_{k+1}-T_{k}$ has the same distribution as $T_{1}$, and the random excursions 
+\begin{equation}\label{eq:i.i.d. conditional law}
+\Big(\mpw(\cdot+T_{j-1})-\mpw(T_{j-1})\Big)|_{[0,T_{j}-T_{j-1}]},\quad j=1,2,\dots,k    
+\end{equation}
+are conditionally i.i.d.
+\end{lemma}
+
+We then show that there are infinitely many simultaneous running minimum times of $\mpw$. By \Cref{lem:boundary of infinite Mullin triangulation}, this implies that there are infinitely many boundary cut vertices of $\ms_{0,\infty}$.
+\begin{proposition}\label[proposition]{prop:infinitely many cone time}
+Almost surely, there are infinitely many simultaneous running minimum times of $\mpw$. That is, almost surely $\#S=\infty$ and all the $T_{k},k\geq 0,$ are finite. In particular, almost surely, there are infinitely many boundary cut vertices in $\ms_{0,\infty}$.
+\end{proposition}
+\begin{proof}
+We first prove the first claim. Recall that $\mpw$ starts at the origin. It then follows from \Cref{def:cone time} and the reversibility and symmetry of $\mpw$ that for each $n\in\Zp$,
+\begin{equation}\label{eq:prob that n in S}
+\PP[n\in S] = \PP\Big[\mpwl(n)=\min_{0\leq j\leq n}\mpwl(j),\mpwr(n)=\min_{0\leq j\leq n}\mpwr(j)\Big] = \PP\Big[\min_{0\leq j\leq n}\mpwl(j)=\min_{0\leq j\leq n}\mpwr(j)=0\Big].
+\end{equation}
+By \cite[Theorem 1 and Example 2]{DW15}, there exists a positive constant $c$ such that for every $n\in\Zp$, the last term of \eqref{eq:prob that n in S} is at least $c/n$\footnote{There is $1/16$ probability that $\mpw(1)-\mpw(0)=(1,0)$ and $\mpw(2)-\mpw(1)=(0,1)$. Assuming this, we can then apply \cite[Theorem 1 and Example 2]{DW15} on the random walk $\mpw(j)-\mpw(2),j\geq 2$, the cone $K=\R_{+}^{2}$, and the point $x=(1,1)$. In particular, because $x\in K_{+}$, $V(x)$ is positive by the statement of \cite[Theorem 1]{DW15}.}.
+As a result, we have
+\begin{equation}\label{eq:expectation is infinite}
+\E[\#S]=\sum_{n=1}^{\infty}\PP[n\in S]\geq\sum_{n=1}^{\infty}\frac{c}{n}=\infty.     \end{equation}
+On the other hand, it follows from \Cref{lem:basic property of cone time} that if $\PP[T_{1}=\infty]$ is positive, then $\#S$ is a geometric random variable with success probability $\PP[T_{1}=\infty]$, which has finite expectation. So $T_{1}$ should be almost surely finite. The first claim then follows from \Cref{lem:basic property of cone time}. Given this, the second claim then follows from \Cref{lem:boundary of infinite Mullin triangulation}.
+\end{proof}
+
+\begin{remark}\label{rem:cone time and LQG}
+The continuum counterpart of a simultaneous running minimum time for $\mpw$ is a time at which the two coordinates of a 2d Brownian motion attain a simultaneous running minimum. Such a time is a $\pi/2$-cone time for the time reversal of the 2d Brownian motion, in the sense of \cite{Shi85}. It is proved in \cite[Theorem 1]{Shi85} that such $\pi/2$-cone times almost surely do not exist for the 2d Brownian motion. Heuristically speaking, the simultaneous running minimum times for $\mpw$ are very sparse, so they do not give rise to simultaneous running minimum times of the limiting 2d Brownian motion. This is similar in spirit to the fact that 2d random walk is recurrent but 2d Brownian motion almost surely never returns to its starting point.
+\end{remark}
+
+Given \Cref{lem:boundary cut vertex} and \Cref{prop:infinitely many cone time}, we are now ready to prove \Cref{thm:Busemann exists}.
+\begin{proof}[Proof of \Cref{thm:Busemann exists}]
+Recall the definition of the directed FUI Mullin map $(\ms_{0,\infty},\ori_{0,\infty})$ given in~\Cref{subsec:local limit}. Note that deleting all the half edges in $\ms_{0,\infty}$ gives exactly $M_{0,\infty}$, and $\ms_{0,\infty}$ and $M_{0,\infty}$ are associated with the same orientation $\vv{E}_{0,\infty}$. As a result, we only need to prove the slight variation of \Cref{thm:Busemann exists} where we replace $M_{0,\infty}$ by $\ms_{0,\infty}$.
+
+We then prove that the Busemann function $\Bu$ as in the statement of \Cref{thm:Busemann exists} (except that we have $\ms_{0,\infty}$ in place of $M_{0,\infty}$) exists and is unique. Given the last paragraph, the uniqueness is clear as we have fixed $\Bu(0)=0$, and we only need to prove existence. For $m\geq 0$, define the times $T_{m}$ as in \Cref{def:cone time}, which we know are almost surely all finite by \Cref{prop:infinitely many cone time}. We further know from \Cref{def:boundary cut vertex,def:cone time} and \Cref{lem:boundary of infinite Mullin triangulation} that $u_{T_{m}},m\geq 0$ are boundary cut vertices.
+
+Because $\mc_{0,\infty}$ is the union of $\mc_{0,n},n\geq 0,$ and $T_{m}\to\infty$ as $m\to\infty$, for every $k\in\Z$, there exists $m_{1}(k)\in\Zp$ such that $x_{0}$ and $x_{k}$ are both vertices of $\mc_{0,T_{m_{1}(k)}}$ and thus of $\ms_{0,T_{m_{1}(k)}}$. By \Cref{lem:boundary cut vertex}, for every $k\in\Z$, the two infinite branches in $T_{0,\infty}$ from $x_{0}$ and $x_{k}$ to $\infty$, which are both infinite directed paths in $(\ms_{0,\infty},\ori_{0,\infty})$, both need to go through $u_{T_{m_{1}(k)}}$. This implies that there exist finite directed paths in $(\ms_{0,\infty},\ori_{0,\infty})$ from $x_{0}$ and $x_{k}$ to $u_{T_{m_{1}(k)}}$. As a result, we can define
+\begin{equation}\label{eq:choice of Busemann function}
+\Bu(k)=\sdp_{\ms_{0,\infty}}(x_{k},u_{T_{m_{1}(k)}})-\sdp_{\ms_{0,\infty}}(x_{0},u_{T_{m_{1}(k)}}),\quad\text{for every }k\in\Z.  \end{equation}
+
+It remains to prove that the function $\Bu$ defined above satisfies the relation in \eqref{eq:Busemann exists} with $\ms_{0,\infty}$ in place of $M_{0,\infty}$. Fix $k,k'\in\Z$ and a sequence of distinct vertices $\{w_{j}\}_{j\in\Zp}$ as in the statement. (The existence of such a sequence has already been proved.) Take $m_{2}(k,k')=m_{1}(k)\vee m_{1}(k')$ so that $x_{k}$ and $x_{k'}$ are both vertices of $\ms_{0,T_{m_{2}(k,k')}}$. Since $\ms_{0,T_{m_{2}(k,k')}}$ is finite, there exists $J\in\Zp$ such that for every $j\geq J$, $w_{j}$ is not a vertex in $\ms_{0,T_{m_{2}(k,k')}}$. Then again by \Cref{lem:boundary cut vertex}, for every $j\geq J$, all the directed paths in $(\ms_{0,\infty},\ori_{0,\infty})$ from $x_{0}$ and $x_{k}$ (resp.\ $x_{0}$ and $x_{k'}$) to $w_{j}$ have to go through $u_{T_{m_{1}(k)}}$ (resp.\ $u_{T_{m_{1}(k')}}$). So
+\begin{equation}\label{eq:Busemann sum cut vertex k}
+\begin{split}
+\sdp_{\ms_{0,\infty}}(x_{k},w_{j})&=\sdp_{\ms_{0,\infty}}(x_{k},u_{T_{m_{1}(k)}})+\sdp_{\ms_{0,\infty}}(u_{T_{m_{1}(k)}},w_{j})\\
+&=\Bu(k)+\sdp_{\ms_{0,\infty}}(x_{0},u_{T_{m_{1}(k)}})+\sdp_{\ms_{0,\infty}}(u_{T_{m_{1}(k)}},w_{j})\\
+&=\Bu(k)+\sdp_{\ms_{0,\infty}}(x_{0},w_{j}),
+\end{split}
+\end{equation}
+and similarly
+\begin{equation}\label{eq:Busemann sum cut vertex k'}
+\sdp_{\ms_{0,\infty}}(x_{k'},w_{j})=\Bu(k')+\sdp_{\ms_{0,\infty}}(x_{0},w_{j}).
+\end{equation}
+Subtracting the two equations above yields the desired conclusion.
+\end{proof}
+
+\subsection{Infinite directed geodesics}\label{subsec:infinite directed geodesic}
+In this section, we prove existence of certain infinite directed geodesics in $(\ms_{0,\infty},\ori_{0,\infty})$, and further give some basic properties of certain leftmost infinite directed geodesics. 
+All the results of this section are corollaries of \Cref{lem:boundary cut vertex} and \Cref{prop:infinitely many cone time}.
+
+\begin{definition}\label[definition]{def:infinite directed geodesic}
+For any infinite directed map $(M,\vv{E})$ and any vertex $x$ on $M$, an \textbf{infinite directed geodesic in $(M,\ori)$ from $x$ to $\infty$} is an infinite directed path in $(M,\ori)$ started from $x$ such that each of its finite segments is a directed geodesic in $(M,\vv{E})$ from the initial vertex of the segment to the terminal vertex of the segment.  When $M$ is an infinite planar map with boundary, the union of all infinite directed geodesics in $(M,\ori)$ from $x$ to $\infty$, if it is not empty, forms a directed planar map with boundary. In this case, the \textbf{leftmost infinite directed geodesic in $(M,\ori)$ from $x$ to $\infty$} is the unique directed infinite boundary arc of the aforementioned directed planar map that is started from $x$ and has the aforementioned directed planar map on its right.
+\end{definition}
+
+Recall the sequence of vertices $\{x_{k}\}_{k\in\Z}$ in \Cref{thm:Busemann exists}, with respect to which we study the Busemann function on $(\ms_{0,\infty},\vv{E}_{0,\infty})$. 
+
+\begin{corollary}\label[corollary]{cor:infinite directed geodesic}
+The following holds almost surely. For each $k\in\Z$, there exists an infinite directed geodesic in $(\ms_{0,\infty},\vv{E}_{0,\infty})$ from $x_{k}$ to $\infty$. In particular, for every $k\in\Z$, there is a unique leftmost infinite directed geodesic $\ig_{k}$ in $(\ms_{0,\infty},\vv{E}_{0,\infty})$ from $x_{k}$ to $\infty$. 
+\end{corollary}
+\begin{proof}[Proof of \Cref{cor:infinite directed geodesic}]
+Define the times $T_{m},m\geq 0,$ as in \Cref{def:cone time}, which we know are almost surely all finite by \Cref{prop:infinitely many cone time}.  We further know from \Cref{def:boundary cut vertex,def:cone time} and \Cref{lem:boundary of infinite Mullin triangulation} that $u_{T_{m}},m\geq 0,$ are boundary cut vertices. Now fix $k\in\Z$. Because $\mc_{0,\infty}$ is the union of $\mc_{0,n},n\geq 0$, and $T_{m}\to\infty$ as $m\to\infty$, there exists $m_{1}(k)\in\Zp$ such that $x_{k}$ is a vertex of $\mc_{0,T_{m_{1}(k)}}$ and thus of $\ms_{0,T_{m_{1}(k)}}$. By \Cref{lem:boundary cut vertex}, the infinite branch in $T_{0,\infty}$ from $x_{k}$ to $\infty$, which is an infinite directed path in $(\ms_{0,\infty},\vv{E}_{0,\infty})$, needs to go through $u_{T_{m}}$ for all $m\geq m_{1}(k)$. This implies that for every $m\geq m_{1}(k)$, there exists a finite directed path in $(\ms_{0,\infty},\vv{E}_{0,\infty})$ from $x_{k}$ to $u_{T_{m}}$. 
+
+For every $m\geq m_{1}(k)$, let $\ig_{k,m}$ be the leftmost directed geodesic in $(\ms_{0,\infty},\vv{E}_{0,\infty})$ from $x_{k}$ to $u_{T_{m}}$ as defined in \Cref{def:directed geodesic}. Then \Cref{lem:boundary cut vertex} implies that for all $m'\geq m\geq m_{1}(k)$, $\ig_{k,m'}$ needs to go through $u_{T_{m}}$. We then know from the uniqueness of leftmost directed geodesics that for all $m'\geq m\geq m_{1}(k)$, the part of $\ig_{k,m'}$ from $x_{k}$ to $u_{T_{m}}$ is exactly $\ig_{k,m}$. Thus we can define an infinite directed geodesic in $(\ms_{0,\infty},\vv{E}_{0,\infty})$ from $x_{k}$ to $\infty$ by declaring that for every $m\geq m_{1}(k)$, this infinite directed geodesic coincides with $\ig_{k,m}$ until the first time when it hits $u_{T_{m}}$.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:two parts of leftmost infinite directed geodesic}
+The following holds almost surely. Suppose $k\in\Z$ and $m\in\Z_{\geq 0}$ satisfy that $x_{k}$ is a vertex in $\ms_{0,T_{m}}$. Then the leftmost infinite directed geodesic $\ig_{k}$ (\Cref{cor:infinite directed geodesic}) visits $u_{T_{m}}$ exactly once. Furthermore, write $\ig_{k}(x_{k},u_{T_{m}})$ for the part of $\ig_{k}$ from $x_{k}$ to $u_{T_{m}}$, and write $\ig_{k}(u_{T_{m}},\infty)$ for the part of $\ig_{k}$ from $u_{T_{m}}$ to $\infty$. Then $\ig_{k}(x_{k},u_{T_{m}})$ is the leftmost directed geodesic in $(\ms_{0,T_{m}},\ori_{0,T_{m}})$ from $x_{k}$ to $u_{T_{m}}$, and $\ig_{k}(u_{T_{m}},\infty)$ is the leftmost infinite directed geodesic in $(\ms_{T_{m},\infty},\ori_{T_{m},\infty})$ from $u_{T_{m}}$ to $\infty$.
+\end{corollary}
+\begin{proof}
+That $\ig_{k}$ visits $u_{T_{m}}$ exactly once follows from \Cref{lem:boundary cut vertex} and the fact that $\ig_{k}$ is an infinite directed geodesic. Again by \Cref{lem:boundary cut vertex}, $\ig_{k}$ cannot visit a vertex of $\ms_{0,\infty}$ that is not a vertex in $\ms_{0,T_{m}}$ before visiting $u_{T_{m}}$, so $\ig_{k}(x_{k},u_{T_{m}})$ is completely contained in $(\ms_{0,T_{m}},\ori_{0,T_{m}})$. In addition, $\ig_{k}(u_{T_{m}},\infty)$ cannot visit a vertex in $\ms_{0,T_{m}}$ apart from at its starting point $u_{T_{m}}$, or by \Cref{lem:boundary cut vertex} it will visit $u_{T_{m}}$ again after doing so, which contradicts that $\ig_{k}$ visits $u_{T_{m}}$ exactly once. So $\ig_{k}(u_{T_{m}},\infty)$ is also completely contained in $(\ms_{T_{m},\infty},\ori_{T_{m},\infty})$. The second claim then follows from the uniqueness of leftmost infinite directed geodesics.
+\end{proof}
+\begin{corollary}\label[corollary]{cor:coalescence of leftmost infinite directed geodesic}
+The following holds almost surely. For all $k,k'\in\Z$, the infinite directed geodesics $\ig_{k}$ and $\ig_{k'}$ will coalesce, that is, they will meet at some point and agree thereafter. Furthermore, for all $k,k'\in\Z$, $\Bu(k)-\Bu(k')$ is equal to the difference of lengths of the parts of $\ig_{k}$ and $\ig_{k'}$ before they coalesce.
+\end{corollary}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth]{Figures/coalesce_of_directed_geodesic.png}
+\caption{Illustration for \Cref{cor:coalescence of leftmost infinite directed geodesic}. We draw the leftmost infinite directed geodesics $\ig_{k},k\in\Z,$ in orange. Here $x_{-3}=x_{2}$ is a boundary cut vertex of $\ms_{0,\infty}$.}
+\label{fig:coalescence of directed geodesic}
+\vspace{0.5cm}
+\end{figure}
+
+\begin{proof}
+See \Cref{fig:coalescence of directed geodesic} for an illustration. Fix $k,k'\in\Z$. Let $m_{1}(k)$ and $m_{1}(k')$ be the same as in the proof of \Cref{cor:infinite directed geodesic}. Take $m_{2}(k,k')=m_{1}(k)\vee m_{1}(k')$ so that $x_{k}$ and $x_{k'}$ are both vertices of $\ms_{0,T_{m_{2}(k,k')}}$. Then it follows from \Cref{cor:two parts of leftmost infinite directed geodesic} that $\ig_{k}$ and $\ig_{k'}$ both visit $u_{T_{m_{2}(k,k')}}$ exactly once, and $\ig_{k}(u_{T_{m_{2}(k,k')}},\infty)$ is the same as $\ig_{k'}(u_{T_{m_{2}(k,k')}},\infty)$. Now in the definition of the Busemann function in \Cref{thm:Busemann exists}, we can take $\{w_{j}\}_{j\in\Zp}$ as the sequence of vertices that lie in $\ig_{k}(u_{T_{m_{2}(k,k')}},\infty)=\ig_{k'}(u_{T_{m_{2}(k,k')}},\infty)$, and the conclusion then follows from this definition.  
+\end{proof}
+
+At the end of this section, we prove the following topological lemma on the leftmost infinite directed geodesics $\ig_{k},k\in\Z$, which will be useful later in \Cref{sec:increments,sec:finite}. 
+
+\begin{lemma}\label[lemma]{lem:every geodesic into two parts}
+The following holds almost surely for every $k\in\Z$. Let $n$ be an arbitrary non-negative integer such that $x_{k}$ is a vertex in $\ms_{0,n}$. Let $T=T(k,n)\in\Zp$ be the first time when the $T$-th directed edge in $\ig_{k}$ does not belong to $\ori_{0,n}$. (Such a time always exists because $\ig_{k}$ goes to $\infty$ and $(\ms_{0,n},\ori_{0,n})$ is bounded.) Then the part of $\ig_{k}$ after its $T$-th directed edge is an infinite directed path in $(\ms_{n,\infty},\ori_{n,\infty})$. 
+\end{lemma}
+
+Note that for every $k\in\Z$ and $n\in\Z_{\geq 0}$, that $\ig_{k}$ is an infinite directed path in $(\ms_{n,\infty},\ori_{n,\infty})$ is stronger than that all the edges of $\ig_{k}$ lie in $\ms_{n,\infty}$. This is because there might be red edges on $\partial\ms_{n,\infty}$ that are doubly oriented in $\ori_{0,\infty}$ but only singly oriented in $\ori_{n,\infty}$. 
+
+\begin{proof}
+Fix $k\in\Z$ and $n\in\Z_{\geq 0}$. Recall below \Cref{lem:no cycle determines orientation} the definitions of the vertex sets $\LV(\ms)$ and $\UV(\ms)$ associated with a finite Mullin map $\ms$. Then $\LV(\ms_{0,j}),j\in\Zp$ increase to $\{x_{k}\}
+_{k\in\Z}$. So $x_{k}$ lies in $\ms_{0,n}$ if and only if $x_{k}$ belongs to $\LV(\ms_{0,n})$. 
+
+We then want to apply \Cref{lem:aj bj are increasing}. Recall above \Cref{lem:boundary of infinite Mullin triangulation} that for each $j\in\Zp$, $u_{j}$ is the unique red endpoint of the $j$-th active edge $\lambda_{j}$ in $\mc_{0,\infty}$. Also recall from the end of \Cref{subsec:local limit} the definition of the time pair of a directed edge in $(\ms_{0,\infty},\ori_{0,\infty})$. For every $j\in\Zp$, let $\vv{e}_{(a_{j},b_{j})}$ be the $j$-th directed edge on $\ig_{k}$ where $(a_{j},b_{j})$ is its time pair. In particular, $u_{a_{1}}=x_{k}$. 
+
+Consider the times $T_{m},m\geq 0,$ as in \Cref{def:cone time}, which we know are almost surely all finite by \Cref{prop:infinitely many cone time}. Since $T_{m}\to\infty$ as $m\to\infty$, there exists $m_{1}(k)\in\Zp$ such that for all $m\geq m_{1}(k)$, $x_{k}$ is a vertex in $\LV(\ms_{0,T_{m}})$ but is not equal to $u_{T_{m}}$. Fix one arbitrary such $m$. Then it follows from \Cref{lem:boundary cut vertex} that $\ig_{k}$ has to go through $u_{T_{m}}$. Thus, as we have assumed $x_{k}\neq u_{T_{m}}$, $u_{T_{m}}$ is equal to $u_{b_{j(m)}}$ for some $j(m)\in\Zp$. Then by applying \Cref{lem:aj bj are increasing} to the part of $\ig_{k}$ from $u_{a_{1}}=x_{k}\in\LV(\ms_{0,T_{m}})$ to $u_{b_{j(m)}}\in\UV(\ms_{0,T_{m}})$, we obtain
+\begin{equation}\label{eq:aj bj are increasing until m}
+0\leq a_{1}<b_{1}\leq a_{2}<b_{2}\leq\cdots \leq a_{j(m)}<b_{j(m)}.    
+\end{equation}
+Since $j(m)\to\infty$ as $m\to\infty$, we further obtain
+\begin{equation}\label{eq:aj bj are increasing until infinity}
+0\leq a_{1}<b_{1}\leq a_{2}<b_{2}\leq\cdots \leq a_{j}<b_{j}\leq \cdots.    
+\end{equation}
+Now take the smallest $T\in\Zp$ such that $b_{T}>n$. As $a_{j},b_{j},1\leq j\leq T-1$ are all no more than $n$, the first $T-1$ directed edges $\vv{e}_{(a_{j},b_{j})},1\leq j\leq T-1$ on $\ig_{k}$ all belong to $\ori_{0,n}$. As $b_{T}>n$, the $T$-th directed edge $\vv{e}_{(a_{T},b_{T})}$ on $\ig_{k}$ does not belong to $\ori_{0,n}$. As $a_{j},b_{j},j\geq T+1$ are all at least $n$, for every $j\geq T+1$, the $j$-th directed edge $\vv{e}_{(a_{j},b_{j})}$ on $\ig_{k}$ belongs to $\ori_{n,\infty}$. The conclusion thus follows.
+\end{proof}
+
+
+
+
+
+

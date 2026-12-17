@@ -1,52 +1,73 @@
 # RESULTS — paper → Lean
 
 Borga–Gwynne–Wang, *Directed distances in spanning-tree-decorated planar maps: exact exponent, scaling limit and
-universality*, arXiv:2609.22514v1 (source pin: `source/SHA256SUMS`; result numbers follow the compiled PDF; locators
-`paper.txt:Lx-Ly`). Lean 4 `v4.36.0-rc2`, Mathlib `9d581dff`, dependency DLQG1 (`jacopoborga/DLQG1-bipolar-triangulations-Lean`
-@ `5c4602b`, consumed read-only by import).
+universality*, [arXiv:2609.22514v2](https://arxiv.org/abs/2609.22514v2) (7 December 2026).
+The table follows the [v2 PDF](source/arxiv-2609.22514v2.pdf). Line numbers refer to
+[`paper-v2.txt`](source/paper-v2.txt). Use the [v2 TeX](source/arxiv-2609.22514v2/) for formulas.
 
-**Status: every theorem anchor is sealed and proved, with no `sorry` and the standard axioms only
-(`propext`, `Classical.choice`, `Quot.sound`).** Every anchor was checked by a fresh Sonnet statement audit
-(`lean-statement-audit`: pinned ABI and closure hashes, independent reconstruction from the source, five-bin table, inhabitation, seal diff, axioms).
+**Status.** All 21 theorem anchors are sealed and proved using only the standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`). The original audits checked these declarations against v1
+and the author rulings. Their `paper.txt` references still point to the [v1 transcript](source/paper.txt).
+The [v2 comparison](review/source-audit/arxiv-v2.md) covers the one revised statement, Lemma 2.18,
+and the change in equation numbering.
+
+The project uses Lean 4 `v4.36.0-rc2`, Mathlib `9d581dff` and DLQG1
+(`jacopoborga/DLQG1-bipolar-triangulations-Lean` at `5c4602b`, imported read-only).
 
 ## 1. The results
 
-Each anchor is one declaration in `DirectedUST/Frozen/Anchors/<File>.lean`, frozen at commit `473c0c8` after the author's approval
-of the statement surface (ruling R4, `review/approvals/M1-M2.md`); the only change since then is the proof body
-`by exact DirectedUST.Internal.<name> …` (provider in `DirectedUST/Internal/Anchors/<File>.lean`).
+Each anchor is one declaration in [`DirectedUST/Frozen/Anchors/`](DirectedUST/Frozen/Anchors/).
+The authors approved the statements under [ruling R4](review/approvals/M1-M2.md) before the freeze
+at commit `473c0c8`. Each proof calls the corresponding [internal theorem](DirectedUST/Internal/Anchors/).
 
-| Paper | Lean anchor | Source | Status | Audit |
+| Paper | Lean anchor | V2 lines | Status | Original audit |
 |---|---|---|---|---|
-| Thm 1.5 (existence/uniqueness of the Busemann function) | `DirectedUST.thm_1_5` | L436-445 | PROVED | `review/audits/AU-P5-thm-1-5.md` |
-| Thm 1.6 (scaling limit: two-sided strictly 3/2-stable Lévy process) | `DirectedUST.thm_1_6` | L454-462 | PROVED | `AU-P10-batch.md` |
-| Thm 1.7 (1) independence of the increments | `DirectedUST.thm_1_7_1` | L464-491 | PROVED | `AU-P9-batch.md` |
-| Thm 1.7 (2) stationarity of the increments | `DirectedUST.thm_1_7_2` | L464-491 | PROVED | `AU-P8-batch.md` |
-| Thm 1.7 (3) exponential lower tail | `DirectedUST.thm_1_7_3` | L464-491 | PROVED | `AU-P7-batch.md` |
-| Thm 1.7 (4) `X(k) − X(k−1) ≤ 1` for `k ≤ 0` | `DirectedUST.thm_1_7_4` | L464-491 | PROVED | `AU-P7-batch.md` |
-| Thm 1.8 (mean zero, `x^{-3/2}` tails with one constant) | `DirectedUST.thm_1_8` | L495-505 | PROVED | `AU-P10-batch.md` |
-| Thm 1.10 (meandric systems: `n^{1/3}` up to polylogs) | `DirectedUST.thm_1_10` | L571-580 | PROVED | `AU-P13-batch.md` |
-| Thm 1.12 (√2-mated-CRT map: `n^{1/3}` up to polylogs) | `DirectedUST.thm_1_12` | L637-650 | PROVED | `AU-P13-batch.md` |
-| Prop 2.7 (Mullin maps ↔ walks) | `DirectedUST.prop_2_7` | L1112-1134 | PROVED | `AU-P3-prop-2-7.md` |
-| Lemma 2.10 (intrinsic orientation) | `DirectedUST.lemma_2_10` | L1204-1220 | PROVED | `AU-P4-lemma-2-10.md` |
-| Lemma 2.18 (Boltzmann maps; corrected, E1) | `DirectedUST.lemma_2_18` | L1603-1640 | PROVED | `AU-P6-lemma-2-18.md` |
-| Lemma 2.18 (restricted form, E1) | `DirectedUST.lemma_2_18_restricted` | L1603-1640 | PROVED | `AU-P6-lemma-2-18.md` |
-| Lemma 2.19 (cut maps: orientations, conditional independence) | `DirectedUST.lemma_2_19` | L1643-1680 | PROVED | `AU-P9-batch.md` |
-| Prop 3.5 (infinitely many simultaneous running minima) | `DirectedUST.prop_3_5` | L2053 | PROVED | `AU-P2-prop-3-5.md` |
-| Thm 6.1 (directed diameter of the uniform Mullin map) | `DirectedUST.thm_6_1` | L3626-3640 | PROVED | `AU-P11-batch.md` |
-| Thm 6.2 (directed diameter of the UST map) | `DirectedUST.thm_6_2` | L3809-3820 | PROVED | `AU-P11-batch.md` |
-| Thm 6.4 (1), (2) (boundary-to-boundary distances, joint) | `DirectedUST.thm_6_4` | L3898-3910 | PROVED | `AU-P12-batch.md` |
-| Prop 7.1 (mated map vs Mullin map distances) | `DirectedUST.prop_7_1` | L4242-4260 | PROVED | `AU-P8-batch.md` |
-| Prop 7.2 (comparison of three directed mated maps, KMT) | `DirectedUST.prop_7_2` | L4506-4530 | PROVED | `AU-P7-batch.md` |
-| Lemma 7.3 (= [GHS20, Lemma 2.2]) | `DirectedUST.lemma_7_3` | L4579-4660 | PROVED | `AU-P1-lemma-7-3.md` |
+| Thm 1.5 (existence/uniqueness of the Busemann function) | `DirectedUST.thm_1_5` | [L439-446](source/paper-v2.txt#L439-L446) | PROVED | [`AU-P5-thm-1-5.md`](review/audits/AU-P5-thm-1-5.md) |
+| Thm 1.6 (scaling limit: two-sided strictly 3/2-stable Lévy process) | `DirectedUST.thm_1_6` | [L456-459](source/paper-v2.txt#L456-L459) | PROVED | [`AU-P10-batch.md`](review/audits/AU-P10-batch.md) |
+| Thm 1.7 (1) independence of the increments | `DirectedUST.thm_1_7_1` | [L464-465](source/paper-v2.txt#L464-L465) | PROVED | [`AU-P9-batch.md`](review/audits/AU-P9-batch.md) |
+| Thm 1.7 (2) stationarity of the increments | `DirectedUST.thm_1_7_2` | [L479-480](source/paper-v2.txt#L479-L480) | PROVED | [`AU-P8-batch.md`](review/audits/AU-P8-batch.md) |
+| Thm 1.7 (3) exponential lower tail | `DirectedUST.thm_1_7_3` | [L482-486](source/paper-v2.txt#L482-L486) | PROVED | [`AU-P7-batch.md`](review/audits/AU-P7-batch.md) |
+| Thm 1.7 (4) `X(k) − X(k−1) ≤ 1` for `k ≤ 0` | `DirectedUST.thm_1_7_4` | [L488-490](source/paper-v2.txt#L488-L490) | PROVED | [`AU-P7-batch.md`](review/audits/AU-P7-batch.md) |
+| Thm 1.8 (mean zero, `x^{-3/2}` tails with one constant) | `DirectedUST.thm_1_8` | [L495-502](source/paper-v2.txt#L495-L502) | PROVED | [`AU-P10-batch.md`](review/audits/AU-P10-batch.md) |
+| Thm 1.10 (meandric systems: `n^{1/3}` up to polylogs) | `DirectedUST.thm_1_10` | [L593-597](source/paper-v2.txt#L593-L597) | PROVED | [`AU-P13-batch.md`](review/audits/AU-P13-batch.md) |
+| Thm 1.12 (√2-mated-CRT map: `n^{1/3}` up to polylogs) | `DirectedUST.thm_1_12` | [L646-650](source/paper-v2.txt#L646-L650) | PROVED | [`AU-P13-batch.md`](review/audits/AU-P13-batch.md) |
+| Prop 2.7 (Mullin maps ↔ walks) | `DirectedUST.prop_2_7` | [L1120-1134](source/paper-v2.txt#L1120-L1134) | PROVED | [`AU-P3-prop-2-7.md`](review/audits/AU-P3-prop-2-7.md) |
+| Lemma 2.10 (intrinsic orientation) | `DirectedUST.lemma_2_10` | [L1213-1219](source/paper-v2.txt#L1213-L1219) | PROVED | [`AU-P4-lemma-2-10.md`](review/audits/AU-P4-lemma-2-10.md) |
+| Lemma 2.18 (finiteness of the Boltzmann mass) | `DirectedUST.lemma_2_18` | [L1604-1605](source/paper-v2.txt#L1604-L1605) | PROVED | [`AU-P6-lemma-2-18.md`](review/audits/AU-P6-lemma-2-18.md) |
+| Supplement to Lemma 2.18 (first-passage law) | `DirectedUST.lemma_2_18_restricted` | — | PROVED | [`AU-P6-lemma-2-18.md`](review/audits/AU-P6-lemma-2-18.md) |
+| Lemma 2.19 (cut maps: orientations, conditional independence) | `DirectedUST.lemma_2_19` | [L1650-1664](source/paper-v2.txt#L1650-L1664) | PROVED | [`AU-P9-batch.md`](review/audits/AU-P9-batch.md) |
+| Prop 3.5 (infinitely many simultaneous running minima) | `DirectedUST.prop_3_5` | [L2064-2066](source/paper-v2.txt#L2064-L2066) | PROVED | [`AU-P2-prop-3-5.md`](review/audits/AU-P2-prop-3-5.md) |
+| Thm 6.1 (directed diameter of the uniform Mullin map) | `DirectedUST.thm_6_1` | [L3642-3647](source/paper-v2.txt#L3642-L3647) | PROVED | [`AU-P11-batch.md`](review/audits/AU-P11-batch.md) |
+| Thm 6.2 (directed diameter of the UST map) | `DirectedUST.thm_6_2` | [L3821-3826](source/paper-v2.txt#L3821-L3826) | PROVED | [`AU-P11-batch.md`](review/audits/AU-P11-batch.md) |
+| Thm 6.4 (1), (2) (boundary-to-boundary distances, joint) | `DirectedUST.thm_6_4` | [L3907-3918](source/paper-v2.txt#L3907-L3918) | PROVED | [`AU-P12-batch.md`](review/audits/AU-P12-batch.md) |
+| Prop 7.1 (mated map vs Mullin map distances) | `DirectedUST.prop_7_1` | [L4250-4257](source/paper-v2.txt#L4250-L4257) | PROVED | [`AU-P8-batch.md`](review/audits/AU-P8-batch.md) |
+| Prop 7.2 (comparison of three directed mated maps, KMT) | `DirectedUST.prop_7_2` | [L4513-4526](source/paper-v2.txt#L4513-L4526) | PROVED | [`AU-P7-batch.md`](review/audits/AU-P7-batch.md) |
+| Lemma 7.3 (= [GHS20, Lemma 2.2]) | `DirectedUST.lemma_7_3` | [L4585-4586](source/paper-v2.txt#L4585-L4586) | PROVED | [`AU-P1-lemma-7-3.md`](review/audits/AU-P1-lemma-7-3.md) |
 
 The 171 frozen definitions of the statement surface (`DirectedUST/Frozen/**`, one per file, bound by
 `frozen-anchor-manifest.json`) were audited at M1 (`review/audits/AU-M1-surface-{A,B,C}.md`); every anchor audit re-checked
 that its definition closure is byte-identical to the frozen one.
 
+### Lemma 2.18 in v2
+
+For every pair of nonnegative integers, the unnormalized mass in Definition 2.17 is finite.
+Here is how to use the [sealed theorem](DirectedUST/Frozen/Anchors/Lemma_2_18.lean#L58-L63) for exactly that statement.
+
+```lean
+import DirectedUST.Frozen.Anchors.Lemma_2_18
+
+example (ℓ r : ℕ) : DirectedUST.boltzC ℓ r < ⊤ :=
+  (DirectedUST.lemma_2_18.1 ℓ r).2
+```
+
+The paper counts quadrant walks and applies Stirling’s formula. The
+[Lean proof](DirectedUST/Internal/Lemma218/Finite.lean#L66-L109) instead uses disjoint events in the
+walk space to bound the mass by `4^(ℓ+1)`. Equations (2.19)–(2.22) of v2 are not needed for this proof.
+
 ## 2. Intermediate results of the paper
 
-They are proved as internal lemmas (no separate anchors); the dependency graph `DEPGRAPH.md` (tag `depgraph-v1`, 475 nodes)
-records every step. Only code used by the 21 anchors is kept (unused declarations were removed on 2026-11-26). Main locations:
+The following results have internal proofs. The [dependency graph](DEPGRAPH.md) (tag `depgraph-v1`, 475 nodes)
+records the v1 arguments. For the new proof in §2.6, see the [v2 comparison](review/source-audit/arxiv-v2.md).
 
 | Paper | Lean | File |
 |---|---|---|
@@ -83,8 +104,10 @@ quiver `sdp`, the Tauberian theorem above one, local-J1 Skorokhod tools and inde
   uniform quadrant excursion of length `2n` (`ustWalkLaw`). The Benjamini–Schramm identification of the UIST map [She16, Che17]
   and the surjectivity of the Mullin bijection onto abstract spanning-tree-decorated maps are **cited, not formalized**; Prop 2.7
   is formalized as injectivity of the construction plus "the contour exploration recovers the walk" onto intrinsic Mullin maps.
-* **E1 (source erratum).** Lemma 2.18 is false as printed for `ℓ ≥ 1`; the frozen `lemma_2_18` is the corrected statement and
-  `lemma_2_18_restricted` the restricted law. The main line does not depend on the false part.
+* **Lemma 2.18 (E1 resolved in v2).** V2 removes the conditional-law claim and mass identity that failed
+  for `ℓ ≥ 1` in v1. Finiteness follows from the first part of the approved statement.
+  The same anchor also proves positivity and the `ℓ = 0` identities. The separate `lemma_2_18_restricted`
+  gives the first-passage law for all parameters. These additional results are supplementary in v2.
 * **AUTO-8.** Thms 1.6–1.8 are stated for every measurable almost-sure Busemann function `X`.
 * **AUTO-1.** Lemma 2.19 is stated on the encoding walks of the cut maps (equivalent to the map-level statement by Prop 2.7).
 * **AUTO-12.** The leftmost geodesic is the literal boundary arc of Def 2.14.
@@ -93,15 +116,17 @@ quiver `sdp`, the Tauberian theorem above one, local-J1 Skorokhod tools and inde
   `P.real` of it is the outer measure, which is bounded (stronger than for any measurable modification).
 * Source gaps repaired in proofs without changing statements: the §2.7 window rule (AUTO-4), Prop 4.4 junk value on a null set
   (AUTO-23), §6 gaps (6.30), (6.42) (maximal Hoeffding, running minimum), §7.3 gaps (7.25), (7.27), (7.32) (AUTO-25); the
-  dependency graph lists 98 SOURCE_GAP nodes with their repairs.
+  v1 dependency graph lists 98 SOURCE_GAP nodes with their repairs.
 
-All rulings: `ERRATA.md` (R0–R4, AUTO-1…AUTO-26, E1).
+See [the original rulings](ERRATA.md) for R0–R4, AUTO-1…AUTO-26 and the v1 erratum E1.
 
 ## 4. Reproducing
 
 ```bash
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
+(cd source && sha256sum -c SHA256SUMS)
 lake exe cache get   # Mathlib cache
 lake build           # builds every module under DirectedUST/
 tools/check.sh       # gate: module headers, frozen-anchor guard, forbidden constructs, axioms of all anchors
+python3 -I tools/check_results.py
 ```
