@@ -28,10 +28,9 @@ are relative to the repository root.
 * The 31 intentional holes in Challenge are the comparison targets. The
   repository-wide frozen-anchor check rejects them. Keep this interface on
   the submission branch. The proof library and its checks are unchanged.
-* The MIT licence in this directory covers the new interface material only.
-  [Palomar requires a repository-root licence][guide] even for a nested
-  project. The reviewed revision has none. Obtain approval for that licence
-  and check the metadata against it before submitting.
+* The [repository-root MIT licence](../LICENSE) covers the original Lean
+  formalization and the Palomar interface on this branch. The declared
+  licence in [formalization.yaml](formalization.yaml) is MIT.
 * The [manual workflow template](palomar-preflight.yml) is inactive here.
   Full verification, editorial review and registration remain pending.
 
@@ -219,12 +218,12 @@ with probability and Tauberian results. The interface spells out the distance
 formulas for comparison. Novelty relative to other formalizations is unknown. Please
 cite the v2 paper and [the pinned Lean formalization][ust] when using these results.
 
-The [MIT licence](LICENSE) applies to new interface work. [NOTICE](NOTICE) and
-the [Apache 2.0 licence](third-party/Apache-2.0.txt) cover attribution for
-adapted DirectedDistances material. The submitter has confirmed permission
-to adapt and distribute the DirectedUST statements, definitions and comments
-in this interface, including public rendering and archiving by Palomar.
-The MIT licence here does not change the licence of files outside this directory.
+The [repository licence](../LICENSE) and its [local copy](LICENSE) use the
+same MIT terms. The submitter confirmed permission to distribute the Lean
+formalization under MIT and to adapt, render and archive the interface.
+Third-party material retains its own terms. See [NOTICE](NOTICE) and the
+[Apache 2.0 licence](third-party/Apache-2.0.txt) for the adapted
+DirectedDistances material.
 
 [ust]: https://github.com/ewaingwynne/directed-distance-ust/tree/362c2700a117681b6402671a510bd7a5471d5296
 [results]: https://github.com/ewaingwynne/directed-distance-ust/blob/362c2700a117681b6402671a510bd7a5471d5296/RESULTS.md

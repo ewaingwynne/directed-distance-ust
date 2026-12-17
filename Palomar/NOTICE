@@ -1,15 +1,15 @@
 Directed distances in spanning-tree-decorated planar maps
 
-MIT covers the new wrapper material. Dependency licenses and notices remain
-in effect. No license grant is made on behalf of third-party rights holders.
+The MIT license at the repository root covers the original Lean formalization
+and the Palomar interface on this branch. Third-party materials, including
+dependencies and cited papers, retain their own licenses and notices.
 
 DirectedUST at 362c2700a117681b6402671a510bd7a5471d5296
 https://github.com/ewaingwynne/directed-distance-ust
 The Lean files adapt definitions, theorem statements and descriptions from
 the substantive project. The submitter has confirmed permission from the
 relevant rights holders to adapt and distribute these materials in this
-wrapper, including public rendering and archiving by Palomar. This permission
-does not change the licensing of the underlying repository.
+interface, including public rendering and archiving by Palomar.
 
 DirectedDistances at 5c4602bfd296e4e095fa3ea0e489c235ca1654e1
 https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean

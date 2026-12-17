@@ -16,8 +16,6 @@ project:
     found only minor issues and no major mathematical mistakes in the main results.
   authors: [Jacopo Borga, Ewain Gwynne, Yuanzheng Wang]
   responsible_maintainers: [Jacopo Borga, Ewain Gwynne, Yuanzheng Wang]
-  # Draft value for the new Palomar interface only. The repository as a
-  # whole still needs an approved root licence before submission.
   license: MIT
 classification:
   arxiv: [math.PR, math.CO, math-ph]
@@ -66,9 +64,9 @@ review:
     Palomar verification is pending.
 scope:
   submission_status: >-
-    Draft only. MIT covers new interface material under Palomar/. The
-    repository root has no licence at the reviewed revision. Confirm the
-    repository licence and align project.license before submission.
+    The repository-root MIT licence covers the original Lean formalization
+    and the Palomar interface on this branch. Third-party terms remain in
+    effect. Full verification and submission are pending.
   paper_statements: 20
   auxiliary_path_theorems: 5
   path_space_definitions: 6
