@@ -6,6 +6,10 @@ statement, Lemma 2.18. The [result table](../../RESULTS.md) uses v2 line numbers
 refer to [version 1](https://arxiv.org/abs/2609.22514v1) (18 September 2026).
 Their references to `paper.txt`, including comments about the printed lemma, concern v1 throughout.
 
+Comparing the 43 labeled theorem, proposition, lemma and corollary statements in the two TeX
+archives gives 42 identical statements and one change, labeled `lem:Boltzmann from walk`.
+In particular, the main theorems in Sections 1 and 6 have the same statements in both versions.
+
 ## Lemma 2.18, page 33
 
 [Definition 2.17](../../source/paper-v2.txt#L1581-L1603) assigns weight $4^{-n}$ to each admissible
@@ -16,8 +20,11 @@ including the cases in which either parameter is zero.
 Under the project's walk convention, [`boltzC`](../../DirectedUST/Frozen/Boltzmann/BoltzC.lean)
 sums the weights over walks ending at $(-\ell,-r)$ with both coordinates at their running minima.
 The [first conjunct of the sealed theorem](../../DirectedUST/Frozen/Anchors/Lemma_2_18.lean#L58-L63)
-gives both positivity and finiteness. For fixed `ℓ` and `r`, the projection
-`(DirectedUST.lemma_2_18.1 ℓ r).2` is the v2 conclusion.
+gives both positivity and finiteness. The public theorem
+[`DirectedUST.lemma_2_18_v2`](../../DirectedUST/ArxivV2/Lemma_2_18.lean)
+extracts finiteness for arbitrary `ℓ` and `r`. It has no further hypotheses.
+In [Section 4](../../DirectedUST/Internal/Section4/CondExpAlg.lean#L38-L44), the normalization
+argument uses positivity and finiteness from that same conjunct.
 
 * **Paper.** Equations (2.19) and (2.20) group walks by length and reverse them to obtain
   quadrant walks from the origin to $(\ell,r)$. The count from [Bousquet-Mélou (2016)](https://arxiv.org/abs/1511.02111) in (2.21)
@@ -36,6 +43,23 @@ no longer enter the statement or proof. The identities for $\ell=0$ and the
 [restricted first-passage law](../../DirectedUST/Frozen/Anchors/Lemma_2_18_Restricted.lean)
 remain supplementary results under [ruling R4](../approvals/M1-M2.md).
 The [original audit](../audits/AU-P6-lemma-2-18.md) covers both declarations.
+
+### Checking the v2 statement
+
+With the pinned Lean toolchain and Mathlib cache, build the module and inspect its proof dependencies.
+
+```bash
+lake build DirectedUST.ArxivV2.Lemma_2_18
+python3 -I tools/leanprobe.py axioms DirectedUST.ArxivV2.Lemma_2_18 DirectedUST.lemma_2_18_v2
+python3 -I tools/leanprobe.py externals DirectedUST.ArxivV2.Lemma_2_18 DirectedUST.lemma_2_18_v2
+```
+
+Lean 4.36.0-rc2 checked the following type and reported only the three standard axioms
+`propext`, `Classical.choice` and `Quot.sound`.
+
+```text
+DirectedUST.lemma_2_18_v2 (ℓ r : ℕ) : DirectedUST.boltzC ℓ r < ⊤
+```
 
 ## Equation numbers in Section 2
 

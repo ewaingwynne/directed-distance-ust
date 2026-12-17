@@ -1,4 +1,4 @@
-# RESULTS — paper → Lean
+# RESULTS — arXiv:2609.22514v2 → Lean
 
 Borga–Gwynne–Wang, *Directed distances in spanning-tree-decorated planar maps: exact exponent, scaling limit and
 universality*, [arXiv:2609.22514v2](https://arxiv.org/abs/2609.22514v2) (7 December 2026).
@@ -20,7 +20,10 @@ Each anchor is one declaration in [`DirectedUST/Frozen/Anchors/`](DirectedUST/Fr
 The authors approved the statements under [ruling R4](review/approvals/M1-M2.md) before the freeze
 at commit `473c0c8`. Each proof calls the corresponding [internal theorem](DirectedUST/Internal/Anchors/).
 
-| Paper | Lean anchor | V2 lines | Status | Original audit |
+The table lists the declarations to use for v2. For Lemma 2.18 it gives the exact v2 statement
+derived from the original anchor. The first-passage law is listed separately as a supplement.
+
+| Paper | Lean declaration | V2 lines | Status | Original audit |
 |---|---|---|---|---|
 | Thm 1.5 (existence/uniqueness of the Busemann function) | `DirectedUST.thm_1_5` | [L439-446](source/paper-v2.txt#L439-L446) | PROVED | [`AU-P5-thm-1-5.md`](review/audits/AU-P5-thm-1-5.md) |
 | Thm 1.6 (scaling limit: two-sided strictly 3/2-stable Lévy process) | `DirectedUST.thm_1_6` | [L456-459](source/paper-v2.txt#L456-L459) | PROVED | [`AU-P10-batch.md`](review/audits/AU-P10-batch.md) |
@@ -33,7 +36,7 @@ at commit `473c0c8`. Each proof calls the corresponding [internal theorem](Direc
 | Thm 1.12 (√2-mated-CRT map: `n^{1/3}` up to polylogs) | `DirectedUST.thm_1_12` | [L646-650](source/paper-v2.txt#L646-L650) | PROVED | [`AU-P13-batch.md`](review/audits/AU-P13-batch.md) |
 | Prop 2.7 (Mullin maps ↔ walks) | `DirectedUST.prop_2_7` | [L1120-1134](source/paper-v2.txt#L1120-L1134) | PROVED | [`AU-P3-prop-2-7.md`](review/audits/AU-P3-prop-2-7.md) |
 | Lemma 2.10 (intrinsic orientation) | `DirectedUST.lemma_2_10` | [L1213-1219](source/paper-v2.txt#L1213-L1219) | PROVED | [`AU-P4-lemma-2-10.md`](review/audits/AU-P4-lemma-2-10.md) |
-| Lemma 2.18 (finiteness of the Boltzmann mass) | `DirectedUST.lemma_2_18` | [L1604-1605](source/paper-v2.txt#L1604-L1605) | PROVED | [`AU-P6-lemma-2-18.md`](review/audits/AU-P6-lemma-2-18.md) |
+| Lemma 2.18 (finiteness of the Boltzmann mass) | [`DirectedUST.lemma_2_18_v2`](DirectedUST/ArxivV2/Lemma_2_18.lean) | [L1604-1605](source/paper-v2.txt#L1604-L1605) | PROVED | [Underlying anchor](review/audits/AU-P6-lemma-2-18.md) · [v2 comparison](review/source-audit/arxiv-v2.md) |
 | Supplement to Lemma 2.18 (first-passage law) | `DirectedUST.lemma_2_18_restricted` | — | PROVED | [`AU-P6-lemma-2-18.md`](review/audits/AU-P6-lemma-2-18.md) |
 | Lemma 2.19 (cut maps: orientations, conditional independence) | `DirectedUST.lemma_2_19` | [L1650-1664](source/paper-v2.txt#L1650-L1664) | PROVED | [`AU-P9-batch.md`](review/audits/AU-P9-batch.md) |
 | Prop 3.5 (infinitely many simultaneous running minima) | `DirectedUST.prop_3_5` | [L2064-2066](source/paper-v2.txt#L2064-L2066) | PROVED | [`AU-P2-prop-3-5.md`](review/audits/AU-P2-prop-3-5.md) |
@@ -51,14 +54,18 @@ that its definition closure is byte-identical to the frozen one.
 ### Lemma 2.18 in v2
 
 For every pair of nonnegative integers, the unnormalized mass in Definition 2.17 is finite.
-Here is how to use the [sealed theorem](DirectedUST/Frozen/Anchors/Lemma_2_18.lean#L58-L63) for exactly that statement.
+The public declaration `DirectedUST.lemma_2_18_v2` takes just those two integers as arguments.
 
 ```lean
-import DirectedUST.Frozen.Anchors.Lemma_2_18
+import DirectedUST.ArxivV2.Lemma_2_18
 
 example (ℓ r : ℕ) : DirectedUST.boltzC ℓ r < ⊤ :=
-  (DirectedUST.lemma_2_18.1 ℓ r).2
+  DirectedUST.lemma_2_18_v2 ℓ r
 ```
+
+The proof extracts finiteness from the first conjunct of the
+[sealed theorem](DirectedUST/Frozen/Anchors/Lemma_2_18.lean#L58-L63) `DirectedUST.lemma_2_18`.
+The other conjunct concerns a conditional law for `ℓ = 0` and plays no role in the v2 statement.
 
 The paper counts quadrant walks and applies Stirling’s formula. The
 [Lean proof](DirectedUST/Internal/Lemma218/Finite.lean#L66-L109) instead uses disjoint events in the

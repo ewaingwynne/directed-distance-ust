@@ -1,26 +1,37 @@
-# Directed distances in spanning-tree-decorated planar maps — Lean 4 formalization
+# Directed distances in spanning-tree-decorated planar maps
 
-This repository formalizes the results of
+**This repository gives a Lean 4 formalization of [arXiv:2609.22514v2](https://arxiv.org/abs/2609.22514v2),
+the revision of 7 December 2026.**
 
 > Jacopo Borga, Ewain Gwynne and Yuanzheng Wang, *Directed distances in spanning-tree-decorated planar maps: exact exponent,
-> scaling limit and universality*, [arXiv:2609.22514v2](https://arxiv.org/abs/2609.22514v2) (7 December 2026).
+> scaling limit and universality*.
 
 [**Paper to Lean**](RESULTS.md) lists the statements, their locations in the [v2 paper](source/arxiv-2609.22514v2.pdf),
 and the differences in formulation and coverage.
 
-**Status.** All 21 author-approved theorem declarations are proved in Lean 4 with Mathlib, using only
-`propext`, `Classical.choice` and `Quot.sound`. The original statement audits cover v1.
-The [v2 comparison](review/source-audit/arxiv-v2.md) explains how the revised paper matches these proofs.
+**What changed in v2?** Only Lemma 2.18 changed among the 43 labeled theorem, proposition,
+lemma and corollary statements. The [v2 theorem in Lean](DirectedUST/ArxivV2/Lemma_2_18.lean)
+states exactly that the Boltzmann normalizing constant is finite for every pair of nonnegative integers.
 
-**Lemma 2.18.** In v2 the lemma states that the Boltzmann normalizing constant is finite for every
-pair of nonnegative integers `ℓ, r`. The existing [Lean proof](DirectedUST/Internal/Lemma218/Finite.lean)
-gives the bound `C_{ℓ,r} ≤ 4^{ℓ+1}`. The conditional laws studied in response to v1 erratum E1
-remain available as supplementary results.
+```lean
+import DirectedUST.ArxivV2.Lemma_2_18
+
+#check DirectedUST.lemma_2_18_v2  -- (ℓ r : ℕ) → DirectedUST.boltzC ℓ r < ⊤
+```
+
+The [Lean proof](DirectedUST/Internal/Lemma218/Finite.lean#L66-L109) bounds the mass using disjoint
+walk events. The paper uses walk enumeration. The [version comparison](review/source-audit/arxiv-v2.md)
+explains both arguments and the supplementary conditional laws retained from the v1 review.
+
+**Status.** All 21 author-approved theorem declarations are proved in Lean 4 with Mathlib, using only
+`propext`, `Classical.choice` and `Quot.sound`. The v2 lemma follows directly from one of them.
+The original audits and their v1 line references remain available for reproducibility.
 
 ## Layout
 
 | Path | Content |
 |---|---|
+| [`DirectedUST/ArxivV2/`](DirectedUST/ArxivV2/) | the revised statement of Lemma 2.18 and its proof |
 | `DirectedUST/Frozen/` | the author-approved statement surface: 171 definitions and 21 theorem anchors, one declaration per file, bound by `frozen-anchor-manifest.json` |
 | `DirectedUST/Frozen/Anchors/*.lean` | the theorems of the paper; each proof is `by exact DirectedUST.Internal.<name> …` |
 | `DirectedUST/Internal/` | the proofs (providers in `Internal/Anchors/`, one directory per section or lemma) |
@@ -49,6 +60,7 @@ Toolchain `leanprover/lean4:v4.36.0-rc2` (`lean-toolchain`), Mathlib and the dep
 (cd source && sha256sum -c SHA256SUMS)
 tools/check.sh                      # build, joint import, module headers, frozen-anchor guard, ABI hashes, axioms of all anchors
 python3 -I tools/check_results.py   # every declaration named in RESULTS.md exists and uses only the standard axioms
+python3 -I tools/leanprobe.py axioms DirectedUST.ArxivV2.Lemma_2_18 DirectedUST.lemma_2_18_v2
 python3 -I tools/leanprobe.py axioms DirectedUST.Frozen.Anchors.Thm_1_6 DirectedUST.thm_1_6
 ```
 
