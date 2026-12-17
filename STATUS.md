@@ -1,5 +1,27 @@
 # Status ledger
 
+## 2026-12-17 — Lean formalization of [arXiv:2609.22514v2](https://arxiv.org/abs/2609.22514v2)
+
+The repository now targets the 7 December 2026 revision. Of the 43 labeled theorem, proposition,
+lemma and corollary statements, 42 are unchanged. Only Lemma 2.18 changed.
+
+- [`e66330a`](https://github.com/ewaingwynne/directed-distance-ust/commit/e66330a67f2b1b16bb6314447f0aebaa3ba0975e)
+  pinned the v2 PDF, TeX sources and transcript with SHA-256 checksums, updated the
+  [paper-to-Lean table](RESULTS.md) and documented the [changes from v1](review/source-audit/arxiv-v2.md).
+- [`3bd0721`](https://github.com/ewaingwynne/directed-distance-ust/commit/3bd07211bc3fe75d94399eb231a6bfa70e2fd45d)
+  added [`DirectedUST.lemma_2_18_v2`](DirectedUST/ArxivV2/Lemma_2_18.lean), which proves
+  `boltzC ℓ r < ⊤` for all `ℓ r : ℕ`. It extracts finiteness from the sealed theorem
+  `DirectedUST.lemma_2_18`. Lean uses disjoint walk events, while v2 uses walk enumeration.
+  V2 resolves erratum E1 by dropping the v1 conditional-law claim and mass identity.
+  All 21 frozen anchors remain unchanged.
+
+**Verification.** Lean 4.36.0-rc2 built the revised lemma and its dependencies. The proof checker
+returned `PROVED` with no external assumptions and only `propext`, `Classical.choice` and `Quot.sound`.
+The original theorem’s type hash matched the manifest. The dependency graph and quick checks
+passed. The frozen-anchor checker used a temporary Windows path adjustment. No full rebuild was run.
+
+## November 2026 — original v1 progress snapshot
+
 Phase: M4+ (proof campaign). M0 closed 2026-11-20; M1+M2 closed 2026-11-21 (statement surface frozen, R4); M3 closed
 2026-11-21 (dependency graph published, tag `depgraph-v1`).
 
