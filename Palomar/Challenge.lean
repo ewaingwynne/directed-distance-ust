@@ -875,6 +875,8 @@ structure IsStrictStableUpwardLevyLaw (α : ℝ) (μ : Measure DirectedDistances
   meanZero : Integrable (evalAt 1) μ ∧ ∫ x, evalAt 1 x ∂μ = 0
   upwardJumps : ∀ᵐ x ∂μ, ∀ t : Set.Ici (0 : ℝ), Function.leftLim x.1.1 t ≤ x.1.1 t
 run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+-- Match ScalingPath.lean’s choice of NeZero.one for (1 : ℝ) in the positivity proof.
+attribute [-instance] NeZero.charZero_one in
 /-- The rescaled floor path `t ↦ k^{-2/3} X(⌊k t⌋)` of a function `X: ℤ → ℤ` as a cadlag path on `ℝ`, with `k` replaced by `k + 1` so that the scale is positive (Theorem 1.6). -/
 def scalingPath (X : ℤ → ℤ) (k : ℕ) : DirectedDistances.Probability.WholeLineCadlag :=
   ⟨fun t => (((k + 1 : ℕ) : ℝ)) ^ (-(2 / 3 : ℝ)) * (X ⌊((k + 1 : ℕ) : ℝ) * t⌋ : ℝ),
