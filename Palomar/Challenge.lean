@@ -658,7 +658,7 @@ open ENNReal Classical in
 def boltzWeight (ℓ r : ℕ) (w : List Step) : ℝ≥0∞ :=
   if IsA ℓ r w then (4⁻¹ : ℝ≥0∞) ^ w.length else 0
 open ENNReal in
-/-- The normalizing constant `C_{ℓ,r} = ∑_{w ∈ A_{ℓ,r}} 4^{-|w|}` of Definition 2.17 (the sum of the Boltzmann weights over all encoding walks; never through the stopping time `τ`: Lemma 2.18 is false for `ℓ ≥ 1`). -/
+/-- The normalizing constant `C_{ℓ,r} = ∑_{w ∈ A_{ℓ,r}} 4^{-|w|}` of Definition 2.17 is the sum of the Boltzmann weights over all admissible encoding walks. -/
 def boltzC (ℓ r : ℕ) : ℝ≥0∞ := ∑' w : List Step, boltzWeight ℓ r w
 open ENNReal in
 /-- The Boltzmann law of parameter `(ℓ,r)` on the encoding walks of Mullin maps (Definition 2.17): the probability of `w` is `4^{-|w|} 1{w ∈ A_{ℓ,r}} / C_{ℓ,r}`. -/

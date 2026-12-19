@@ -6,8 +6,12 @@ project:
     The finite spanning-tree model uses uniform quadrant excursions, and the
     infinite model uses a one-sided simple random walk. In the infinite model,
     the Busemann function normalized by X(0) = 0 exists and is unique almost
-    surely. We prove sharp increment tail estimates and a two-sided strictly
-    3/2-stable Lévy scaling limit. For finite maps we bound the directed
+    surely. We prove sharp increment tail estimates and convergence in law
+    of the rescaled Busemann function. The limit joins two independent
+    copies of a mean-zero, strictly 3/2-stable Lévy process with only upward
+    jumps. At nonnegative times the limit follows the first copy. For t > 0,
+    its value at −t is the left limit of the second copy at t, without a
+    sign change. For finite maps we bound the directed
     diameter and estimate boundary distances. Comparisons under coupled
     encodings give distance exponent 1/3 up to polylogarithmic factors for
     uniform meandric systems and the √2-mated-CRT map. The interface covers
